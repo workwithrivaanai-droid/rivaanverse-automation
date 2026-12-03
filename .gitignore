@@ -15,3 +15,7 @@ __pycache__/
 # daily logs stay on the runner (public repo)
 logs/*
 !logs/.gitkeep
+
+# wrangler local cache
+.wrangler/
+**/.wrangler/
