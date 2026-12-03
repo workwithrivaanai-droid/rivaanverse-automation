@@ -1,0 +1,81 @@
+# 6:00 PM IST: posts today's scheduled reel to Instagram (unless you tapped Cancel), then tells you on Telegram.
+name: "3. Publish (6 PM)"
+
+on:
+  schedule:
+    - cron: "30 12 * * *"   # 12:30 UTC = 18:00 IST
+  workflow_dispatch: {}
+
+concurrency: { group: publish, cancel-in-progress: false }
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions: { contents: write, actions: read, id-token: write }   # id-token: lets Flonix verify it's really this workflow
+    env:
+      TZ: Asia/Kolkata
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_HANDLE: rivaanverse.ai
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      FLONIX_AUTOMATION_URL: ${{ vars.FLONIX_AUTOMATION_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Is anything scheduled for today?
+        id: sched
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json, datetime
+          s = json.load(open("state/scheduled.json"))
+          today = datetime.date.today().isoformat()
+          ok = s.get("status") == "scheduled" and s.get("date") == today
+          print(f"go={'yes' if ok else 'no'}"); print(f"run_id={s.get('run_id','')}")
+          EOF
+      - uses: actions/setup-python@v5
+        if: steps.sched.outputs.go == 'yes'
+        with: { python-version: "3.12" }
+      - if: steps.sched.outputs.go == 'yes'
+        run: pip install requests
+      - uses: actions/download-artifact@v4
+        if: steps.sched.outputs.go == 'yes'
+        with:
+          name: reel-${{ steps.sched.outputs.run_id }}
+          run-id: ${{ steps.sched.outputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: approved
+      - name: Check the account, then post
+        if: steps.sched.outputs.go == 'yes'
+        run: |
+          python3 pipeline/ig_reel.py check
+          python3 pipeline/ig_reel.py publish --file approved/reel.mp4 --caption-file approved/caption.txt | tee result.json
+          python3 -c "import json;s=json.load(open('state/scheduled.json'));s['status']='posted';json.dump(s,open('state/scheduled.json','w'))"
+          git config user.name "rivaanverse-autopilot"; git config user.email "actions@users.noreply.github.com"
+          git add state/; git commit -m "posted: run ${{ steps.sched.outputs.run_id }}"; git push
+      - name: Turn on the comment automation (if this reel needs one)
+        id: auto
+        if: success() && steps.sched.outputs.go == 'yes'
+        run: |
+          MEDIA=$(python3 -c "import json;print(json.load(open('result.json'))['media_id'])")
+          set +e; python3 pipeline/flonix_automation.py create --values approved/automation.json --post-id "$MEDIA" --caption approved/caption.txt > auto.json; CODE=$?; set -e
+          NEEDED=$(python3 -c "import json;print('yes' if json.load(open('approved/automation.json')).get('needed') else 'no')")
+          KW=$(python3 -c "import json;print(json.load(open('approved/automation.json')).get('keyword',''))")
+          if [ "$NEEDED" = "no" ]; then echo "msg=No comment automation for this reel." >> "$GITHUB_OUTPUT"
+          elif [ "$CODE" = "0" ]; then echo "msg=Comment automation ON: '$KW'" >> "$GITHUB_OUTPUT"
+          elif [ "$CODE" = "3" ]; then echo "msg=WARNING: automation NOT created (Flonix endpoint not set up yet). Add '$KW' in Flonix by hand now." >> "$GITHUB_OUTPUT"
+          else echo "msg=WARNING: automation FAILED for '$KW'. Add it in Flonix by hand now." >> "$GITHUB_OUTPUT"; fi
+      - name: Tell Telegram
+        if: always() && steps.sched.outputs.go == 'yes'
+        env:
+          AUTO_MSG: ${{ steps.auto.outputs.msg }}
+        run: |
+          [ -z "$TELEGRAM_BOT_TOKEN" ] && exit 0
+          if [ "${{ job.status }}" = "success" ] && [ -s result.json ]; then
+            LINK=$(python3 -c "import json;print(json.load(open('result.json')).get('permalink',''))")
+            TEXT=$(printf 'Posted ✅ %s\n%s' "$LINK" "$AUTO_MSG")
+          else
+            TEXT="Posting FAILED: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          curl -sS -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "text=${TEXT}"

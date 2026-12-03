@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# 1 PM: Claude writes 4 script options to state/candidates/<date>.json; then each is sent to Telegram, plus a picker.
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"; DAY="$(date +%F)"
+mkdir -p "$ROOT/state/candidates" "$ROOT/logs" "$HOME/.claude/skills"
+rm -rf "$HOME/.claude/skills/rivaan-reel"; cp -r "$ROOT/skill" "$HOME/.claude/skills/rivaan-reel"
+OUT="$ROOT/state/candidates/$DAY.json"
+
+PROMPT="$(cat "$ROOT/pipeline/scripts_prompt.md")
+Today is $DAY. Repo root: $ROOT. Write the options to: $OUT
+${REEL_TOPIC:+The user asked for this topic today: $REEL_TOPIC}"
+cd "$ROOT"
+claude -p "$PROMPT" --dangerously-skip-permissions --max-turns 200 --output-format text \
+  | tee "$ROOT/logs/$DAY-scripts.md" || echo "claude exited with an error" >&2
+python3 "$ROOT/pipeline/scrub.py" "$OUT" "$ROOT/logs/$DAY-scripts.md"
+
+tg() { curl -sS -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/$1" "${@:2}"; }
+[ -z "${TELEGRAM_BOT_TOKEN:-}" ] && { echo "no telegram token; options saved to $OUT"; exit 0; }
+
+if ! python3 -c "import json,sys;d=json.load(open('$OUT'));assert len(d)==4" 2>/dev/null; then
+  tg sendMessage --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
+    --form-string "text=Today's 4 scripts could not be written. Log: ${GITHUB_SERVER_URL:-}/${GITHUB_REPOSITORY:-}/actions/runs/${GITHUB_RUN_ID:-}"
+  exit 1
+fi
+
+# One message per option (full script), then the picker.
+python3 - "$OUT" > "$ROOT/state/candidates/.msgs" <<'PY'
+import json, sys, urllib.request
+def link_ok(url):
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 rivaanverse-autopilot"})
+        return urllib.request.urlopen(req, timeout=20).status < 400
+    except Exception:
+        return False
+opts = json.load(open(sys.argv[1]))
+for o in opts:
+    a = o.get("automation") or {"needed": False}
+    if a.get("needed"):
+        ok = link_ok(a.get("resource_url", ""))
+        a["link_checked"] = ok
+        auto = (f"Automation: YES. Comment '{a.get('keyword','?')}' gets a DM with {a.get('resource_url','?')}"
+                + ("" if ok else "\nWARNING: that link did not open when checked. Don't pick this one unless you fix the link."))
+    else:
+        auto = f"Automation: NO ({a.get('why','question ending')})"
+    src = "\n".join(f"- {s}" for s in o.get("sources", [])[:3])
+    print(json.dumps(f"[{o['n']}] {o['title']}\nAngle: {o['angle']}\n~{o.get('seconds','?')} s\n{auto}\n\n{o['script']}\n\nSources:\n{src}"[:4000]))
+json.dump(opts, open(sys.argv[1], "w"), ensure_ascii=False, indent=1)  # keep link_checked for the build step
+PY
+while IFS= read -r line; do
+  tg sendMessage --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "text=$(python3 -c "import json,sys;print(json.loads(sys.argv[1]))" "$line")" \
+    --form-string "disable_web_page_preview=true"
+done < "$ROOT/state/candidates/.msgs"
+rm -f "$ROOT/state/candidates/.msgs"
+
+KB='{"inline_keyboard":[[{"text":"1","callback_data":"pick:'"$DAY"':1"},{"text":"2","callback_data":"pick:'"$DAY"':2"},{"text":"3","callback_data":"pick:'"$DAY"':3"},{"text":"4","callback_data":"pick:'"$DAY"':4"}],[{"text":"❌ Skip today","callback_data":"skip:'"$DAY"'"}]]}'
+tg sendMessage --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
+  --form-string "text=Pick today's script. The reel will be built and posted at 6:00 PM." \
+  --form-string "reply_markup=${KB}"

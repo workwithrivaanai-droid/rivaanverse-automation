@@ -1,0 +1,17 @@
+# never commit secrets, faces or other creators' media
+.env
+*.env
+secrets/
+out/
+editor/node_modules/
+editor/out/
+editor/public/today/
+**/presenter.webm
+**/*.webm
+__pycache__/
+*.pyc
+.venv/
+
+# daily logs stay on the runner (public repo)
+logs/*
+!logs/.gitkeep

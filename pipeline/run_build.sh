@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# After the pick: Claude builds the reel for the chosen script, then a preview goes to Telegram with a Cancel button.
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+mkdir -p "$ROOT/out/today" "$ROOT/logs" "$HOME/.claude/skills"
+rm -rf "$HOME/.claude/skills/rivaan-reel"; cp -r "$ROOT/skill" "$HOME/.claude/skills/rivaan-reel"
+OPTS="$ROOT/state/candidates/${PICK_DATE}.json"
+test -f "$OPTS" || { echo "no options file for $PICK_DATE" >&2; exit 1; }
+python3 - "$OPTS" "$PICK_CHOICE" > "$ROOT/out/today/chosen.json" <<'PY'
+import json, sys
+opts = json.load(open(sys.argv[1])); n = int(sys.argv[2])
+print(json.dumps(next(o for o in opts if int(o["n"]) == n), ensure_ascii=False, indent=1))
+PY
+# The automation decision travels with the reel to the 6 PM publish step.
+python3 -c "import json;c=json.load(open('$ROOT/out/today/chosen.json'));json.dump(c.get('automation') or {'needed': False}, open('$ROOT/out/today/automation.json','w'), ensure_ascii=False, indent=1)"
+
+PROMPT="$(cat "$ROOT/pipeline/build_prompt.md")
+Repo root: $ROOT. The approved script and its sources are in out/today/chosen.json (use the script text EXACTLY)."
+cd "$ROOT"
+claude -p "$PROMPT" --dangerously-skip-permissions --max-turns 400 --output-format text \
+  | tee "$ROOT/logs/${PICK_DATE}-build.md" || echo "claude exited with an error" >&2
+python3 "$ROOT/pipeline/scrub.py" "$ROOT"/out/today/*.md "$ROOT"/out/today/*.txt "$ROOT"/out/today/*.json "$ROOT/logs/${PICK_DATE}-build.md"
+
+tg() { curl -sS -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/$1" "${@:2}"; }
+RUN="${GITHUB_RUN_ID:-0}"
+if [ -f "$ROOT/out/today/reel.mp4" ]; then
+  if [ -n "${TELEGRAM_BOT_TOKEN:-}" ]; then
+    WHEN="at 6:00 PM"; [ "$(date +%H%M)" -ge 1800 ] && WHEN="right now (it's past 6 PM)"
+    AUTO="$(python3 -c "import json;a=json.load(open('$ROOT/out/today/automation.json'));print(f\"Comment automation ON after posting: '{a.get('keyword')}' sends {a.get('resource_url')}\" if a.get('needed') else 'No comment automation for this reel.')")"
+    KB='{"inline_keyboard":[[{"text":"❌ Cancel this post","callback_data":"cancel:'"$RUN"'"}]]}'
+    tg sendVideo --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
+      --form-string "caption=Reel ready. Posting ${WHEN}. Tap Cancel to stop it.
+${AUTO}
+
+$(head -c 700 "$ROOT/out/today/caption.txt" 2>/dev/null || true)" \
+      --form-string "reply_markup=${KB}" --form-string "supports_streaming=true" -F "video=@$ROOT/out/today/reel.mp4" || true
+    [ -f "$ROOT/out/today/cover.png" ] && tg sendDocument --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
+      --form-string "caption=Cover" -F "document=@$ROOT/out/today/cover.png" || true
+  fi
+else
+  [ -n "${TELEGRAM_BOT_TOKEN:-}" ] && tg sendMessage --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
+    --form-string "text=Building the reel FAILED (run ${RUN}). Nothing will be posted. ${GITHUB_SERVER_URL:-}/${GITHUB_REPOSITORY:-}/actions/runs/${RUN}"
+  exit 1
+fi

@@ -1,0 +1,9 @@
+{
+ "followGate": {
+  "enabled": true,
+  "followProfileUrl": "https://www.instagram.com/rivaanverse.ai/",
+  "followButtonLabel": "Follow @rivaanverse.ai",
+  "followConfirmButtonLabel": "I'm following",
+  "followUpMessage": "One quick thing: follow @rivaanverse.ai so I can send this your way"
+ }
+}

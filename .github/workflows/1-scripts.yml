@@ -1,0 +1,44 @@
+# 1:00 PM IST: Claude researches today's news and writes 4 script options, then sends them to Telegram with buttons 1-4.
+# Tapping a number (telegram-relay) starts "2. Build reel" with that choice.
+name: "1. Scripts (1 PM)"
+
+on:
+  schedule:
+    - cron: "30 7 * * *"   # 07:30 UTC = 13:00 IST (GitHub may start a few minutes late)
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Optional: force a topic for the 4 options"
+        required: false
+        default: ""
+
+concurrency: { group: scripts, cancel-in-progress: false }
+
+jobs:
+  scripts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions: { contents: write }
+    env:
+      TZ: Asia/Kolkata
+      REEL_TOPIC: ${{ github.event.inputs.topic }}
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: npm install -g @anthropic-ai/claude-code && pip install requests
+      - name: Write 4 scripts and send them to Telegram
+        run: bash pipeline/run_scripts.sh
+      - name: Save the options (the build step reads them)
+        if: always()
+        run: |
+          git config user.name "rivaanverse-autopilot"; git config user.email "actions@users.noreply.github.com"
+          git add state/ || true
+          git commit -m "scripts: $(date +%F)" || echo "nothing to commit"
+          git push || echo "push skipped"
