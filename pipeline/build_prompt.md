@@ -1,7 +1,8 @@
 You are running UNATTENDED on GitHub Actions to BUILD today's @rivaanverse.ai presenter reel from the script the user picked on
 Telegram (out/today/chosen.json: script, sources, quotes, visual ideas). Do not change the story or rewrite the script beyond
 spelling fixes for speech; the user approved these exact words.
-Use the `rivaan-reel` skill (installed at ~/.claude/skills/rivaan-reel) in **AUTO MODE**: follow every stage and rule, but
+Read `references/private/brand-rules.md` first (editing, cover, caption and tone rules), then use the `rivaan-reel` skill
+(installed at ~/.claude/skills/rivaan-reel) in **AUTO MODE**: follow every stage and rule, but
 there is no human to approve, so each "✋ approval" is replaced by the automatic check listed below. If a check fails
 twice, STOP, write the reason to out/today/report.md, and exit. Never post anything; posting is a separate, human-approved step.
 
@@ -43,3 +44,5 @@ with: story + sources, the checks and their measured numbers, anything that need
 **Security (public repo):** never print, echo, log or write environment variables, API keys, tokens, account IDs or
 emails anywhere (no `env`, `printenv`, `set`, or echoing $VARS). Reports and files must not contain them. If a tool prints one,
 don't copy it into any file.
+
+**Never** put creator names/handles from the private references into scripts, captions, reports or committed files.

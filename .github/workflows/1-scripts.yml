@@ -23,6 +23,7 @@ jobs:
       TZ: Asia/Kolkata
       REEL_TOPIC: ${{ github.event.inputs.topic }}
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      PRIVATE_SKILL_BUNDLE: ${{ secrets.PRIVATE_SKILL_BUNDLE }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
     steps:

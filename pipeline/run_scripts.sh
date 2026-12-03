@@ -4,6 +4,13 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"; DAY="$(date +%F)"
 mkdir -p "$ROOT/state/candidates" "$ROOT/logs" "$HOME/.claude/skills"
 rm -rf "$HOME/.claude/skills/rivaan-reel"; cp -r "$ROOT/skill" "$HOME/.claude/skills/rivaan-reel"
+# Private references (brand rules, creator playbook): unpacked from a secret, never committed.
+if [ -n "${PRIVATE_SKILL_BUNDLE:-}" ]; then
+  printf '%s' "$PRIVATE_SKILL_BUNDLE" | base64 -d | tar xz -C "$HOME/.claude/skills/rivaan-reel/references/" && echo "private references loaded"
+  unset PRIVATE_SKILL_BUNDLE
+else
+  echo "WARNING: PRIVATE_SKILL_BUNDLE not set; brand rules missing" >&2
+fi
 OUT="$ROOT/state/candidates/$DAY.json"
 
 PROMPT="$(cat "$ROOT/pipeline/scripts_prompt.md")
@@ -42,8 +49,19 @@ for o in opts:
                 + ("" if ok else "\nWARNING: that link did not open when checked. Don't pick this one unless you fix the link."))
     else:
         auto = f"Automation: NO ({a.get('why','question ending')})"
-    src = "\n".join(f"- {s}" for s in o.get("sources", [])[:3])
-    print(json.dumps(f"[{o['n']}] {o['title']}\nAngle: {o['angle']}\n~{o.get('seconds','?')} s\n{auto}\n\n{o['script']}\n\nSources:\n{src}"[:4000]))
+    srcs = o.get("sources", [])
+    norm = [x if isinstance(x, dict) else {"url": str(x)} for x in srcs]
+    BLOCKED = ("winbuzzer", "magica", "medium.com", "substack.com", "youtube.com", "youtu.be", "reddit.com", "quora.com",
+               "msn.com", "yahoo.com/news", "newsbreak", "techbullion", "dataconomy")
+    bad = [x["url"] for x in norm if any(b in x.get("url", "").lower() for b in BLOCKED)]
+    tier_a = any(str(x.get("tier", "")).upper() == "A" for x in norm)
+    warn = []
+    if len(norm) < 2: warn.append("fewer than 2 sources")
+    if bad: warn.append("uses a non-allowed source: " + ", ".join(bad[:2]))
+    if not tier_a: warn.append("no primary (Tier A) source")
+    src = "\n".join(f"- {x.get('outlet') or ''} [{x.get('tier','?')}] {x.get('date','')} {x['url']}".strip() for x in norm[:4])
+    if warn: src += "\nSOURCE WARNING: " + "; ".join(warn)
+    print(json.dumps(f"[{o['n']}] {o['title']} ({o.get('type','?')})\nAngle: {o['angle']}\n~{o.get('seconds','?')} s\n{auto}\n\n{o['script']}\n\nSources:\n{src}"[:4000]))
 json.dump(opts, open(sys.argv[1], "w"), ensure_ascii=False, indent=1)  # keep link_checked for the build step
 PY
 while IFS= read -r line; do

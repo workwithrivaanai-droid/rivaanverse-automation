@@ -4,6 +4,13 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 mkdir -p "$ROOT/out/today" "$ROOT/logs" "$HOME/.claude/skills"
 rm -rf "$HOME/.claude/skills/rivaan-reel"; cp -r "$ROOT/skill" "$HOME/.claude/skills/rivaan-reel"
+# Private references (brand rules, creator playbook): unpacked from a secret, never committed.
+if [ -n "${PRIVATE_SKILL_BUNDLE:-}" ]; then
+  printf '%s' "$PRIVATE_SKILL_BUNDLE" | base64 -d | tar xz -C "$HOME/.claude/skills/rivaan-reel/references/" && echo "private references loaded"
+  unset PRIVATE_SKILL_BUNDLE
+else
+  echo "WARNING: PRIVATE_SKILL_BUNDLE not set; brand rules missing" >&2
+fi
 OPTS="$ROOT/state/candidates/${PICK_DATE}.json"
 test -f "$OPTS" || { echo "no options file for $PICK_DATE" >&2; exit 1; }
 python3 - "$OPTS" "$PICK_CHOICE" > "$ROOT/out/today/chosen.json" <<'PY'
