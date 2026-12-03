@@ -1,0 +1,116 @@
+[
+ {
+  "n": 1,
+  "title": "Anthropic hits pause on its next model",
+  "angle": "A top AI lab slowed itself down on purpose, and its CEO says voluntary pauses are not enough.",
+  "seconds": 55,
+  "script": "Anthropic just delayed its next AI model on purpose, and the reason is what I keep thinking about.\nHere's what's going on.\nOn November 30, Anthropic CEO Dario Amodei published an essay.\nIt says the company pushed back pretraining of its next model by at least six weeks, from November to January.\nPretraining is the first, most compute-heavy stage.\nBut look at why.\nAmodei says this was preventive, not a response to a security incident.\nAnthropic says it fixed more than 18,000 security issues in its internal systems.\nIt moved dozens of technical staff onto alignment and security work, with more than 100 more on the way.\nThink about that for a second.\nAn AI company is choosing to slow its own training run.\nAnd he argues that voluntary steps are not enough, because all it takes is the defection of one company to put the public at risk.\nHe wants governments to have legal power to block training runs that fail safety requirements.\nNow the caveats.\nThe January date is conditional.\nIf Anthropic is not satisfied with its progress, the delay gets extended.\nAn analyst at IDC said a US-only law would amount to unilateral disarmament.\nAnd Anthropic has not named the model or given a launch date.\nSo tell me, is a company pausing itself responsible, or is it a message to regulators?\nLet me know in the comments.",
+  "sources": [
+   "https://decrypt.co/384274/anthropic-delays-next-ai-models-training-puts-speed-limit-self-improving-ai",
+   "https://www.infoworld.com/article/4255107/anthropic-pauses-frontier-model-releases-seeks-ai-regulation-2.html"
+  ],
+  "quotes": [
+   "We therefore delayed the pretraining of our next model by at least six weeks, from November to January - https://www.infoworld.com/article/4255107/anthropic-pauses-frontier-model-releases-seeks-ai-regulation-2.html",
+   "all it takes is the defection of one company to put the public at risk - https://www.infoworld.com/article/4255107/anthropic-pauses-frontier-model-releases-seeks-ai-regulation-2.html",
+   "A six-week delay is very substantial - https://decrypt.co/384274/anthropic-delays-next-ai-models-training-puts-speed-limit-self-improving-ai"
+  ],
+  "visual_ideas": [
+   "Decrypt article page full-screen with the six-week sentence highlighted",
+   "InfoWorld headline page",
+   "Anthropic logo and Dario Amodei real photo",
+   "Timeline graphic November to January (real dates)",
+   "Highlighted 'all it takes is the defection of one company' quote on page",
+   "Counter 18,000 security issues over InfoWorld text",
+   "IDC quote page crop"
+  ],
+  "automation": {
+   "needed": false,
+   "why": "Pure news reel; ends with a question to the viewer, no resource to send."
+  }
+ },
+ {
+  "n": 2,
+  "title": "Google Search wants to know you extremely well",
+  "angle": "Google's internal plan turns the search bar into a personal agent that acts for you.",
+  "seconds": 50,
+  "script": "Google's Search bar may soon start doing things for you, and one line in an internal document explains how.\nHere's what's going on.\nBusiness Insider reported on November 30 that Search chief Liz Reid shared a roadmap with some employees in October.\nIt describes Search becoming a personal knowledge agent in 2027 and beyond.\nIt would learn your interests, favorite creators, subscriptions and apps, and eventually act on your behalf.\nGoogle declined to comment, so this is reported, not confirmed.\nBut look at the line from the document.\nWe cannot build the most personal knowledge agent without knowing you extremely well.\nThink about that for a second.\nThe place you type your most private questions wants to know you extremely well.\nSome pieces already exist.\nIn the US, eligible subscribers can connect Gmail and Google Photos to AI Mode, and the Wallet connection is read only.\nNow the fine print.\nConnecting apps is optional, but disconnecting an app does not automatically delete data already saved in Search services history.\nThe report also gives no launch date, and it does not explain how publishers would be supported.\nSo be honest, would you connect your Gmail and photos to Google Search if it saved you time?\nTell me in the comments.",
+  "sources": [
+   "https://winbuzzer.com/2026/11/30/google-reportedly-plans-to-make-search-act-on-your-behalf-xcxwbn/",
+   "https://magica.com/news/google-search-personal-knowledge-agent-2027"
+  ],
+  "quotes": [
+   "We cannot build the most personal knowledge agent without knowing you extremely well. - https://magica.com/news/google-search-personal-knowledge-agent-2027",
+   "Google declined to comment - https://winbuzzer.com/2026/11/30/google-reportedly-plans-to-make-search-act-on-your-behalf-xcxwbn/"
+  ],
+  "visual_ideas": [
+   "Google Search homepage screen recording",
+   "Winbuzzer article page with 'Business Insider reported' highlighted",
+   "Liz Reid real photo",
+   "Highlighted quote line on Magica page",
+   "Gmail and Google Photos logos connecting to AI Mode screen recording",
+   "Wallet read-only settings crop",
+   "Search services history page"
+  ],
+  "automation": {
+   "needed": false,
+   "why": "Pure news reel; ends with a question to the viewer, no resource to send."
+  }
+ },
+ {
+  "n": 3,
+  "title": "Amazon drops a 1.1 trillion parameter open model",
+  "angle": "Amazon's pitch is not smarts, it is keeping your company data off other people's models.",
+  "seconds": 48,
+  "script": "Amazon just released its first open AI model, and its pitch has nothing to do with being smartest.\nHere's what's going on.\nOn December 1, Amazon launched Ergo, a model with 1.1 trillion parameters built for coding and long running agent tasks.\nThe weights are on Hugging Face, so companies can run it on their own servers.\nOr they can use it on Amazon Bedrock, at one dollar per million input tokens and three dollars per million output tokens.\nBut look at how Amazon pitches it.\nTechCrunch says Amazon wants a US made model that lets companies protect their prompts and data, which it calls context exhaust.\nThink about that for a second.\nAmazon is selling privacy against the closed models, even though Claude and GPT are also available on AWS.\nNow the caveats.\nThe benchmark scores, like 74.2 percent on DeepSWE, are presented without independent verification.\nThe speed claims depend on Amazon's own chips.\nAnd TechCrunch says it is a little unclear how easy self hosting will be at first.\nSo here's my question.\nIf your data never had to leave your own servers, would you trust an open model over ChatGPT or Claude?\nTell me in the comments.",
+  "sources": [
+   "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/",
+   "https://decrypt.co/384382/amazon-unveils-ergo-massive-open-ai-model-agentic-coding"
+  ],
+  "quotes": [
+   "specifically designed for long-horizon tasks - https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/",
+   "a little unclear how easy that will be to do at first - https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/",
+   "1.1 trillion-parameter mixture-of-experts model - https://decrypt.co/384382/amazon-unveils-ergo-massive-open-ai-model-agentic-coding"
+  ],
+  "visual_ideas": [
+   "TechCrunch page full-screen with headline",
+   "Amazon and AWS logos",
+   "Decrypt page highlighting 1.1 trillion-parameter",
+   "Hugging Face model page screen recording",
+   "Bedrock pricing numbers graphic $1 and $3",
+   "Highlighted 'context exhaust' on TechCrunch",
+   "Benchmark 74.2% DeepSWE crop from Decrypt"
+  ],
+  "automation": {
+   "needed": false,
+   "why": "Pure news reel; ends with a question to the viewer, no resource to send."
+  }
+ },
+ {
+  "n": 4,
+  "title": "India's IT workers want AI layoffs on the record",
+  "angle": "Indian IT union asks the government to force companies to disclose AI job cuts.",
+  "seconds": 52,
+  "script": "India's IT workers are asking the government to make companies say out loud how many jobs AI took.\nHere's what's going on.\nAn IT employees body called NITES sent separate proposals to the Ministry of Labour and the IT ministry, MeitY.\nIt wants companies to keep separate records of jobs cut or substantially affected by AI, and to report how many people were redeployed or offered reskilling.\nIt also wants minimum standards for advance notice and fair severance, starting with IT and ITeS firms.\nBut look at the numbers on the other side.\nAnalytics India Magazine reports that the top five IT services firms had a net headcount drop of 6,981 in the financial year 2026.\nThen they added a net 19,398 in the first half of 2027.\nThink about that for a second.\nCompany disclosures still do not show how many roles AI actually removed or reshaped.\nThat is the gap NITES wants to close.\nNow the caveats.\nOne industry voice warned that not every cut is about AI, and that a generic framework could burden smaller firms and startups.\nNITES's president says the aim is not to discourage companies from adopting AI.\nAnd there has been no government response yet.\nSo tell me, should Indian companies be forced to disclose AI layoffs, yes or no?\nComment below.",
+  "sources": [
+   "https://www.peoplematters.in/news/strategic-hr/ai-replacing-jobs-nites-asks-centre-to-make-employers-disclose-layoffs-impact-53660",
+   "https://analyticsindiamag.com/ai-news/nites-seeks-national-rules-for-ai-linked-job-cuts-in-indian-it"
+  ],
+  "quotes": [
+   "to ensure transparency and accountability when technology affects people's livelihoods - https://www.peoplematters.in/news/strategic-hr/ai-replacing-jobs-nites-asks-centre-to-make-employers-disclose-layoffs-impact-53660",
+   "The objective is not to discourage companies from adopting AI. - https://analyticsindiamag.com/ai-news/nites-seeks-national-rules-for-ai-linked-job-cuts-in-indian-it",
+   "A generic framework may prove problematic for smaller and start-up enterprises. - https://analyticsindiamag.com/ai-news/nites-seeks-national-rules-for-ai-linked-job-cuts-in-indian-it"
+  ],
+  "visual_ideas": [
+   "People Matters article page full-screen, demands highlighted",
+   "Analytics India Magazine page with headcount numbers highlighted",
+   "Indian IT office real footage",
+   "Ministry of Labour and MeitY logos",
+   "Counter 6,981 down then 19,398 up",
+   "Highlighted 'generic framework' quote"
+  ],
+  "automation": {
+   "needed": false,
+   "why": "Pure news reel; ends with a question to the viewer, no resource to send."
+  }
+ }
+]
