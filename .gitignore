@@ -19,3 +19,6 @@ logs/*
 # wrangler local cache
 .wrangler/
 **/.wrangler/
+sync_ig_token.sh
+set_*.sh
+telegram-relay/fix_bot_token.sh
