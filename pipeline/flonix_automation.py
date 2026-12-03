@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turn on the Flonix comment-to-DM automation for a reel that was just posted.
 
-Calls a private Flonix endpoint (URL in the repo variable FLONIX_AUTOMATION_URL), which can ONLY create comment automations for @rivaanverse.ai. There is no
+Calls a private Flonix endpoint (URL in the repo secret FLONIX_AUTOMATION_URL), which can ONLY create comment automations for @rivaanverse.ai. There is no
 password or API key: the request carries GitHub's own signed OIDC token for this workflow run, and Flonix accepts it only
 from this repo, branch main, workflow 3-publish.yml (needs `permissions: id-token: write`).
 

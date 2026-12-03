@@ -26,15 +26,15 @@ didn't cancel.
 | `IG_USER_ID` | Instagram account id for @rivaanverse.ai |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | Telegram messages (scripts, preview, posted) |
 
-## Variables (same page > Variables)
-`HEYGEN_LOOK_ID`, `HEYGEN_MOTION_LOOK_ID`, `HEYGEN_VOICE_ID`, `FLONIX_AUTOMATION_URL`
+Also as **Secrets** (so they're masked in the public logs): `HEYGEN_LOOK_ID`, `HEYGEN_MOTION_LOOK_ID`, `HEYGEN_VOICE_ID`,
+`FLONIX_AUTOMATION_URL`.
 
 ## Not in this repo (on purpose)
 Other creators' reference videos, the user's avatar renders and photos, Instagram/Flonix configs. Each run fetches what it needs.
 
 ## Status
 - [ ] `pipeline/heygen.py`: verify against HeyGen's REST API (it refuses to run until then)
-- [ ] Flonix automation endpoint deployed and `FLONIX_AUTOMATION_URL` set as a repo variable (until then, Telegram tells you to add automations by hand).
+- [x] Flonix automation endpoint deployed (OIDC-locked to this repo's `3-publish.yml` on `main`) and its URL stored as a secret
 - [ ] Instagram publish permission approved
 - [ ] First supervised run
 

@@ -22,9 +22,9 @@ jobs:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       HEYGEN_API_KEY: ${{ secrets.HEYGEN_API_KEY }}
-      HEYGEN_LOOK_ID: ${{ vars.HEYGEN_LOOK_ID }}
-      HEYGEN_MOTION_LOOK_ID: ${{ vars.HEYGEN_MOTION_LOOK_ID }}
-      HEYGEN_VOICE_ID: ${{ vars.HEYGEN_VOICE_ID }}
+      HEYGEN_LOOK_ID: ${{ secrets.HEYGEN_LOOK_ID }}
+      HEYGEN_MOTION_LOOK_ID: ${{ secrets.HEYGEN_MOTION_LOOK_ID }}
+      HEYGEN_VOICE_ID: ${{ secrets.HEYGEN_VOICE_ID }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       GH_TOKEN: ${{ github.token }}
