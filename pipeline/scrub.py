@@ -2,7 +2,7 @@
 """Replace any secret value found in output files with ***. Public repos make artifacts downloadable, and GitHub's
 automatic masking only covers the live log, not files. Usage: scrub.py FILE [FILE...]"""
 import os, sys
-NAMES = ["CLAUDE_CODE_OAUTH_TOKEN", "ANTHROPIC_API_KEY", "HEYGEN_API_KEY", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID",
+NAMES = ["CLAUDE_CODE_OAUTH_TOKEN", "ANTHROPIC_API_KEY", "HEYGEN_CLIENT_ID", "HEYGEN_REFRESH_TOKEN", "GH_SECRETS_PAT", "HEYGEN_LOOK_IDS", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID",
          "IG_ACCESS_TOKEN", "IG_USER_ID", "GH_TOKEN", "GITHUB_TOKEN", "ACTIONS_ID_TOKEN_REQUEST_TOKEN",
          "HEYGEN_LOOK_ID", "HEYGEN_MOTION_LOOK_ID", "HEYGEN_VOICE_ID", "FLONIX_AUTOMATION_URL", "PRIVATE_SKILL_BUNDLE"]
 values = [v for v in (os.environ.get(n, "") for n in NAMES) if len(v) >= 6]

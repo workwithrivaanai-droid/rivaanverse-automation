@@ -22,7 +22,8 @@ Stages and their automatic checks:
 1. **Story and script: already approved.** Use chosen.json. Re-open its sources only to grab real media and page crops.
    Write the script to out/today/spoken.txt (one sentence per line) for the line map.
 3. **Avatar.** `python3 pipeline/heygen.py render --script-file out/today/spoken.txt --out out/today/presenter.webm`
-   (script as ONE paragraph, speed 1.08, transparent webm; settings in references/heygen-presenter.md section 4).
+   (renders through the HeyGen MCP on the Creator plan; picks today's look from the rotation; script as ONE paragraph,
+   speed 1.08, transparent webm; settings in references/heygen-presenter.md section 4). Never print HeyGen env values.
    Check: `editor/tools/pace_check.py` → 3.9-4.4 w/s and at most 4 pauses > 0.35 s; every script word matched in the transcript;
    alpha channel present. On a HeyGen plan-limit error: stop and report (do not retry, do not work around).
 4. **Edit.** Copy the presenter template to a new composition for today, swap assets/lines/scenes, keep the locked layout

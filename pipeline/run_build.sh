@@ -33,11 +33,13 @@ RUN="${GITHUB_RUN_ID:-0}"
 if [ -f "$ROOT/out/today/reel.mp4" ]; then
   if [ -n "${TELEGRAM_BOT_TOKEN:-}" ]; then
     WHEN="at 6:00 PM"; [ "$(date +%H%M)" -ge 1800 ] && WHEN="right now (it's past 6 PM)"
+    CRED="$(python3 -c "import json;c=json.load(open('$ROOT/out/today/credits.json'));print(f\"HeyGen: this reel used {c['used']} credits, {c['after']} left ({c['plan']}, resets {str(c['resets_at'])[:10]})\")" 2>/dev/null || echo "HeyGen credits: not recorded")"
     AUTO="$(python3 -c "import json;a=json.load(open('$ROOT/out/today/automation.json'));print(f\"Comment automation ON after posting: '{a.get('keyword')}' sends {a.get('resource_url')}\" if a.get('needed') else 'No comment automation for this reel.')")"
     KB='{"inline_keyboard":[[{"text":"❌ Cancel this post","callback_data":"cancel:'"$RUN"'"}]]}'
     tg sendVideo --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
       --form-string "caption=Reel ready. Posting ${WHEN}. Tap Cancel to stop it.
 ${AUTO}
+${CRED}
 
 $(head -c 700 "$ROOT/out/today/caption.txt" 2>/dev/null || true)" \
       --form-string "reply_markup=${KB}" --form-string "supports_streaming=true" -F "video=@$ROOT/out/today/reel.mp4" || true
