@@ -1,0 +1,48 @@
+# Manual check: HeyGen sign-in works headlessly (Creator plan), the rotated sign-in token gets saved, and credits are reported.
+# Optional short test render (costs credits; the exact cost is reported).
+name: "HeyGen check"
+
+on:
+  workflow_dispatch:
+    inputs:
+      test_render:
+        description: "Also render a ~5 s test clip (costs a few credits)"
+        type: boolean
+        default: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions: { contents: write }
+    env:
+      HEYGEN_CLIENT_ID: ${{ secrets.HEYGEN_CLIENT_ID }}
+      HEYGEN_REFRESH_TOKEN: ${{ secrets.HEYGEN_REFRESH_TOKEN }}
+      GH_SECRETS_PAT: ${{ secrets.GH_SECRETS_PAT }}
+      HEYGEN_LOOK_IDS: ${{ secrets.HEYGEN_LOOK_IDS }}
+      HEYGEN_MOTION_LOOK_ID: ${{ secrets.HEYGEN_MOTION_LOOK_ID }}
+      HEYGEN_VOICE_ID: ${{ secrets.HEYGEN_VOICE_ID }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - name: Sign in (no browser), rotate and save the token, report plan and credits
+        run: python3 pipeline/heygen.py whoami
+      - name: Short test render
+        if: inputs.test_render
+        run: |
+          echo "This is a quick test of the rivaanverse autopilot." > test_script.txt
+          python3 pipeline/heygen.py render --script-file test_script.txt --out test.webm
+          ffprobe -v error -show_entries stream=codec_name,width,height:stream_tags=alpha_mode:format=duration -of compact test.webm || true
+      - uses: actions/upload-artifact@v4
+        if: inputs.test_render
+        with: { name: heygen-test, path: test.webm, retention-days: 3 }
+      - name: Tell Telegram the credit usage
+        if: always()
+        run: |
+          [ -f out/today/credits.json ] || exit 0
+          MSG=$(python3 -c "import json;c=json.load(open('out/today/credits.json'));print(f\"HeyGen test render used {c['used']} credits. {c['after']} left ({c['plan']}, resets {str(c['resets_at'])[:10]})\")")
+          curl -sS -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "text=${MSG}"
