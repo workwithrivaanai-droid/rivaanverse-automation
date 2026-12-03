@@ -24,3 +24,4 @@ set_*.sh
 telegram-relay/fix_bot_token.sh
 test_heygen_device_login.sh
 test_heygen_login2.sh
+heygen_login.sh
