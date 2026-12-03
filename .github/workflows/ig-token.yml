@@ -1,4 +1,5 @@
-# Weekly: extend the Instagram token's life, check it can still post as @rivaanverse.ai, alert on Telegram if not.
+# Weekly: asks Flonix for the @rivaanverse.ai token (Flonix refreshes it when <15 days remain, so it never expires),
+# checks it can still post, and alerts on Telegram if anything is wrong.
 name: "Instagram token health"
 
 on:
@@ -10,9 +11,9 @@ jobs:
   token:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions: { contents: read, id-token: write }
     env:
-      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      FLONIX_TOKEN_URL: ${{ secrets.FLONIX_TOKEN_URL }}
       IG_HANDLE: rivaanverse.ai
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -21,29 +22,12 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install requests
-      - name: Refresh and check
-        id: chk
+      - name: Get (and refresh if due) the token from Flonix
+        run: python3 pipeline/ig_token.py
+      - name: Check it belongs to @rivaanverse.ai and can publish
+        run: python3 pipeline/ig_reel.py check > /dev/null && echo "token OK"
+      - name: Alert on Telegram
+        if: failure()
         run: |
-          set +e
-          python3 - <<'PY' > msg.txt
-          import os, requests, datetime
-          tok = os.environ["IG_ACCESS_TOKEN"]
-          r = requests.get("https://graph.instagram.com/refresh_access_token",
-                           params={"grant_type": "ig_refresh_token", "access_token": tok}, timeout=30).json()
-          if "access_token" not in r:
-              print("Instagram token refresh FAILED:", r.get("error", {}).get("message", "")[:150]); raise SystemExit(1)
-          days = int(r.get("expires_in", 0)) // 86400
-          if r["access_token"] != tok:
-              print(f"Instagram gave a NEW token (valid {days} days). Re-sync it: bash ~/Desktop/thoda-hustle/rivaanverse-autopilot/sync_ig_token.sh"); raise SystemExit(2)
-          print(f"Instagram token OK, valid for {days} more days")
-          PY
-          CODE=$?
-          python3 pipeline/ig_reel.py check >/dev/null 2>&1 || { echo "Instagram token check FAILED (account or permission). Re-sync: bash ~/Desktop/thoda-hustle/rivaanverse-autopilot/sync_ig_token.sh" > msg.txt; CODE=1; }
-          cat msg.txt
-          echo "code=$CODE" >> "$GITHUB_OUTPUT"
-      - name: Alert on Telegram if something is wrong
-        if: steps.chk.outputs.code != '0'
-        run: |
-          curl -sS -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
-            --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "text=$(cat msg.txt)"
-          exit 1
+          curl -sS -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
+            --form-string "text=Instagram token check FAILED: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} . If it says expired, reconnect @rivaanverse.ai in Flonix."
