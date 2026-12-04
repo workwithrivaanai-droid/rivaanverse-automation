@@ -66,7 +66,7 @@ const Presenter: React.FC = () => {
   );
 };
 /** Full-screen close-up punch-in: studio fills the frame, presenter large. */
-const PUNCH_ZOOM = 2.1; // raise until no desk/table edge is visible in the first AND last frame
+const PUNCH_ZOOM = 1.9; // close-up: only a thin strip of desk at the bottom (user OK with a little desk)
 const Punch: React.FC<{ at: number }> = ({ at }) => {
   const { t } = useT();
   // Tight close-up (user, 2026-12-04): zoom in far enough that the desk/table at the bottom is out of frame,
@@ -74,7 +74,7 @@ const Punch: React.FC<{ at: number }> = ({ at }) => {
   const z = PUNCH_ZOOM + 0.02 * Math.max(0, t - at);
   return (
     <AbsoluteFill style={{ overflow: "hidden", background: "#0A0A0B" }}>
-      <div style={{ position: "absolute", inset: 0, transform: `scale(${z})`, transformOrigin: "50% 36%" }}>
+      <div style={{ position: "absolute", inset: 0, transform: `scale(${z})`, transformOrigin: "50% 30%" }}>
       <Img src={staticFile("today/room.png")} style={{ position: "absolute", left: "50%", top: 0, height: 1920, transform: "translateX(-52%)", filter: "blur(7px) brightness(0.8)" }} />
         <OffthreadVideo src={staticFile(CUT)} transparent muted style={{ position: "absolute", left: -12, top: -40, width: 1104, height: 1963, WebkitMaskImage: "linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%)", maskImage: "linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%)" }} />
       </div>
