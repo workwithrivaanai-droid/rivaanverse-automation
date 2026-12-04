@@ -37,7 +37,7 @@ def access_token():
     r = requests.post(AS, data={"grant_type": "refresh_token", "refresh_token": rt, "client_id": cid, "resource": RESOURCE}, timeout=60)
     d = r.json()
     if "access_token" not in d:
-        sys.exit(f"HeyGen sign-in refresh failed ({d.get('error')}): a one-time re-login is needed (test_heygen_login2.sh)")
+        sys.exit(f"HeyGen sign-in refresh failed ({d.get('error')}): re-login needed: run heygen_login.sh on the laptop")
     mask(d["access_token"])
     new_rt = d.get("refresh_token")
     if new_rt and new_rt != rt:
