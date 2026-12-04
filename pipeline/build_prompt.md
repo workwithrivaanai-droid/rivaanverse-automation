@@ -7,9 +7,9 @@ there is no human to approve, so each "✋ approval" is replaced by the automati
 twice, STOP, write the reason to out/today/report.md, and exit. Never post anything; posting is a separate, human-approved step.
 
 Inputs and outputs (all paths relative to the repo root):
-- Editor project: `editor/` (Remotion). Templates: `editor/templates/PresenterReel.template.tsx` (the locked reel layout) and
-  `editor/templates/BrandCover.template.tsx` (use `MuseCover2Card`). Copy them into `editor/src/compositions/`, adapt them to today's
-  story, and register them in `editor/src/Root.tsx` as `Today` (Composition) and `TodayCover` (Still).
+- Editor project: `editor/` (Remotion). Template: `editor/templates/PresenterReel.template.tsx` (the locked reel layout). Copy it
+  into `editor/src/compositions/`, adapt it to today's story, and register it in `editor/src/Root.tsx` as `Today` (Composition).
+  The cover is NOT made in Remotion any more: use `pipeline/make_cover.py` (step 6). `BrandCover.template.tsx` is retired.
 - Today's data goes in `editor/public/today/`: presenter.webm, voice.wav, words.json, lines.json, images/, pages/ (gitignored).
   Brand assets: `editor/public/brand/` (studio.png, music/vibrant.mp3, sfx/hit|whoosh_big|ov_swipe.wav).
 - Muse-specific images referenced by the templates (muse/img/..., muse/pages/...) do not exist here: replace every one with today's real media.
@@ -31,9 +31,25 @@ Stages and their automatic checks:
    Check: tsc passes; render stills at the first and last frame of every line and verify (by reading the images) full head in the
    card, no caption collisions, hook visible at frame 0, no wrong/irrelevant image. Fix and re-check.
 5. **Sound.** Music from editor/public/brand/music only, max 3 SFX. Check: final mix -14 LUFS ±0.5, true peak ≤ -1 dBTP.
-6. **Render + cover.** Render the reel (1080x1920, 30 fps) and the locked brand cover (section 12; user frame with eyes open,
-   looking at camera, smiling, chosen by comparing the best 3 at full resolution).
-   Check: ffprobe duration/size; cover title + face inside the 3:4 grid crop.
+6. **Render + cover.** Render the reel (1080x1920, 30 fps). Then the LOCKED "logo cover" (approved 2026-12-04; this replaces
+   the older dot-grid serif-title cover in brand-rules.md section 12). Built by `pipeline/make_cover.py`:
+   - **Top:** the REAL logo of the main company/product of the story, big. A wordmark SVG if one exists (recolor dark
+     parts to white, keep the brand accent, e.g. the Amazon smile stays orange). For an icon-only logo pass `--top-name`
+     ("Claude", "MedGemma") so it reads icon + name.
+   - **Two tiles:** the real icons of the 2 other most relevant companies/products in the story (`--left-tile`,
+     `--right-tile`, with `--left-bg`/`--right-bg` in each brand's tile color: white for colorful icons, the brand's dark
+     color for white logos). If the story has only one company, use its product icons.
+   - **Face:** `--face-video editor/public/today/presenter.webm --face-time T`: compare the best 3 frames at full
+     resolution and pick eyes open, looking at camera, smiling, mouth closed or a small smile.
+   - **Text:** `--line1` white (max ~22 characters), `--line2` in the pink box (max ~19 characters). Short, punchy, curiosity
+     or a big number ("1.1 TRILLION PARAMS" / "MOSTLY ASLEEP"). Never the same as the spoken hook word for word.
+   - `--accent`: a soft glow in the top logo's brand color, as rgba with alpha ~0.18.
+   - Logos: official files only (Wikimedia Commons original SVGs, press kits); download them with a browser User-Agent.
+     Never redraw or fake a logo.
+   Example: `python3 pipeline/make_cover.py --face-video editor/public/today/presenter.webm --face-time 12.4 --top-logo logos/amazon_white.svg --left-tile logos/google_g.svg --right-tile logos/aws_white.svg --right-bg "#232F3E" --line1 "1.1 Trillion Params" --line2 "Mostly Asleep" --out out/today/cover.png`
+   Check: open `out/today/cover_check.png` (cover + its 3:4 profile-grid crop): logo, face, tiles and both lines readable,
+   nothing cut, text not touching the edges, the tiles not covering the face. Fix and re-render if not.
+   Check: ffprobe duration/size.
 7. **Caption.** Hook line, 2-3 short factual lines, then: if out/today/automation.json has `needed: true`, the comment CTA
    ("Comment KEYWORD and I'll DM you the link 👇", using its exact keyword); otherwise the closing question. 5-7 hashtags.
    Plain characters + emojis only. Never put the resource link itself in the caption (the DM delivers it).
