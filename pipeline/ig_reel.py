@@ -59,7 +59,8 @@ def publish(args):
     video = Path(args.file).expanduser()
     caption = Path(args.caption_file).read_text().strip()
     user_id = account["instagramId"]
-    container = call("POST", f"{user_id}/media", media_type="REELS", upload_type="resumable", caption=caption)
+    container = call("POST", f"{user_id}/media", media_type="REELS", upload_type="resumable", caption=caption,
+                     is_ai_generated="true")  # Instagram "AI info" label (HeyGen avatar); can only be set here, never after posting
     size = video.stat().st_size
     with video.open("rb") as body:
         r = requests.post(
