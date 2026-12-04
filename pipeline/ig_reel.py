@@ -10,7 +10,7 @@ Local files go up through Instagram's resumable upload, so no public video URL i
 Usage:
   ig_reel.py check
   ig_reel.py latest [--limit 5]
-  ig_reel.py publish --file REEL.mp4 --caption-file caption.txt
+  ig_reel.py publish --video-url PUBLIC_MP4_URL [--cover-url PUBLIC_PNG_URL] --caption-file caption.txt
 """
 import argparse
 import json
@@ -55,59 +55,27 @@ def check(_):
 
 
 def publish(args):
+    """Post a Reel from a public video link (Instagram no longer accepts direct resumable uploads for this account;
+    it answers "video_url is required"). The AI info label is set here: Instagram can't add it after posting."""
     check(None)  # refuse to post unless the token is @rivaanverse.ai and can publish
-    video = Path(args.file).expanduser()
     caption = Path(args.caption_file).read_text().strip()
     user_id = account["instagramId"]
-    container = call("POST", f"{user_id}/media", media_type="REELS", upload_type="resumable", caption=caption,
-                     is_ai_generated="true")  # Instagram "AI info" label (HeyGen avatar); can only be set here, never after posting
-    size = video.stat().st_size
-    with video.open("rb") as body:
-        r = requests.post(
-            f"https://rupload.facebook.com/ig-api-upload/{cfg['api_version']}/{container['id']}",
-            headers={"Authorization": f"OAuth {TOKEN}", "offset": "0", "file_size": str(size)},
-            data=body, timeout=900,
-        )
-    if r.status_code >= 400:
-        sys.exit(f"Upload failed: HTTP {r.status_code} {r.text[:400]}")
-
-    deadline = time.time() + 600
+    params = {"media_type": "REELS", "video_url": args.video_url, "caption": caption, "share_to_feed": "true",
+              "is_ai_generated": "true"}
+    if args.cover_url:
+        params["cover_url"] = args.cover_url
+    container = call("POST", f"{user_id}/media", **params)
+    deadline = time.time() + 900
     while True:
+        time.sleep(10)
         status = call("GET", container["id"], fields="status_code,status")
         if status.get("status_code") == "FINISHED":
             break
         if status.get("status_code") == "ERROR" or time.time() > deadline:
-            sys.exit(f"Processing did not finish: {json.dumps(status)}")
-        time.sleep(5)
-
+            sys.exit(f"Instagram processing did not finish: {json.dumps(status)}")
     media = call("POST", f"{user_id}/media_publish", creation_id=container["id"])
     info = call("GET", media["id"], fields="permalink,media_product_type,timestamp")
     print(json.dumps({"media_id": media["id"], **info}))
-
-
-def probe(args):
-    """Create unpublished Reels containers only (never uploads or publishes; unused containers expire in 24 h) to see
-    which way of sending the AI label Instagram accepts."""
-    check(None)
-    uid = account["instagramId"]
-    sample = "https://github.com/workwithrivaanai-droid/rivaanverse-automation/releases/download/probe/probe.mp4"
-    tries = []
-    for v in ["v25.0", "v24.0", "v23.0", "v22.0"]:
-        tries.append((f"{v} resumable", v, {"media_type": "REELS", "upload_type": "resumable"}))
-    tries.append(("v25.0 video_url + label", "v25.0", {"media_type": "REELS", "video_url": sample, "is_ai_generated": "true"}))
-    tries.append(("v25.0 video_url, no label", "v25.0", {"media_type": "REELS", "video_url": sample}))
-    for name, v, vals in tries:
-        base = BASE.rsplit("/", 1)[0]
-        r = requests.post(f"{base}/{v}/{uid}/media", headers={"Authorization": f"Bearer {TOKEN}"}, params=vals, timeout=60)
-        d = r.json()
-        print(f"{name}: " + ("OK" if "id" in d else f"ERROR {d.get('error', {}).get('message')}"))
-        if "id" in d and "video_url" in vals:
-            for _ in range(24):
-                time.sleep(5)
-                st = requests.get(f"{base}/{v}/{d['id']}", headers={"Authorization": f"Bearer {TOKEN}"}, params={"fields": "status_code,status"}, timeout=60).json()
-                if st.get("status_code") in ("FINISHED", "ERROR"):
-                    break
-            print(f"   processing: {st.get('status_code')} {st.get('status', '')}")
 
 
 def latest(args):
@@ -120,12 +88,12 @@ def latest(args):
 parser = argparse.ArgumentParser()
 commands = parser.add_subparsers(dest="command", required=True)
 commands.add_parser("check").set_defaults(run=check)
-commands.add_parser("probe").set_defaults(run=probe)
 recent = commands.add_parser("latest")
 recent.add_argument("--limit", type=int, default=5)
 recent.set_defaults(run=latest)
 post = commands.add_parser("publish")
-post.add_argument("--file", required=True)
+post.add_argument("--video-url", required=True)
+post.add_argument("--cover-url")
 post.add_argument("--caption-file", required=True)
 post.set_defaults(run=publish)
 args = parser.parse_args()

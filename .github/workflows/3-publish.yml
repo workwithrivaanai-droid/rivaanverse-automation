@@ -3,7 +3,7 @@ name: "3. Publish (6 PM)"
 
 on:
   schedule:
-    - cron: "30 12 * * *"   # 12:30 UTC = 18:00 IST
+    - cron: "0 11 * * *"   # starts 16:30 IST and waits until 18:00 (GitHub often starts scheduled runs late; 75 min on 2026-12-04)
   workflow_dispatch: {}
 
 concurrency: { group: publish, cancel-in-progress: false }
@@ -11,7 +11,7 @@ concurrency: { group: publish, cancel-in-progress: false }
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 150
     permissions: { contents: write, actions: read, id-token: write }   # id-token: lets Flonix verify it's really this workflow
     env:
       TZ: Asia/Kolkata
@@ -47,14 +47,35 @@ jobs:
       - name: Get the live Instagram token from Flonix (auto-refreshed)
         if: steps.sched.outputs.go == 'yes'
         run: python3 pipeline/ig_token.py
-      - name: Check the account, then post
+      - name: Wait until 6:00 PM IST
+        if: steps.sched.outputs.go == 'yes' && github.event_name == 'schedule'
+        run: |
+          NOW=$(date +%s); AT=$(date -d "today 18:00" +%s)
+          [ "$NOW" -lt "$AT" ] && { echo "waiting $(( (AT-NOW)/60 )) min"; sleep $((AT-NOW)); } || echo "already past 6 PM"
+      - name: Put the reel at a temporary public link (Instagram fetches it from there)
+        id: link
         if: steps.sched.outputs.go == 'yes'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          TAG="reel-${{ steps.sched.outputs.run_id }}"
+          gh release delete "$TAG" -y --cleanup-tag 2>/dev/null || true
+          gh release create "$TAG" approved/reel.mp4 approved/cover.png --prerelease --title "temporary upload" --notes "Deleted right after posting."
+          echo "video=https://github.com/${{ github.repository }}/releases/download/$TAG/reel.mp4" >> "$GITHUB_OUTPUT"
+          echo "cover=https://github.com/${{ github.repository }}/releases/download/$TAG/cover.png" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+      - name: Check the account, then post (with the AI info label)
+        if: steps.sched.outputs.go == 'yes'
+        shell: bash -eo pipefail {0}
         run: |
           python3 pipeline/ig_reel.py check
-          python3 pipeline/ig_reel.py publish --file approved/reel.mp4 --caption-file approved/caption.txt | tee result.json
+          python3 pipeline/ig_reel.py publish --video-url "${{ steps.link.outputs.video }}" --cover-url "${{ steps.link.outputs.cover }}" --caption-file approved/caption.txt 2>err.txt | tee result.json
           python3 -c "import json;s=json.load(open('state/scheduled.json'));s['status']='posted';json.dump(s,open('state/scheduled.json','w'))"
           git config user.name "rivaanverse-autopilot"; git config user.email "actions@users.noreply.github.com"
           git add state/; git commit -m "posted: run ${{ steps.sched.outputs.run_id }}"; git pull --rebase -q; git push
+      - name: Remove the temporary link
+        if: always() && steps.link.outputs.tag != ''
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release delete "${{ steps.link.outputs.tag }}" -y --cleanup-tag || true
       - name: Turn on the comment automation (if this reel needs one)
         id: auto
         if: success() && steps.sched.outputs.go == 'yes'
@@ -77,7 +98,8 @@ jobs:
             LINK=$(python3 -c "import json;print(json.load(open('result.json')).get('permalink',''))")
             TEXT=$(printf 'Posted ✅ %s\n%s' "$LINK" "$AUTO_MSG")
           else
-            TEXT="Posting FAILED: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            ERR=$(tail -c 300 err.txt 2>/dev/null)
+            TEXT=$(printf 'Posting FAILED (nothing was posted): %s\n%s' "$ERR" "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}")
           fi
           curl -sS -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
             --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "text=${TEXT}"
