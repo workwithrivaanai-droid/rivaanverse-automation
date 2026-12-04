@@ -69,5 +69,5 @@ jobs:
                     open("state/scheduled.json", "w"))
           EOF
           git config user.name "rivaanverse-autopilot"; git config user.email "actions@users.noreply.github.com"
-          git add state/; git commit -m "scheduled: run $GITHUB_RUN_ID" || true; git push
+          git add state/; git commit -m "scheduled: run $GITHUB_RUN_ID" || true; git pull --rebase -q; git push
           if [ "$(date +%H%M)" -ge 1800 ]; then gh workflow run 3-publish.yml; fi

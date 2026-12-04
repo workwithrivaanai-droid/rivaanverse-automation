@@ -17,6 +17,7 @@ import requests
 AS = "https://api2.heygen.com/v1/oauth/token"
 MCP = "https://mcp.heygen.com/mcp/v1/"
 RESOURCE = "https://mcp.heygen.com"
+JOB_RT = os.path.join(os.environ.get("RUNNER_TEMP", "/tmp"), "heygen_rt")  # outside the repo; never uploaded
 MOTION_PROMPT = ("Confident tech explainer talking to camera, natural open-hand gestures at chest height on key words, "
                  "hands stay inside the frame, steady head, engaged expression")
 
@@ -28,6 +29,9 @@ def mask(v):
 
 def access_token():
     cid, rt = os.environ.get("HEYGEN_CLIENT_ID"), os.environ.get("HEYGEN_REFRESH_TOKEN")
+    # A second render in the same job must use the token rotated by the first one (the env still holds the old one).
+    if os.path.isfile(JOB_RT):
+        rt = open(JOB_RT).read().strip() or rt
     if not cid or not rt:
         sys.exit("HEYGEN_CLIENT_ID / HEYGEN_REFRESH_TOKEN missing")
     r = requests.post(AS, data={"grant_type": "refresh_token", "refresh_token": rt, "client_id": cid, "resource": RESOURCE}, timeout=60)
@@ -43,7 +47,11 @@ def access_token():
 
 
 def save_refresh_token(rt):
-    """Write the rotated refresh token back so the next run can use it."""
+    """Write the rotated refresh token back so the next run (and the next call in this job) can use it."""
+    if os.environ.get("GITHUB_ACTIONS"):
+        with open(JOB_RT, "w") as f:
+            f.write(rt)
+        os.chmod(JOB_RT, 0o600)
     repo, pat = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GH_SECRETS_PAT")
     if repo and pat:
         p = subprocess.run(["gh", "secret", "set", "HEYGEN_REFRESH_TOKEN", "-R", repo], input=rt, text=True,
