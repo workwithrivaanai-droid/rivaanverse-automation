@@ -174,7 +174,7 @@ sub = p.add_subparsers(dest="cmd", required=True)
 sub.add_parser("whoami").set_defaults(run=whoami)
 r = sub.add_parser("render")
 r.add_argument("--script-file", required=True); r.add_argument("--out", required=True)
-r.add_argument("--look"); r.add_argument("--aspect", default="9:16")
+r.add_argument("--look"); r.add_argument("--aspect", default="16:9")  # looks are wide studio shots; more pixels on the presenter for the card
 r.set_defaults(run=render)
 a = p.parse_args()
 a.run(a)
