@@ -32,8 +32,8 @@ body{width:1080px;height:1920px;background:#0A0A0B;overflow:hidden;position:rela
 .top img{height:185px;width:auto;max-width:760px;object-fit:contain;filter:drop-shadow(0 8px 30px rgba(0,0,0,.6))}
 .top .icon{height:150px;width:150px}
 .top span{font-weight:800;font-size:150px;color:#fff;letter-spacing:-4px;line-height:1}
-.me{position:absolute;top:470px;left:50%;transform:translateX(-50%);width:880px;
-  -webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 96%);mask-image:linear-gradient(180deg,#000 70%,transparent 96%)}
+.me{position:absolute;top:455px;left:50%;transform:translateX(-50%);width:1180px;
+  -webkit-mask-image:linear-gradient(180deg,#000 58%,transparent 80%);mask-image:linear-gradient(180deg,#000 58%,transparent 80%)}
 .tile{position:absolute;width:250px;height:250px;border-radius:52px;display:flex;align-items:center;justify-content:center;overflow:hidden;
   box-shadow:0 24px 60px rgba(0,0,0,.65),0 0 0 3px rgba(255,255,255,.08) inset}
 .tile img{width:62%;height:62%;object-fit:contain}
