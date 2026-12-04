@@ -90,16 +90,24 @@ def probe(args):
     which way of sending the AI label Instagram accepts."""
     check(None)
     uid = account["instagramId"]
-    tries = {
-        "no label (query)": ("params", {"media_type": "REELS", "upload_type": "resumable"}),
-        "label in query": ("params", {"media_type": "REELS", "upload_type": "resumable", "is_ai_generated": "true"}),
-        "label in form body": ("data", {"media_type": "REELS", "upload_type": "resumable", "is_ai_generated": "true"}),
-        "label in json body": ("json", {"media_type": "REELS", "upload_type": "resumable", "is_ai_generated": True}),
-    }
-    for name, (where, vals) in tries.items():
-        r = requests.post(f"{BASE}/{uid}/media", headers={"Authorization": f"Bearer {TOKEN}"}, timeout=60, **{where: vals})
+    sample = "https://github.com/workwithrivaanai-droid/rivaanverse-automation/releases/download/probe/probe.mp4"
+    tries = []
+    for v in ["v25.0", "v24.0", "v23.0", "v22.0"]:
+        tries.append((f"{v} resumable", v, {"media_type": "REELS", "upload_type": "resumable"}))
+    tries.append(("v25.0 video_url + label", "v25.0", {"media_type": "REELS", "video_url": sample, "is_ai_generated": "true"}))
+    tries.append(("v25.0 video_url, no label", "v25.0", {"media_type": "REELS", "video_url": sample}))
+    for name, v, vals in tries:
+        base = BASE.rsplit("/", 1)[0]
+        r = requests.post(f"{base}/{v}/{uid}/media", headers={"Authorization": f"Bearer {TOKEN}"}, params=vals, timeout=60)
         d = r.json()
         print(f"{name}: " + ("OK" if "id" in d else f"ERROR {d.get('error', {}).get('message')}"))
+        if "id" in d and "video_url" in vals:
+            for _ in range(24):
+                time.sleep(5)
+                st = requests.get(f"{base}/{v}/{d['id']}", headers={"Authorization": f"Bearer {TOKEN}"}, params={"fields": "status_code,status"}, timeout=60).json()
+                if st.get("status_code") in ("FINISHED", "ERROR"):
+                    break
+            print(f"   processing: {st.get('status_code')} {st.get('status', '')}")
 
 
 def latest(args):
