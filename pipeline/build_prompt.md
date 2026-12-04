@@ -50,4 +50,4 @@ don't copy it into any file.
 
 **Card background:** use `editor/public/today/room.png` (the empty studio of today's HeyGen look, copied by heygen.py); fall back to `brand/studio.png` only if it is missing.
 
-**Full-screen presenter shots (punch-ins):** a tight close-up. Zoom in (PUNCH_ZOOM, about 1.4-1.6) so the desk/table at the bottom is NOT visible; head and shoulders fill the frame, the face in the upper third. Check the first and last frame of every punch-in: if any desk or table edge shows, zoom in more. A wide shot showing the whole desk looks AI-edited (user feedback 2026-12-04).
+**Full-screen presenter shots (punch-ins):** a tight close-up. Zoom in (PUNCH_ZOOM about 2.1, origin so the clasped hands sit at the bottom edge) so the desk/table at the bottom is NOT visible; head and shoulders fill the frame, the face in the upper third. Check the first and last frame of every punch-in: if any desk or table edge shows, zoom in more. A wide shot showing the whole desk looks AI-edited (user feedback 2026-12-04).
