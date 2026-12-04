@@ -133,7 +133,7 @@ export const MuseCover2Card: React.FC = () => {
       <div style={{ position: "absolute", left: 0, right: 0, top: 1115, textAlign: "center", fontFamily: SANS, fontWeight: 800, fontSize: 50, color: "#fff", letterSpacing: -1 }}>Meta's Muse</div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 1183, textAlign: "center", fontFamily: SANS, fontWeight: 600, fontSize: 32, color: "rgba(255,255,255,0.6)" }}>now inside Instagram DMs</div>
       <div style={{ position: "absolute", left: SIDE, right: SIDE, top: CT, bottom: -60, borderRadius: R, overflow: "hidden", background: "#111", boxShadow: "0 -10px 50px rgba(0,0,0,0.8)" }}>
-        <Img src={staticFile("brand/studio.png")} style={{ position: "absolute", left: "50%", top: -70, height: 640, transform: "translateX(-50%)", filter: "blur(1.5px) brightness(0.85)" }} />
+        <Img src={staticFile("today/room.png")} style={{ position: "absolute", left: "50%", top: -70, height: 640, transform: "translateX(-50%)", filter: "blur(1.5px) brightness(0.85)" }} />
         <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 70% 90% at 50% 30%, transparent 50%, rgba(0,0,0,0.45) 100%)" }} />
       </div>
       <div style={{ position: "absolute", left: SIDE, right: SIDE, top: CT - 200, bottom: 0, overflow: "hidden", borderRadius: `0 0 ${R}px ${R}px` }}>

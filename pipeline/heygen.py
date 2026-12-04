@@ -150,6 +150,11 @@ def render(a):
     v = m.call("create_video_from_avatar", args)
     vid = v.get("video_id") or v.get("videoId") or sys.exit(f"no video id: {str(v)[:200]}")
     print(f"render started (look ...{look[-6:]})", flush=True)
+    # The card shows this look's own (empty) studio: editor/public/brand/rooms/<look id>.png -> editor/public/today/room.png
+    room = os.path.join("editor", "public", "brand", "rooms", f"{look}.png")
+    if os.path.isfile(room):
+        os.makedirs(os.path.join("editor", "public", "today"), exist_ok=True)
+        import shutil; shutil.copy(room, os.path.join("editor", "public", "today", "room.png"))
     for _ in range(90):  # up to ~45 min
         time.sleep(30)
         s = m.call("get_video", {"videoId": vid})

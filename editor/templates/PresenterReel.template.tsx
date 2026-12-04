@@ -51,7 +51,7 @@ const Ground: React.FC = () => (
 /** The opaque studio card (behind the presenter, in front of the graphics). */
 const CardBack: React.FC = () => (
   <div style={{ position: "absolute", left: CARD.side, right: CARD.side, top: CARD.top, bottom: -60, borderRadius: CARD.r, overflow: "hidden", background: "#111", boxShadow: "0 -10px 50px rgba(0,0,0,0.8)" }}>
-    <Img src={staticFile("brand/studio.png")} style={{ position: "absolute", left: "50%", top: -70, height: 640, transform: "translateX(-50%)", filter: "blur(1.5px) brightness(0.85)" }} />
+    <Img src={staticFile("today/room.png")} style={{ position: "absolute", left: "50%", top: -70, height: 640, transform: "translateX(-50%)", filter: "blur(1.5px) brightness(0.85)" }} />
     <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 70% 90% at 50% 30%, transparent 50%, rgba(0,0,0,0.45) 100%)" }} />
   </div>
 );
@@ -71,7 +71,7 @@ const Punch: React.FC<{ at: number }> = ({ at }) => {
   const z = 1 + 0.02 * Math.max(0, t - at);
   return (
     <AbsoluteFill style={{ overflow: "hidden", background: "#0A0A0B" }}>
-      <Img src={staticFile("brand/studio.png")} style={{ position: "absolute", left: "50%", top: 0, height: 1920, transform: "translateX(-52%)", filter: "blur(7px) brightness(0.8)" }} />
+      <Img src={staticFile("today/room.png")} style={{ position: "absolute", left: "50%", top: 0, height: 1920, transform: "translateX(-52%)", filter: "blur(7px) brightness(0.8)" }} />
       <div style={{ position: "absolute", inset: 0, transform: `scale(${z})`, transformOrigin: "50% 35%" }}>
         <OffthreadVideo src={staticFile(CUT)} transparent muted style={{ position: "absolute", left: -12, top: -40, width: 1104, height: 1963, WebkitMaskImage: "linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%)", maskImage: "linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%)" }} />
       </div>

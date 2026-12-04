@@ -47,3 +47,5 @@ emails anywhere (no `env`, `printenv`, `set`, or echoing $VARS). Reports and fil
 don't copy it into any file.
 
 **Never** put creator names/handles from the private references into scripts, captions, reports or committed files.
+
+**Card background:** use `editor/public/today/room.png` (the empty studio of today's HeyGen look, copied by heygen.py); fall back to `brand/studio.png` only if it is missing.
