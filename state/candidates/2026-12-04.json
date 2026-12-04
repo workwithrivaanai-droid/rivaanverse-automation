@@ -1,116 +1,193 @@
 [
  {
   "n": 1,
-  "title": "Anthropic hits pause on its next model",
-  "angle": "A top AI lab slowed itself down on purpose, and its CEO says voluntary pauses are not enough.",
+  "title": "OpenAI reportedly missing its revenue targets",
+  "angle": "One WSJ report about OpenAI moved Nasdaq futures and SoftBank, showing how much the AI boom leans on one company.",
   "seconds": 55,
-  "script": "Anthropic just delayed its next AI model on purpose, and the reason is what I keep thinking about.\nHere's what's going on.\nOn November 30, Anthropic CEO Dario Amodei published an essay.\nIt says the company pushed back pretraining of its next model by at least six weeks, from November to January.\nPretraining is the first, most compute-heavy stage.\nBut look at why.\nAmodei says this was preventive, not a response to a security incident.\nAnthropic says it fixed more than 18,000 security issues in its internal systems.\nIt moved dozens of technical staff onto alignment and security work, with more than 100 more on the way.\nThink about that for a second.\nAn AI company is choosing to slow its own training run.\nAnd he argues that voluntary steps are not enough, because all it takes is the defection of one company to put the public at risk.\nHe wants governments to have legal power to block training runs that fail safety requirements.\nNow the caveats.\nThe January date is conditional.\nIf Anthropic is not satisfied with its progress, the delay gets extended.\nAn analyst at IDC said a US-only law would amount to unilateral disarmament.\nAnd Anthropic has not named the model or given a launch date.\nSo tell me, is a company pausing itself responsible, or is it a message to regulators?\nLet me know in the comments.",
+  "type": "news",
+  "script": "OpenAI may be missing its own sales targets, and the market reaction is the part I keep thinking about.\nHere's what's going on.\nOn December 3, the Wall Street Journal reported that OpenAI is struggling to meet its internal revenue targets for the fourth quarter.\nIt cites people familiar with the matter, and Bloomberg's summary says revenue growth has stalled since the end of the third quarter.\nThe report has not been independently confirmed, and I could not find a statement from OpenAI in the coverage.\nBut look at what happened next.\nNasdaq 100 futures fell 2.5 percent in early trading on Friday.\nSoftBank, a major OpenAI investor, slid as much as 10 percent in Tokyo, and emerging market stocks dropped too.\nThink about that for a second.\nOne report, built on unnamed sources, about one private company, moved markets on two continents.\nThat tells you how much of the AI boom is priced on OpenAI's growth.\nIt is not the first time either. In April, the Journal reported that OpenAI missed several monthly sales targets, and OpenAI called that report prime clickbait.\nAnd remember, these are internal targets, not public numbers, so a miss is not the same as shrinking.\nSo tell me, is this a real warning sign for AI, or just a bad week? Let me know in the comments.",
   "sources": [
-   "https://decrypt.co/384274/anthropic-delays-next-ai-models-training-puts-speed-limit-self-improving-ai",
-   "https://www.infoworld.com/article/4255107/anthropic-pauses-frontier-model-releases-seeks-ai-regulation-2.html"
+   {
+    "url": "https://www.cnbc.com/2026/12/03/stock-market-today-live-updates.html",
+    "outlet": "CNBC (cites WSJ original report)",
+    "tier": "B",
+    "date": "2026-12-03"
+   },
+   {
+    "url": "https://www.bloomberg.com/news/articles/2026-12-04/openai-is-falling-behind-internal-revenue-target-wsj-says",
+    "outlet": "Bloomberg (could not be opened here; details from search summary)",
+    "tier": "B",
+    "date": "2026-12-04"
+   },
+   {
+    "url": "https://www.bloomberg.com/news/articles/2026-12-04/softbank-group-shares-drop-after-openai-report-sparks-ai-worry",
+    "outlet": "Bloomberg (search summary only)",
+    "tier": "B",
+    "date": "2026-12-04"
+   }
   ],
   "quotes": [
-   "We therefore delayed the pretraining of our next model by at least six weeks, from November to January - https://www.infoworld.com/article/4255107/anthropic-pauses-frontier-model-releases-seeks-ai-regulation-2.html",
-   "all it takes is the defection of one company to put the public at risk - https://www.infoworld.com/article/4255107/anthropic-pauses-frontier-model-releases-seeks-ai-regulation-2.html",
-   "A six-week delay is very substantial - https://decrypt.co/384274/anthropic-delays-next-ai-models-training-puts-speed-limit-self-improving-ai"
+   "OpenAI was \"struggling to meet its internal revenue targets for the fourth quarter\" citing \"people familiar with the matter\"; Nasdaq-100 futures fell 2.5% — https://www.cnbc.com/2026/12/03/stock-market-today-live-updates.html",
+   "The report relies on anonymous sources and no OpenAI statement appears on the page — CNBC live blog",
+   "SoftBank slid as much as 10% in Tokyo; growth stalled since end of Q3 (search summary of Bloomberg, not opened) — bloomberg URLs above",
+   "April WSJ report: OpenAI missed several monthly sales targets; OpenAI called it \"prime clickbait\" (search summary of Bloomberg/CNBC Apr 28 2026, not opened)"
   ],
   "visual_ideas": [
-   "Decrypt article page full-screen with the six-week sentence highlighted",
-   "InfoWorld headline page",
-   "Anthropic logo and Dario Amodei real photo",
-   "Timeline graphic November to January (real dates)",
-   "Highlighted 'all it takes is the defection of one company' quote on page",
-   "Counter 18,000 security issues over InfoWorld text",
-   "IDC quote page crop"
+   "Headline crop of the CNBC live blog line about OpenAI revenue targets",
+   "Nasdaq 100 futures -2.5% chart",
+   "SoftBank logo plus Tokyo exchange footage",
+   "Bloomberg headline page",
+   "OpenAI logo",
+   "Presenter punch-in on question"
   ],
   "automation": {
    "needed": false,
-   "why": "Pure news reel; ends with a question to the viewer, no resource to send."
+   "why": "News reel with nothing to send; ends with a question to the viewer."
   }
  },
  {
   "n": 2,
-  "title": "Google Search wants to know you extremely well",
-  "angle": "Google's internal plan turns the search bar into a personal agent that acts for you.",
-  "seconds": 50,
-  "script": "Google's Search bar may soon start doing things for you, and one line in an internal document explains how.\nHere's what's going on.\nBusiness Insider reported on November 30 that Search chief Liz Reid shared a roadmap with some employees in October.\nIt describes Search becoming a personal knowledge agent in 2027 and beyond.\nIt would learn your interests, favorite creators, subscriptions and apps, and eventually act on your behalf.\nGoogle declined to comment, so this is reported, not confirmed.\nBut look at the line from the document.\nWe cannot build the most personal knowledge agent without knowing you extremely well.\nThink about that for a second.\nThe place you type your most private questions wants to know you extremely well.\nSome pieces already exist.\nIn the US, eligible subscribers can connect Gmail and Google Photos to AI Mode, and the Wallet connection is read only.\nNow the fine print.\nConnecting apps is optional, but disconnecting an app does not automatically delete data already saved in Search services history.\nThe report also gives no launch date, and it does not explain how publishers would be supported.\nSo be honest, would you connect your Gmail and photos to Google Search if it saved you time?\nTell me in the comments.",
+  "title": "Cognition triples its value in six months",
+  "angle": "A coding-agent startup went from 26B to 78B in about half a year, backed by a self-reported 1.4B run rate.",
+  "seconds": 58,
+  "type": "news",
+  "script": "A three-year-old coding startup just tripled its value in about six months, and one number explains why.\nHere's what's going on.\nOn December 3, Cognition, the company behind the coding agent Devin, announced it raised over 3 billion dollars at a 78 billion dollar valuation.\nFounders Fund, General Catalyst, Lightspeed, Khosla Ventures and Avenir led the round. The company was founded in 2023.\nIn May it was valued at 26 billion dollars. In September, 48 billion.\nBut look at the number behind it.\nCognition says its revenue run rate grew from nearly 900 million dollars to over 1.4 billion since September.\nThat is the company's own figure, and a run rate is a recent pace stretched over a year, not cash already collected.\nThink about that for a second.\nInvestors are paying for software that writes software, and the customers named include Nvidia, Goldman Sachs and Citi.\nCognition also says about 20 percent of Devin sessions now involve security work.\nAnd TechCrunch notes the company has raised more than 6 billion dollars in about half a year.\nSo what do you think, is AI coding already a real business, or are investors getting ahead of themselves? Let me know in the comments.",
   "sources": [
-   "https://winbuzzer.com/2026/11/30/google-reportedly-plans-to-make-search-act-on-your-behalf-xcxwbn/",
-   "https://magica.com/news/google-search-personal-knowledge-agent-2027"
+   {
+    "url": "https://cognition.com/blog/cognition-at-78b",
+    "outlet": "Cognition blog",
+    "tier": "A",
+    "date": "2026-12-03"
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/03/cognition-reaches-78b-valuation-just-3-months-after-hitting-48b/",
+    "outlet": "TechCrunch",
+    "tier": "B",
+    "date": "2026-12-03"
+   },
+   {
+    "url": "https://analyticsindiamag.com/ai-news/cognition-raises-3-bn-at-78-bn-valuation-as-revenue-run-rate-crosses-14-bn",
+    "outlet": "Analytics India Magazine",
+    "tier": "B",
+    "date": "2026-12-04"
+   }
   ],
   "quotes": [
-   "We cannot build the most personal knowledge agent without knowing you extremely well. - https://magica.com/news/google-search-personal-knowledge-agent-2027",
-   "Google declined to comment - https://winbuzzer.com/2026/11/30/google-reportedly-plans-to-make-search-act-on-your-behalf-xcxwbn/"
+   "\"has raised over $3 billion at a $78 billion valuation\"; \"our revenue run-rate has grown from nearly $900M to over $1.4B\"; about 20% of Devin sessions involve security work — https://cognition.com/blog/cognition-at-78b",
+   "\"more than $1.4 billion today\" is the company's own figure, not independently verified; May $26B, September $48B; more than $6 billion raised in about half a year (TechCrunch's tally); founded 2023 — https://techcrunch.com/2026/12/03/cognition-reaches-78b-valuation-just-3-months-after-hitting-48b/",
+   "Customers named: NVIDIA, Goldman Sachs, Citi, NASA, GE Aerospace, Mercedes-Benz, US Navy — https://analyticsindiamag.com/ai-news/cognition-raises-3-bn-at-78-bn-valuation-as-revenue-run-rate-crosses-14-bn"
   ],
   "visual_ideas": [
-   "Google Search homepage screen recording",
-   "Winbuzzer article page with 'Business Insider reported' highlighted",
-   "Liz Reid real photo",
-   "Highlighted quote line on Magica page",
-   "Gmail and Google Photos logos connecting to AI Mode screen recording",
-   "Wallet read-only settings crop",
-   "Search services history page"
+   "Cognition blog headline crop with highlighted valuation line",
+   "Devin product screen",
+   "Valuation ladder graphic 26B, 48B, 78B",
+   "TechCrunch headline page",
+   "Nvidia, Goldman Sachs, Citi logos",
+   "Presenter punch-in on closing question"
   ],
   "automation": {
    "needed": false,
-   "why": "Pure news reel; ends with a question to the viewer, no resource to send."
+   "why": "Funding news; ends with a question, nothing to send."
   }
  },
  {
   "n": 3,
-  "title": "Amazon drops a 1.1 trillion parameter open model",
-  "angle": "Amazon's pitch is not smarts, it is keeping your company data off other people's models.",
-  "seconds": 48,
-  "script": "Amazon just released its first open AI model, and its pitch has nothing to do with being smartest.\nHere's what's going on.\nOn December 1, Amazon launched Ergo, a model with 1.1 trillion parameters built for coding and long running agent tasks.\nThe weights are on Hugging Face, so companies can run it on their own servers.\nOr they can use it on Amazon Bedrock, at one dollar per million input tokens and three dollars per million output tokens.\nBut look at how Amazon pitches it.\nTechCrunch says Amazon wants a US made model that lets companies protect their prompts and data, which it calls context exhaust.\nThink about that for a second.\nAmazon is selling privacy against the closed models, even though Claude and GPT are also available on AWS.\nNow the caveats.\nThe benchmark scores, like 74.2 percent on DeepSWE, are presented without independent verification.\nThe speed claims depend on Amazon's own chips.\nAnd TechCrunch says it is a little unclear how easy self hosting will be at first.\nSo here's my question.\nIf your data never had to leave your own servers, would you trust an open model over ChatGPT or Claude?\nTell me in the comments.",
+  "title": "Google's MedGemma 2: a health AI that fits on a phone",
+  "angle": "An open Google model that queries health records and runs on-device, released yesterday.",
+  "seconds": 50,
+  "type": "tool",
+  "script": "This open Google AI model queries health records, with a version built for phones.\nIt's called MedGemma 2, and it's an open model for health apps, built on Google's Gemma 4.\nGoogle released it on December 3, and it's available on Hugging Face, Ollama and llama.cpp.\nHere's how it works.\nFirst, it comes in two sizes: a 26 billion parameter version for servers and local hosting, and a small E4B version for phones, tablets and laptops.\nThen, it uses tools. It can query electronic health records using FHIR, generate code to evaluate clinical scores, and cite medical literature or hospital protocols.\nNext, it can check for missing information in a record.\nHere's the best part. The big version activates only 4 billion parameters when it runs, so it is lighter than its size suggests.\nAnd it's super simple to try. Open Google's announcement, go to the getting started page, pick your size, and download it from Hugging Face.\nYou'll get a medical AI building block that developers can run offline.\nIt is for developers, not a replacement for a doctor, and Google says it is designed for clinician oversight.\nIf you want the link, comment MEDGEMMA and I'll send it to you.",
   "sources": [
-   "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/",
-   "https://decrypt.co/384382/amazon-unveils-ergo-massive-open-ai-model-agentic-coding"
+   {
+    "url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/",
+    "outlet": "Google blog",
+    "tier": "A",
+    "date": "2026-12-03"
+   },
+   {
+    "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+    "outlet": "Google Research blog (search summary only)",
+    "tier": "A",
+    "date": "2026-12-03"
+   },
+   {
+    "url": "https://analyticsindiamag.com/ai-news/google-launches-medgemma-2-adds-tool-calling-capabilities-for-healthcare-ai-applications",
+    "outlet": "Analytics India Magazine",
+    "tier": "B",
+    "date": "2026-12-04"
+   }
   ],
   "quotes": [
-   "specifically designed for long-horizon tasks - https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/",
-   "a little unclear how easy that will be to do at first - https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/",
-   "1.1 trillion-parameter mixture-of-experts model - https://decrypt.co/384382/amazon-unveils-ergo-massive-open-ai-model-agentic-coding"
+   "\"MedGemma 2 is available today on Hugging Face\" and LiteRT-LM, llama.cpp, Ollama, Unsloth, MLX — https://blog.google/innovation-and-ai/technology/health/medgemma-2/",
+   "26B MoE \"Activates only 4B parameters during inference\"; E4B \"Optimized for on-device deployment on phones, tablets, and laptops\" — same page",
+   "Query EHRs with FHIR, generate code for clinical scores, cite literature or protocols; \"Designed for clinician oversight\" — same page",
+   "Memory: 26B MoE needs a single 80GB+ GPU at 16-bit — AIM article"
   ],
   "visual_ideas": [
-   "TechCrunch page full-screen with headline",
-   "Amazon and AWS logos",
-   "Decrypt page highlighting 1.1 trillion-parameter",
-   "Hugging Face model page screen recording",
-   "Bedrock pricing numbers graphic $1 and $3",
-   "Highlighted 'context exhaust' on TechCrunch",
-   "Benchmark 74.2% DeepSWE crop from Decrypt"
+   "Google blog headline crop",
+   "Hugging Face model page",
+   "Phone mockup running the E4B model",
+   "FHIR record query graphic",
+   "26B vs 4B active graphic",
+   "Screen text 'COMMENT MEDGEMMA'"
   ],
   "automation": {
-   "needed": false,
-   "why": "Pure news reel; ends with a question to the viewer, no resource to send."
+   "needed": true,
+   "why": "Reel points to Google's official MedGemma 2 page; viewers want the link.",
+   "keyword": "MEDGEMMA",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the link you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go: Google's MedGemma 2 announcement, with the getting started page and the Hugging Face download.",
+   "resource_url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/",
+   "link_label": "Open MedGemma 2",
+   "link_checked": true
   }
  },
  {
   "n": 4,
-  "title": "India's IT workers want AI layoffs on the record",
-  "angle": "Indian IT union asks the government to force companies to disclose AI job cuts.",
+  "title": "Total vs active parameters: read any AI model size",
+  "angle": "Learn why 1.1 trillion does not mean 1.1 trillion at work, using two models from this week.",
   "seconds": 52,
-  "script": "India's IT workers are asking the government to make companies say out loud how many jobs AI took.\nHere's what's going on.\nAn IT employees body called NITES sent separate proposals to the Ministry of Labour and the IT ministry, MeitY.\nIt wants companies to keep separate records of jobs cut or substantially affected by AI, and to report how many people were redeployed or offered reskilling.\nIt also wants minimum standards for advance notice and fair severance, starting with IT and ITeS firms.\nBut look at the numbers on the other side.\nAnalytics India Magazine reports that the top five IT services firms had a net headcount drop of 6,981 in the financial year 2026.\nThen they added a net 19,398 in the first half of 2027.\nThink about that for a second.\nCompany disclosures still do not show how many roles AI actually removed or reshaped.\nThat is the gap NITES wants to close.\nNow the caveats.\nOne industry voice warned that not every cut is about AI, and that a generic framework could burden smaller firms and startups.\nNITES's president says the aim is not to discourage companies from adopting AI.\nAnd there has been no government response yet.\nSo tell me, should Indian companies be forced to disclose AI layoffs, yes or no?\nComment below.",
+  "type": "learning",
+  "script": "Two new AI models have huge parameter counts, but most of those are idle.\nAmazon's new Ergo has 1.1 trillion parameters, but Amazon's own page lists 55 billion active per token.\nGoogle's MedGemma 2 is 26 billion, and Google says it activates only 4 billion during inference.\nThat design is called mixture of experts.\nHere's how to read it.\nParameters are the learned numbers inside a model. Total parameters tell you how big the model is to store.\nActive parameters tell you how many of them are used for each token, which is roughly each piece of a word.\nThink of a hospital with many specialists, where each patient only sees a few of them.\nSo here's what it means for you. Total size is about memory. Google says the 26 billion version runs on a single 80 gigabyte GPU.\nActive size is roughly the work done per token, and Amazon reports over 400 output tokens per second on Bedrock.\nNext time a model launches, ask two questions: how big is it in total, and how many parameters are active?\nSo which number do you check first when a new model drops, total or active? Tell me in the comments.",
   "sources": [
-   "https://www.peoplematters.in/news/strategic-hr/ai-replacing-jobs-nites-asks-centre-to-make-employers-disclose-layoffs-impact-53660",
-   "https://analyticsindiamag.com/ai-news/nites-seeks-national-rules-for-ai-linked-job-cuts-in-indian-it"
+   {
+    "url": "https://aws.amazon.com/products/ergo/",
+    "outlet": "AWS Ergo product page",
+    "tier": "A",
+    "date": "2026-12-01"
+   },
+   {
+    "url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/",
+    "outlet": "Google blog",
+    "tier": "A",
+    "date": "2026-12-03"
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/",
+    "outlet": "TechCrunch",
+    "tier": "B",
+    "date": "2026-12-01"
+   }
   ],
   "quotes": [
-   "to ensure transparency and accountability when technology affects people's livelihoods - https://www.peoplematters.in/news/strategic-hr/ai-replacing-jobs-nites-asks-centre-to-make-employers-disclose-layoffs-impact-53660",
-   "The objective is not to discourage companies from adopting AI. - https://analyticsindiamag.com/ai-news/nites-seeks-national-rules-for-ai-linked-job-cuts-in-indian-it",
-   "A generic framework may prove problematic for smaller and start-up enterprises. - https://analyticsindiamag.com/ai-news/nites-seeks-national-rules-for-ai-linked-job-cuts-in-indian-it"
+   "Ergo: \"Total parameters, mixture-of-experts transformer\" and \"Parameters active per token\" (1.1T total, 55B active per the page's spec table; numbers confirmed in search summary) — https://aws.amazon.com/products/ergo/",
+   "\"Activates only 4B parameters during inference\" (26B MoE) — https://blog.google/innovation-and-ai/technology/health/medgemma-2/",
+   "26B MoE runs on a single 80GB+ GPU at 16-bit (Google Research blog summary / AIM)",
+   "Ergo \"generates more than 400 output tokens per second\" on Bedrock/Trainium3; \"1.1 trillion-parameter model\" — https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/"
   ],
   "visual_ideas": [
-   "People Matters article page full-screen, demands highlighted",
-   "Analytics India Magazine page with headcount numbers highlighted",
-   "Indian IT office real footage",
-   "Ministry of Labour and MeitY logos",
-   "Counter 6,981 down then 19,398 up",
-   "Highlighted 'generic framework' quote"
+   "Big 1.1T number shrinking to 55B highlighted",
+   "Ergo AWS spec table crop",
+   "26B to 4B graphic for MedGemma 2",
+   "Hospital specialists diagram with a patient seeing a few",
+   "Memory vs speed two-column card",
+   "Presenter punch-in on closing question"
   ],
   "automation": {
    "needed": false,
-   "why": "Pure news reel; ends with a question to the viewer, no resource to send."
+   "why": "Teaching reel with nothing to send; ends with a question."
   }
  }
 ]
