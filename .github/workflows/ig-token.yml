@@ -5,7 +5,9 @@ name: "Instagram token health"
 on:
   schedule:
     - cron: "0 3 * * 1"   # Mondays 08:30 IST
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      probe_ai_label: { description: "Also test the AI-label upload slot (creates unpublished containers only, never posts)", type: boolean, default: false }
 
 jobs:
   token:
@@ -26,6 +28,9 @@ jobs:
         run: python3 pipeline/ig_token.py
       - name: Check it belongs to @rivaanverse.ai and can publish
         run: python3 pipeline/ig_reel.py check > /dev/null && echo "token OK"
+      - name: AI label probe (no posting)
+        if: github.event.inputs.probe_ai_label == 'true'
+        run: python3 pipeline/ig_reel.py probe
       - name: Alert on Telegram
         if: failure()
         run: |

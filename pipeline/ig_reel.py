@@ -85,6 +85,23 @@ def publish(args):
     print(json.dumps({"media_id": media["id"], **info}))
 
 
+def probe(args):
+    """Create unpublished Reels containers only (never uploads or publishes; unused containers expire in 24 h) to see
+    which way of sending the AI label Instagram accepts."""
+    check(None)
+    uid = account["instagramId"]
+    tries = {
+        "no label (query)": ("params", {"media_type": "REELS", "upload_type": "resumable"}),
+        "label in query": ("params", {"media_type": "REELS", "upload_type": "resumable", "is_ai_generated": "true"}),
+        "label in form body": ("data", {"media_type": "REELS", "upload_type": "resumable", "is_ai_generated": "true"}),
+        "label in json body": ("json", {"media_type": "REELS", "upload_type": "resumable", "is_ai_generated": True}),
+    }
+    for name, (where, vals) in tries.items():
+        r = requests.post(f"{BASE}/{uid}/media", headers={"Authorization": f"Bearer {TOKEN}"}, timeout=60, **{where: vals})
+        d = r.json()
+        print(f"{name}: " + ("OK" if "id" in d else f"ERROR {d.get('error', {}).get('message')}"))
+
+
 def latest(args):
     """Recent posts with their media IDs, for attaching an automation to a reel uploaded by hand."""
     fields = "id,caption,media_product_type,permalink,timestamp"
@@ -95,6 +112,7 @@ def latest(args):
 parser = argparse.ArgumentParser()
 commands = parser.add_subparsers(dest="command", required=True)
 commands.add_parser("check").set_defaults(run=check)
+commands.add_parser("probe").set_defaults(run=probe)
 recent = commands.add_parser("latest")
 recent.add_argument("--limit", type=int, default=5)
 recent.set_defaults(run=latest)
