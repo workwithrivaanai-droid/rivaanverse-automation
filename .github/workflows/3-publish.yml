@@ -68,7 +68,7 @@ jobs:
         shell: bash -eo pipefail {0}
         run: |
           python3 pipeline/ig_reel.py check
-          python3 pipeline/ig_reel.py publish --video-url "${{ steps.link.outputs.video }}" --cover-url "${{ steps.link.outputs.cover }}" --caption-file approved/caption.txt 2>err.txt | tee result.json
+          python3 pipeline/ig_reel.py publish --video-url "${{ steps.link.outputs.video }}" --cover-url "${{ steps.link.outputs.cover }}" --caption-file approved/caption.txt 2>err.txt | tail -n 1 | tee result.json
           python3 -c "import json;s=json.load(open('state/scheduled.json'));s['status']='posted';json.dump(s,open('state/scheduled.json','w'))"
           git config user.name "rivaanverse-autopilot"; git config user.email "actions@users.noreply.github.com"
           git add state/; git commit -m "posted: run ${{ steps.sched.outputs.run_id }}"; git pull --rebase -q; git push
@@ -80,9 +80,12 @@ jobs:
         id: auto
         if: success() && steps.sched.outputs.go == 'yes'
         run: |
-          MEDIA=$(python3 -c "import json;print(json.load(open('result.json'))['media_id'])")
-          set +e; python3 pipeline/flonix_automation.py create --values approved/automation.json --post-id "$MEDIA" --caption approved/caption.txt > auto.json; CODE=$?; set -e
           NEEDED=$(python3 -c "import json;print('yes' if json.load(open('approved/automation.json')).get('needed') else 'no')")
+          CODE=0
+          if [ "$NEEDED" = "yes" ]; then
+            MEDIA=$(python3 -c "import json;print(json.load(open('result.json'))['media_id'])")
+            set +e; python3 pipeline/flonix_automation.py create --values approved/automation.json --post-id "$MEDIA" --caption approved/caption.txt > auto.json; CODE=$?; set -e
+          fi
           KW=$(python3 -c "import json;print(json.load(open('approved/automation.json')).get('keyword',''))")
           if [ "$NEEDED" = "no" ]; then echo "msg=No comment automation for this reel." >> "$GITHUB_OUTPUT"
           elif [ "$CODE" = "0" ]; then echo "msg=Comment automation ON: '$KW'" >> "$GITHUB_OUTPUT"
@@ -94,8 +97,9 @@ jobs:
           AUTO_MSG: ${{ steps.auto.outputs.msg }}
         run: |
           [ -z "$TELEGRAM_BOT_TOKEN" ] && exit 0
-          if [ "${{ job.status }}" = "success" ] && [ -s result.json ]; then
+          if [ -s result.json ] && grep -q '"permalink"' result.json; then
             LINK=$(python3 -c "import json;print(json.load(open('result.json')).get('permalink',''))")
+            [ -z "$AUTO_MSG" ] && [ "${{ steps.auto.outcome }}" = "failure" ] && AUTO_MSG="WARNING: the comment automation step crashed. Check Flonix by hand."
             TEXT=$(printf 'Posted ✅ %s\n%s' "$LINK" "$AUTO_MSG")
           else
             ERR=$(tail -c 300 err.txt 2>/dev/null)
