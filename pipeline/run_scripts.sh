@@ -12,6 +12,8 @@ else
   echo "WARNING: PRIVATE_SKILL_BUNDLE not set; brand rules missing" >&2
 fi
 OUT="$ROOT/state/candidates/$DAY.json"
+# Don't send a second set on the same day when today's options already went out (e.g. after a manual run).
+if [ "${GITHUB_EVENT_NAME:-}" = "schedule" ] && [ -f "$OUT" ]; then echo "today's options already sent; skipping"; exit 0; fi
 
 PROMPT="$(cat "$ROOT/pipeline/scripts_prompt.md")
 Today is $DAY. Repo root: $ROOT. Write the options to: $OUT
