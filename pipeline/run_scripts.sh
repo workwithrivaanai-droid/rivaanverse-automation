@@ -15,9 +15,26 @@ OUT="$ROOT/state/candidates/$DAY.json"
 # Don't send a second set on the same day when today's options already went out (e.g. after a manual run).
 if [ "${GITHUB_EVENT_NAME:-}" = "schedule" ] && [ -f "$OUT" ]; then echo "today's options already sent; skipping"; exit 0; fi
 
+# Up to 3 sets of options per day: the "New scripts" button in Telegram asks for another set (REEL_RERUN=1).
+MAXRUNS=3; RUNS_FILE="$ROOT/state/candidates/$DAY.runs"
+RUNS="$(cat "$RUNS_FILE" 2>/dev/null || echo 0)"; RUNS=$((RUNS + 1))
+if [ "${REEL_RERUN:-}" = "1" ] && [ "$RUNS" -gt "$MAXRUNS" ]; then
+  [ -n "${TELEGRAM_BOT_TOKEN:-}" ] && curl -sS -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+    --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "text=Already made $MAXRUNS sets of scripts today (the daily limit). Pick one of the last set or skip today."
+  exit 0
+fi
+AVOID=""
+if [ -f "$OUT" ]; then
+  AVOID="$(python3 -c "import json,sys;print('; '.join(o.get('title','') for o in json.load(open(sys.argv[1]))))" "$OUT" 2>/dev/null || true)"
+  for f in "$ROOT"/state/candidates/$DAY.set*.json; do [ -f "$f" ] && AVOID="$AVOID; $(python3 -c "import json,sys;print('; '.join(o.get('title','') for o in json.load(open(sys.argv[1]))))" "$f" 2>/dev/null || true)"; done
+  mv "$OUT" "$ROOT/state/candidates/$DAY.set$((RUNS - 1)).json"
+fi
+echo "$RUNS" > "$RUNS_FILE"
+
 PROMPT="$(cat "$ROOT/pipeline/scripts_prompt.md")
 Today is $DAY. Repo root: $ROOT. Write the options to: $OUT
-${REEL_TOPIC:+The user asked for this topic today: $REEL_TOPIC}"
+${REEL_TOPIC:+The user asked for this topic today: $REEL_TOPIC}
+${AVOID:+The user did not like these options offered earlier today; write 4 DIFFERENT stories (no repeats of these): $AVOID}"
 cd "$ROOT"
 claude -p "$PROMPT" --dangerously-skip-permissions --max-turns 200 --output-format text \
   | tee "$ROOT/logs/$DAY-scripts.md" || echo "claude exited with an error" >&2
@@ -72,7 +89,9 @@ while IFS= read -r line; do
 done < "$ROOT/state/candidates/.msgs"
 rm -f "$ROOT/state/candidates/.msgs"
 
-KB='{"inline_keyboard":[[{"text":"1","callback_data":"pick:'"$DAY"':1"},{"text":"2","callback_data":"pick:'"$DAY"':2"},{"text":"3","callback_data":"pick:'"$DAY"':3"},{"text":"4","callback_data":"pick:'"$DAY"':4"}],[{"text":"❌ Skip today","callback_data":"skip:'"$DAY"'"}]]}'
+LEFT=$((MAXRUNS - RUNS)); MORE=""
+[ "$LEFT" -gt 0 ] && MORE=',{"text":"🔄 New scripts ('"$LEFT"' left today)","callback_data":"rerun:'"$DAY"'"}'
+KB='{"inline_keyboard":[[{"text":"1","callback_data":"pick:'"$DAY"':1"},{"text":"2","callback_data":"pick:'"$DAY"':2"},{"text":"3","callback_data":"pick:'"$DAY"':3"},{"text":"4","callback_data":"pick:'"$DAY"':4"}],[{"text":"❌ Skip today","callback_data":"skip:'"$DAY"'"}'"$MORE"']]}'
 tg sendMessage --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
   --form-string "text=Pick today's script. The reel will be built and posted at 6:00 PM." \
   --form-string "reply_markup=${KB}"

@@ -1,5 +1,6 @@
 // Cloudflare Worker (free plan): receives Telegram button taps and starts GitHub workflows:
 //   pick:<date>:<n> -> 2-build.yml   cancel:<run id> -> cancel.yml   skip:<date> -> nothing
+//   rerun:<date> -> 1-scripts.yml (a new set of 4 scripts; the runner enforces max 3 sets a day)
 //
 // Security:
 //  - Telegram must send the secret header we registered with setWebhook (TELEGRAM_WEBHOOK_SECRET), else 401.
@@ -61,6 +62,10 @@ export default {
       const err = await dispatch(env, "2-build.yml", { date: a1, choice: a2 });
       await done(err ? "Failed" : `Script ${a2} chosen`,
         err ? `Could not start the build: ${err}` : `Building reel from script ${a2}. Preview comes in about 60-90 min; it posts at 6:00 PM.`);
+    } else if (action === "rerun" && /^\d{4}-\d{2}-\d{2}$/.test(a1)) {
+      const err = await dispatch(env, "1-scripts.yml", { rerun: "1" });
+      await done(err ? "Failed" : "Writing new scripts",
+        err ? `Could not start new scripts: ${err}` : "Writing 4 new scripts (different stories). They arrive in about 5-10 min.");
     } else if (action === "skip") {
       await done("Skipped", "Skipped today. Nothing will be built or posted.");
     } else if (action === "cancel" && /^\d+$/.test(a1)) {
