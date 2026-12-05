@@ -1,0 +1,215 @@
+[
+ {
+  "n": 1,
+  "title": "Huang vs the Senate, then Nvidia's own filing",
+  "angle": "Nvidia's CEO is accused of lying to Congress, and Nvidia's own filing admits weak controls at the top.",
+  "seconds": 66,
+  "type": "news",
+  "script": "Jensen Huang just testified to the Senate, and a senator now says he lied.\nHere's what's going on.\nOn Thursday, December 3, the Nvidia CEO appeared before the Senate Banking Committee about AI chips ending up in China.\nHe said Nvidia has not sold restricted chips to any customer it believed was diverting them.\nHe also said the investigations he knew of were largely about a Singapore customer called Megaspeed.\nSenator Elizabeth Warren said, and I quote, \"Jensen Huang, in my view, demonstrably lied to Congress.\" She called that a felony.\nShe said she would talk to colleagues about a referral to the Justice Department.\nBut look at what Nvidia filed the next day.\nIt missed its quarterly report deadline, and said its board is still investigating Huang's relationship with a former Megaspeed executive.\nIt also said senior management failed to set an appropriate tone at the top, and that reports to its own hotline were not escalated.\nThink about that for a second.\nThis is the company the whole AI industry runs on.\nIt is telling investors to stop relying on its earlier conclusion that its financial controls were effective.\nTo be fair, Warren's claims are allegations, not findings. Nvidia says its earlier financial statements contain no errors, and it is unclear whether the committee will back a referral.\nSenators from both parties do want board members to testify, though.\nSo what do you think, is this a blip for Nvidia, or the start of something much bigger?",
+  "sources": [
+   {
+    "url": "https://www.banking.senate.gov/newsroom/minority/warren-opening-statement-at-jensen-huang-hearing",
+    "outlet": "US Senate Banking Committee (minority)",
+    "tier": "A",
+    "date": "2026-12-03"
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/03/jensen-huang-lied-to-congress-and-should-be-prosecuted-warren-says/",
+    "outlet": "TechCrunch",
+    "tier": "B",
+    "date": "2026-12-03"
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/",
+    "outlet": "TechCrunch",
+    "tier": "B",
+    "date": "2026-12-04"
+   },
+   {
+    "url": "https://www.cnbc.com/2026/12/03/jensen-huang-nvidia-congress-testimony.html",
+    "outlet": "CNBC",
+    "tier": "B",
+    "date": "2026-12-03"
+   }
+  ],
+  "quotes": [
+   "\"Jensen Huang, in my view, demonstrably lied to Congress,\" ... \"That is a felony.\" (Warren) - https://techcrunch.com/2026/12/03/jensen-huang-lied-to-congress-and-should-be-prosecuted-warren-says/",
+   "\"At the time, the reports, the investigations that I knew of, largely, were related to Megaspeed.\" (Huang) - same TechCrunch article",
+   "\"It is my belief that NVIDIA has not sold restricted chips to any customer it believed was diverting or would divert chips to China\" (Huang prepared statement) - https://www.cnbc.com/2026/12/03/jensen-huang-nvidia-congress-testimony.html",
+   "Filing: \"senior management failed to set an appropriate tone at the top\"; Speak Up Hotline reports not escalated; investors should no longer rely on earlier conclusion that financial reporting controls were effective - https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/",
+   "Warren said she would talk to committee members about a DOJ referral; unclear if committee supports it; senators of both parties want board members to testify - TechCrunch Dec 3"
+  ],
+  "visual_ideas": [
+   "Senate Banking hearing page and Huang at the witness table (real hearing footage/photo)",
+   "Nvidia logo and Huang portrait",
+   "Highlighted Warren quote on the TechCrunch article",
+   "Megaspeed name on the CNBC story page",
+   "Nvidia 10-Q late-filing notice headline",
+   "Highlighted 'tone at the top' line from the filing coverage",
+   "Nvidia data-center chips B-roll",
+   "Closing question card"
+  ],
+  "automation": {
+   "needed": false,
+   "why": "News reel ending on a question to the viewer; nothing to send."
+  }
+ },
+ {
+  "n": 2,
+  "title": "Bitcoin falls 12% over an AI math result",
+  "angle": "A theoretical AI cryptography result, with no known real-world attack, helped trigger a crypto selloff.",
+  "seconds": 58,
+  "type": "news",
+  "script": "Bitcoin just dropped 12% in a day, over an AI math result.\nHere's what's going on.\nOn Monday, Anthropic said unreleased versions of its Claude models helped find a theoretical weakness in the math behind two post-quantum encryption standards.\nOn Wednesday, the NSA, CISA and the national cyber director's office put out a joint warning about it.\nOn Thursday, Bitcoin fell to around 52,000 dollars, its lowest since August 2024, with over 2 billion dollars of liquidations.\nBut look at what everyone actually said.\nAnthropic says the results do not have practical, real-world consequences for today's security systems.\nThe NSA says there is no immediate and widespread threat.\nAnd an outside group of cryptographers says the attack needs vastly more computation than earlier ones, and a large-scale quantum computer.\nThink about that for a second.\nA theoretical result, with no known way to attack anything real, helped trigger a selloff with over 2 billion dollars of liquidations in one day.\nHere's the honest caveat.\nAnthropic also says the results lower its long-term confidence in this kind of math, and analysts say Bitcoin and Ethereum need credible migration plans.\nNobody has broken anything. Everyone wants crypto to start preparing.\nSo was that selloff a smart warning, or just fear of a headline? Let me know in the comments.",
+  "sources": [
+   {
+    "url": "https://www.cnbc.com/2026/12/03/bitcoin-btc-crypto-quantum-security-risks.html",
+    "outlet": "CNBC",
+    "tier": "B",
+    "date": "2026-12-03"
+   },
+   {
+    "url": "https://www.cnbc.com/2026/12/02/nsa-post-quantum-cryptography-ai-risk.html",
+    "outlet": "CNBC",
+    "tier": "B",
+    "date": "2026-12-02"
+   },
+   {
+    "url": "https://cirg.org/statements/1/",
+    "outlet": "Cryptography Incident Review Group (statement)",
+    "tier": "A",
+    "date": "2026-11-30"
+   },
+   {
+    "url": "https://www.cnbc.com/2026/12/01/anthropic-ai-math-security-shortcut.html",
+    "outlet": "CNBC",
+    "tier": "B",
+    "date": "2026-12-01"
+   }
+  ],
+  "quotes": [
+   "Bitcoin was last down 12% at $52,124.24; fell as low as $50,910.18, lowest since August 2024; liquidations exceeded $2 billion over 24 hours per Coinglass - https://www.cnbc.com/2026/12/03/bitcoin-btc-crypto-quantum-security-risks.html",
+   "NSA/CISA/ONCD: recent advances do not present \"an immediate and widespread threat\" to current cryptography - same CNBC article",
+   "Anthropic: results \"do not have practical, real-world consequences for today's security systems\" - same CNBC article; Nextgov adds: \"These results do, however, lower our long-term confidence in structured lattices.\"",
+   "CIRG: new attack \"requires vastly more computation than the best previously known attacks\" and large-scale quantum computation - https://cirg.org/statements/1/",
+   "CoinShares' James Butterfill: no immediate threat to cryptocurrencies, but Bitcoin and Ethereum \"need credible migration plans\" - CNBC Dec 3",
+   "NSA statement on frontier AI cryptography discoveries, Wednesday Dec 2 - https://www.cnbc.com/2026/12/02/nsa-post-quantum-cryptography-ai-risk.html"
+  ],
+  "visual_ideas": [
+   "Bitcoin price chart dropping on the CNBC article",
+   "Anthropic logo and Claude",
+   "Highlighted Anthropic line 'do not have practical, real-world consequences'",
+   "NSA logo and joint statement coverage",
+   "Liquidations figure highlighted",
+   "CIRG statement page with 'galactic' line",
+   "Bitcoin and Ethereum logos",
+   "Closing question card"
+  ],
+  "automation": {
+   "needed": false,
+   "why": "News reel ending on a question to the viewer; nothing to send."
+  }
+ },
+ {
+  "n": 3,
+  "title": "Google Pillowfort: games from a prompt, now in India",
+  "angle": "A free Google Labs preview lets anyone in India build and share a playable game without coding.",
+  "seconds": 49,
+  "type": "tool",
+  "script": "This new Google tool builds a game from a text prompt.\nIt's called Pillowfort, and it's an experimental game builder from Google Labs.\nIt's a free preview, and it just opened in India on December 3.\nHere's how it works.\nFirst, you describe your game in plain words, or upload your own art as a reference.\nThen, it asks guided questions about the gameplay, the mechanics, the player and the visual style.\nNext, you switch between playing and editing, so you can test the game and change it, and you can keep playing while an update processes.\nHere's the best part.\nFriends can pin comments and sketch right on your game to suggest changes, and when it's ready you can share it with a link, remix it, or export it as a zip file.\nAnd it's super simple to start. Open the page, sign in with your Google account, and type your game idea. You need to be 18 or older.\nIt's a preview, so it can make mistakes, and there are weekly limits on how many games you can generate.\nIf you want the link, comment GAME and I'll send it to you.",
+  "sources": [
+   {
+    "url": "https://labs.google.com/pillowfort/about",
+    "outlet": "Google Labs",
+    "tier": "A",
+    "date": "2026-12-03"
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/03/googles-newest-app-is-a-collaborative-game-builder-pillowfort/",
+    "outlet": "TechCrunch",
+    "tier": "B",
+    "date": "2026-12-03"
+   }
+  ],
+  "quotes": [
+   "\"Your creative canvas for game creation.\" ... \"uses AI and can make mistakes\"; \"free of charge preview\" with weekly and session-based limits; sign in with a personal Google Account - https://labs.google.com/pillowfort/about",
+   "Available to users 18 or older from Dec 3, 2026 in the U.S., India, Japan, Mexico, Nigeria, Pakistan and the Philippines; waitlist elsewhere - TechCrunch Dec 3",
+   "Start with a text prompt or upload art as a reference; guided questions on gameplay, concept, mechanics, player, visual style; collaborators can pin comments and sketch; publish via link, remix, or export as a zip - TechCrunch Dec 3"
+  ],
+  "visual_ideas": [
+   "Pillowfort page on labs.google.com",
+   "Text prompt being typed (screen recording of the page/gallery)",
+   "Guided questions screen",
+   "Play/edit toggle",
+   "Collaborator comment pins on a game",
+   "Share link / export zip options",
+   "India flag on availability list",
+   "COMMENT GAME card"
+  ],
+  "automation": {
+   "needed": true,
+   "why": "Tool reveal with a real public page to send.",
+   "keyword": "GAME",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the link you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go: Pillowfort from Google Labs. It is a free preview for ages 18 and up, sign in with your Google account.",
+   "resource_url": "https://labs.google.com/pillowfort/about",
+   "link_label": "Open Pillowfort",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 4,
+  "title": "Post-quantum encryption in 60 seconds",
+  "angle": "Understand this week's AI encryption scare and the four things experts say to do about it.",
+  "seconds": 54,
+  "type": "learning",
+  "script": "If the AI encryption headlines scared you this week, here are three things you can explain to anyone.\nFirst, the problem.\nToday's encryption relies on math that normal computers find very hard, and NIST says a sufficiently capable quantum computer could defeat it.\nSo NIST finalized three post-quantum standards in 2024: ML-KEM for general encryption, and ML-DSA and SLH-DSA for digital signatures.\nSecond, what happened this week.\nAnthropic reported a theoretical quantum attack on the math behind ML-KEM and ML-DSA.\nAn outside group of cryptographers says it needs vastly more computation than earlier attacks, plus large-scale quantum computing, so the current standards are not compromised.\nThird, what those cryptographers recommend.\nKeep moving to post-quantum cryptography.\nPick the highest security level your app supports.\nOne more thing: ignore anyone claiming the standards are broken.\nUse hybrid designs that combine different kinds of math.\nAnd build systems so you can swap schemes quickly.\nCloudflare says hybrid post-quantum key agreement is already enabled on essentially all the domains it serves.\nSo here's your takeaway. Don't panic, but if you run anything with encryption, ask your vendor one question: how fast can you swap your algorithm?\nDo you know if the apps you use could do that?",
+  "sources": [
+   {
+    "url": "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards",
+    "outlet": "NIST",
+    "tier": "A",
+    "date": "2024-08-13"
+   },
+   {
+    "url": "https://cirg.org/statements/1/",
+    "outlet": "Cryptography Incident Review Group (statement)",
+    "tier": "A",
+    "date": "2026-11-30"
+   },
+   {
+    "url": "https://pq.cloudflareresearch.com/",
+    "outlet": "Cloudflare Research",
+    "tier": "A",
+    "date": "2026-12-05"
+   },
+   {
+    "url": "https://www.cnbc.com/2026/12/01/anthropic-ai-math-security-shortcut.html",
+    "outlet": "CNBC",
+    "tier": "B",
+    "date": "2026-12-01"
+   }
+  ],
+  "quotes": [
+   "NIST finalized FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA); \"A sufficiently capable quantum computer\" would defeat current encryption - NIST page",
+   "CIRG: the attack \"requires vastly more computation than the best previously known attacks\"; \"the reported attack falls far short of compromising the current NIST standards\" - https://cirg.org/statements/1/",
+   "CIRG recommends: keep moving to PQC, pick the highest security level the application supports, use hybrid designs combining schemes with different mathematical foundations, build systems that can swap schemes quickly - same page",
+   "Cloudflare: hybrid post-quantum key agreement is enabled on essentially all Cloudflare-served domains - https://pq.cloudflareresearch.com/"
+  ],
+  "visual_ideas": [
+   "NIST page with FIPS 203/204/205 highlighted",
+   "Simple glowing diagram: lock vs quantum computer",
+   "ML-KEM / ML-DSA / SLH-DSA name cards",
+   "CIRG statement with highlighted recommendations",
+   "Four-item checklist card: PQC, highest level, hybrid, swap fast",
+   "Cloudflare PQ page",
+   "Closing question card"
+  ],
+  "automation": {
+   "needed": false,
+   "why": "Explainer ending on a question; no single resource to send."
+  }
+ }
+]
