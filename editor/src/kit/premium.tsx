@@ -46,10 +46,10 @@ export type Geom = { w: number; h: number; eyeY: number; faceX: number; headTop?
 export const SRC: Geom = { w: 1920, h: 1080, eyeY: 240, faceX: 945 }; // default; pass today/geom.json (tools/presenter_geom.py)
 const K = 0.6; // presenter scale inside the card (head to hands visible, body ~60% of the card width)
 
-export const Ground: React.FC<{ glow?: string }> = ({ glow = "rgba(255,64,72,0.10)" }) => (
+export const Ground: React.FC<{ glow?: string }> = ({ glow = "rgba(255,64,72,0.16)" }) => (
   <AbsoluteFill style={{ background: "#060607" }}>
     <AbsoluteFill style={{ backgroundImage: "radial-gradient(rgba(255,255,255,0.06) 1.5px, transparent 1.7px)", backgroundSize: "26px 26px" }} />
-    <AbsoluteFill style={{ background: `radial-gradient(ellipse 60% 30% at 50% 38%, ${glow} 0%, transparent 70%)` }} />
+    <AbsoluteFill style={{ background: `radial-gradient(ellipse 75% 36% at 50% 36%, ${glow} 0%, transparent 72%)` }} />
     <AbsoluteFill style={{ background: "radial-gradient(ellipse 85% 60% at 50% 40%, transparent 45%, rgba(0,0,0,0.75) 100%)" }} />
   </AbsoluteFill>
 );
@@ -124,21 +124,21 @@ export const Captions: React.FC<{ words: { w: string; s: number; e: number }[]; 
 // ---------- panels ----------
 /** The clean UI panel: dark surface, thin light border, soft glow; rises in, floats, slides out. */
 export const Panel: React.FC<{ a: number; b: number; w?: number; h: number; y?: number; x?: number; glow?: string; pad?: number; children: React.ReactNode }> =
-  ({ a, b, w = 880, h, y, x, glow = "rgba(255,64,72,0.35)", pad = 0, children }) => {
+  ({ a, b, w = 960, h, y, x, glow = "rgba(255,64,72,0.40)", pad = 0, children }) => {
   const t = useT();
   if (t < a - 0.05 || t >= b) return null;
   const pin = spr(t, a), pout = easeOut(lin(t, b - 0.22, b));
   const top = y ?? STAGE.top + (STAGE.bottom - STAGE.top - h) / 2;
   const left = x ?? (1080 - w) / 2;
-  const drift = Math.sin((t - a) * 1.6) * 6;
+  const drift = Math.sin((t - a) * 2.2) * 10;
   return (
-    <div style={{ position: "absolute", left, top, width: w, height: h, borderRadius: 30, background: `linear-gradient(180deg, #141418, ${INK})`, overflow: "hidden", padding: pad,
+    <div style={{ position: "absolute", left, top, width: w, height: h, borderRadius: 30, background: "linear-gradient(180deg, #24242b, #17171c)", overflow: "hidden",
       border: "1.5px solid rgba(255,255,255,0.16)", boxShadow: `0 0 70px ${glow}, 0 30px 90px rgba(0,0,0,0.8)`,
       opacity: pin * (1 - pout), transform: `translateY(${(1 - pin) * 90 + drift - pout * 40}px) scale(${(0.9 + 0.1 * pin) * (1 - 0.06 * pout)})`, filter: `blur(${(1 - pin) * 6}px)` }}>
-      {children}
+      <div style={{ position: "absolute", inset: 0, padding: pad, transform: `scale(${1 + 0.025 * Math.max(0, t - a)})`, transformOrigin: "50% 40%" }}>{children}</div>
       {/* light sweep across the panel every ~2.4 s: keeps the panel alive */}
-      <div style={{ position: "absolute", top: -200, bottom: -200, width: 160, left: -300 + (((t - a) % 2.4) / 2.4) * (w + 600), transform: "rotate(18deg)",
-        background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent)", pointerEvents: "none" }} />
+      <div style={{ position: "absolute", top: -200, bottom: -200, width: 160, left: -300 + (((t - a) % 1.8) / 1.8) * (w + 600), transform: "rotate(18deg)",
+        background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.10), transparent)", pointerEvents: "none" }} />
     </div>
   );
 };
@@ -311,7 +311,7 @@ const SWISH = ["swish_1", "swish_4", "swish_1_0.89", "swish_2", "swish_1_1.12"];
 export type Hit = [number, "swish" | "glitch" | "thud" | "riser"];
 /** volumes are relative; the mix check (editor/tools/edit_check.py) verifies the result against the reference numbers */
 export const Sound: React.FC<{ voice: string; music: string; hits: Hit[]; dur: number; stem?: "all" | "voice" | "bed"; musicVol?: number; sfxVol?: number }> =
-  ({ voice, music, hits, dur, stem = "all", musicVol = 0.32, sfxVol = 0.55 }) => {
+  ({ voice, music, hits, dur, stem = "all", musicVol = 0.17, sfxVol = 0.17 }) => {
   let n = 0;
   return (
     <>
