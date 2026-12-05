@@ -311,7 +311,7 @@ const SWISH = ["swish_1", "swish_4", "swish_1_0.89", "swish_2", "swish_1_1.12"];
 export type Hit = [number, "swish" | "glitch" | "thud" | "riser"];
 /** volumes are relative; the mix check (editor/tools/edit_check.py) verifies the result against the reference numbers */
 export const Sound: React.FC<{ voice: string; music: string; hits: Hit[]; dur: number; stem?: "all" | "voice" | "bed"; musicVol?: number; sfxVol?: number }> =
-  ({ voice, music, hits, dur, stem = "all", musicVol = 0.17, sfxVol = 0.17 }) => {
+  ({ voice, music, hits, dur, stem = "all", musicVol = 0.17, sfxVol = 0.12 }) => {
   let n = 0;
   return (
     <>

@@ -95,15 +95,15 @@ const Section: React.FC<{ a: number; b: number; children: React.ReactNode }> = (
 
 // ---------- sound cues: swish on every panel/section/cut, glitch on build steps, thud on big reveals ----------
 const HITS: Hit[] = [
-  [0.0, "swish"], [0.3, "glitch"], [2.62, "glitch"],
+  [0.0, "swish"], [2.62, "glitch"],
   [3.44, "swish"], [3.6, "glitch"], [4.52, "thud"], [5.96, "swish"], [6.44, "swish"], [7.58, "riser"], [7.58, "thud"], [8.38, "glitch"],
   [9.22, "swish"], [10.32, "thud"], [11.54, "swish"], [12.08, "glitch"], [12.66, "glitch"],
-  [13.86, "swish"], [15.70, "swish"], [16.48, "glitch"], [18.42, "swish"], [19.4, "glitch"], [20.78, "swish"], [21.9, "glitch"], [22.30, "swish"], [22.78, "swish"], [22.96, "glitch"],
+  [13.86, "swish"], [15.70, "swish"], [16.48, "glitch"], [18.42, "swish"], [20.78, "swish"], [21.9, "glitch"], [22.30, "swish"], [22.78, "swish"], [22.96, "glitch"],
   [24.72, "swish"], [25.86, "swish"], [26.24, "glitch"], [27.42, "thud"],
   [28.76, "swish"], [29.76, "swish"], [31.24, "glitch"], [33.52, "thud"],
-  [34.60, "swish"], [36.0, "glitch"], [37.54, "riser"], [37.72, "thud"], [39.32, "glitch"],
+  [34.60, "swish"], [37.54, "riser"], [37.72, "thud"], [39.32, "glitch"],
   [39.88, "swish"], [41.50, "swish"], [42.0, "glitch"], [43.22, "glitch"],
-  [44.38, "swish"], [45.14, "glitch"], [45.60, "swish"], [46.30, "swish"], [46.74, "glitch"], [47.54, "swish"],
+  [44.38, "swish"], [45.60, "swish"], [46.30, "swish"], [46.74, "glitch"], [47.54, "swish"],
 ];
 
 export const Today: React.FC<{ stem?: "all" | "voice" | "bed" }> = ({ stem = "all" }) => {
