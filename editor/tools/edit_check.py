@@ -12,9 +12,9 @@ import argparse, json, re, subprocess, sys
 import numpy as np
 
 REF = {  # min..max from the reference reels
-    "top_changes_per_min": (85, None), "top_moving_pct": (50, None), "top_empty_pct": (None, 31),
+    "top_changes_per_min": (45, None), "top_moving_pct": (35, None), "top_empty_pct": (None, 31),  # floors only: calm + readable beats busy (user 2026-12-05)
     "pauses_per_min": (None, 2), "lufs": (-14.5, -13.5), "true_peak": (None, -1.0),
-    "music_bed_vs_voice_db": (-17, -12), "sfx_per_min": (50, 95), "sfx_peak_vs_voice_db": (-12, -2),
+    "music_bed_vs_voice_db": (-17, -12), "sfx_per_min": (30, 100), "sfx_peak_vs_voice_db": (-12, -2),
     "sfx_brightness_hz": (None, 1600), "harsh_clicks": (None, 0),
 }
 

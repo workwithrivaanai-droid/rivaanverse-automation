@@ -9,7 +9,9 @@
 //   screenshot with breadcrumbs, links or page clutter.
 // - Presenter card at the bottom (top at 1405 px); the cut-out presenter's head rises ABOVE the card edge (edge at eye level).
 // - One word of caption at a time, just above the head. Key words in red.
-// - Full-screen presenter punch-ins (head + chest + hands), about every 6-10 s.
+// - Full-screen presenter punch-ins (head + chest + hands), at least 1.5 s each, about every 8-12 s. Never quick in-and-out.
+// - CALM + READABLE (user, 2026-12-05): every panel stays up long enough to read (at least 2.5-3 s); change comes from
+//   build steps INSIDE a panel (rows, highlights, counters), not from swapping panels. Never add cuts just to hit numbers.
 // SOUND (measured from the references)
 // - Music: a deep, bass-heavy bed (about 85-95% of its energy under 120 Hz), about 14-15 dB under the voice, all the way through.
 // - Effects: soft, warm swishes (about 0.8-1.2 kHz, soft 0.1-0.2 s attack), about 60-80 per minute, about 6-10 dB under the
@@ -130,15 +132,15 @@ export const Panel: React.FC<{ a: number; b: number; w?: number; h: number; y?: 
   const pin = spr(t, a), pout = easeOut(lin(t, b - 0.22, b));
   const top = y ?? STAGE.top + (STAGE.bottom - STAGE.top - h) / 2;
   const left = x ?? (1080 - w) / 2;
-  const drift = Math.sin((t - a) * 2.2) * 10;
+  const drift = Math.sin((t - a) * 1.2) * 5; // gentle, calm float
   return (
     <div style={{ position: "absolute", left, top, width: w, height: h, borderRadius: 30, background: "linear-gradient(180deg, #24242b, #17171c)", overflow: "hidden",
       border: "1.5px solid rgba(255,255,255,0.16)", boxShadow: `0 0 70px ${glow}, 0 30px 90px rgba(0,0,0,0.8)`,
       opacity: pin * (1 - pout), transform: `translateY(${(1 - pin) * 90 + drift - pout * 40}px) scale(${(0.9 + 0.1 * pin) * (1 - 0.06 * pout)})`, filter: `blur(${(1 - pin) * 6}px)` }}>
-      <div style={{ position: "absolute", inset: 0, padding: pad, transform: `scale(${1 + 0.025 * Math.max(0, t - a)})`, transformOrigin: "50% 40%" }}>{children}</div>
+      <div style={{ position: "absolute", inset: 0, padding: pad, transform: `scale(${1 + 0.012 * Math.max(0, t - a)})`, transformOrigin: "50% 40%" }}>{children}</div>
       {/* light sweep across the panel every ~2.4 s: keeps the panel alive */}
-      <div style={{ position: "absolute", top: -200, bottom: -200, width: 160, left: -300 + (((t - a) % 1.8) / 1.8) * (w + 600), transform: "rotate(18deg)",
-        background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.10), transparent)", pointerEvents: "none" }} />
+      <div style={{ position: "absolute", top: -200, bottom: -200, width: 160, left: -300 + (((t - a) % 3.5) / 3.5) * (w + 600), transform: "rotate(18deg)",
+        background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent)", pointerEvents: "none" }} />
     </div>
   );
 };

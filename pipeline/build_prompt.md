@@ -40,9 +40,12 @@ Stages and their automatic checks:
    - CLEAN UI panels only: stat rows, article card with a red highlight on the quoted phrase, big counters, numbered
      lists, bars, real photos, real logos (SourceRow on every claim). NEVER a raw web screenshot (no breadcrumbs, URLs,
      link chips or page clutter). Rebuild quoted text exactly as the source says it.
-   - Something builds in the top half every ~1-1.5 s (rows, highlights, counters, pills, new panel). Panel height fits
-     its content (no big empty panels).
-   - Full-screen presenter punch-ins every 6-10 s (1-2 s each) on emotional/"you" lines and to hide jump cuts.
+   - CALM AND READABLE (user, 2026-12-05: "too much trying to change visuals ... cards change before the user can read"):
+     every panel stays up at least 2.5-3 s, long enough to read. Movement comes from clean build steps INSIDE the panel
+     (rows rising, a highlight sweeping, a counter, a pill) about every 1.5-2.5 s, not from swapping panels or cutting
+     away. Panel height fits its content (no big empty panels).
+   - Full-screen presenter punch-ins about every 8-12 s, at least 1.5 s each, on emotional/"you" lines and to hide jump
+     cuts. Never quick in-and-out cuts. Never add cuts or panels just to raise the gate's numbers.
    - One caption word at a time above the head; key words red.
    Check: tsc passes; render stills at the first and last frame of every section and verify: full head above the card
    edge, nothing cut off, no empty panel, no overlap with captions.
@@ -53,8 +56,8 @@ Stages and their automatic checks:
    **Quality gate:** render the reel plus two stems (`--props='{"stem":"voice"}'` and `'{"stem":"bed"}'` as .wav), then
    `python3 editor/tools/edit_check.py out/today/reel.mp4 --voice <voice.wav> --bed <bed.wav> --words editor/public/today/words_cut.json`.
    It compares against the reference reels (top-half changes/min, moving %, empty %, pauses, loudness, music bed level,
-   effects rate/level/brightness, harsh clicks). On FAIL: fix the cause (more build steps, adjust musicVol/sfxVol, more
-   punch-ins) and re-check, up to 3 rounds. If it still fails, KEEP the best version (never drop the reel) and list the
+   effects rate/level/brightness, harsh clicks). On FAIL: fix the cause (a missing build step, musicVol/sfxVol; the visual numbers are floors, not
+   targets: never make the edit busier than calm-and-readable to pass them) and re-check, up to 3 rounds. If it still fails, KEEP the best version (never drop the reel) and list the
    failing numbers in report.md. Final mix -14 LUFS, true peak <= -1 dBTP.
 6. **Render + cover.** Render the reel (1080x1920, 30 fps). Then the LOCKED "logo cover" (approved 2026-12-04; this replaces
    the older dot-grid serif-title cover in brand-rules.md section 12). Built by `pipeline/make_cover.py`:
