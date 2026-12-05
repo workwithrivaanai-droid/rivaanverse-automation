@@ -1,3 +1,5 @@
+> SUPERSEDED in part (2026-12-05): look, accent color and sound now follow `edit-style-v3.md` (red, head above the card, clean UI panels, soft swishes, deep bass bed).
+
 # Sound design for reels (Stage 5)
 
 Based on the user's reference video (AV Video School, 2026-11-23): "Claude can make the animation, but it can't hear, so it fakes the sound effects. Give it real sounds instead." It names three tools. We use two of them, and the user picks the music.

@@ -1,3 +1,4 @@
+// RETIRED 2026-12-05: replaced by PresenterReelV3.template.tsx + src/kit/premium.tsx. Kept for reference only.
 // TEMPLATE: copy into src/compositions/ before use (imports are relative to src/compositions/). Data comes from public/today/.
 // Nov25 Muse reel, "ditto" of the user's layout reference (references/layout_ref/storytelling.mp4, studied 1 fps 2026-11-25):
 // near-black + dot grid; opaque rounded card at the bottom (top at 73%, ~6% side margins, rounded top corners, runs off the

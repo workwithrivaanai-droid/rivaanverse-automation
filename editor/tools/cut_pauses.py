@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+"""Cut the silences out of the HeyGen presenter video (premium pace: no pauses). Keeps the alpha channel.
+Every gap between words longer than --max-gap becomes --keep seconds; words.json is re-timed to match.
+
+  python3 editor/tools/cut_pauses.py editor/public/today/presenter.webm editor/public/today/words.json \
+      editor/public/today/presenter_cut.webm editor/public/today/words_cut.json
+Then use the _cut files in the composition, and hide each jump cut (printed) with a visual change.
+"""
+import argparse, json, subprocess
+p = argparse.ArgumentParser()
+p.add_argument("video"); p.add_argument("words"); p.add_argument("out_video"); p.add_argument("out_words")
+p.add_argument("--max-gap", type=float, default=0.25); p.add_argument("--keep", type=float, default=0.10)
+a = p.parse_args()
+W = json.load(open(a.words))
+dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", a.video], capture_output=True, text=True).stdout)
+segs, s0 = [], 0.0
+for w, n in zip(W, W[1:]):
+    if n["s"] - w["e"] > a.max_gap:
+        segs.append((s0, w["e"] + a.keep / 2)); s0 = n["s"] - a.keep / 2
+segs.append((s0, min(dur, W[-1]["e"] + 0.4)))
+fc, ins = [], ""
+for i, (s, e) in enumerate(segs):
+    fc.append(f"[0:v]trim={s:.3f}:{e:.3f},setpts=PTS-STARTPTS[v{i}]")
+    fc.append(f"[0:a]atrim={s:.3f}:{e:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.012,afade=t=out:st={max(0, e - s - 0.012):.3f}:d=0.012[a{i}]")
+    ins += f"[v{i}][a{i}]"
+fc.append(f"{ins}concat=n={len(segs)}:v=1:a=1[v][a]")
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-c:v", "libvpx-vp9", "-i", a.video, "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]",
+                "-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p", "-b:v", "4M", "-deadline", "realtime", "-cpu-used", "8", "-row-mt", "1", "-c:a", "libopus", a.out_video], check=True)
+def remap(t):
+    off = 0.0
+    for s, e in segs:
+        if t < s: return off
+        if t <= e: return off + t - s
+        off += e - s
+    return off
+out = [{**w, "s": round(remap(w["s"]), 3), "e": round(remap(w["e"]), 3)} for w in W]
+json.dump(out, open(a.out_words, "w"))
+cuts, off = [], 0.0
+for s, e in segs[:-1]:
+    off += e - s; cuts.append(round(off, 2))
+print(json.dumps({"before_s": round(dur, 2), "after_s": round(off + segs[-1][1] - segs[-1][0], 2), "jump_cuts_at": cuts}))

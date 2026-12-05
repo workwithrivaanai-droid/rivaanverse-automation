@@ -35,7 +35,8 @@ When starting mid-way, first check that the earlier stages' outputs exist (see "
 - **Presenter mode (HeyGen):** when the user is on screen, follow **`references/heygen-presenter.md` completely**: accounts, the approved render recipe, pace targets, the reference layout, the checks, credits, looks and dead ends. Use HeyGen end to end. No local workarounds; when a plan limit blocks, tell the user.
 - **Visuals (faceless reels):** **full-screen**: real media fills the frame edge to edge, zoomed onto the subject (the user rejected small boxed cards on blurred backdrops, 2026-11-24). Use **real images and real footage** wherever they exist (official trailers, product pages, real screenshots, Wikimedia Commons photos). Draw something only when no real visual exists, and label drawn reconstructions. Never invent screenshots, quotes or data.
 - **Facts:** every number and claim comes from a source you opened. Keep the source's own hedges ("I think it was a bug").
-- **Cover:** every reel gets the LOCKED LOGO COVER (since 2026-12-04): a big real logo, the presenter smiling between 2 logo tiles, and 2 lines of big text with a pink box. Built by `pipeline/make_cover.py`.
+- **Edit style:** LOCKED premium v3 (2026-12-05): `references/edit-style-v3.md` overrides older layout/sound notes.
+- **Cover:** every reel gets the LOCKED LOGO COVER (since 2026-12-04): a big real logo, the presenter smiling between 2 logo tiles, and 2 lines of big text with a red box (red since 2026-12-05). Built by `pipeline/make_cover.py`.
 - **Text the user posts** (captions, DM copy) uses only characters they can type: no →, …, •, —, smart quotes. Emojis are fine.
 - **Rights:** use commercial-safe material. Trailer clips go in short, with commentary and no game or film audio. Sounds must be CC0 or CC BY (with credit). Never put another creator's character, face or voice in a reel; borrow the style only.
 - **Laptop limits:** no GPU, and the voice takes about 19 s of CPU per 1 s of audio. Start long jobs detached with `nohup setsid … &` and keep working files in the project, never in the scratchpad (it gets wiped).
@@ -171,7 +172,7 @@ Faceless reel: the user's own clone, Chatterbox, in `(kept outside this repo)`:
 3. **Storyboard:** write `work/<slug>_storyboard.md`, one row per beat: time from `words.json`, the words, the visual, and the asset source.
 4. **Cover: ALWAYS the LOCKED brand cover, for EVERY reel** (user, 2026-11-25: "make the cover image like this every time"). Spec: `references/heygen-presenter.md` section 12:
    - dot-grid black, @RIVAANVERSE.AI
-   - a bold sans + Instrument Serif italic title with a pink underline
+   - a bold sans line + a RED Instrument Serif italic line (premium v3, 2026-12-05; see references/edit-style-v3.md)
    - ONE glowing subject visual in the centre
    - the bottom presenter card (6% margins, rounded top, dark studio) with the user's cut-out: eyes open, looking at camera, smiling
 

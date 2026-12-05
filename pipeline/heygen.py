@@ -18,8 +18,11 @@ AS = "https://api2.heygen.com/v1/oauth/token"
 MCP = "https://mcp.heygen.com/mcp/v1/"
 RESOURCE = "https://mcp.heygen.com"
 JOB_RT = os.path.join(os.environ.get("RUNNER_TEMP", "/tmp"), "heygen_rt")  # outside the repo; never uploaded
-MOTION_PROMPT = ("Confident tech explainer talking to camera, natural open-hand gestures at chest height on key words, "
-                 "hands stay inside the frame, steady head, engaged expression")
+# 2026-12-05: more body language (premium explainer style): frequent expressive hand gestures, kept natural.
+MOTION_PROMPT = ("Energetic, confident tech explainer talking to camera. Expressive hand gestures on most sentences: open palms, "
+                 "counting on fingers for lists and numbers, a small point toward the camera on 'you', hands framing size for "
+                 "'huge' or 'big', a light lean in on key points. Hands stay at chest height inside the frame, natural pace, "
+                 "steady head, warm engaged expression, occasional smile.")
 
 
 def mask(v):

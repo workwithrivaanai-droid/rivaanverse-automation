@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """LOCKED reel cover (approved 2026-12-04, "logo cover"): dark dot grid, a big REAL logo at the top, the presenter in the
 middle (smiling, eyes open) between two tilted app-icon tiles with real logos, and two lines of big uppercase text, the
-second in a pink box. Everything important sits inside the 3:4 profile-grid crop (y 240-1680).
+second in a red box. Everything important sits inside the 3:4 profile-grid crop (y 240-1680).
 
 Rendered as HTML by headless Chrome (sharp text, real SVG logos).
 
@@ -18,7 +18,7 @@ spark + "Claude").
 import argparse, html, os, shutil, subprocess, sys, tempfile
 from PIL import Image
 
-PINK = "#FF2E63"
+PINK = "#D7141F"  # 2026-12-05: red accent (was pink #FF2E63), matching the reels
 
 TEMPLATE = """<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@800;900&display=block" rel="stylesheet">
@@ -26,7 +26,7 @@ TEMPLATE = """<!doctype html><html><head><meta charset="utf-8">
 *{margin:0;padding:0;box-sizing:border-box}
 body{width:1080px;height:1920px;background:#0A0A0B;overflow:hidden;position:relative;font-family:Inter,sans-serif}
 .dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,0.10) 1.8px,transparent 2px);background-size:28px 28px}
-.glow{position:absolute;inset:0;background:radial-gradient(ellipse 60% 30% at 50% 42%,rgba(255,46,99,0.33) 0%,transparent 70%),radial-gradient(ellipse 50% 25% at 50% 20%,__ACCENT__ 0%,transparent 70%)}
+.glow{position:absolute;inset:0;background:radial-gradient(ellipse 60% 30% at 50% 42%,rgba(215,20,31,0.30) 0%,transparent 70%),radial-gradient(ellipse 50% 25% at 50% 20%,__ACCENT__ 0%,transparent 70%)}
 .vig{position:absolute;inset:0;background:radial-gradient(ellipse 90% 60% at 50% 45%,transparent 50%,rgba(0,0,0,0.7) 100%)}
 .top{position:absolute;top:290px;left:0;right:0;height:200px;display:flex;align-items:center;justify-content:center;gap:28px}
 .top img{height:185px;width:auto;max-width:760px;object-fit:contain;filter:drop-shadow(0 8px 30px rgba(0,0,0,.6))}
@@ -42,7 +42,7 @@ body{width:1080px;height:1920px;background:#0A0A0B;overflow:hidden;position:rela
 .txt{position:absolute;top:1230px;left:40px;right:40px;text-align:center}
 .l1{font-weight:900;font-size:__L1SIZE__px;color:#fff;letter-spacing:-2px;line-height:1;text-shadow:0 6px 24px rgba(0,0,0,.8);text-transform:uppercase;white-space:nowrap}
 .l2{display:inline-block;margin-top:18px;background:__PINK__;color:#fff;font-weight:900;font-size:__L2SIZE__px;letter-spacing:-1.5px;line-height:1;
-  padding:10px 26px 14px;text-transform:uppercase;white-space:nowrap;box-shadow:0 0 50px rgba(255,46,99,.55)}
+  padding:10px 26px 14px;text-transform:uppercase;white-space:nowrap;box-shadow:0 0 50px rgba(215,20,31,.55)}
 </style></head><body>
 <div class="dots"></div><div class="glow"></div>
 <div class="top">__TOP__</div>

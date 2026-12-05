@@ -1,3 +1,5 @@
+> SUPERSEDED in part (2026-12-05): look, accent color and sound now follow `edit-style-v3.md` (red, head above the card, clean UI panels, soft swishes, deep bass bed).
+
 # Presenter mode: HeyGen avatar + reference layout (built and approved 2026-11-25)
 
 This is the workflow for reels where **the user is on screen** as a HeyGen avatar, with real visuals above. On 2026-11-25 the user called the first HeyGen avatar result "so realistic and good". It replaces the old "talking-avatar mode (not built)" plan; HeyGem, MuseTalk and RunPod are dead ends, see section 11.

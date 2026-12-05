@@ -1,19 +1,19 @@
 You are running UNATTENDED on GitHub Actions to BUILD today's @rivaanverse.ai presenter reel from the script the user picked on
 Telegram (out/today/chosen.json: script, sources, quotes, visual ideas). Do not change the story or rewrite the script beyond
 spelling fixes for speech; the user approved these exact words.
-Read `references/private/brand-rules.md` first (editing, cover, caption and tone rules), then use the `rivaan-reel` skill
+Read `references/private/brand-rules.md` first (editing, cover, caption and tone rules; where it disagrees with THIS file, e.g. pink accent, old layout or sounds, THIS file wins: it holds the 2026-12-05 premium v3 rules), then use the `rivaan-reel` skill
 (installed at ~/.claude/skills/rivaan-reel) in **AUTO MODE**: follow every stage and rule, but
 there is no human to approve, so each "✋ approval" is replaced by the automatic check listed below. If a check fails
 twice, STOP, write the reason to out/today/report.md, and exit. Never post anything; posting is a separate, human-approved step.
 
 Inputs and outputs (all paths relative to the repo root):
-- Editor project: `editor/` (Remotion). Template: `editor/templates/PresenterReel.template.tsx` (the locked reel layout). Copy it
+- Editor project: `editor/` (Remotion). Template: `editor/templates/PresenterReelV3.template.tsx` + `editor/src/kit/premium.tsx` (the locked premium layout v3). Copy it
   into `editor/src/compositions/`, adapt it to today's story, and register it in `editor/src/Root.tsx` as `Today` (Composition).
   The cover is NOT made in Remotion any more: use `pipeline/make_cover.py` (step 6). `BrandCover.template.tsx` is retired.
 - Today's data goes in `editor/public/today/`: presenter.webm, voice.wav, words.json, lines.json, images/, pages/ (gitignored).
-  Brand assets: `editor/public/brand/` (studio.png, music/vibrant.mp3, sfx/hit|whoosh_big|ov_swipe.wav).
+  Brand assets: `editor/public/brand/` (studio.png, rooms/, music/bed_deep_pulse.mp3, sfx/soft/*.wav). vibrant.mp3 and the old sfx are retired.
 - Muse-specific images referenced by the templates (muse/img/..., muse/pages/...) do not exist here: replace every one with today's real media.
-- Tools: `editor/tools/` (transcribe.py, pace_check.py, capture_quote.mjs, list_images.mjs), `skill/scripts/check_script.py`,
+- Tools: `editor/tools/` (transcribe.py, pace_check.py, cut_pauses.py, presenter_geom.py, edit_check.py, capture_quote.mjs, list_images.mjs), `skill/scripts/check_script.py`,
   HeyGen client `pipeline/heygen.py`.
 - History of past reels: `state/history.json` (append today's entry at the end).
 - Write the finished files to `out/today/`: `reel.mp4`, `cover.png`, `caption.txt`, `report.md`.
@@ -26,11 +26,36 @@ Stages and their automatic checks:
    speed 1.08, transparent webm; settings in references/heygen-presenter.md section 4). Never print HeyGen env values.
    Check: `editor/tools/pace_check.py` → 3.9-4.4 w/s and at most 4 pauses > 0.35 s; every script word matched in the transcript;
    alpha channel present. On a HeyGen plan-limit error: stop and report (do not retry, do not work around).
-4. **Edit.** Copy the presenter template to a new composition for today, swap assets/lines/scenes, keep the locked layout
-   (references/heygen-presenter.md section 5). Real media only (press images, Commons with licence checked, page crops).
-   Check: tsc passes; render stills at the first and last frame of every line and verify (by reading the images) full head in the
-   card, no caption collisions, hook visible at frame 0, no wrong/irrelevant image. Fix and re-check.
-5. **Sound.** Music from editor/public/brand/music only, max 3 SFX. Check: final mix -14 LUFS ±0.5, true peak ≤ -1 dBTP.
+4. **Edit (LOCKED premium style v3, 2026-12-05).**
+   a. Cut the pauses: `python3 editor/tools/cut_pauses.py editor/public/today/presenter.webm editor/public/today/words.json editor/public/today/presenter_cut.webm editor/public/today/words_cut.json`
+      (words.json from transcribe.py). It prints the jump-cut times: put a visual change (new panel, build step or full-screen cut) on every one.
+   b. Head position: `python3 editor/tools/presenter_geom.py editor/public/today/presenter.webm editor/public/today/geom.json`.
+   c. Copy `editor/templates/PresenterReelV3.template.tsx` to `editor/src/compositions/Today.tsx` and register it as `Today`
+      with `defaultProps={{ stem: "all" }}`. Build ONLY from `editor/src/kit/premium.tsx` (read its header). The example
+      sections in the template show the structure; replace the story, times, words and media with today's.
+      `PresenterReel.template.tsx` is retired.
+   Rules (the user's verdict on 2026-12-05):
+   - RED accent (kit RED / RED_DEEP), never pink. Headline: white bold line + red italic serif line.
+   - The presenter's head rises ABOVE the card edge (the kit does this from geom.json; never put the card edge above the head).
+   - CLEAN UI panels only: stat rows, article card with a red highlight on the quoted phrase, big counters, numbered
+     lists, bars, real photos, real logos (SourceRow on every claim). NEVER a raw web screenshot (no breadcrumbs, URLs,
+     link chips or page clutter). Rebuild quoted text exactly as the source says it.
+   - Something builds in the top half every ~1-1.5 s (rows, highlights, counters, pills, new panel). Panel height fits
+     its content (no big empty panels).
+   - Full-screen presenter punch-ins every 6-10 s (1-2 s each) on emotional/"you" lines and to hide jump cuts.
+   - One caption word at a time above the head; key words red.
+   Check: tsc passes; render stills at the first and last frame of every section and verify: full head above the card
+   edge, nothing cut off, no empty panel, no overlap with captions.
+5. **Sound (copied from the reference reels' measurements).** Use the kit's `Sound`: music `brand/music/bed_deep_pulse.mp3`
+   (deep bass bed), soft effects from `brand/sfx/soft/` only: a "swish" on every panel/section/full-screen cut, "glitch" on build
+   steps, "thud" on big number reveals, an occasional "riser" into a payoff. About 60-80 effects per minute. NEVER pops, ticks,
+   taps or clicks (user: no loud "tak tak"), and no booms or bass drops.
+   **Quality gate:** render the reel plus two stems (`--props='{"stem":"voice"}'` and `'{"stem":"bed"}'` as .wav), then
+   `python3 editor/tools/edit_check.py out/today/reel.mp4 --voice <voice.wav> --bed <bed.wav> --words editor/public/today/words_cut.json`.
+   It compares against the reference reels (top-half changes/min, moving %, empty %, pauses, loudness, music bed level,
+   effects rate/level/brightness, harsh clicks). On FAIL: fix the cause (more build steps, adjust musicVol/sfxVol, more
+   punch-ins) and re-check, up to 3 rounds. If it still fails, KEEP the best version (never drop the reel) and list the
+   failing numbers in report.md. Final mix -14 LUFS, true peak <= -1 dBTP.
 6. **Render + cover.** Render the reel (1080x1920, 30 fps). Then the LOCKED "logo cover" (approved 2026-12-04; this replaces
    the older dot-grid serif-title cover in brand-rules.md section 12). Built by `pipeline/make_cover.py`:
    - **Top:** the REAL logo of the main company/product of the story, big. A wordmark SVG if one exists (recolor dark
@@ -41,7 +66,7 @@ Stages and their automatic checks:
      color for white logos). If the story has only one company, use its product icons.
    - **Face:** `--face-video editor/public/today/presenter.webm --face-time T`: compare the best 3 frames at full
      resolution and pick eyes open, looking at camera, smiling, mouth closed or a small smile.
-   - **Text:** `--line1` white (max ~22 characters), `--line2` in the pink box (max ~19 characters). Short, punchy, curiosity
+   - **Text:** `--line1` white (max ~22 characters), `--line2` in the red box (max ~19 characters). Short, punchy, curiosity
      or a big number ("1.1 TRILLION PARAMS" / "MOSTLY ASLEEP"). Never the same as the spoken hook word for word.
    - `--accent`: a soft glow in the top logo's brand color, as rgba with alpha ~0.18.
    - Logos: official files only (Wikimedia Commons original SVGs, press kits); download them with a browser User-Agent.
@@ -55,7 +80,7 @@ Stages and their automatic checks:
    Plain characters + emojis only. Never put the resource link itself in the caption (the DM delivers it).
 
 Finally append today's entry (date, story, sources, duration, pace numbers) to `state/history.json` and write `out/today/report.md`
-with: story + sources, the checks and their measured numbers, anything that needs a human look.
+with: story + sources, the checks and their measured numbers (paste the edit_check.py table), anything that needs a human look.
 
 
 **Security (public repo):** never print, echo, log or write environment variables, API keys, tokens, account IDs or
