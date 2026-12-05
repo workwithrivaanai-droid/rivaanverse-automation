@@ -144,12 +144,33 @@ def whoami(_):
                       "credits": sub.get("credits", {}).get("premium_credits", {}).get("remaining")}))
 
 
+# 2026-12-05 hype test (tag pre-voice-hype-2026-12-05 to revert). A moderate blend on the SAME voice engine
+# (keeps the cloned voice identical): a bit faster, more expressive, more pitch movement. HeyGen's own knobs:
+# expressiveness 0-1, inflection 0.5-2.0 (1 = neutral). If HeyGen rejects them, fall back to the old plain settings.
+SPEED = 1.12
+HYPE = {"engine_type": "heygen_voice", "model": "heygen-voice-1", "expressiveness": 0.75, "inflection": 1.25}
+PLAIN = {"engine_type": "heygen_voice", "model": "heygen-voice-1"}
+
+
+def start(m, args):
+    """Start a render; if HeyGen rejects the hype knobs, retry once with the plain settings."""
+    try:
+        v = m.call("create_video_from_avatar", args)
+    except Exception as e:
+        if args["voiceSettings"]["engine_settings"] == PLAIN:
+            raise
+        print(f"hype voice settings rejected ({str(e)[:120]}); using the plain settings", flush=True)
+        args["voiceSettings"] = {"speed": 1.08, "engine_settings": PLAIN}
+        v = m.call("create_video_from_avatar", args)
+    return v.get("video_id") or v.get("videoId") or sys.exit(f"no video id: {str(v)[:200]}")
+
+
 def render(a):
     script = " ".join(open(a.script_file).read().split())  # ONE paragraph: newlines cause pauses
     look = a.look or pick_look()
     m = Mcp(access_token())
     args = {"avatarId": look, "script": script, "voiceId": os.environ.get("HEYGEN_VOICE_ID"),
-            "voiceSettings": {"speed": 1.08, "engine_settings": {"engine_type": "heygen_voice", "model": "heygen-voice-1"}},
+            "voiceSettings": {"speed": SPEED, "engine_settings": dict(HYPE)},
             "outputFormat": "webm", "aspectRatio": a.aspect, "motionPrompt": MOTION_PROMPT,
             "title": f"rivaanverse autopilot {datetime.date.today()}"}
     motion = os.environ.get("HEYGEN_MOTION_LOOK_ID")
@@ -158,8 +179,7 @@ def render(a):
     if not args["voiceId"]:
         args.pop("voiceId")  # fall back to the avatar's default voice
     before, resets, plan = credits(m)
-    v = m.call("create_video_from_avatar", args)
-    vid = v.get("video_id") or v.get("videoId") or sys.exit(f"no video id: {str(v)[:200]}")
+    vid = start(m, args)
     print(f"render started (look ...{look[-6:]})", flush=True)
     # The card shows this look's own (empty) studio: editor/public/brand/rooms/<look id>.png -> editor/public/today/room.png
     room = os.path.join("editor", "public", "brand", "rooms", f"{look}.png")
@@ -181,6 +201,10 @@ def render(a):
             log_credits(before, after, resets, plan, f"reel render {s.get('duration')} s")
             return
         if st == "failed":
+            if args["voiceSettings"]["engine_settings"] != PLAIN:  # render failed with the hype knobs: retry once plain
+                print(f"render failed with hype settings ({s.get('failure_code')}); retrying plain", flush=True)
+                args["voiceSettings"] = {"speed": 1.08, "engine_settings": PLAIN}
+                vid = start(m, args); continue
             sys.exit(f"HeyGen render failed: {s.get('failure_code')} {s.get('failure_message')}")
     sys.exit("HeyGen render timed out")
 

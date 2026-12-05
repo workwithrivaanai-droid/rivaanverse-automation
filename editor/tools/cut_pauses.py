@@ -23,7 +23,12 @@ for i, (s, e) in enumerate(segs):
     fc.append(f"[0:v]trim={s:.3f}:{e:.3f},setpts=PTS-STARTPTS[v{i}]")
     fc.append(f"[0:a]atrim={s:.3f}:{e:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.012,afade=t=out:st={max(0, e - s - 0.012):.3f}:d=0.012[a{i}]")
     ins += f"[v{i}][a{i}]"
-fc.append(f"{ins}concat=n={len(segs)}:v=1:a=1[v][a]")
+fc.append(f"{ins}concat=n={len(segs)}:v=1:a=1[v][araw]")
+# 2026-12-05 voice clarity (tag pre-voice-hype-2026-12-05 to revert): our HeyGen voice had ~4% presence / 0% air vs
+# 7-12% / 2-6% in the reference reels, so it sounded quiet on phones at the same LUFS. Cut mud, lift presence + air, even out words.
+VOICE_FX = ("highpass=f=80,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1.2:g=4.5,highshelf=f=8000:g=5,"
+            "acompressor=threshold=-20dB:ratio=3:attack=5:release=80:makeup=2,alimiter=limit=0.95")
+fc.append(f"[araw]{VOICE_FX}[a]")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-c:v", "libvpx-vp9", "-i", a.video, "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]",
                 "-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p", "-b:v", "4M", "-deadline", "realtime", "-cpu-used", "8", "-row-mt", "1", "-c:a", "libopus", a.out_video], check=True)
 def remap(t):
