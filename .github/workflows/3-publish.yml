@@ -71,7 +71,7 @@ jobs:
           python3 pipeline/ig_reel.py publish --video-url "${{ steps.link.outputs.video }}" --cover-url "${{ steps.link.outputs.cover }}" --caption-file approved/caption.txt 2>err.txt | tail -n 1 | tee result.json
           python3 -c "import json;s=json.load(open('state/scheduled.json'));s['status']='posted';json.dump(s,open('state/scheduled.json','w'))"
           git config user.name "rivaanverse-autopilot"; git config user.email "actions@users.noreply.github.com"
-          git add state/; git commit -m "posted: run ${{ steps.sched.outputs.run_id }}"; git pull --rebase -q; git push
+          git add state/; git commit -m "posted: run ${{ steps.sched.outputs.run_id }}"; git pull --rebase --autostash -q; git push
       - name: Remove the temporary link
         if: always() && steps.link.outputs.tag != ''
         env: { GH_TOKEN: "${{ github.token }}" }
