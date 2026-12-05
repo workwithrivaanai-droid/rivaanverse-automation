@@ -69,7 +69,7 @@ Stages and their automatic checks:
      color for white logos). If the story has only one company, use its product icons.
    - **Face:** `--face-video editor/public/today/presenter.webm --face-time T`: compare the best 3 frames at full
      resolution and pick eyes open, looking at camera, smiling, mouth closed or a small smile.
-   - **Text:** `--line1` white (max ~22 characters), `--line2` in the red box (max ~19 characters). Short, punchy, curiosity
+   - **Text:** `--line1` white (max ~22 characters), `--line2` in the red box (max ~19 characters). The tool crops around the FACE and zooms in (head and chest fill the middle; logo tiles tuck behind the shoulders); never pass a frame where props such as a mic arm cover the face. Short, punchy, curiosity
      or a big number ("1.1 TRILLION PARAMS" / "MOSTLY ASLEEP"). Never the same as the spoken hook word for word.
    - `--accent`: a soft glow in the top logo's brand color, as rgba with alpha ~0.18.
    - Logos: official files only (Wikimedia Commons original SVGs, press kits); download them with a browser User-Agent.

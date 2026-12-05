@@ -32,23 +32,23 @@ body{width:1080px;height:1920px;background:#0A0A0B;overflow:hidden;position:rela
 .top img{height:185px;width:auto;max-width:760px;object-fit:contain;filter:drop-shadow(0 8px 30px rgba(0,0,0,.6))}
 .top .icon{height:150px;width:150px}
 .top span{font-weight:800;font-size:150px;color:#fff;letter-spacing:-4px;line-height:1}
-.me{position:absolute;top:455px;left:50%;transform:translateX(-50%);width:1180px;
-  -webkit-mask-image:linear-gradient(180deg,#000 58%,transparent 80%);mask-image:linear-gradient(180deg,#000 58%,transparent 80%)}
+.me{position:absolute;top:440px;left:50%;transform:translateX(-50%);width:1120px;z-index:2;
+  -webkit-mask-image:linear-gradient(180deg,#000 66%,transparent 90%);mask-image:linear-gradient(180deg,#000 66%,transparent 90%)}
 .tile{position:absolute;width:250px;height:250px;border-radius:52px;display:flex;align-items:center;justify-content:center;overflow:hidden;
   box-shadow:0 24px 60px rgba(0,0,0,.65),0 0 0 3px rgba(255,255,255,.08) inset}
 .tile img{width:62%;height:62%;object-fit:contain}
-.t1{left:30px;top:720px;background:__LBG__;transform:rotate(-9deg)}
-.t2{right:30px;top:690px;background:__RBG__;transform:rotate(8deg)}
-.txt{position:absolute;top:1230px;left:40px;right:40px;text-align:center}
+.t1{left:40px;top:690px;z-index:1;background:__LBG__;transform:rotate(-9deg)}
+.t2{right:40px;top:660px;z-index:1;background:__RBG__;transform:rotate(8deg)}
+.txt{position:absolute;top:1250px;left:40px;right:40px;text-align:center;z-index:3}
 .l1{font-weight:900;font-size:__L1SIZE__px;color:#fff;letter-spacing:-2px;line-height:1;text-shadow:0 6px 24px rgba(0,0,0,.8);text-transform:uppercase;white-space:nowrap}
 .l2{display:inline-block;margin-top:18px;background:__PINK__;color:#fff;font-weight:900;font-size:__L2SIZE__px;letter-spacing:-1.5px;line-height:1;
   padding:10px 26px 14px;text-transform:uppercase;white-space:nowrap;box-shadow:0 0 50px rgba(215,20,31,.55)}
 </style></head><body>
 <div class="dots"></div><div class="glow"></div>
 <div class="top">__TOP__</div>
-<img class="me" src="me.png">
 <div class="tile t1"><img src="__LEFT__"></div>
 <div class="tile t2"><img src="__RIGHT__"></div>
+<img class="me" src="me.png">
 <div class="vig"></div>
 <div class="txt"><div class="l1">__L1__</div><div class="l2">__L2__</div></div>
 </body></html>"""
@@ -87,7 +87,28 @@ def main():
     bb = im.getbbox() or (0, 0, im.width, im.height)
     if im.getchannel("A").getextrema()[0] == 255:
         sys.exit("the face frame has no transparency: use the transparent HeyGen webm or a cut-out PNG")
-    im.crop(bb).save(os.path.join(d, "me.png"))
+    # 2026-12-05 (user: "my picture should be zoomed in, logos can sit a little behind me"): crop around the FACE, not the
+    # whole cut-out (a mic arm or chair in the alpha made the face tiny). Head width sets the zoom.
+    import numpy as np
+    A = np.array(im.getchannel("A")) > 128
+    rows = np.where(A.any(1))[0]; top = int(rows[0])
+    def span(y):
+        xs = np.where(A[min(y, A.shape[0] - 1)])[0]
+        return (int(xs.min()), int(xs.max())) if len(xs) else (0, 0)
+    # head width: narrowest solid span in the first rows below the top of the head (ignores thin mic arms by taking the
+    # widest CONTIGUOUS run that contains the head centre)
+    def head_run(y):
+        xs = np.where(A[min(y, A.shape[0] - 1)])[0]
+        if not len(xs): return (0, 0)
+        runs = np.split(xs, np.where(np.diff(xs) > 3)[0] + 1)
+        r = max(runs, key=len); return (int(r[0]), int(r[-1]))
+    hl, hr = head_run(top + int(0.12 * im.height))
+    hw = max(40, hr - hl); cx = (hl + hr) / 2
+    x0, x1 = int(cx - 1.95 * hw), int(cx + 1.95 * hw)
+    y0, y1 = int(top - 0.22 * hw), int(top + 3.6 * hw)
+    canvas = Image.new("RGBA", (x1 - x0, y1 - y0), (0, 0, 0, 0))
+    canvas.paste(im.crop((max(0, x0), max(0, y0), min(im.width, x1), min(im.height, y1))), (max(0, -x0), max(0, -y0)))
+    canvas.save(os.path.join(d, "me.png"))
 
     names = {}
     for key, path in (("top", a.top_logo), ("left", a.left_tile), ("right", a.right_tile)):
