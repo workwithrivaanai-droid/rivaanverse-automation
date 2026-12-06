@@ -1,0 +1,185 @@
+[
+ {
+  "n": 1,
+  "title": "FBI warns hackers now run AI agents (ARTEX)",
+  "angle": "The FBI says attackers use agentic AI against government and critical infrastructure, and tells companies to limit their own AI tools.",
+  "seconds": 60,
+  "type": "news",
+  "script": "The FBI just warned that hackers now use AI agents, and one detail should worry every company.\nHere's what's going on.\nOn December 5, the FBI's Internet Crime Complaint Center published an alert with the number I-120526-PSA.\nIt says, quote, \"Threat actors have weaponized SI to conduct agentic attacks,\" using a framework called ARTEX.\nSI is the FBI's term for super intelligence, meaning AI.\nThe campaigns have run since at least October 2026, against sectors including government and law enforcement.\nThe alert describes software that reacts faster, changes tactics right after a failed request, and uses newly found passwords immediately.\nBut look at what the FBI tells companies to do about their own AI.\nIt says internal AI tools that read untrusted outside content must not make payments, change records or alter settings without human approval.\nThink about that for a second.\nThe same agent you gave to your team to read emails could be the way in.\nOn November 30, the US cyber agency CISA said these tools do not change the attackers' methods. They give them more speed and scale.\nSo the basics still matter: phishing-resistant logins, least access, and fewer systems on the open internet.\nSo tell me, does your company let an AI tool act on its own, or does a human always click approve? Let me know in the comments.",
+  "sources": [
+   {
+    "url": "https://www.ic3.gov/PSA/2026/PSA261205",
+    "outlet": "FBI IC3 PSA I-120526-PSA",
+    "tier": "A",
+    "date": "2026-12-05"
+   },
+   {
+    "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks",
+    "outlet": "CISA alert",
+    "tier": "A",
+    "date": "2026-11-30"
+   }
+  ],
+  "quotes": [
+   "Threat actors have weaponized SI to conduct agentic attacks - using ARTEX and other SI frameworks - https://www.ic3.gov/PSA/2026/PSA261205",
+   "(paraphrase, PSA) campaigns since at least October 2026; sectors incl. government and law enforcement; systems processing untrusted external content should not make payments, change records or alter settings without human approval - https://www.ic3.gov/PSA/2026/PSA261205",
+   "AOFs do not change the tactics, techniques, and procedures (TTPs) cyber threat actors use - https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks"
+  ],
+  "visual_ideas": [
+   "IC3 PSA page full screen, title highlighted",
+   "highlight the Threat actors have weaponized SI quote",
+   "timeline card: since at least October 2026",
+   "CISA alert page with the TTP quote highlighted",
+   "simple glowing diagram: AI agent reads email -> needs human approve",
+   "closing question card"
+  ],
+  "automation": {
+   "needed": false,
+   "why": "News reel ending with a question; nothing to send."
+  }
+ },
+ {
+  "n": 2,
+  "title": "OpenAI and Anthropic each found cracks in internet encryption",
+  "angle": "Two rival labs separately found weaknesses in cryptography while testing unreleased models, and say it is not an immediate threat.",
+  "seconds": 58,
+  "type": "news",
+  "script": "OpenAI and Anthropic say their AI found cracks in internet encryption, and each found it separately.\nHere's what's going on.\nOn December 5, both companies published statements. Their researchers, while testing models that haven't been released, separately found weaknesses in some of the cryptography that protects the internet.\nThey reported it to the US government first.\nBut look at how they describe it.\nQuote, \"The weaknesses are in the underlying mathematics and have always existed.\"\nSo nobody broke the lock. The AI just noticed what had been there all along.\nThink about that for a second. Two rival labs, working separately, ended up in the same place.\nBoth say the findings, quote, \"aren't an immediate threat to the public,\" and do not affect the new post-quantum standards from NIST.\nThey are not publishing their methods, and they are adding safeguards so their models don't help build attacks.\nAnd here's the part I noticed. Anthropic says it is moving its own systems to post-quantum cryptography in the first half of 2027, instead of several years out.\nWhen the people who found the problem speed up their own fix, that tells you something.\nSo what do you think: should AI labs be allowed to keep findings like this quiet, or should the public see the details? Tell me in the comments.",
+  "sources": [
+   {
+    "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+    "outlet": "Anthropic",
+    "tier": "A",
+    "date": "2026-12-05"
+   },
+   {
+    "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+    "outlet": "OpenAI",
+    "tier": "A",
+    "date": "2026-12-05"
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/",
+    "outlet": "TechCrunch",
+    "tier": "B",
+    "date": "2026-12-05"
+   }
+  ],
+  "quotes": [
+   "The weaknesses are in the underlying mathematics and have always existed. - https://www.anthropic.com/news/joint-statement-cryptography",
+   "These findings do not affect NIST's post-quantum standards and they aren't an immediate threat to the public. - https://www.anthropic.com/news/joint-statement-cryptography",
+   "We promptly reported these weaknesses to the US government. - https://www.anthropic.com/news/joint-statement-cryptography",
+   "bringing forward the migration of our own systems from several years out to the first half of 2027 - https://www.anthropic.com/news/joint-statement-cryptography",
+   "(TechCrunch) researchers separately found weaknesses in some of the cryptography that protects the internet; methods and exact discovery timelines not published - https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/"
+  ],
+  "visual_ideas": [
+   "Anthropic statement page, quote highlighted",
+   "OpenAI statement page side by side",
+   "TechCrunch headline",
+   "glowing padlock with a crack",
+   "calendar card: first half of 2027",
+   "closing question card"
+  ],
+  "automation": {
+   "needed": false,
+   "why": "News reel ending with a question; nothing to send."
+  }
+ },
+ {
+  "n": 3,
+  "title": "LocalAI: run your own AI on a laptop, free",
+  "angle": "A free MIT-licensed engine that runs chat, image and voice models locally with no GPU and an OpenAI-compatible API.",
+  "seconds": 43,
+  "type": "tool",
+  "script": "This free tool runs your own ChatGPT-style AI on your laptop, with no GPU.\nIt's called LocalAI, and it's an open source AI engine you run yourself.\nIt's MIT licensed, completely free, and the GitHub repo has over 50 thousand stars.\nHere's how it works.\nFirst, it runs open models for chat, images, speech and video.\nThen, it works on a CPU alone.\nIt gets faster with an NVIDIA, AMD, Intel or Apple GPU.\nNext, its API speaks the OpenAI and Anthropic formats.\nHere's the best part.\nYou only change the base URL in your code to localhost 8080 slash v1.\nYour app now runs on your own computer.\nAnd it's super simple to install.\nOn Linux or Mac, open the terminal, paste the one line install command from the site, and run local-ai.\nOn Windows, use the PowerShell command from the same page.\nOpen localhost 8080, pick a model, and start chatting.\nYour prompts stay on your machine, with no subscription.\nComment LOCALAI and I'll send you the link.",
+  "sources": [
+   {
+    "url": "https://github.com/mudler/LocalAI",
+    "outlet": "LocalAI GitHub repo",
+    "tier": "A",
+    "date": "2026-12-06"
+   },
+   {
+    "url": "https://localai.io/",
+    "outlet": "LocalAI official site",
+    "tier": "A",
+    "date": "2026-12-06"
+   }
+  ],
+  "quotes": [
+   "LocalAI runs open models for chat, images, speech and video on your own machines. - https://github.com/mudler/LocalAI",
+   "No GPU needed, though a GPU makes it faster. - https://github.com/mudler/LocalAI",
+   "The API speaks the OpenAI and Anthropic formats. - https://github.com/mudler/LocalAI",
+   "Open source under the MIT licence. - https://localai.io/",
+   "Quickstart: curl -sSL https://localai.io/install.sh | sh, then local-ai, open http://localhost:8080 - https://localai.io/"
+  ],
+  "visual_ideas": [
+   "GitHub repo page with star count",
+   "README line highlighted: No GPU needed",
+   "terminal running the install line and local-ai",
+   "browser at localhost:8080 picking a model",
+   "code diff changing base URL",
+   "COMMENT LOCALAI card"
+  ],
+  "automation": {
+   "needed": true,
+   "why": "Real public tool the viewer can open.",
+   "keyword": "LOCALAI",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the link you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://localai.io/",
+   "link_label": "Open LocalAI",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 4,
+  "title": "One email can hijack your AI assistant: 3 rules",
+  "angle": "Teaches prompt injection and three usable rules, backed by the FBI's new advice for companies.",
+  "seconds": 45,
+  "type": "learning",
+  "script": "One email can hijack your AI assistant, and three rules stop it.\nIt's called prompt injection.\nYour AI reads an email or web page, and hidden text tells it to act.\nIt can't reliably tell your instructions from instructions buried in what it reads.\nHere's how to protect yourself.\nRule one: treat everything the AI reads as untrusted. Emails, web pages, files and API replies.\nRule two: give it the minimum access for the job.\nIf it only summarizes mail, it shouldn't send mail, pay bills or delete files.\nRule three: keep a human in the loop.\nRequire your approval for anything irreversible, like payments, deletes and sent messages.\nHere's the best part.\nThe FBI's alert this week says the same for companies: AI tools reading outside content need human approval before payments or setting changes.\nAnd it's super simple to apply.\nOpen your assistant's settings, turn off tools it doesn't need, and switch on ask before acting.\nNow a hidden line in an email can't spend your money.\nComment SAFEAGENT and I'll send you the checklist link.",
+  "sources": [
+   {
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html",
+    "outlet": "OWASP AI Agent Security Cheat Sheet",
+    "tier": "A",
+    "date": "2026-12-06"
+   },
+   {
+    "url": "https://www.ic3.gov/PSA/2026/PSA261205",
+    "outlet": "FBI IC3 PSA I-120526-PSA",
+    "tier": "A",
+    "date": "2026-12-05"
+   }
+  ],
+  "quotes": [
+   "Treat all external data as untrusted (user messages, retrieved documents, API responses, emails). - OWASP",
+   "Grant agents the minimum tools required for their specific task. - OWASP",
+   "Require explicit approval for high-impact or irreversible actions. - OWASP",
+   "(paraphrase, PSA) systems that process untrusted external content should not make payments, change records or alter settings without human approval - https://www.ic3.gov/PSA/2026/PSA261205"
+  ],
+  "visual_ideas": [
+   "fake email with hidden text revealed",
+   "OWASP page with each quote highlighted",
+   "three numbered rule cards",
+   "assistant settings toggles being turned off",
+   "FBI PSA excerpt",
+   "COMMENT SAFEAGENT card"
+  ],
+  "automation": {
+   "needed": true,
+   "why": "Checklist page to send.",
+   "keyword": "SAFEAGENT",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the checklist you asked for",
+   "entry_button": "Send me the checklist",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html",
+   "link_label": "Open the checklist",
+   "link_checked": true
+  }
+ }
+]
