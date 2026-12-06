@@ -1,3 +1,7 @@
+> **SUPERSEDED for the look on 2026-12-06 by `edit-style-v4-glass.md`** (glass panels, no gradients/glows, REAL page crops in glass
+> browser windows are now REQUIRED, voice-timed micro-motion). Where this file disagrees (e.g. "never a raw web screenshot",
+> gradients, premium.tsx panels), v4 wins. Pacing, punch-ins, captions and sound rules below still apply.
+
 # Premium edit style v3 (LOCKED 2026-12-05)
 
 Code: `editor/src/kit/premium.tsx` (all pieces + rules in its header) and `editor/templates/PresenterReelV3.template.tsx`.
