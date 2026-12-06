@@ -10,20 +10,21 @@ echo "1/5 Cloudflare login (a browser window opens; approve it)"; npx -y wrangle
 
 read -rsp "2/5 Paste the Telegram BOT TOKEN (from @BotFather), then Enter: " BOT; echo
 read -rsp "3/5 Paste the GitHub fine-grained token (this repo only, Actions: read and write), then Enter: " GH; echo
-HOOK="$(head -c 32 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c 40)"
+HOOK="$(python3 -c 'import secrets;print(secrets.token_urlsafe(30).replace("-","").replace("_","")[:40])')"
 
 echo "4/5 Saving secrets in Cloudflare and deploying"
 printf '%s' "$BOT"  | npx -y wrangler@latest secret put TELEGRAM_BOT_TOKEN      >/dev/null
 printf '%s' "$CHAT" | npx -y wrangler@latest secret put TELEGRAM_CHAT_ID        >/dev/null
 printf '%s' "$GH"   | npx -y wrangler@latest secret put GITHUB_TOKEN            >/dev/null
 printf '%s' "$HOOK" | npx -y wrangler@latest secret put TELEGRAM_WEBHOOK_SECRET >/dev/null
-URL="$(npx -y wrangler@latest deploy 2>&1 | grep -o 'https://[^ ]*workers\.dev' | head -1)"
+DEPLOY_OUT="$(npx -y wrangler@latest deploy 2>&1 || true)"
+URL="$(printf '%s\n' "$DEPLOY_OUT" | grep -m1 -o 'https://[^ ]*workers\.dev' || true)"
 [ -n "$URL" ] || { echo "Deploy did not print a workers.dev URL; run 'npx wrangler deploy' to see why."; exit 1; }
 echo "   relay: $URL"
 
 echo "5/5 Connecting the bot to the relay"
 curl -sS -o /tmp/setwebhook.json "https://api.telegram.org/bot${BOT}/setWebhook" \
-  --form-string "url=${URL}" --form-string "secret_token=${HOOK}" --form-string 'allowed_updates=["callback_query"]'
+  --form-string "url=${URL}" --form-string "secret_token=${HOOK}" --form-string 'allowed_updates=["callback_query","message"]'
 grep -q '"ok":true' /tmp/setwebhook.json && echo "   webhook OK" || { echo "   webhook failed:"; cat /tmp/setwebhook.json; }
 rm -f /tmp/setwebhook.json
 curl -sS -o /dev/null "https://api.telegram.org/bot${BOT}/sendMessage" --form-string "chat_id=${CHAT}" \
