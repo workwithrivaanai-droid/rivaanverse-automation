@@ -75,8 +75,9 @@ Stages and their automatic checks:
 5. **Sound (study 2026-12-07; user: follow the research, be careful with the sounds).** Use the kit's `Sound`: music `brand/music/bed_deep_pulse.mp3`
    (deep bass bed, continuous, soft: 12-20 dB under the voice), soft effects from `brand/sfx/soft/` only. Effects LAND ON
    VISUALS: a soft airy swish on full-screen cuts and logo/panel entries, a soft low thud only on big number reveals, an
-   occasional gentle riser into the payoff. Only the files already in `brand/sfx/soft/` (swish, thud, riser, soft glitch): never
-   add or download new sounds in an unattended run. Not on every cut: about one visual change in three gets a sound (both reference
+   occasional gentle riser into the payoff. Only the files in `brand/sfx/soft/` via the kit's hit kinds: swish, thud, riser, glitch, and (user-picked 2026-12-07)
+   `tap` when a logo/tile lands, `click` for a small UI moment, `glass` for a light accent. Never add or download new sounds
+   in an unattended run. Not on every cut: about one visual change in three gets a sound (both reference
    creators ~33%). About 45-80 effects per minute, short (about 150 ms), and quiet: about 18 dB under the voice (the reference
    creators sit ~18 dB under; we were too loud). NEVER pops, ticks, taps or clicks (user: no
    loud "tak tak"), laser zaps, plops, chirps, booms or bass drops. Vary the files so a list doesn't sound like a drum loop.

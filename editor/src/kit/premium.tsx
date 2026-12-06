@@ -308,9 +308,11 @@ export const CommentCTA: React.FC<{ at: number; keyword: string; what: string }>
 };
 
 // ---------- sound ----------
-/** Soft effects library (CC0, see public/brand/sfx/soft/CREDITS.md). Never clicks/pops/ticks. */
+/** Soft effects library (CC0, see public/brand/sfx/soft/CREDITS.md). Never loud/sharp clicks, pops or ticks.
+ *  2026-12-07 (user picked by ear): "tap" = damped tap when a logo/tile lands, "click" = soft UI moment, "glass" = light accent. */
 const SWISH = ["swish_1", "swish_4", "swish_1_0.89", "swish_2", "swish_1_1.12"];
-export type Hit = [number, "swish" | "glitch" | "thud" | "riser"];
+export type Hit = [number, "swish" | "glitch" | "thud" | "riser" | "tap" | "click" | "glass"];
+const ONE: Record<string, string> = { glitch: "glitch_soft", thud: "thud_soft", riser: "riser_soft", tap: "tap_soft", click: "click_soft", glass: "glass_soft" };
 /** volumes are relative; the mix check (editor/tools/edit_check.py) verifies the result against the reference numbers */
 export const Sound: React.FC<{ voice: string; music: string; hits: Hit[]; dur: number; stem?: "all" | "voice" | "bed"; musicVol?: number; sfxVol?: number }> =
   ({ voice, music, hits, dur, stem = "all", musicVol = 0.17, sfxVol = 0.12 }) => {
@@ -321,9 +323,9 @@ export const Sound: React.FC<{ voice: string; music: string; hits: Hit[]; dur: n
       {stem !== "voice" ? <>
         <Audio src={staticFile(music)} loop volume={(f) => interpolate(f, [0, 8, dur * FPS - 30, dur * FPS], [0, musicVol, musicVol, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />
         {hits.map(([at, kind], i) => {
-          const file = kind === "swish" ? SWISH[n++ % SWISH.length] : kind === "glitch" ? "glitch_soft" : kind === "thud" ? "thud_soft" : "riser_soft";
-          const from = Math.max(0, Math.round((kind === "riser" ? at - 1.6 : at - 0.08) * FPS));
-          const v = kind === "glitch" ? sfxVol * 0.6 : kind === "riser" ? sfxVol * 0.8 : sfxVol;
+          const file = kind === "swish" ? SWISH[n++ % SWISH.length] : ONE[kind];
+          const from = Math.max(0, Math.round((kind === "riser" ? at - 1.6 : kind === "tap" || kind === "click" || kind === "glass" ? at - 0.01 : at - 0.08) * FPS));
+          const v = kind === "glitch" ? sfxVol * 0.6 : kind === "riser" ? sfxVol * 0.8 : kind === "click" || kind === "glass" ? sfxVol * 0.8 : sfxVol;
           return <Sequence key={i} from={from} layout="none"><Audio src={staticFile(`brand/sfx/soft/${file}.wav`)} volume={v} /></Sequence>;
         })}
       </> : null}
