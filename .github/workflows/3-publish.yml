@@ -41,6 +41,7 @@ jobs:
           today = datetime.date.today().isoformat()
           ok = s.get("status") == "scheduled" and s.get("date") == today and not os.environ.get("ONLY_MEDIA")
           print(f"go={'yes' if ok else 'no'}"); print(f"run_id={s.get('run_id','')}")
+          print(f"replace={s.get('replace_release','')}")
           EOF
       - uses: actions/setup-python@v5
         if: steps.sched.outputs.go == 'yes'
@@ -62,6 +63,18 @@ jobs:
         run: |
           NOW=$(date +%s); AT=$(date -d "today 18:00" +%s)
           [ "$NOW" -lt "$AT" ] && { echo "waiting $(( (AT-NOW)/60 )) min"; sleep $((AT-NOW)); } || echo "already past 6 PM"
+      - name: Use the replacement reel + cover (if one was uploaded for today)
+        if: steps.sched.outputs.go == 'yes' && steps.sched.outputs.replace != ''
+        env: { GH_TOKEN: "${{ github.token }}", REPL: "${{ steps.sched.outputs.replace }}" }
+        run: |
+          # A re-edited reel/cover can replace the morning build until 6 PM: upload reel.mp4 + cover.png to release $REPL.
+          # Caption and comment automation still come from the build. Waits up to 30 min for the files, else posts the build.
+          for i in $(seq 1 30); do
+            if gh release download "$REPL" -p reel.mp4 -p cover.png -D repl --clobber 2>/dev/null && [ -s repl/reel.mp4 ] && [ -s repl/cover.png ]; then
+              cp repl/reel.mp4 repl/cover.png approved/; echo "using the replacement from $REPL"; exit 0; fi
+            echo "replacement not there yet ($i/30)"; sleep 60
+          done
+          echo "no replacement found: posting the morning build"
       - name: Put the reel at a temporary public link (Instagram fetches it from there)
         id: link
         if: steps.sched.outputs.go == 'yes'
@@ -85,7 +98,9 @@ jobs:
       - name: Remove the temporary link
         if: always() && steps.link.outputs.tag != ''
         env: { GH_TOKEN: "${{ github.token }}" }
-        run: gh release delete "${{ steps.link.outputs.tag }}" -y --cleanup-tag || true
+        run: |
+          gh release delete "${{ steps.link.outputs.tag }}" -y --cleanup-tag || true
+          [ -n "${{ steps.sched.outputs.replace }}" ] && gh release delete "${{ steps.sched.outputs.replace }}" -y --cleanup-tag || true
       - name: Turn on the comment automation (if this reel needs one)
         id: auto
         if: success() && steps.sched.outputs.go == 'yes'
