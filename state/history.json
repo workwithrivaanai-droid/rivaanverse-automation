@@ -1,1 +1,19 @@
-[]
+[
+ {
+  "date": "2026-12-06",
+  "story": "LocalAI: run your own AI on a laptop, free",
+  "type": "tool",
+  "sources": [
+   "https://github.com/mudler/LocalAI",
+   "https://localai.io/"
+  ],
+  "duration_s": 44.3,
+  "pace": {
+   "words": 169,
+   "words_per_s_raw": 3.71,
+   "articulation": 4.37,
+   "pauses_gt_0.35s": 2
+  },
+  "keyword": "LOCALAI"
+ }
+]
