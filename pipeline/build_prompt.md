@@ -23,7 +23,7 @@ Stages and their automatic checks:
    Write the script to out/today/spoken.txt (one sentence per line) for the line map.
 3. **Avatar.** `python3 pipeline/heygen.py render --script-file out/today/spoken.txt --out out/today/presenter.webm`
    (renders through the HeyGen MCP on the Creator plan; picks today's look from the rotation; script as ONE paragraph,
-   speed 1.08, transparent webm; settings in references/heygen-presenter.md section 4). Never print HeyGen env values.
+   speed 1.22 (fallback 1.18; target ~4.2 words/s after pause cutting, from the 2026-12-07 study), transparent webm; settings in references/heygen-presenter.md section 4). Never print HeyGen env values.
    Check: `editor/tools/pace_check.py` → 3.9-4.4 w/s and at most 4 pauses > 0.35 s; every script word matched in the transcript;
    alpha channel present. On a HeyGen plan-limit error: stop and report (do not retry, do not work around).
 4. **Edit (LOCKED glass v4 + motion, 2026-12-06; replaces premium v3).**
@@ -72,12 +72,13 @@ Stages and their automatic checks:
    Check: tsc passes; render stills at the first and last frame of every section AND at each motion beat (marker, counter,
    pill, zoom) and verify: full head above the card edge, nothing cut off, no empty panel or empty gap with nothing on screen,
    no overlap with captions, markers sit on the right words, pills inside the frame.
-5. **Sound (study 2026-12-07 + the user's soft-sound rule, which wins).** Use the kit's `Sound`: music `brand/music/bed_deep_pulse.mp3`
+5. **Sound (study 2026-12-07; user: follow the research, be careful with the sounds).** Use the kit's `Sound`: music `brand/music/bed_deep_pulse.mp3`
    (deep bass bed, continuous, soft: 12-20 dB under the voice), soft effects from `brand/sfx/soft/` only. Effects LAND ON
    VISUALS: a soft airy swish on full-screen cuts and logo/panel entries, a soft low thud only on big number reveals, an
-   occasional gentle riser into the payoff. Not on every cut: about one visual change in three gets a sound (both reference
-   creators ~33%). About 45-80 effects per minute, short (about 150 ms), and quiet: about 18 dB under the voice (user rule:
-   18-24 dB under; the reference creators sit ~18 dB under; we were too loud). NEVER pops, ticks, taps or clicks (user: no
+   occasional gentle riser into the payoff. Only the files already in `brand/sfx/soft/` (swish, thud, riser, soft glitch): never
+   add or download new sounds in an unattended run. Not on every cut: about one visual change in three gets a sound (both reference
+   creators ~33%). About 45-80 effects per minute, short (about 150 ms), and quiet: about 18 dB under the voice (the reference
+   creators sit ~18 dB under; we were too loud). NEVER pops, ticks, taps or clicks (user: no
    loud "tak tak"), laser zaps, plops, chirps, booms or bass drops. Vary the files so a list doesn't sound like a drum loop.
    **Quality gate:** render the reel plus two stems (`--props='{"stem":"voice"}'` and `'{"stem":"bed"}'` as .wav), then
    `python3 editor/tools/edit_check.py out/today/reel.mp4 --voice <voice.wav> --bed <bed.wav> --words editor/public/today/words_cut.json`.

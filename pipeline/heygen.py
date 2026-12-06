@@ -147,7 +147,9 @@ def whoami(_):
 # 2026-12-05 hype test (tag pre-voice-hype-2026-12-05 to revert). A moderate blend on the SAME voice engine
 # (keeps the cloned voice identical): a bit faster, more expressive, more pitch movement. HeyGen's own knobs:
 # expressiveness 0-1, inflection 0.5-2.0 (1 = neutral). If HeyGen rejects them, fall back to the old plain settings.
-SPEED = 1.12
+# 2026-12-07: 1.12 -> 1.22. Study: both reference creators talk at 4.2-4.3 w/s; LocalAI at 1.12 came out 3.8 w/s after
+# pause cutting (x1.10 needed). The user: follow the research. Plain fallback scaled the same way (1.08 -> 1.18).
+SPEED = 1.22
 HYPE = {"engine_type": "heygen_voice", "model": "heygen-voice-1", "expressiveness": 0.75, "inflection": 1.25}
 PLAIN = {"engine_type": "heygen_voice", "model": "heygen-voice-1"}
 
@@ -160,7 +162,7 @@ def start(m, args):
         if args["voiceSettings"]["engine_settings"] == PLAIN:
             raise
         print(f"hype voice settings rejected ({str(e)[:120]}); using the plain settings", flush=True)
-        args["voiceSettings"] = {"speed": 1.08, "engine_settings": PLAIN}
+        args["voiceSettings"] = {"speed": 1.18, "engine_settings": PLAIN}
         v = m.call("create_video_from_avatar", args)
     return v.get("video_id") or v.get("videoId") or sys.exit(f"no video id: {str(v)[:200]}")
 
@@ -203,7 +205,7 @@ def render(a):
         if st == "failed":
             if args["voiceSettings"]["engine_settings"] != PLAIN:  # render failed with the hype knobs: retry once plain
                 print(f"render failed with hype settings ({s.get('failure_code')}); retrying plain", flush=True)
-                args["voiceSettings"] = {"speed": 1.08, "engine_settings": PLAIN}
+                args["voiceSettings"] = {"speed": 1.18, "engine_settings": PLAIN}
                 vid = start(m, args); continue
             sys.exit(f"HeyGen render failed: {s.get('failure_code')} {s.get('failure_message')}")
     sys.exit("HeyGen render timed out")
