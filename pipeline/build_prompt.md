@@ -1,13 +1,13 @@
 You are running UNATTENDED on GitHub Actions to BUILD today's @rivaanverse.ai presenter reel from the script the user picked on
 Telegram (out/today/chosen.json: script, sources, quotes, visual ideas). Do not change the story or rewrite the script beyond
 spelling fixes for speech; the user approved these exact words.
-Read `references/private/brand-rules.md` first (editing, cover, caption and tone rules; where it disagrees with THIS file, e.g. pink accent, old layout or sounds, THIS file wins: it holds the 2026-12-05 premium v3 rules), then use the `rivaan-reel` skill
+Read `references/private/brand-rules.md` first (editing, cover, caption and tone rules; where it disagrees with THIS file, e.g. pink accent, old layout or sounds, THIS file wins: it holds the 2026-12-06 glass v4 + motion rules), then use the `rivaan-reel` skill
 (installed at ~/.claude/skills/rivaan-reel) in **AUTO MODE**: follow every stage and rule, but
 there is no human to approve, so each "✋ approval" is replaced by the automatic check listed below. If a check fails
 twice, STOP, write the reason to out/today/report.md, and exit. Never post anything; posting is a separate, human-approved step.
 
 Inputs and outputs (all paths relative to the repo root):
-- Editor project: `editor/` (Remotion). Template: `editor/templates/PresenterReelV3.template.tsx` + `editor/src/kit/premium.tsx` (the locked premium layout v3). Copy it
+- Editor project: `editor/` (Remotion). Template: `editor/templates/PresenterReelGlass.template.tsx` + `editor/src/kit/glass.tsx` (the LOCKED glass v4 + motion style, 2026-12-06; `PresenterReelV3` + `premium.tsx` are retired as a look, glass.tsx still re-exports their timing/sound helpers). Copy it
   into `editor/src/compositions/`, adapt it to today's story, and register it in `editor/src/Root.tsx` as `Today` (Composition).
   The cover is NOT made in Remotion any more: use `pipeline/make_cover.py` (step 6). `BrandCover.template.tsx` is retired.
 - Today's data goes in `editor/public/today/`: presenter.webm, voice.wav, words.json, lines.json, images/, pages/ (gitignored).
@@ -26,29 +26,43 @@ Stages and their automatic checks:
    speed 1.08, transparent webm; settings in references/heygen-presenter.md section 4). Never print HeyGen env values.
    Check: `editor/tools/pace_check.py` → 3.9-4.4 w/s and at most 4 pauses > 0.35 s; every script word matched in the transcript;
    alpha channel present. On a HeyGen plan-limit error: stop and report (do not retry, do not work around).
-4. **Edit (LOCKED premium style v3, 2026-12-05).**
+4. **Edit (LOCKED glass v4 + motion, 2026-12-06; replaces premium v3).**
    a. Cut the pauses: `python3 editor/tools/cut_pauses.py editor/public/today/presenter.webm editor/public/today/words.json editor/public/today/presenter_cut.webm editor/public/today/words_cut.json`
       (words.json from transcribe.py). It prints the jump-cut times: put a visual change (new panel, build step or full-screen cut) on every one.
    b. Head position: `python3 editor/tools/presenter_geom.py editor/public/today/presenter.webm editor/public/today/geom.json`.
-   c. Copy `editor/templates/PresenterReelV3.template.tsx` to `editor/src/compositions/Today.tsx` and register it as `Today`
-      with `defaultProps={{ stem: "all" }}`. Build ONLY from `editor/src/kit/premium.tsx` (read its header). The example
-      sections in the template show the structure; replace the story, times, words and media with today's.
-      `PresenterReel.template.tsx` is retired.
-   Rules (the user's verdict on 2026-12-05):
-   - RED accent (kit RED / RED_DEEP), never pink. Headline: white bold line + red italic serif line.
+   c. Copy `editor/templates/PresenterReelGlass.template.tsx` to `editor/src/compositions/Today.tsx` and register it as `Today`
+      with `defaultProps={{ stem: "all" }}`. Build ONLY from `editor/src/kit/glass.tsx` (read its header and the MOTION v2
+      block). The template's sections are the worked example (the 2026-12-06 LocalAI reel): keep the structure and motion
+      vocabulary, replace the story, times, words and media with today's. `PresenterReelV3`/`PresenterReel` are retired.
+   Rules (the user's verdicts on 2026-12-05 and 2026-12-06):
+   - LOOK: flat charcoal ground + moving film grain. NO gradients, radial glows, red glows, dot grid or vignettes inside the
+     reel (user: "it should not look AI-generated"). GLASS panels (frosted fill, thin light rim, top highlight, dark shadow)
+     with a faint real logo/still partly behind them (Ghost) so the frosting reads. Headline = white bold sans line + italic
+     serif line with RED only on the key word. Logos real and white-mono. RED only as the spark (rims, dots, markers, rings).
+   - REAL PAGES: show the real source (GitHub repo with its star count, the product site, docs, install command) as a crop
+     of the REAL page inside a glass browser window (Win + Shot), with the URL in the bar. Crop to the one line or element that
+     matters at a readable size: NEVER a raw paragraph on screen. Screenshot the pages yourself (pages/), crop tight.
+   - MOTION (user, 2026-12-06: "when we render a scene there must be some highlighting or micro animations"): on every held
+     scene something small moves at least every ~1 s, TIMED TO A SPOKEN WORD (use words_cut.json times): Marker sweeps on the
+     spoken words of the real text, slow camera drift/zoom on the page (zoom into the element being named), useCount counters
+     that roll 0 -> N exactly on the number (stars, users, price), Pill/PillRow glass pills rising from below for short facts,
+     tile micro-loops, progress/speed bars, Ring + Cursor click on the real button, Under underlines on build steps, Typed
+     code/terminal text and the CTA keyword typed letter by letter with a bouncing arrow.
+   - NEVER (user rejected 2026-12-06: "it spoils our entire branding"): tilted stamps, solid red blocks slammed onto a page,
+     window shakes. Additions stay clean and glassy and enter from below or by de-blur.
+   - FOOTAGE stories (real product clips, e.g. the 2026-12-05 Pillowfort reel): the locked footage situations are in
+     `skill/references/style-lab/` (S12-S20 frames + build_scenes.py): hero clip in a glass window, full-bleed clip with
+     a glass caption bar, numbered steps with the clip in a window + glass step pill, zoom + ring on the real UI element,
+     fine-print/limits card, price + availability card, prompt-to-result split. Use OffthreadVideo inside Win.
    - The presenter's head rises ABOVE the card edge (the kit does this from geom.json; never put the card edge above the head).
-   - CLEAN UI panels only: stat rows, article card with a red highlight on the quoted phrase, big counters, numbered
-     lists, bars, real photos, real logos (SourceRow on every claim). NEVER a raw web screenshot (no breadcrumbs, URLs,
-     link chips or page clutter). Rebuild quoted text exactly as the source says it.
-   - CALM AND READABLE (user, 2026-12-05: "too much trying to change visuals ... cards change before the user can read"):
-     every panel stays up at least 2.5-3 s, long enough to read. Movement comes from clean build steps INSIDE the panel
-     (rows rising, a highlight sweeping, a counter, a pill) about every 1.5-2.5 s, not from swapping panels or cutting
-     away. Panel height fits its content (no big empty panels).
+   - CALM AND READABLE (user, 2026-12-05): every panel stays up at least 2.5-3 s; motion happens INSIDE the panel, not by
+     swapping panels. Panel height fits its content (no big empty panels).
    - Full-screen presenter punch-ins about every 8-12 s, at least 1.5 s each, on emotional/"you" lines and to hide jump
      cuts. Never quick in-and-out cuts. Never add cuts or panels just to raise the gate's numbers.
    - One caption word at a time above the head; key words red.
-   Check: tsc passes; render stills at the first and last frame of every section and verify: full head above the card
-   edge, nothing cut off, no empty panel, no overlap with captions.
+   Check: tsc passes; render stills at the first and last frame of every section AND at each motion beat (marker, counter,
+   pill, zoom) and verify: full head above the card edge, nothing cut off, no empty panel or empty gap with nothing on screen,
+   no overlap with captions, markers sit on the right words, pills inside the frame.
 5. **Sound (copied from the reference reels' measurements).** Use the kit's `Sound`: music `brand/music/bed_deep_pulse.mp3`
    (deep bass bed), soft effects from `brand/sfx/soft/` only: a "swish" on every panel/section/full-screen cut, "glitch" on build
    steps, "thud" on big number reveals, an occasional "riser" into a payoff. About 60-80 effects per minute. NEVER pops, ticks,
@@ -65,8 +79,8 @@ Stages and their automatic checks:
      parts to white, keep the brand accent, e.g. the Amazon smile stays orange). For an icon-only logo pass `--top-name`
      ("Claude", "MedGemma") so it reads icon + name.
    - **Two tiles:** the real icons of the 2 other most relevant companies/products in the story (`--left-tile`,
-     `--right-tile`, with `--left-bg`/`--right-bg` in each brand's tile color: white for colorful icons, the brand's dark
-     color for white logos). If the story has only one company, use its product icons.
+     `--right-tile`, since 2026-12-06 the tiles are GLASS and the tool turns every tile logo WHITE, so pass logos with a clean
+     silhouette; `--left-bg`/`--right-bg` are ignored). If the story has only one company, use its product icons.
    - **Face:** `--face-video editor/public/today/presenter.webm --face-time T`: compare the best 3 frames at full
      resolution and pick eyes open, looking at camera, smiling, mouth closed or a small smile.
    - **Text:** `--line1` white (max ~22 characters), `--line2` in the red box (max ~19 characters). The tool crops around the FACE and zooms in (head and chest fill the middle; logo tiles tuck behind the shoulders); never pass a frame where props such as a mic arm cover the face. Short, punchy, curiosity

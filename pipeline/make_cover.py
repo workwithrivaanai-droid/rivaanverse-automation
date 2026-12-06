@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""LOCKED reel cover (approved 2026-12-04, "logo cover"): dark dot grid, a big REAL logo at the top, the presenter in the
+"""LOCKED reel cover (approved 2026-12-04, "logo cover"; 2026-12-06 v2: the two side tiles are GLASS with WHITE logos and the
+red box has no glow; the dot grid + red glow behind the head + logo-colour glow stay, user: "looks good use this"): dark dot grid, a big REAL logo at the top, the presenter in the
 middle (smiling, eyes open) between two tilted app-icon tiles with real logos, and two lines of big uppercase text, the
 second in a red box. Everything important sits inside the 3:4 profile-grid crop (y 240-1680).
 
@@ -35,14 +36,16 @@ body{width:1080px;height:1920px;background:#0A0A0B;overflow:hidden;position:rela
 .me{position:absolute;top:440px;left:50%;transform:translateX(-50%);width:1120px;z-index:2;
   -webkit-mask-image:linear-gradient(180deg,#000 66%,transparent 90%);mask-image:linear-gradient(180deg,#000 66%,transparent 90%)}
 .tile{position:absolute;width:250px;height:250px;border-radius:52px;display:flex;align-items:center;justify-content:center;overflow:hidden;
-  box-shadow:0 24px 60px rgba(0,0,0,.65),0 0 0 3px rgba(255,255,255,.08) inset}
+  background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(26px) saturate(120%) brightness(1.08);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 40px 80px rgba(0,0,0,.55)}
+.tile img{filter:brightness(0) invert(1)}
 .tile img{width:62%;height:62%;object-fit:contain}
 .t1{left:40px;top:690px;z-index:1;background:__LBG__;transform:rotate(-9deg)}
 .t2{right:40px;top:660px;z-index:1;background:__RBG__;transform:rotate(8deg)}
 .txt{position:absolute;top:1250px;left:40px;right:40px;text-align:center;z-index:3}
 .l1{font-weight:900;font-size:__L1SIZE__px;color:#fff;letter-spacing:-2px;line-height:1;text-shadow:0 6px 24px rgba(0,0,0,.8);text-transform:uppercase;white-space:nowrap}
 .l2{display:inline-block;margin-top:18px;background:__PINK__;color:#fff;font-weight:900;font-size:__L2SIZE__px;letter-spacing:-1.5px;line-height:1;
-  padding:10px 26px 14px;text-transform:uppercase;white-space:nowrap;box-shadow:0 0 50px rgba(215,20,31,.55)}
+  padding:10px 26px 14px;text-transform:uppercase;white-space:nowrap}
 </style></head><body>
 <div class="dots"></div><div class="glow"></div>
 <div class="top">__TOP__</div>
