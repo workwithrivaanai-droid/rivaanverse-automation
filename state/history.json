@@ -15,5 +15,23 @@
    "pauses_gt_0.35s": 2
   },
   "keyword": "LOCALAI"
+ },
+ {
+  "date": "2026-12-07",
+  "story": "Claude is now on Apple Watch, on every plan",
+  "type": "tool",
+  "sources": [
+   "https://claude.com/changelog",
+   "https://www.macrumors.com/2026/12/01/claude-app-apple-watch/",
+   "https://9to5mac.com/2026/12/01/anthropic-just-released-the-first-claude-app-for-apple-watch/"
+  ],
+  "duration_s": 34.4,
+  "pace": {
+   "words": 144,
+   "words_per_s_raw": 4.1,
+   "articulation": 4.49,
+   "pauses_gt_0.35s": 2
+  },
+  "keyword": "WATCH"
  }
 ]
