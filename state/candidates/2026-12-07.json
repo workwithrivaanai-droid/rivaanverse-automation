@@ -1,0 +1,213 @@
+[
+ {
+  "n": 1,
+  "title": "Google Pillowfort builds games from a sketch",
+  "angle": "Google Labs' new Gemini 4 tool makes playable 2D/3D games from an idea or drawing, $0 in preview, open in India",
+  "seconds": 38,
+  "type": "tool",
+  "script": "Google just launched a tool that turns your sketch into a playable game, and it's completely free right now. It's called Pillowfort, a new experiment from Google Labs, built on Gemini 4. You just describe your idea, or upload a drawing or some art. Then it asks you questions about the gameplay, the mechanics and the visual style. Next, it writes the code and makes the assets for you, in 2D or 3D. And the best part is you can pause the live game, circle something, pin a comment, and it changes it. Plus, you get a link to share the game, or you can export the whole thing as a zip file. Google says it is $0 during the preview, with weekly limits, and it is open to 18 and older in India and 6 other countries. So if you want to try this for yourselves, just comment GAME down below and I'll send you the link directly.",
+  "sources": [
+   {
+    "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/try-pillowfort/",
+    "outlet": "Google (The Keyword)",
+    "tier": "A",
+    "date": "2026-12-03"
+   },
+   {
+    "url": "https://labs.google.com/pillowfort/about",
+    "outlet": "Google Labs",
+    "tier": "A",
+    "date": "2026-12-03"
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/03/googles-newest-app-is-a-collaborative-game-builder-pillowfort/",
+    "outlet": "TechCrunch",
+    "tier": "B",
+    "date": "2026-12-03"
+   }
+  ],
+  "quotes": [
+   "Pillowfort is an experimental canvas from Google Labs for building, iterating on and exporting playable 2D and 3D games. - https://blog.google/innovation-and-ai/models-and-research/google-labs/try-pillowfort/",
+   "free of charge during its preview period; weekly and session based usage limits on game generation - https://labs.google.com/pillowfort/about",
+   "available to users 18+ in the U.S., India, Japan, Mexico, Nigeria, Pakistan, and the Philippines, waitlist elsewhere - TechCrunch and Google blog",
+   "Circle, sketch, or pin comments directly on a paused live game; share a hosted link or export a ZIP - Google blog"
+  ],
+  "visual_ideas": [
+   "Google Labs Pillowfort page, real screenshot",
+   "Google blog showcase games (Prism Garden, Bloom) playing in browser",
+   "Pin/circle comment on a paused game, from the blog",
+   "Export ZIP and share link UI",
+   "Country list with India highlighted",
+   "COMMENT GAME card"
+  ],
+  "automation": {
+   "needed": true,
+   "why": "Reel promises the Pillowfort link",
+   "keyword": "GAME",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the link you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://labs.google.com/pillowfort/about",
+   "link_label": "Open Pillowfort",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 2,
+  "title": "Claude is now on Apple Watch, on every plan",
+  "angle": "Anthropic shipped an official voice-first watch app, free users included, before ChatGPT has one",
+  "seconds": 34,
+  "type": "tool",
+  "script": "Anthropic just launched Claude on Apple Watch, and it works on every plan, including free. It's called Claude for Apple Watch, an official app that opens straight into voice mode, and it costs you $0 extra. You just raise your wrist and speak your question. Then Claude answers out loud, right on your watch. You can start a new conversation, or pick up one you already had. And the best part is it works without your iPhone nearby, over Wi-Fi or cellular, once you're signed in. Plus, you can switch the model in settings, and change the voice, language and speaking speed. You do need watchOS 26 or later, and you refresh your sign-in with your iPhone about every 2 weeks. So if you want to try this for yourselves, just comment WATCH down below and I'll send you the link directly.",
+  "sources": [
+   {
+    "url": "https://claude.com/changelog",
+    "outlet": "Anthropic changelog (Dec 1: Claude is now available on Apple Watch, all plans)",
+    "tier": "A",
+    "date": "2026-12-01"
+   },
+   {
+    "url": "https://www.macrumors.com/2026/12/01/claude-app-apple-watch/",
+    "outlet": "MacRumors (established outlet, not on Tier B list)",
+    "tier": "B",
+    "date": "2026-12-01"
+   },
+   {
+    "url": "https://9to5mac.com/2026/12/01/anthropic-just-released-the-first-claude-app-for-apple-watch/",
+    "outlet": "9to5Mac (established outlet, not on Tier B list)",
+    "tier": "B",
+    "date": "2026-12-01"
+   }
+  ],
+  "quotes": [
+   "Claude is now available on Apple Watch. Generally available. Available on all plans. - https://claude.com/changelog",
+   "available for all plans, including free plans; works without an iPhone nearby on Wi-Fi or cellular once signed in; watchOS 26 or later is required; sign-in refreshed with iPhone about every two weeks; choose a model in Settings - https://www.macrumors.com/2026/12/01/claude-app-apple-watch/"
+  ],
+  "visual_ideas": [
+   "Claude changelog Dec 1 entry",
+   "Claude app on Apple Watch screenshots from MacRumors/9to5Mac",
+   "Voice mode listening screen",
+   "Settings: model, voice, speed",
+   "watchOS 26 requirement card",
+   "COMMENT WATCH card"
+  ],
+  "automation": {
+   "needed": true,
+   "why": "Reel promises the Claude app link",
+   "keyword": "WATCH",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the link you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://apps.apple.com/us/app/claude-by-anthropic/id6473753684",
+   "link_label": "Get Claude",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 3,
+  "title": "Google Translate live in your headphones, 70+ languages",
+  "angle": "Gemini 4 Live Translate rolls out in Google Translate with any headphones, wait cut from 3.2s to 1.83s",
+  "seconds": 33,
+  "type": "tool",
+  "script": "Google just upgraded Translate to give you live translation in your headphones, in more than 70 languages. It's called Gemini 4 Live Translate, and it works with any pair of headphones. You just open the Google Translate app on Android or iOS. Then you put in your headphones and let the other person speak. You hear the translation in your ear, in real time. And the best part is the wait before the translation starts dropped from 3.2 seconds to 1.83 seconds. Plus, Google says it also reduces echo, so it sounds clearer on speakers and wearables. So instead of paying for a human interpreter on your next trip, you just plug in your earbuds. So if you want to try this for yourselves, just comment TRANSLATE down below and I'll send you the link directly.",
+  "sources": [
+   {
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+    "outlet": "Google (The Keyword)",
+    "tier": "A",
+    "date": "2026-12-02"
+   },
+   {
+    "url": "https://venturebeat.com/technology/google-unveils-gemini-4-live-and-live-translate-undercutting-elevenlabs-and-flagship-openai-voice-models-by-3x",
+    "outlet": "VentureBeat (established outlet, not on Tier B list)",
+    "tier": "B",
+    "date": "2026-12-02"
+   }
+  ],
+  "quotes": [
+   "Live translation covers more than 70 languages; Cuts initial translation latency nearly in half; reduces echo - Google blog",
+   "rolls out globally in the Google Translate app on Android and iOS; works with any pair of headphones; initial wait 1.83s, down from 3.20s - VentureBeat",
+   "Note: neither source states pricing for the Translate app, so the script makes no 'free' claim."
+  ],
+  "visual_ideas": [
+   "Google blog hero for Gemini 4 Live Translate",
+   "Translate app on phone with headphones",
+   "Latency 3.20s to 1.83s counter",
+   "70+ languages grid",
+   "COMMENT TRANSLATE card"
+  ],
+  "automation": {
+   "needed": true,
+   "why": "Reel promises the Google announcement with how to use it",
+   "keyword": "TRANSLATE",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the link you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+   "link_label": "Open the Google post",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 4,
+  "title": "3 free Google AI tools most people miss",
+  "angle": "Roundup of what Google gives at no cost: Tasks in Gemini (India), 3 AI videos a month in Vids, Pillowfort preview",
+  "seconds": 34,
+  "type": "learning",
+  "script": "These are the 3 best free Google AI tools you can use right now, and most people have no idea about them. The first is Tasks in Gemini, which Google made free in India. It can make calls, book appointments and use your Gmail and Calendar. The second is Google Vids. Anyone with a Google account can make up to 3 AI videos a month, each 15 seconds long, at no cost. And finally, Pillowfort from Google Labs. Describe a game, and it builds it in 2D or 3D, free during the preview. Plus, Tasks runs on the new Gemini 4 Hydrogen model. So instead of paying for an assistant, a video tool and a game maker, you just use Google. So if you want the full list with every link, just comment GOOGLE down below and I'll send it to you directly.",
+  "sources": [
+   {
+    "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/",
+    "outlet": "Google (The Keyword)",
+    "tier": "A",
+    "date": "2026-12-03"
+   },
+   {
+    "url": "https://blog.google/products-and-platforms/products/workspace/omni-1-2-flash-google-vids/",
+    "outlet": "Google Workspace blog",
+    "tier": "A",
+    "date": "2026-11-05"
+   },
+   {
+    "url": "https://inc42.com/buzz/google-begins-rolling-out-personal-ai-assistant-tasks-in-india/",
+    "outlet": "Inc42",
+    "tier": "B",
+    "date": "2026-11-18"
+   },
+   {
+    "url": "https://labs.google.com/pillowfort/about",
+    "outlet": "Google Labs",
+    "tier": "A",
+    "date": "2026-12-03"
+   }
+  ],
+  "quotes": [
+   "Tasks in Gemini: now rolling out free of charge across the U.S., Japan, Korea, Canada, Australia, and India - Google Nov roundup",
+   "anyone with a Google account or Google Workspace subscription can generate up to three 15-second videos per month in Vids at no cost - Google Workspace blog",
+   "this update is rolling out free of charge ... in six countries, including India; runs on Gemini 4 Hydrogen; can call businesses - Inc42 (Josh Woodward)",
+   "free of charge during its preview period - Pillowfort page"
+  ],
+  "visual_ideas": [
+   "Tasks in Gemini UI from Google blog",
+   "Inc42 headline crop",
+   "Google Vids with 3 videos per month text",
+   "Pillowfort page",
+   "COMMENT GOOGLE card"
+  ],
+  "automation": {
+   "needed": true,
+   "why": "Reel promises the full list; Google's roundup page covers all items",
+   "keyword": "GOOGLE",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the link you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/",
+   "link_label": "See the full list",
+   "link_checked": true
+  }
+ }
+]
