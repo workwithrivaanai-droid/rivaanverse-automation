@@ -1,5 +1,35 @@
 [
  {
+  "date": "2026-11-23",
+  "story": "AI agents in your texts",
+  "backfilled": true
+ },
+ {
+  "date": "2026-11-23",
+  "story": "GTA bug to billions (game doc)",
+  "backfilled": true
+ },
+ {
+  "date": "2026-11-24",
+  "story": "Jensen Huang is back",
+  "backfilled": true
+ },
+ {
+  "date": "2026-11-25",
+  "story": "Muse in Instagram DMs",
+  "backfilled": true
+ },
+ {
+  "date": "2026-12-04",
+  "story": "Total vs active parameters explained",
+  "backfilled": true
+ },
+ {
+  "date": "2026-12-05",
+  "story": "Google Pillowfort: sketch to playable game, free",
+  "backfilled": true
+ },
+ {
   "date": "2026-12-06",
   "story": "LocalAI: run your own AI on a laptop, free",
   "type": "tool",
@@ -15,6 +45,16 @@
    "pauses_gt_0.35s": 2
   },
   "keyword": "LOCALAI"
+ },
+ {
+  "date": "2026-12-06",
+  "story": "SafeAgent / ElevenLabs",
+  "backfilled": true
+ },
+ {
+  "date": "2026-12-06",
+  "story": "AI encryption (carousel)",
+  "backfilled": true
  },
  {
   "date": "2026-12-07",

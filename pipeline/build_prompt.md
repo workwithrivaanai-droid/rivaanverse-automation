@@ -81,8 +81,9 @@ Stages and their automatic checks:
    creators ~33%). About 45-80 effects per minute, short (about 150 ms), and quiet: about 18 dB under the voice (the reference
    creators sit ~18 dB under; we were too loud). NEVER pops, ticks, taps or clicks (user: no
    loud "tak tak"), laser zaps, plops, chirps, booms or bass drops. Vary the files so a list doesn't sound like a drum loop.
-   **Quality gate:** render the reel plus two stems (`--props='{"stem":"voice"}'` and `'{"stem":"bed"}'` as .wav), then
-   `python3 editor/tools/edit_check.py out/today/reel.mp4 --voice <voice.wav> --bed <bed.wav> --words editor/public/today/words_cut.json`.
+   **Quality gate:** render the reel plus three stems (`--props='{"stem":"voice"}'`, `'{"stem":"bed"}'` and `'{"stem":"sfx"}'` as .wav), then
+   `python3 editor/tools/edit_check.py out/today/reel.mp4 --voice <voice.wav> --bed <bed.wav> --sfx <sfx.wav> --words editor/public/today/words_cut.json`
+   (the sfx stem is effects only; without it the music bed's beat is counted as effects).
    It compares against the reference reels (top-half changes/min, moving %, empty %, pauses, loudness, music bed level,
    effects rate/level/brightness, harsh clicks). On FAIL: fix the cause (a missing build step, musicVol/sfxVol; the visual numbers are floors, not
    targets: never make the edit busier than calm-and-readable to pass them) and re-check, up to 3 rounds. If it still fails, KEEP the best version (never drop the reel) and list the

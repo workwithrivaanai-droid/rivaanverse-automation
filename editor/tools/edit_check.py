@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Edit gate: measures the rendered reel against the reference reels (studied 2026-12-05), recalibrated 2026-12-06 for glass v4 + motion.
-Needs the reel plus two audio stems rendered from the same composition (prop stem="voice" and stem="bed"):
+Needs the reel plus three audio stems rendered from the same composition (prop stem="voice", "bed" and "sfx"):
 
   npx remotion render src/index.ts Today out/voice.wav --props='{"stem":"voice"}'
   npx remotion render src/index.ts Today out/bed.wav   --props='{"stem":"bed"}'
-  python3 tools/edit_check.py out/today/reel.mp4 --voice out/voice.wav --bed out/bed.wav --words public/today/words_cut.json
+  npx remotion render src/index.ts Today out/sfx.wav   --props='{"stem":"sfx"}'
+  python3 tools/edit_check.py out/today/reel.mp4 --voice out/voice.wav --bed out/bed.wav --sfx out/sfx.wav --words public/today/words_cut.json
 
 Prints every number with PASS/FAIL and exits 1 if anything fails.
 """
@@ -34,6 +35,7 @@ def frames_db(x, hop):
 
 p = argparse.ArgumentParser()
 p.add_argument("reel"); p.add_argument("--voice", required=True); p.add_argument("--bed", required=True); p.add_argument("--words", required=True)
+p.add_argument("--sfx", help="effects-only stem (stem=\"sfx\"); without it the music bed's own beat is counted as effects")
 a = p.parse_args()
 m = {}
 
@@ -62,10 +64,14 @@ vo, bd = pcm(a.voice), pcm(a.bed); n = min(len(vo), len(bd)); vo, bd = vo[:n], b
 dv, db = frames_db(vo, hop), frames_db(bd, hop)
 vlev = float(np.median(dv[dv > dv.max() - 25]))
 m["music_bed_vs_voice_db"] = round(float(np.median(db)) - vlev, 1)
+if a.sfx:   # measure the effects alone (2026-12-07: the deep-pulse bed by itself scored 99 "effects"/min)
+    bd = pcm(a.sfx)[:n]; bd = np.pad(bd, (0, n - len(bd))); db = frames_db(bd, hop)
+else:
+    print("WARNING: no --sfx stem; sfx_* numbers include the music bed's beat", file=sys.stderr)
 med = np.array([np.median(db[max(0, i - 75): i + 1]) for i in range(len(db))])
 ev, last = [], -99
 for i in range(1, len(db)):
-    if db[i] - med[i] > 6 and db[i] - db[i - 1] > 2 and i - last > 10:
+    if db[i] - med[i] > 6 and db[i] - db[i - 1] > 2 and i - last > 10 and db[i] > vlev - 45:
         ev.append(i); last = i
 peaks, cents, harsh = [], [], 0
 for i in ev:
