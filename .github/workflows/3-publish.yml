@@ -4,6 +4,13 @@ name: "3. Publish (5:30 PM)"
 on:
   schedule:
     - cron: "0 10 * * *"   # starts 15:30 IST and waits until 17:30 (GitHub often starts scheduled runs late; 75 min on 2026-12-04)
+    # Backups (2026-12-07): GitHub can skip a scheduled run entirely (none fired on 2026-12-06). A backup that starts while
+    # an earlier run is waiting queues behind it (concurrency) and then sees status "posted", so it never double-posts.
+    # One that starts after 17:30 because all earlier ones were skipped posts right away.
+    - cron: "40 10 * * *"  # 16:10 IST
+    - cron: "20 11 * * *"  # 16:50 IST
+    - cron: "50 11 * * *"  # 17:20 IST
+    - cron: "40 12 * * *"  # 18:10 IST (last resort: late, but the reel still goes out)
   workflow_dispatch:
     inputs:
       media_id:
@@ -20,7 +27,7 @@ concurrency: { group: publish, cancel-in-progress: false }
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 180   # a run started at 15:30 waits ~120 min
     permissions: { contents: write, actions: read, id-token: write }   # id-token: lets Flonix verify it's really this workflow
     env:
       TZ: Asia/Kolkata
