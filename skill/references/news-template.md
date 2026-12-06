@@ -1,5 +1,8 @@
 # News/story reel template: the reference creator A formula (adopted 2026-11-25)
 
+> **2026-12-07 override (Script rules v2, top of `references/script-template.md`):** news reels now use the v2 hook (famous name + news verb in the first 2-3 words, paid off in sentences 1-2) and END ON THE COMMENT CTA, not a question. Target about 40 s / 110-230 words at about 4.2 w/s; check with `check_script.py --creator-b`. The narration, visuals and checklist below still apply where they don't conflict.
+
+
 The user's reference for **how a news or story reel should be narrated and edited**: "see how perfectly it blends, clean, conveyable to the user". It comes from a measured analysis of two  reels on the same stories we covered, both from Nov 24 2026:
 
 | Reel | Length | Words | Pace | Pauses > 0.35 s | Shots | Median shot | Loudness |

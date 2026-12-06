@@ -1,5 +1,7 @@
 > SUPERSEDED in part (2026-12-05): look, accent color and sound now follow `edit-style-v3.md` (red, head above the card, clean UI panels, soft swishes, deep bass bed).
 
+> **2026-12-07 sound override (study + user rule; pipeline/build_prompt.md step 5 wins):** soft swishes/thuds/risers only, NO pops/ticks/taps/clicks; about 45-80 effects/min, short (~150 ms), about 18 dB under the voice (user: 18-24); a sound on about one visual change in three, landing on cuts and logo/panel entries; bed 12-20 dB under. Gate: edit_check.py.
+
 # Sound design for reels (Stage 5)
 
 Based on the user's reference video (AV Video School, 2026-11-23): "Claude can make the animation, but it can't hear, so it fakes the sound effects. Give it real sounds instead." It names three tools. We use two of them, and the user picks the music.

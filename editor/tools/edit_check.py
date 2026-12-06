@@ -19,7 +19,7 @@ REF = {  # min..max from the reference reels; recalibrated 2026-12-06 on the app
     "top_changes_per_min": (100, None), "top_moving_pct": (35, None), "top_empty_pct": (None, 31),
     "hard_cuts_per_min": (15, None), "first3s_changes": (4, None),
     "pauses_per_min": (None, 2), "lufs": (-14.5, -13.5), "true_peak": (None, -1.0),
-    "music_bed_vs_voice_db": (-20, -12), "sfx_per_min": (45, 85), "sfx_peak_vs_voice_db": (-18, -8),
+    "music_bed_vs_voice_db": (-20, -12), "sfx_per_min": (45, 85), "sfx_peak_vs_voice_db": (-24, -10),  # user: 18-24 dB under; study ~18 under
     "sfx_brightness_hz": (None, 1600), "harsh_clicks": (None, 0),
 }
 

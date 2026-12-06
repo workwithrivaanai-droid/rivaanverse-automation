@@ -80,14 +80,14 @@ Keep a story only if it passes all five tests:
 
 Skip funding rounds, stock moves and infra news.
 
-**Weekly mix:** 2 Tier 1 news reels, 2 tool reveals, 1 evergreen save-worthy reel (free resources, prompts, roadmaps), 2 learning reels (one AI skill or concept the viewer can use; see `references/hook-bank.md`). **Comment-for-link is the default ending on most reels** (user, 2026-11-23, from 's data: comment reels get about 1.7× the views). Use a follow ending only when there's genuinely nothing to send (pure story or news without a link). Don't repeat a topic from the last 14 days, or the same hook pattern two days running.
+**Weekly mix:** 2 Tier 1 news reels, 2 tool reveals, 1 evergreen save-worthy reel (free resources, prompts, roadmaps), 2 learning reels (one AI skill or concept the viewer can use; see `references/hook-bank.md`). **Every reel ends on the comment-for-link CTA** (2026-12-07, 108-script study: Script rules v2 at the top of `references/script-template.md`). Lead with a famous name + news verb, "free", or a big list; favour free tools from famous names. Don't repeat a topic from the last 14 days, or the same hook pattern two days running.
 
 **✋ Approval:** show 2-3 candidates. For each: one line, tier, format (news, tool, evergreen, learning or story), freebie or follow ending, main source. Wait for the user to pick.
 
 ## Stage 2: Script ✋
 
 1. **Verify:** open each primary source. Record URL and date. Load any link you'll promise. Drop anything unconfirmed.
-2. **Hooks:** read `references/hook-bank.md` and `references/competitors.md`, then write 3 hooks using different patterns. Pick one.
+2. **Hooks:** FIRST read "Script rules v2" at the top of `references/script-template.md` (2026-12-07; it overrides the older hook, ending and length rules below, including the news-template question ending). Then read `references/hook-bank.md` and `references/competitors.md`, then write 3 hooks using different patterns. Pick one.
 3. **Pick the template by reel type, then write `spoken.txt`:**
    - **News or story reel (default for news, drama, launches, culture moments):** follow **`references/news-template.md`** (the reference creator A formula adopted on 2026-11-25). That means news hook plus curiosity gap, "Here's what's going on", "But look at…", "Think about that…", caveat plus new facts, and a **closing question to the viewer**. About 250-280 words, ~70 s, 3.6-3.9 w/s. Check with `--long --follow` (the question replaces the CTA; a comment link is optional). **Its editing and sound rules (cut every ~1.2 s, literal full-screen visuals, synced highlight sweeps on real pages, tiny boxed captions, music bed with only 1-3 SFX, -14 LUFS) override the older style notes for these reels.**
    - **Tool reveal (a product people can try):** use `references/script-template.md` (creator B), below.

@@ -72,13 +72,13 @@ Stages and their automatic checks:
    Check: tsc passes; render stills at the first and last frame of every section AND at each motion beat (marker, counter,
    pill, zoom) and verify: full head above the card edge, nothing cut off, no empty panel or empty gap with nothing on screen,
    no overlap with captions, markers sit on the right words, pills inside the frame.
-5. **Sound (study 2026-12-07 + the user's soft-sound rule).** Use the kit's `Sound`: music `brand/music/bed_deep_pulse.mp3`
+5. **Sound (study 2026-12-07 + the user's soft-sound rule, which wins).** Use the kit's `Sound`: music `brand/music/bed_deep_pulse.mp3`
    (deep bass bed, continuous, soft: 12-20 dB under the voice), soft effects from `brand/sfx/soft/` only. Effects LAND ON
-   VISUALS: a soft swish on each full-screen cut, a damped tap/thud when a logo or number lands, a dry soft click for small UI.
-   Not on every cut: about one visual change in three gets a sound (both creators ~33%). About 45-80 effects per minute,
-   short (about 150 ms), 8-18 dB UNDER the voice (theirs ~18 dB under; ours was only 2.6 dB under, too loud). NEVER loud
-   pops/ticks ("tak tak"), laser zaps, pitch-drop plops, sci-fi chirps, booms or bass drops. Vary the files for repeated items
-   so a list doesn't sound like a drum loop.
+   VISUALS: a soft airy swish on full-screen cuts and logo/panel entries, a soft low thud only on big number reveals, an
+   occasional gentle riser into the payoff. Not on every cut: about one visual change in three gets a sound (both reference
+   creators ~33%). About 45-80 effects per minute, short (about 150 ms), and quiet: about 18 dB under the voice (user rule:
+   18-24 dB under; the reference creators sit ~18 dB under; we were too loud). NEVER pops, ticks, taps or clicks (user: no
+   loud "tak tak"), laser zaps, plops, chirps, booms or bass drops. Vary the files so a list doesn't sound like a drum loop.
    **Quality gate:** render the reel plus two stems (`--props='{"stem":"voice"}'` and `'{"stem":"bed"}'` as .wav), then
    `python3 editor/tools/edit_check.py out/today/reel.mp4 --voice <voice.wav> --bed <bed.wav> --words editor/public/today/words_cut.json`.
    It compares against the reference reels (top-half changes/min, moving %, empty %, pauses, loudness, music bed level,

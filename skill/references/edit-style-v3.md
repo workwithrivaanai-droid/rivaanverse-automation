@@ -1,4 +1,6 @@
 > **SUPERSEDED for the look on 2026-12-06 by `edit-style-v4-glass.md`** (glass panels, no gradients/glows, REAL page crops in glass
+
+> **2026-12-07 sound override (study + user rule; pipeline/build_prompt.md step 5 wins):** soft swishes/thuds/risers only, NO pops/ticks/taps/clicks; about 45-80 effects/min, short (~150 ms), about 18 dB under the voice (user: 18-24); a sound on about one visual change in three, landing on cuts and logo/panel entries; bed 12-20 dB under. Gate: edit_check.py.
 > browser windows are now REQUIRED, voice-timed micro-motion). Where this file disagrees (e.g. "never a raw web screenshot",
 > gradients, premium.tsx panels), v4 wins. Pacing, punch-ins, captions and sound rules below still apply.
 

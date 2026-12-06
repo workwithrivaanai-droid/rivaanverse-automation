@@ -1,3 +1,18 @@
+# Hook formulas v2 (2026-12-07, from the 108-script study; use these first)
+
+| Formula | Example | Evidence |
+|---|---|---|
+| [Famous brand] just [launched / dropped / open-sourced] [Tool], [what it does for you], and it's completely free. | "Google just launched Pomelli… and it's completely free." | 753K; famous name first 1.4-4x |
+| [Brand] just killed [job]. Here's how to [do it]. | "Claude just killed web designers." | 1M; 3.7x |
+| These are the [N] best [tools] that make your [Claude] 10 times better, and they're all completely free. | "These are the 25 best Claude Code plugins…" | 620K; 1.9x |
+| You don't need to pay [hundreds of dollars] for [X] anymore. Instead, use [Tool]… | "…for API keys anymore. Instead, use…" | 510K |
+| [Claude / ChatGPT] can now [capability], and it's completely free. | "Claude Code can now run Blender for you…" | 297K |
+| While everybody's obsessing over [X], [Brand] silently released [N] [tools]… | "…Google silently released 10 AI vibe-coding tools" | 1M |
+
+Never open with: "Someone/somebody built…", "I gave AI my…", "my business…", abstract ideas ("We've officially entered…"), generic "You can now…" with no famous name.
+
+---
+
 # Hook Bank
 
 Last refreshed: 2026-11-05, from 12 accounts (see `competitors.md`). Earlier notes from 2026-10-20 are kept below.
