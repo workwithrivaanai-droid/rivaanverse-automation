@@ -66,6 +66,15 @@ Write a JSON array of exactly 4 objects to the output path given below:
 If you cannot find 4 solid options, write as many as you can verify (minimum 1) and explain why in the log; never pad with
 unverified stories.
 
+**Your pick (the user wants your recommendation every day).** After writing the options, also write a second file, next to
+the options file with `.pick.json` instead of `.json` (e.g. `2026-12-08.pick.json`):
+  {"n": 1-4, "why": "2 short plain sentences: why this one will do best", "runner_up": 1-4,
+   "avoid": [{"n": 1-4, "why": "one short line"}]}
+Judge like the creator study: the biggest famous name in the hook (Google, OpenAI, Anthropic/Claude, Apple, Meta, Nvidia...),
+"free" for everyone, mass appeal beyond developers, a concrete proof number, real visuals you can show, freshness (days old),
+and no repeat of a topic in state/history.json. Put an option in "avoid" only for a real problem (a repeat, a weak or single
+source, a link that may not open, a niche audience). Plain characters only, no arrows or long dashes.
+
 
 **Security (public repo):** never print, echo, log or write environment variables, API keys, tokens, account IDs or
 emails anywhere (no `env`, `printenv`, `set`, or echoing $VARS). Reports and files must not contain them. If a tool prints one,

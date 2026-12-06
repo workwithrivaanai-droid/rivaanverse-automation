@@ -92,6 +92,26 @@ rm -f "$ROOT/state/candidates/.msgs"
 LEFT=$((MAXRUNS - RUNS)); MORE=""
 [ "$LEFT" -gt 0 ] && MORE=',{"text":"🔄 New scripts ('"$LEFT"' left today)","callback_data":"rerun:'"$DAY"'"}'
 KB='{"inline_keyboard":[[{"text":"1","callback_data":"pick:'"$DAY"':1"},{"text":"2","callback_data":"pick:'"$DAY"':2"},{"text":"3","callback_data":"pick:'"$DAY"':3"},{"text":"4","callback_data":"pick:'"$DAY"':4"}],[{"text":"❌ Skip today","callback_data":"skip:'"$DAY"'"}'"$MORE"']]}'
+# Claude's own recommendation (written by the scripts run next to the options), shown above the buttons.
+PICK_FILE="${OUT%.json}.pick.json"; MY=""; STAR=""
+if [ -f "$PICK_FILE" ]; then
+  python3 "$ROOT/pipeline/scrub.py" "$PICK_FILE" || true
+  MY="$(python3 - "$PICK_FILE" "$OUT" <<'PY' 2>/dev/null || true
+import json, sys
+p = json.load(open(sys.argv[1])); opts = {int(o["n"]): o for o in json.load(open(sys.argv[2]))}
+n = int(p["n"]); assert n in opts
+t = f"My pick: {n}. {opts[n]['title']}\n{p.get('why','').strip()}"
+r = p.get("runner_up")
+if r and int(r) in opts and int(r) != n: t += f"\nRunner-up: {int(r)}. {opts[int(r)]['title']}"
+for a in p.get("avoid") or []:
+    if int(a.get("n", 0)) in opts: t += f"\nAvoid {int(a['n'])}: {a.get('why','').strip()}"
+print(t)
+PY
+)"
+  [ -n "$MY" ] && MY="$MY"$'\n\n'
+  STAR="$(python3 -c "import json,sys;print(int(json.load(open(sys.argv[1]))['n']))" "$PICK_FILE" 2>/dev/null || true)"
+fi
+if [ -n "$STAR" ]; then KB="$(printf '%s' "$KB" | sed "s/{\"text\":\"$STAR\",/{\"text\":\"$STAR ⭐\",/")"; fi
 tg sendMessage --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
-  --form-string "text=Pick today's script. The reel will be built and posted at 5:30 PM." \
+  --form-string "text=${MY}Pick today's script. The reel will be built and posted at 5:30 PM." \
   --form-string "reply_markup=${KB}"
