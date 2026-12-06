@@ -1,9 +1,9 @@
-# 6:00 PM IST: posts today's scheduled reel to Instagram (unless you tapped Cancel), then tells you on Telegram.
-name: "3. Publish (6 PM)"
+# 5:30 PM IST: posts today's scheduled reel to Instagram (unless you tapped Cancel), then tells you on Telegram.
+name: "3. Publish (5:30 PM)"
 
 on:
   schedule:
-    - cron: "0 11 * * *"   # starts 16:30 IST and waits until 18:00 (GitHub often starts scheduled runs late; 75 min on 2026-12-04)
+    - cron: "0 10 * * *"   # starts 15:30 IST and waits until 17:30 (GitHub often starts scheduled runs late; 75 min on 2026-12-04)
   workflow_dispatch:
     inputs:
       media_id:
@@ -58,16 +58,16 @@ jobs:
       - name: Get the live Instagram token from Flonix (auto-refreshed)
         if: steps.sched.outputs.go == 'yes'
         run: python3 pipeline/ig_token.py
-      - name: Wait until 6:00 PM IST
+      - name: Wait until 5:30 PM IST
         if: steps.sched.outputs.go == 'yes' && github.event_name == 'schedule'
         run: |
-          NOW=$(date +%s); AT=$(date -d "today 18:00" +%s)
-          [ "$NOW" -lt "$AT" ] && { echo "waiting $(( (AT-NOW)/60 )) min"; sleep $((AT-NOW)); } || echo "already past 6 PM"
+          NOW=$(date +%s); AT=$(date -d "today 17:30" +%s)
+          [ "$NOW" -lt "$AT" ] && { echo "waiting $(( (AT-NOW)/60 )) min"; sleep $((AT-NOW)); } || echo "already past 5:30 PM"
       - name: Use the replacement reel + cover (if one was uploaded for today)
         if: steps.sched.outputs.go == 'yes' && steps.sched.outputs.replace != ''
         env: { GH_TOKEN: "${{ github.token }}", REPL: "${{ steps.sched.outputs.replace }}" }
         run: |
-          # A re-edited reel/cover can replace the morning build until 6 PM: upload reel.mp4 + cover.png to release $REPL.
+          # A re-edited reel/cover can replace the morning build until 5:30 PM: upload reel.mp4 + cover.png to release $REPL.
           # Caption and comment automation still come from the build. Waits up to 30 min for the files, else posts the build.
           for i in $(seq 1 30); do
             if gh release download "$REPL" -p reel.mp4 -p cover.png -D repl --clobber 2>/dev/null && [ -s repl/reel.mp4 ] && [ -s repl/cover.png ]; then

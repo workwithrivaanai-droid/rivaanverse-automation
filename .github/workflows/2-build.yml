@@ -1,5 +1,5 @@
 # Started by the Telegram relay when you tap a script number. Builds the reel for that script (HeyGen avatar, edit, cover,
-# caption), stores it, schedules it for 6:00 PM IST and sends you a preview with a Cancel button.
+# caption), stores it, schedules it for 5:30 PM IST and sends you a preview with a Cancel button.
 name: "2. Build reel (after you pick)"
 
 on:
@@ -60,7 +60,7 @@ jobs:
             out/today/automation.json
           retention-days: 7
           if-no-files-found: warn
-      - name: Schedule for 6 PM (or post now if it's already past 6 PM)
+      - name: Schedule for 5:30 PM (or post now if it's already past 5:30 PM)
         if: success()
         run: |
           python3 - <<'EOF'
@@ -70,4 +70,4 @@ jobs:
           EOF
           git config user.name "rivaanverse-autopilot"; git config user.email "actions@users.noreply.github.com"
           git add state/; git commit -m "scheduled: run $GITHUB_RUN_ID" || true; git pull --rebase --autostash -q; git push
-          if [ "$(date +%H%M)" -ge 1800 ]; then gh workflow run 3-publish.yml; fi
+          if [ "$(date +%H%M)" -ge 1730 ]; then gh workflow run 3-publish.yml; fi

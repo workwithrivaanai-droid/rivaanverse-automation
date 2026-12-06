@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 1 PM: Claude writes 4 script options to state/candidates/<date>.json; then each is sent to Telegram, plus a picker.
+# 8 AM: Claude writes 4 script options to state/candidates/<date>.json; then each is sent to Telegram, plus a picker.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"; DAY="$(date +%F)"
 mkdir -p "$ROOT/state/candidates" "$ROOT/logs" "$HOME/.claude/skills"
@@ -93,5 +93,5 @@ LEFT=$((MAXRUNS - RUNS)); MORE=""
 [ "$LEFT" -gt 0 ] && MORE=',{"text":"🔄 New scripts ('"$LEFT"' left today)","callback_data":"rerun:'"$DAY"'"}'
 KB='{"inline_keyboard":[[{"text":"1","callback_data":"pick:'"$DAY"':1"},{"text":"2","callback_data":"pick:'"$DAY"':2"},{"text":"3","callback_data":"pick:'"$DAY"':3"},{"text":"4","callback_data":"pick:'"$DAY"':4"}],[{"text":"❌ Skip today","callback_data":"skip:'"$DAY"'"}'"$MORE"']]}'
 tg sendMessage --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
-  --form-string "text=Pick today's script. The reel will be built and posted at 6:00 PM." \
+  --form-string "text=Pick today's script. The reel will be built and posted at 5:30 PM." \
   --form-string "reply_markup=${KB}"

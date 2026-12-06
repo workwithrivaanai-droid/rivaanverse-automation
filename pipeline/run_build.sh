@@ -18,7 +18,7 @@ import json, sys
 opts = json.load(open(sys.argv[1])); n = int(sys.argv[2])
 print(json.dumps(next(o for o in opts if int(o["n"]) == n), ensure_ascii=False, indent=1))
 PY
-# The automation decision travels with the reel to the 6 PM publish step.
+# The automation decision travels with the reel to the 5:30 PM publish step.
 python3 -c "import json;c=json.load(open('$ROOT/out/today/chosen.json'));json.dump(c.get('automation') or {'needed': False}, open('$ROOT/out/today/automation.json','w'), ensure_ascii=False, indent=1)"
 
 PROMPT="$(cat "$ROOT/pipeline/build_prompt.md")
@@ -32,7 +32,7 @@ tg() { curl -sS -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/
 RUN="${GITHUB_RUN_ID:-0}"
 if [ -f "$ROOT/out/today/reel.mp4" ]; then
   if [ -n "${TELEGRAM_BOT_TOKEN:-}" ]; then
-    WHEN="at 6:00 PM"; [ "$(date +%H%M)" -ge 1800 ] && WHEN="right now (it's past 6 PM)"
+    WHEN="at 5:30 PM"; [ "$(date +%H%M)" -ge 1730 ] && WHEN="right now (it's past 5:30 PM)"
     CRED="$(python3 -c "import json;c=json.load(open('$ROOT/out/today/credits.json'));print(f\"HeyGen: this reel used {c['used']} credits, {c['after']} left ({c['plan']}, resets {str(c['resets_at'])[:10]})\")" 2>/dev/null || echo "HeyGen credits: not recorded")"
     AUTO="$(python3 -c "import json;a=json.load(open('$ROOT/out/today/automation.json'));print(f\"Comment automation ON after posting: '{a.get('keyword')}' sends {a.get('resource_url')}\" if a.get('needed') else 'No comment automation for this reel.')")"
     KB='{"inline_keyboard":[[{"text":"❌ Cancel this post","callback_data":"cancel:'"$RUN"'"}]]}'

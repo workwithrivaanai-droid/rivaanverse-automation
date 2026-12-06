@@ -1,10 +1,10 @@
 # 1:00 PM IST: Claude researches today's news and writes 4 script options, then sends them to Telegram with buttons 1-4.
 # Tapping a number (telegram-relay) starts "2. Build reel" with that choice.
-name: "1. Scripts (1 PM)"
+name: "1. Scripts (8 AM)"
 
 on:
   schedule:
-    - cron: "30 7 * * *"   # 07:30 UTC = 13:00 IST (GitHub may start a few minutes late)
+    - cron: "0 1 * * *"   # 01:00 UTC = 06:30 IST; GitHub starts scheduled runs up to ~75 min late, so the scripts land by ~8 AM
   workflow_dispatch:
     inputs:
       topic:

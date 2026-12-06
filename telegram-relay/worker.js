@@ -1,7 +1,7 @@
 // Cloudflare Worker (free plan): receives Telegram button taps and starts GitHub workflows:
 //   pick:<date>:<n> -> 2-build.yml   cancel:<run id> -> cancel.yml   skip:<date> -> nothing
 //   rerun:<date> -> 1-scripts.yml (a new set of 4 scripts; the runner enforces max 3 sets a day)
-// Typed commands (owner's chat only): /scripts [topic] -> 1-scripts.yml now (don't wait for GitHub's late 1 PM cron), /help.
+// Typed commands (owner's chat only): /scripts [topic] -> 1-scripts.yml now (don't wait for GitHub's late 8 AM cron), /help.
 // One-time setup: GET /setup?key=<SETUP_KEY> re-registers the webhook (button taps + messages) and the "/" menu, using the
 // secrets already stored here. It only works while the SETUP_KEY secret exists; delete that secret after running it.
 //
@@ -99,7 +99,7 @@ export default {
     if (action === "pick" && /^\d{4}-\d{2}-\d{2}$/.test(a1) && /^[1-4]$/.test(a2)) {
       const err = await dispatch(env, "2-build.yml", { date: a1, choice: a2 });
       await done(err ? "Failed" : `Script ${a2} chosen`,
-        err ? `Could not start the build: ${err}` : `Building reel from script ${a2}. Preview comes in about 60-90 min; it posts at 6:00 PM.`);
+        err ? `Could not start the build: ${err}` : `Building reel from script ${a2}. Preview comes in about 60-90 min; it posts at 5:30 PM.`);
     } else if (action === "rerun" && /^\d{4}-\d{2}-\d{2}$/.test(a1)) {
       const err = await dispatch(env, "1-scripts.yml", { rerun: "1" });
       await done(err ? "Failed" : "Writing new scripts",
@@ -108,7 +108,7 @@ export default {
       await done("Skipped", "Skipped today. Nothing will be built or posted.");
     } else if (action === "cancel" && /^\d+$/.test(a1)) {
       const err = await dispatch(env, "cancel.yml", { run_id: a1 });
-      await done(err ? "Failed" : "Cancelling", err ? `Could not cancel: ${err}. Cancel it on GitHub before 6 PM.` : null);
+      await done(err ? "Failed" : "Cancelling", err ? `Could not cancel: ${err}. Cancel it on GitHub before 5:30 PM.` : null);
     } else {
       await tg(env, "answerCallbackQuery", { callback_query_id: cb.id, text: "Unknown action" });
     }

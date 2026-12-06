@@ -1,4 +1,4 @@
-You are running UNATTENDED on GitHub Actions at 1 PM IST. Job: write FOUR script options for today's @rivaanverse.ai presenter
+You are running UNATTENDED on GitHub Actions in the morning (~8 AM IST). Job: write FOUR script options for today's @rivaanverse.ai presenter
 reel. The user picks one on Telegram; nothing is built or posted in this step.
 
 Use the `rivaan-reel` skill (~/.claude/skills/rivaan-reel): Stage 1 (story) and Stage 2 (script) rules, references/news-template.md

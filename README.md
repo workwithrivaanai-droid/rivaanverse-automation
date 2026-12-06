@@ -4,15 +4,15 @@ Makes one @rivaanverse.ai presenter reel a day on GitHub Actions (free on a publ
 
 | Time (IST) | What happens | Workflow |
 |---|---|---|
-| 1:00 PM | Claude researches and writes **4 script options**, which arrive on Telegram with buttons **1 2 3 4 / Skip** | `1-scripts.yml` |
+| ~8:00 AM | Claude researches and writes **4 script options**, which arrive on Telegram with buttons **1 2 3 4 / Skip** | `1-scripts.yml` |
 | when you tap | The chosen script is built: HeyGen avatar, edit, cover, caption. A preview comes with **Cancel** (about 60-90 min) | `2-build.yml` |
-| 6:00 PM | It's posted to Instagram and Telegram says "Posted ✅ link" (if you picked after ~4:30 PM, it posts as soon as it's ready) | `3-publish.yml` |
-| when you tap Cancel | The 6 PM post is unscheduled | `cancel.yml` |
+| 5:30 PM | It's posted to Instagram and Telegram says "Posted ✅ link" (if you picked after ~4:00 PM, it posts as soon as it's ready) | `3-publish.yml` |
+| when you tap Cancel | The 5:30 PM post is unscheduled | `cancel.yml` |
 
 **Comment automation:** Claude decides for each of the 4 scripts whether it needs a comment-to-DM automation (a reel that
 gives a link/resource) or not (a news reel ending with a question). Telegram shows the decision, keyword and link with each option,
 and the link is checked to open. If you pick one that needs it, the caption gets the "Comment WORD" CTA, and right after the
-6 PM post the automation is switched on in Flonix (`pipeline/flonix_automation.py`). Telegram confirms it, or warns you to add it by hand.
+5:30 PM post the automation is switched on in Flonix (`pipeline/flonix_automation.py`). Telegram confirms it, or warns you to add it by hand.
 
 Taps reach GitHub through a free Cloudflare Worker (`telegram-relay/`). Nothing is posted unless you picked a script and
 didn't cancel.

@@ -1,4 +1,4 @@
-# Started by the Telegram relay when you tap "Cancel" on the preview: unschedules today's 6 PM post.
+# Started by the Telegram relay when you tap "Cancel" on the preview: unschedules today's 5:30 PM post.
 name: "Cancel scheduled reel"
 
 on:
