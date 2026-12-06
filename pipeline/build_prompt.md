@@ -79,8 +79,8 @@ Stages and their automatic checks:
      parts to white, keep the brand accent, e.g. the Amazon smile stays orange). For an icon-only logo pass `--top-name`
      ("Claude", "MedGemma") so it reads icon + name.
    - **Two tiles:** the real icons of the 2 other most relevant companies/products in the story (`--left-tile`,
-     `--right-tile`, since 2026-12-06 the tiles are GLASS and the tool turns every tile logo WHITE, so pass logos with a clean
-     silhouette; `--left-bg`/`--right-bg` are ignored). If the story has only one company, use its product icons.
+     `--right-tile`): SOLID tiles with the logos in their own real colours, as they are (the 2026-12-06 glass/white-logo
+     tiles were reverted the same night: user wants the old cover). Set `--left-bg`/`--right-bg` to the brand's tile colour. If the story has only one company, use its product icons.
    - **Face:** `--face-video editor/public/today/presenter.webm --face-time T`: compare the best 3 frames at full
      resolution and pick eyes open, looking at camera, smiling, mouth closed or a small smile.
    - **Text:** `--line1` white (max ~22 characters), `--line2` in the red box (max ~19 characters). The tool crops around the FACE and zooms in (head and chest fill the middle; logo tiles tuck behind the shoulders); never pass a frame where props such as a mic arm cover the face. Short, punchy, curiosity
