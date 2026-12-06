@@ -1,3 +1,53 @@
+# Script rules v2: the 108-script study (LOCKED 2026-12-07, overrides the beats below where they differ)
+
+From a full read of 108 reels by two reference AI-tools creators (54 each, median 22K and 122K views), with views, hooks,
+re-hooks, endings, pace, edit and sound measured. The user approved: "update the pipeline accordingly".
+
+## The anatomy (about 40 s, about 170 words, about 4.2 words/s, zero pauses)
+| Time | Job | Rule |
+|---|---|---|
+| 0-3 s | **Hook** | A famous name in the first 2-3 words + a news verb ("Google just launched…", "[Brand] just killed [job]"), OR the payoff + "free" ("…and it's completely free"), OR a big list ("These are the 25 best…"). |
+| 3-7 s | **Close the hook at once** | Line 2 names the tool + one proof: "It's called X, built by Google Research, already 25,000 stars on GitHub." Never hold the answer back. |
+| 7-30 s | **Delivery** | A chain of short "you" steps (You just… Then… And…). Every sentence adds ONE new benefit. No backstory, no history. |
+| every 12-18 s | **Re-hook** (2-3 per reel, no more) | Numbered items at ~30-40% ("The first is… The second… And finally…"), "And the best part is…" at ~60%, "Plus…" at ~70%. |
+| last 4-5 s | **CTA, ~11 words, then the reel ends** | "So if you want to try this for yourselves, just comment WORD down below and I'll send you the link directly." |
+
+## Why: what the study showed
+- The opening + topic decide views. Re-hook phrases are standard equipment (top and bottom reels both use 2-3); they don't make a hit.
+- Famous name first + news verb: 1.4x (creator D) to 3.7-4x (creator C) their median. "Free" in the first 9 s: 1.7x. Big list: 1.9x.
+- Openers that lost for BOTH: "Someone/somebody built…" (0.6x), personal story / "I gave AI my…" / "my business" (0.3x),
+  generic "You can now…" with no brand (0.7x), abstract ideas ("We've officially entered the X economy"), interviews.
+- Holding the answer to the end (countdowns, long experiments) did worse (0.9x). Pay the hook off in sentences 1-2; keep people with "what else can it do?".
+- Comment CTA on every reel: creator D 54/54 reels, median 2,408 comments per reel (13x creator C, who uses it on 48/54).
+- Length (r -0.04 to -0.09) and talking speed don't predict views; both sit at ~40 s and 4.2-4.3 w/s.
+
+## Hook rules (check_script.py enforces the first four)
+1. Line 1 contains a famous name (big company, big model, famous person) or the word "free" or a list number.
+2. Never open with: someone/somebody built, I gave, I built, my business, we've officially, here's a thought, did you know, hey.
+3. Tool reveals: line 2 names it ("It's called X" / "This is X").
+4. At least one concrete proof number in the script (stars, %, users, $, x faster), sourced.
+5. If the tool is unknown, lead with the famous thing it beats or comes from: "You don't need to pay for ChatGPT anymore. Instead…",
+   "Google's own engineers use it every day", "the same engine used in [famous game]".
+6. A tease is allowed in the hook: "…and most people have no idea how powerful this is", "…and the best part? It's completely free."
+
+## The 10 re-hooks (use 2-3)
+Numbered progress / "And the best part is…" / "Plus…" / "Normally… But with X…" / proof bomb / borrowed big name
+("Google's own engineers use it") / tease / honest twist ("Now, it wasn't perfect, so…") / question ("Now what about…?") /
+payoff summary before the CTA ("So instead of X, you just Y.").
+
+## Four fill-in templates
+1. **Brand news:** "[Brand] just [launched/open-sourced] [Tool], [what it does for you], and it's completely free. It's called [Tool], [proof]. You just [step]. Then [step]. And the best part is [best benefit]. Plus [extra]. So if you want to try it yourselves, just comment [WORD] down below and I'll send you the link directly."
+2. **X killed Y:** "[Brand] just killed [job]. Here's how to [do the job] with it. First, [step]. Next, [step]. Then [step]. But the craziest part is [twist]. So instead of [old way], you just [new way]. So just comment [WORD] and I'll send you the full setup."
+3. **Big list:** "These are the [N] best [tools] that make your [Claude] 10 times better, and they're all completely free. The first is [A], which [benefit + proof]. The second is [B]… And finally, [E]… There are [N-5] more I couldn't fit in here, so comment [WORD] and I'll send you the full list."
+4. **Don't pay:** "You don't need to pay [hundreds of dollars] for [X] anymore. Instead, use [Tool], which gives you [free thing + number]. [2-3 steps]. Plus [extra]. So if you want the link, just comment [WORD] down below and I'll send it to you directly."
+
+## Story picking (Stage 1)
+Prefer, in order: a free tool/feature from a famous name (Google, Anthropic/Claude, OpenAI/ChatGPT, Meta, NVIDIA, Microsoft,
+Stanford, GitHub); "[Brand] just killed [job]" capability stories; roundups of N free tools; "stop paying for X" swaps.
+Avoid as the hook subject: unknown startups, personal experiments, opinion/think pieces, interviews.
+
+---
+
 # Script template: the reference creator B formula (adopted 2026-11-23)
 
 The user wants every reel script written to this template: explain the thing **in detail**, but **fast**, with steady high energy. It comes from a word-level analysis of two  reels (340K followers):

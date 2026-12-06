@@ -14,9 +14,12 @@ import numpy as np
 REF = {  # min..max from the reference reels; recalibrated 2026-12-06 on the approved glass v4 + motion reel (LocalAI):
     # it scored top_moving 28.7 % (glass holds move in small areas: markers, pills, counters), music bed -18.4 dB (user wants a
     # soft bed), 100 sfx/min. Floors only for visuals: calm + readable beats busy (user 2026-12-05).
-    "top_changes_per_min": (45, None), "top_moving_pct": (25, None), "top_empty_pct": (None, 31),
+    # 2026-12-07: raised after the 108-reel study (two reference creators: top changes 127-147/min, moving 52-58 %, hard cuts
+    # 19-33/min, 5 changes in the first 3 s; our LocalAI: 75, 29 %, 9, 2). Still floors, still calm: cut between clean shots.
+    "top_changes_per_min": (100, None), "top_moving_pct": (35, None), "top_empty_pct": (None, 31),
+    "hard_cuts_per_min": (15, None), "first3s_changes": (4, None),
     "pauses_per_min": (None, 2), "lufs": (-14.5, -13.5), "true_peak": (None, -1.0),
-    "music_bed_vs_voice_db": (-20, -12), "sfx_per_min": (30, 110), "sfx_peak_vs_voice_db": (-12, -2),
+    "music_bed_vs_voice_db": (-20, -12), "sfx_per_min": (45, 85), "sfx_peak_vs_voice_db": (-18, -8),
     "sfx_brightness_hz": (None, 1600), "harsh_clicks": (None, 0),
 }
 
@@ -41,6 +44,9 @@ top = v[:, 4:56, :]; d = np.abs(np.diff(top, axis=0)).mean((1, 2)); dur = len(v)
 m["top_changes_per_min"] = round(float((d > 6).sum() / dur * 60), 1)
 m["top_moving_pct"] = round(float((d > 1.5).mean() * 100), 1)
 m["top_empty_pct"] = round(float(((top < 25).mean((1, 2)) > 0.80).mean() * 100), 1)
+dfull = np.abs(np.diff(v, axis=0)).mean((1, 2))
+m["hard_cuts_per_min"] = round(float((dfull > 25).sum() / dur * 60), 1)   # big full-frame jumps (same method as the study)
+m["first3s_changes"] = int((dfull[:30] > 6).sum())
 
 # --- pace
 W = json.load(open(a.words)); gaps = [n["s"] - w["e"] for w, n in zip(W, W[1:])]

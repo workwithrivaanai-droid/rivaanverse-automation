@@ -7,9 +7,22 @@ Use the `rivaan-reel` skill (~/.claude/skills/rivaan-reel): Stage 1 (story) and 
 **Read the brand rules first:** `references/private/brand-rules.md`, then `references/private/creator-playbook.md` and
 `competitors.md` (hooks, tone and style of the creators we model on). Follow them for the mix, templates, hooks, tone and endings.
 
-**The 4 options must reflect the weekly mix** (check `state/history.json`): normally 2 news/story options (news formula,
-question ending), 1 tool reveal (8-beat tool template, comment-for-link ending, automation needed), 1 learning or
-evergreen option that teaches something usable. Never 4 of the same type. At most 2 options may share a story.
+**Script rules v2 (LOCKED 2026-12-07, from a 108-script study of two reference creators; read the top of
+`references/script-template.md` first, it overrides older hook/ending rules in news-template.md, hook-bank.md and the brand rules).**
+- **Story picking:** prefer a free tool/feature from a FAMOUS name (Google, Anthropic/Claude, OpenAI/ChatGPT, Meta, NVIDIA, Microsoft,
+  Stanford, GitHub), "[Brand] just killed [job]" capability stories, roundups of N free tools, and "stop paying for X" swaps.
+  Avoid unknown startups as the hook subject (lead with the famous thing they beat or come from), personal experiments,
+  opinion/think pieces and interviews.
+- **Hook (line 1):** famous name in the first 2-3 words + news verb, OR the payoff + "free", OR a big list. Pay it off in lines 1-2
+  (what it is, that it's free, "It's called X" + one proof). Never: "Someone built…", "I gave…", "my business…", abstract ideas.
+- **Body:** a chain of short "you" steps, one new benefit per sentence, 2-3 re-hooks (numbered items, "And the best part is…",
+  "Plus…", "Normally… / Instead…"), at least one sourced proof number.
+- **Ending: EVERY option ends on the comment CTA** (~11-25 words, nothing after it): "So if you want to try this for yourselves,
+  just comment WORD down below and I'll send you the link directly." No closing questions, no "follow".
+- **Length:** 110-230 words (about 40 s is the sweet spot), spoken at about 4.2 words/s.
+
+**The 4 options:** at least 2 tool/feature reveals from famous names, at most 1 roundup ("These are the N best…"), at most 1
+news/story (still with a comment CTA and a real resource). Never 4 of the same type. At most 2 options may share a story.
 
 **Sources: stable and verifiable (strict).**
 - Tier A (preferred, open it): the PRIMARY source. That means the company's own blog, newsroom, docs, changelog, model card,
@@ -28,20 +41,15 @@ evergreen option that teaches something usable. Never 4 of the same type. At mos
 
 For EACH option:
 - Follow the source rules above. Keep the exact quotes you rely on; every claim must trace to them; keep their hedges.
-- Script: news/story options use the news formula (`references/news-template.md`); tool reveals use the 8-beat tool
-  template (`references/script-template.md`); learning options teach one concrete, usable thing. Hook from
-  `references/hook-bank.md`. 200-250 words for news (about 55-60 s at ~4.2 w/s), 110-230 for tool reveals.
+- Script: follow "Script rules v2" (top of `references/script-template.md`) and its 4 fill-in templates; tool details
+  per the 8-beat template below it; news facts per `references/news-template.md` but WITH the v2 hook and the comment CTA ending.
   One sentence per line is fine here; the build step joins them for HeyGen.
-- Check: `python3 skill/scripts/check_script.py --question` on the script (or without `--question` for a comment-for-link
-  script, which must end with the comment CTA); plain characters only (no arrows, ..., bullets, long dashes,
-  smart quotes).
+- Check: `python3 skill/scripts/check_script.py <script.txt> --creator-b` (add `--tool` for tool reveals) must PASS for every
+  option; plain characters only (no arrows, ..., bullets, long dashes, smart quotes).
 
-**Comment automation: YOU decide per option.**
-- Set `automation.needed = true` only when the reel genuinely gives the viewer something to get: a tool/site link, a guide, a repo,
-  a prompt pack, a resource page. Then the script's last line is the CTA ("If you want the link, comment WORD and I'll send it to
-  you"), following the skill's comment-for-link format, instead of the closing question.
-- Set `automation.needed = false` for pure news/story reels that end with a question to the viewer (news style). That's the
-  default for news.
+**Comment automation: needed for EVERY option (since 2026-12-07).**
+- Set `automation.needed = true` on all options. The resource is what the reel promises: the tool/repo/site link, an official
+  guide, or for news the primary source plus a short guide page. The script's last line is the CTA with the same keyword.
 - When needed, `resource_url` must be a real, public https page you opened and verified loads (HTTP 200) and that delivers what
   the script promises. Never invent or guess a link. The keyword is ONE short uppercase word tied to the topic (e.g. AGENTS).
 - Write the DM texts in plain characters (no arrows, ..., bullets, long dashes, smart quotes); emojis are fine.

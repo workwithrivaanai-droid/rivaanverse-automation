@@ -60,13 +60,25 @@ Stages and their automatic checks:
    - Full-screen presenter punch-ins about every 8-12 s, at least 1.5 s each, on emotional/"you" lines and to hide jump
      cuts. Never quick in-and-out cuts. Never add cuts or panels just to raise the gate's numbers.
    - One caption word at a time above the head; key words red.
+   - **STUDY RULES (2026-12-07, 108 reels of two reference creators; the gate checks the numbers):**
+     - **Open hard:** at least 4-5 visual changes in the first 3 s (theirs: 5, ours was 2): the famous logo/wordmark full-screen
+       on dark, the real product shot, the face. The first frame already shows the famous name.
+     - **15-25 hard cuts a minute** (theirs 19-33, ours was 9) between FULL-SCREEN REAL visuals: big famous logo/wordmark on
+       dark, real product UI, real screen recordings or demos, real photos, the face. Each shot still holds 2.5-3 s, so
+       calm-and-readable stays true; the change comes from cutting between clean shots, not from busier panels.
+     - Their hits used big real brand visuals and real screens; their flops used over-designed kinetic-text graphics with no
+       face. Prefer real media over designed cards.
+     - **End on the full-screen face** for the comment CTA (both creators do), with the "COMMENT WORD" card.
    Check: tsc passes; render stills at the first and last frame of every section AND at each motion beat (marker, counter,
    pill, zoom) and verify: full head above the card edge, nothing cut off, no empty panel or empty gap with nothing on screen,
    no overlap with captions, markers sit on the right words, pills inside the frame.
-5. **Sound (copied from the reference reels' measurements).** Use the kit's `Sound`: music `brand/music/bed_deep_pulse.mp3`
-   (deep bass bed), soft effects from `brand/sfx/soft/` only: a "swish" on every panel/section/full-screen cut, "glitch" on build
-   steps, "thud" on big number reveals, an occasional "riser" into a payoff. About 60-80 effects per minute. NEVER pops, ticks,
-   taps or clicks (user: no loud "tak tak"), and no booms or bass drops.
+5. **Sound (study 2026-12-07 + the user's soft-sound rule).** Use the kit's `Sound`: music `brand/music/bed_deep_pulse.mp3`
+   (deep bass bed, continuous, soft: 12-20 dB under the voice), soft effects from `brand/sfx/soft/` only. Effects LAND ON
+   VISUALS: a soft swish on each full-screen cut, a damped tap/thud when a logo or number lands, a dry soft click for small UI.
+   Not on every cut: about one visual change in three gets a sound (both creators ~33%). About 45-80 effects per minute,
+   short (about 150 ms), 8-18 dB UNDER the voice (theirs ~18 dB under; ours was only 2.6 dB under, too loud). NEVER loud
+   pops/ticks ("tak tak"), laser zaps, pitch-drop plops, sci-fi chirps, booms or bass drops. Vary the files for repeated items
+   so a list doesn't sound like a drum loop.
    **Quality gate:** render the reel plus two stems (`--props='{"stem":"voice"}'` and `'{"stem":"bed"}'` as .wav), then
    `python3 editor/tools/edit_check.py out/today/reel.mp4 --voice <voice.wav> --bed <bed.wav> --words editor/public/today/words_cut.json`.
    It compares against the reference reels (top-half changes/min, moving %, empty %, pauses, loudness, music bed level,
