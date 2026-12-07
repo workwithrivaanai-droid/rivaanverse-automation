@@ -64,6 +64,9 @@ Write a JSON array of exactly 4 objects to the output path given below:
   {"n": 1-4, "title": "short title", "angle": "one line: why people will care", "seconds": estimated length, "type": "news|story|tool|learning|evergreen",
    "script": "the full spoken script", "sources": [{"url": "...", "outlet": "...", "tier": "A|B", "date": "YYYY-MM-DD"}, ...], "quotes": ["exact quote — url", ...],
    "visual_ideas": ["literal visual per beat, real media only"],
+   "share": {"score": 0-4, "secret": "...", "who": "the one friend they'd send it to", "proof_2s": "what is on screen at t=0", "try_today": "..."},
+   "footage": [{"kind": "demo video|readme gif|web app recording|cli run", "url": "...", "shows": "what it shows working"}],
+   "pack": "what the DM gives (setup / list / repos), never a single bare link",
    "automation": {"needed": true/false, "why": "one line",
                   // only when needed:
                   "keyword": "AGENTS", "comment_reply": "Sent! Check your DMs", "dm_prompt": "Hey! Here's the link you asked for",

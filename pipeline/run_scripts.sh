@@ -80,7 +80,10 @@ for o in opts:
     if not tier_a: warn.append("no primary (Tier A) source")
     src = "\n".join(f"- {x.get('outlet') or ''} [{x.get('tier','?')}] {x.get('date','')} {x['url']}".strip() for x in norm[:4])
     if warn: src += "\nSOURCE WARNING: " + "; ".join(warn)
-    print(json.dumps(f"[{o['n']}] {o['title']} ({o.get('type','?')})\nAngle: {o['angle']}\n~{o.get('seconds','?')} s\n{auto}\n\n{o['script']}\n\nSources:\n{src}"[:4000]))
+    sh = o.get("share") or {}
+    share = (f"Share test: {sh.get('score','?')}/4 (send to: {sh.get('who','?')}; on screen at 0 s: {sh.get('proof_2s','?')})" if sh else "Share test: missing")
+    foot = "\n".join(f"- {x.get('kind','?')}: {x.get('shows','')} {x.get('url','')}".strip() for x in (o.get("footage") or [])[:3]) or "- none listed"
+    print(json.dumps(f"[{o['n']}] {o['title']} ({o.get('type','?')})\nAngle: {o['angle']}\n~{o.get('seconds','?')} s\n{share}\n{auto}\nDM pack: {o.get('pack','?')}\n\n{o['script']}\n\nReal footage:\n{foot}\n\nSources:\n{src}"[:4000]))
 json.dump(opts, open(sys.argv[1], "w"), ensure_ascii=False, indent=1)  # keep link_checked for the build step
 PY
 while IFS= read -r line; do
