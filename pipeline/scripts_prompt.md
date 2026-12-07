@@ -9,7 +9,7 @@ Use the `rivaan-reel` skill (~/.claude/skills/rivaan-reel): Stage 1 (story) and 
 
 **Script rules v3 (LOCKED 2026-12-08) come FIRST: read "Script rules v3: SHOW IT WORKING" at the top of
 `references/script-template.md`. Topic filter (a new power for the viewer, a felt pain, or real drama; pure company news is
-dropped), the share test (score 0-4 on every option, only 3+ make the list, show the score), real footage must exist (list the
+dropped; Claude Code / Claude skills topics are NOT niche: it is a huge, fast-growing audience and the reference creators' Claude Code reels get 50-224K, so never mark one "avoid" for being Claude Code only), the share test (score 0-4 on every option, only 3+ make the list, show the score), real footage must exist (list the
 sources: demo video, README GIF/MP4, web app to screen-record, CLI to install), frame 1 = the result in motion, and the DM gives
 a pack (setup / list / repos), never a single link. Where v2 below disagrees, v3 wins.**
 
