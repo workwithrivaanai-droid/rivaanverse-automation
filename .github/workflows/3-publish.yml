@@ -44,7 +44,9 @@ jobs:
         run: |
           python3 - <<'EOF' >> "$GITHUB_OUTPUT"
           import json, datetime, os
-          s = json.load(open("state/scheduled.json"))
+          import subprocess   # read the LIVE state on main, not the commit this run was triggered from (double post on 2026-12-07)
+          subprocess.run(["git", "fetch", "-q", "origin", "main"], check=True)
+          s = json.loads(subprocess.run(["git", "show", "origin/main:state/scheduled.json"], capture_output=True, text=True, check=True).stdout)
           today = datetime.date.today().isoformat()
           ok = s.get("status") == "scheduled" and s.get("date") == today and not os.environ.get("ONLY_MEDIA")
           print(f"go={'yes' if ok else 'no'}"); print(f"run_id={s.get('run_id','')}")
@@ -70,8 +72,15 @@ jobs:
         run: |
           NOW=$(date +%s); AT=$(date -d "today 17:30" +%s)
           [ "$NOW" -lt "$AT" ] && { echo "waiting $(( (AT-NOW)/60 )) min"; sleep $((AT-NOW)); } || echo "already past 5:30 PM"
+      - name: Last check right before posting (another run may have posted while this one waited)
+        id: guard
+        if: steps.sched.outputs.go == 'yes'
+        run: |
+          git fetch -q origin main
+          ST=$(git show origin/main:state/scheduled.json | python3 -c "import json,sys;print(json.load(sys.stdin).get('status'))")
+          if [ "$ST" = "scheduled" ]; then echo "go=yes" >> "$GITHUB_OUTPUT"; else echo "already $ST by another run: not posting again"; echo "go=no" >> "$GITHUB_OUTPUT"; fi
       - name: Use the replacement reel + cover (if one was uploaded for today)
-        if: steps.sched.outputs.go == 'yes' && steps.sched.outputs.replace != ''
+        if: steps.guard.outputs.go == 'yes' && steps.sched.outputs.replace != ''
         env: { GH_TOKEN: "${{ github.token }}", REPL: "${{ steps.sched.outputs.replace }}" }
         run: |
           # A re-edited reel/cover can replace the morning build until 5:30 PM: upload reel.mp4 + cover.png to release $REPL.
@@ -84,7 +93,7 @@ jobs:
           echo "no replacement found: posting the morning build"
       - name: Put the reel at a temporary public link (Instagram fetches it from there)
         id: link
-        if: steps.sched.outputs.go == 'yes'
+        if: steps.guard.outputs.go == 'yes'
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           TAG="reel-${{ steps.sched.outputs.run_id }}"
@@ -94,7 +103,7 @@ jobs:
           echo "cover=https://github.com/${{ github.repository }}/releases/download/$TAG/cover.png" >> "$GITHUB_OUTPUT"
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
       - name: Check the account, then post (with the AI info label)
-        if: steps.sched.outputs.go == 'yes'
+        if: steps.guard.outputs.go == 'yes'
         shell: bash -eo pipefail {0}
         run: |
           python3 pipeline/ig_reel.py check
@@ -110,7 +119,7 @@ jobs:
           [ -n "${{ steps.sched.outputs.replace }}" ] && gh release delete "${{ steps.sched.outputs.replace }}" -y --cleanup-tag || true
       - name: Turn on the comment automation (if this reel needs one)
         id: auto
-        if: success() && steps.sched.outputs.go == 'yes'
+        if: success() && steps.guard.outputs.go == 'yes'
         run: |
           NEEDED=$(python3 -c "import json;print('yes' if json.load(open('approved/automation.json')).get('needed') else 'no')")
           CODE=0
@@ -124,7 +133,7 @@ jobs:
           elif [ "$CODE" = "3" ]; then echo "msg=WARNING: automation NOT created (Flonix endpoint not set up yet). Add '$KW' in Flonix by hand now." >> "$GITHUB_OUTPUT"
           else echo "msg=WARNING: automation FAILED for '$KW'. Add it in Flonix by hand now." >> "$GITHUB_OUTPUT"; fi
       - name: Tell Telegram
-        if: always() && steps.sched.outputs.go == 'yes'
+        if: always() && steps.guard.outputs.go == 'yes'
         env:
           AUTO_MSG: ${{ steps.auto.outputs.msg }}
         run: |
