@@ -1,0 +1,307 @@
+[
+ {
+  "n": 1,
+  "title": "Google Pomelli: photos to promo video, free",
+  "angle": "A free Google tool that makes a ready-to-post video from 3 photos; any small-business friend wants it.",
+  "seconds": 40,
+  "type": "tool",
+  "script": "Google just launched a free tool that turns a few photos into a ready-to-post promo video.\nIt's called Pomelli, from Google Labs, it costs $0, and it works in India.\nYou upload just 3 photos of your shop, your product or your work.\nPomelli builds a vertical, multi-scene video with music and on-brand text.\nThen, if you have raw phone clips, it finds and stitches the best moments into a highlight reel.\nAnd the best part is it can also turn a still image into a short looping clip for your feed.\nPlus, you can add captions and music, and download the finished video straight away.\nNormally you would pay an editor or a subscription for this.\nInstead, you just open Pomelli, drop in your photos and hit generate.\nSend this to the friend who runs a small business and never has time to edit.\nSo if you want to try this for yourselves, just comment POMELLI down below and I'll send you the link directly.",
+  "sources": [
+   {
+    "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/pomelli-features-update/",
+    "outlet": "Google Blog (Labs)",
+    "tier": "A",
+    "date": "2026-12-07"
+   },
+   {
+    "url": "https://labs.google.com/pomelli/about/",
+    "outlet": "Google Labs Pomelli",
+    "tier": "A",
+    "date": "2026-12-07"
+   },
+   {
+    "url": "https://support.google.com/labs/answer/16945066",
+    "outlet": "Google Labs support (country list)",
+    "tier": "A",
+    "date": "2026-12-07"
+   }
+  ],
+  "quotes": [
+   "Turn a few shop, job, or product photos into a vertical, multi-scene video - https://blog.google/innovation-and-ai/models-and-research/google-labs/pomelli-features-update/",
+   "finds and stitches the best moments from your shared raw footage - same URL",
+   "in English, at no cost, for ages 18+ (experimental, results may vary) - same URL",
+   "India is on the supported countries list - https://support.google.com/labs/answer/16945066"
+  ],
+  "visual_ideas": [
+   "Frame 1: finished vertical promo video playing, presenter in corner",
+   "Screen-record labs.google.com/pomelli: upload 3 photos",
+   "Generation result with music and on-brand text",
+   "Highlight reel from phone clips",
+   "Still image becoming looping clip",
+   "Download button, then COMMENT POMELLI card"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "Brand new Google Labs feature (Dec 7), most owners don't know it exists",
+   "who": "the friend who runs a small shop or does product posts",
+   "proof_2s": "The finished promo video made from 3 photos",
+   "try_today": "Free, in a browser, English only, 18+, experimental"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://labs.google.com/pomelli/about/",
+    "shows": "Upload photos, generate promo video, download (we record it ourselves; the blog has no demo video)"
+   }
+  ],
+  "pack": "Pomelli link + 3 tips (best photo types, shortest brief, how to reuse for Reels) + what the 3 video formats do",
+  "automation": {
+   "needed": true,
+   "why": "Resource is the free tool page",
+   "keyword": "POMELLI",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's Pomelli plus 3 tips to get a great promo video from your photos",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://labs.google.com/pomelli/about/",
+   "link_label": "Open Pomelli",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 2,
+  "title": "AutoClip: free open-source clipper, long video to Reels",
+  "angle": "Stop paying for clipping apps: a free local tool cuts long videos into captioned shorts.",
+  "seconds": 33,
+  "type": "tool",
+  "script": "You don't need to pay for a clipping app anymore, because this one is free and open source.\nIt's called AutoClip, and it has over 20,000 stars on GitHub.\nYou paste a link or drop in a long video.\nIt finds the best moments, tracks the speaker and burns in captions.\nThen it generates covers and exports clips for Reels, Shorts and TikTok.\nAnd the best part is it runs on your own computer, with no upload queues and no monthly fee.\nPlus, it works with Claude Code too, through one single command.\nSo instead of cutting a one hour podcast by hand, you just click generate.\nSend this to the friend who keeps saying they should post clips.\nSo if you want the setup, just comment CLIPS down below and I'll send it to you directly.",
+  "sources": [
+   {
+    "url": "https://github.com/zhouxiaoka/autoclip",
+    "outlet": "GitHub (project README, MIT)",
+    "tier": "A",
+    "date": "2026-12-08"
+   },
+   {
+    "url": "https://github.com/zhouxiaoka/autoclip/releases",
+    "outlet": "GitHub releases",
+    "tier": "A",
+    "date": "2026-12-08"
+   }
+  ],
+  "quotes": [
+   "Turn any video, link, or live stream into ready-to-post clips. - https://github.com/zhouxiaoka/autoclip",
+   "Local-first by design: cutting and rendering run directly on your computer with no upload queues and no monthly fee. - same URL",
+   "README shows about 23.0k stars, MIT license (an independent review dated 2026-12-03 listed 21,333 stars; script says 'over 20,000')",
+   "claude mcp add autoclip -- uvx autoclip-mcp - same URL"
+  ],
+  "visual_ideas": [
+   "Frame 1: sample rendered clip from README playing",
+   "README demo GIF walkthrough",
+   "Home screen, paste link, Generate",
+   "Result card with captions",
+   "Terminal: claude mcp add autoclip",
+   "GitHub star count crop, COMMENT CLIPS card"
+  ],
+  "share": {
+   "score": 4,
+   "secret": "Free local alternative to paid clippers, 20K+ stars",
+   "who": "the friend who wants to post podcast or YouTube clips",
+   "proof_2s": "A finished captioned vertical clip from the README samples",
+   "try_today": "Free desktop installer for Mac/Windows, one click"
+  },
+  "footage": [
+   {
+    "kind": "readme gif",
+    "url": "https://github.com/zhouxiaoka/autoclip/blob/main/docs/images/v1.6/autoclip-v1.6-demo.gif",
+    "shows": "Walkthrough from video to clips"
+   },
+   {
+    "kind": "demo video",
+    "url": "https://pub-3fb92949b9c2480b89feec5ec03f3540.r2.dev/cases/gates-ezra/01.mp4?v=2026-10-01g",
+    "shows": "Sample rendered clip (README case); also altman-uses-ai/01.mp4 and mrbeast-colin-samir/01.mp4. Check reuse rights; prefer our own run."
+   },
+   {
+    "kind": "cli run",
+    "url": "https://github.com/zhouxiaoka/autoclip",
+    "shows": "Desktop app run on our own long video"
+   }
+  ],
+  "pack": "Desktop installer links (Mac/Windows), the Claude Code MCP one-liner, the Mac unsigned-app fix, and the Docker steps",
+  "automation": {
+   "needed": true,
+   "why": "Resource is the repo, the DM carries the setup pack",
+   "keyword": "CLIPS",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the AutoClip setup: desktop app, Claude Code command and Docker steps",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://github.com/zhouxiaoka/autoclip",
+   "link_label": "Open AutoClip",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 3,
+  "title": "DESIGN.md: make Claude Code copy Stripe or Apple's look",
+  "angle": "One free file stops AI apps looking generic; 134 real brand design systems ready to copy.",
+  "seconds": 36,
+  "type": "tool",
+  "script": "Claude Code can build an app that looks like Stripe, Linear or Apple if you drop one free file in your project.\nIt's called DESIGN.md, a format Google open sourced, and one GitHub repo has 134 brands ready to copy.\nEach file holds the colors, fonts, buttons, layout and do's and don'ts of a real brand.\nFirst, you copy one file into your project folder.\nThen you tell Claude to use it.\nAnd the best part is every screen it builds now matches that brand, instead of that generic purple AI look.\nPlus, it works with Cursor and other coding agents too.\nIt has over 100,000 stars, and it is completely free and MIT licensed.\nSend this to the designer friend who hates AI made interfaces.\nSo if you want to try this for yourselves, just comment DESIGN down below and I'll send you the full list directly.",
+  "sources": [
+   {
+    "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-design-md/",
+    "outlet": "Google Blog (Labs)",
+    "tier": "A",
+    "date": "2026-04-21"
+   },
+   {
+    "url": "https://github.com/VoltAgent/awesome-design-md",
+    "outlet": "GitHub (repo README, MIT)",
+    "tier": "A",
+    "date": "2026-12-08"
+   },
+   {
+    "url": "https://github.com/google-labs-code/design.md",
+    "outlet": "GitHub (Google Labs spec)",
+    "tier": "A",
+    "date": "2026-12-08"
+   }
+  ],
+  "quotes": [
+   "Today, we're open-sourcing the draft specification for DESIGN.md - Google blog",
+   "DESIGN.md is a plain-text design system document that AI agents read to generate consistent UI. - awesome-design-md README",
+   "Copy a site's DESIGN.md into your project root; Tell your AI agent to use it. - same README",
+   "README badge 134 brands, about 136.7k stars, MIT (page shows live counts)"
+  ],
+  "visual_ideas": [
+   "Frame 1: split screen, plain AI app vs same app in Stripe-style look, presenter in corner",
+   "Repo page with star count and brand list",
+   "Terminal: copy DESIGN.md into project, ask Claude Code to build a dashboard",
+   "Before/after browser recording",
+   "COMMENT DESIGN card"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "Fixes the generic AI look; most vibe coders don't know it",
+   "who": "the designer or indie hacker friend",
+   "proof_2s": "Same page before/after with a real brand style",
+   "try_today": "Free, copy one file, works with Claude Code"
+  },
+  "footage": [
+   {
+    "kind": "cli run",
+    "url": "https://github.com/VoltAgent/awesome-design-md",
+    "shows": "We copy a DESIGN.md and run Claude Code to build a page (no README demo exists, we must record it)"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://stitch.withgoogle.com",
+    "shows": "Google Stitch where DESIGN.md originates"
+   }
+  ],
+  "pack": "The repo link, the 2-step how-to, a copy-paste prompt, and 10 best brands to start with",
+  "automation": {
+   "needed": true,
+   "why": "Resource is the repo, the DM carries the prompt pack",
+   "keyword": "DESIGN",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the DESIGN.md brand list plus the prompt to use it in Claude Code",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://github.com/VoltAgent/awesome-design-md",
+   "link_label": "Open the list",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 4,
+  "title": "4 free Claude Code skills trending on GitHub",
+  "angle": "A saveable list of free skills that upgrade Claude Code today.",
+  "seconds": 31,
+  "type": "evergreen",
+  "script": "These are the 4 best free skills that make your Claude Code way better, and they're all trending on GitHub right now.\nThe first is Superpowers, which makes Claude plan, write tests and review code before it ships.\nThe second is last30days, which searches Reddit, X, YouTube and Hacker News and gives you one brief on any topic.\nThe third is Diagram Design, which draws clean diagrams in 54 types, as one HTML file.\nAnd finally, Google's Stitch skills, which add 16 design and build skills for your agent.\nPlus, every one installs with a single command.\nThey are all open source, and last30days alone has over 80,000 stars.\nThere are more I couldn't fit in here, so comment SKILLS down below and I'll send you the full list directly.",
+  "sources": [
+   {
+    "url": "https://github.com/obra/superpowers",
+    "outlet": "GitHub (README, MIT)",
+    "tier": "A",
+    "date": "2026-12-08"
+   },
+   {
+    "url": "https://github.com/mvanhorn/last30days-skill",
+    "outlet": "GitHub (README, MIT)",
+    "tier": "A",
+    "date": "2026-12-08"
+   },
+   {
+    "url": "https://github.com/cathrynlavery/diagram-design",
+    "outlet": "GitHub (README, MIT)",
+    "tier": "A",
+    "date": "2026-12-08"
+   },
+   {
+    "url": "https://github.com/google-labs-code/stitch-skills",
+    "outlet": "GitHub (Google Labs, Apache-2.0)",
+    "tier": "A",
+    "date": "2026-12-08"
+   },
+   {
+    "url": "https://github.com/trending?since=weekly",
+    "outlet": "GitHub Trending (weekly)",
+    "tier": "A",
+    "date": "2026-12-08"
+   }
+  ],
+  "quotes": [
+   "a complete software development methodology for your coding agents - superpowers README",
+   "scored by upvotes, likes, views, and real money, not editors - last30days README (81.9k stars, MIT)",
+   "An agent skill that draws diagrams as one self-contained HTML + SVG file, in your brand. 54 diagram types - diagram-design README",
+   "A library of Agent Skills designed to work with the Stitch MCP server; 16 skills across 3 plugins - stitch-skills README"
+  ],
+  "visual_ideas": [
+   "Frame 1: GitHub trending page with the 4 repos highlighted",
+   "Superpowers install line in Claude Code",
+   "last30days README GIF",
+   "diagram-design demo GIF",
+   "Stitch skills list, COMMENT SKILLS card"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "Trending this week, a ready list",
+   "who": "the friend who uses Claude Code",
+   "proof_2s": "Trending page with 4 repos and star counts",
+   "try_today": "Each installs with one command, free"
+  },
+  "footage": [
+   {
+    "kind": "readme gif",
+    "url": "https://github.com/mvanhorn/last30days-skill/raw/main/media/pr-assets/last30days-ad.gif",
+    "shows": "last30days in action"
+   },
+   {
+    "kind": "readme gif",
+    "url": "https://github.com/cathrynlavery/diagram-design/raw/main/docs/hero/demo.gif",
+    "shows": "Diagram Design producing a diagram"
+   },
+   {
+    "kind": "cli run",
+    "url": "https://github.com/obra/superpowers",
+    "shows": "/plugin install superpowers@claude-plugins-official in Claude Code (our recording)"
+   }
+  ],
+  "pack": "All 4 repos with the one-line install command for each and what each is best for",
+  "automation": {
+   "needed": true,
+   "why": "Resource is the top repo, the DM carries all 4 installs",
+   "keyword": "SKILLS",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here are the 4 skills with the install command for each",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://github.com/obra/superpowers",
+   "link_label": "Open the first skill",
+   "link_checked": true
+  }
+ }
+]

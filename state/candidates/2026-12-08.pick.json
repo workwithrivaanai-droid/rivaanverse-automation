@@ -1,0 +1,15 @@
+{
+ "n": 2,
+ "why": "A free tool replacing paid clippers, with real README footage, a clear proof number and a built-in friend to send it to. Visuals are the strongest of the four.",
+ "runner_up": 1,
+ "avoid": [
+  {
+   "n": 4,
+   "why": "Roundup of skills that are mostly niche to Claude Code users, no on-screen result in frame 1"
+  },
+  {
+   "n": 3,
+   "why": "No demo footage in the README, we must record it ourselves"
+  }
+ ]
+}
