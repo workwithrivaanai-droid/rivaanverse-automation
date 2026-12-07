@@ -73,5 +73,22 @@
    "pauses_gt_0.35s": 2
   },
   "keyword": "WATCH"
+ },
+ {
+  "date": "2026-12-08",
+  "story": "AutoClip: free open-source clipper, long video to Reels",
+  "type": "tool",
+  "sources": [
+   "https://github.com/zhouxiaoka/autoclip",
+   "https://github.com/zhouxiaoka/autoclip/releases"
+  ],
+  "duration_s": 32.2,
+  "pace": {
+   "words": 138,
+   "words_per_s_raw": 4.03,
+   "articulation": 4.63,
+   "pauses_gt_0.35s": 2
+  },
+  "keyword": "CLIPS"
  }
 ]
