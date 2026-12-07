@@ -57,6 +57,12 @@ Stages and their automatic checks:
    - The presenter's head rises ABOVE the card edge (the kit does this from geom.json; never put the card edge above the head).
    - CALM AND READABLE (user, 2026-12-05): every panel stays up at least 2.5-3 s; motion happens INSIDE the panel, not by
      swapping panels. Panel height fits its content (no big empty panels).
+   - NO EMPTY GLASS (Dec 7 reel showed an empty glass box for ~2 s before its content): a panel/tile/window appears in the
+     SAME frame as its content, never as a placeholder waiting for a later word. If content arrives later, the panel
+     arrives later too (or the content builds inside an already-filled panel). Never an empty Glass behind a Pop.
+   - EVERY ELEMENT FULLY VISIBLE once in (Dec 7: the "Free plan included" pill sat at ~20 % opacity): after its entrance,
+     opacity is 1 for text, pills, chips and logos. Dimming is only for "replaced" content (e.g. struck-out old code)
+     and never below 40 %. Pills/text never fade in slower than 0.5 s.
    - Full-screen presenter punch-ins about every 8-12 s, at least 1.5 s each, on emotional/"you" lines and to hide jump
      cuts. Never quick in-and-out cuts. Never add cuts or panels just to raise the gate's numbers.
    - One caption word at a time above the head; key words red.
@@ -70,7 +76,8 @@ Stages and their automatic checks:
        face. Prefer real media over designed cards.
      - **End on the full-screen face** for the comment CTA (both creators do), with the "COMMENT WORD" card.
    Check: tsc passes; render stills at the first and last frame of every section AND at each motion beat (marker, counter,
-   pill, zoom) and verify: full head above the card edge, nothing cut off, no empty panel or empty gap with nothing on screen,
+   pill, zoom) and verify: full head above the card edge, nothing cut off, no empty panel or empty gap with nothing on screen, no
+   glass box without content in ANY frame, no faded or half-transparent text/pill after its entrance,
    no overlap with captions, markers sit on the right words, pills inside the frame.
 5. **Sound (study 2026-12-07; user: follow the research, be careful with the sounds).** Use the kit's `Sound`: music `brand/music/bed_deep_pulse.mp3`
    (deep bass bed, continuous, soft: 12-20 dB under the voice), soft effects from `brand/sfx/soft/` only. Effects LAND ON
