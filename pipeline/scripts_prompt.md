@@ -7,6 +7,12 @@ Use the `rivaan-reel` skill (~/.claude/skills/rivaan-reel): Stage 1 (story) and 
 **Read the brand rules first:** `references/private/brand-rules.md`, then `references/private/creator-playbook.md` and
 `competitors.md` (hooks, tone and style of the creators we model on). Follow them for the mix, templates, hooks, tone and endings.
 
+**Script rules v3 (LOCKED 2026-12-08) come FIRST: read "Script rules v3: SHOW IT WORKING" at the top of
+`references/script-template.md`. Topic filter (a new power for the viewer, a felt pain, or real drama; pure company news is
+dropped), the share test (score 0-4 on every option, only 3+ make the list, show the score), real footage must exist (list the
+sources: demo video, README GIF/MP4, web app to screen-record, CLI to install), frame 1 = the result in motion, and the DM gives
+a pack (setup / list / repos), never a single link. Where v2 below disagrees, v3 wins.**
+
 **Script rules v2 (LOCKED 2026-12-07, from a 108-script study of two reference creators; read the top of
 `references/script-template.md` first, it overrides older hook/ending rules in news-template.md, hook-bank.md and the brand rules).**
 - **Story picking:** prefer a free tool/feature from a FAMOUS name (Google, Anthropic/Claude, OpenAI/ChatGPT, Meta, NVIDIA, Microsoft,

@@ -39,6 +39,12 @@ Stages and their automatic checks:
      reel (user: "it should not look AI-generated"). GLASS panels (frosted fill, thin light rim, top highlight, dark shadow)
      with a faint real logo/still partly behind them (Ghost) so the frosting reads. Headline = white bold sans line + italic
      serif line with RED only on the key word. Logos real and white-mono. RED only as the spark (rims, dots, markers, rings).
+   - REAL FOOTAGE FIRST (user, 2026-12-08: "you need to show the real, like the setup, terminals, actual videos"; the reference
+     winners open on the thing working): at least half of the graphics time is the tool ACTUALLY RUNNING, in motion:
+     the official demo video, the README GIF/MP4, a Playwright screen recording of the web app doing the task, or the CLI
+     installed and run in this runner with its REAL output (record it; type the real stdout with Typed, never invented output).
+     FRAME 1 (t = 0) shows the RESULT in motion with the presenter card on screen: never a logo-only, black or title-only opening.
+     Screenshots/cards are support only. If chosen.json lists footage sources, use them; if one fails, find another real one.
    - REAL PAGES: show the real source (GitHub repo with its star count, the product site, docs, install command) as a crop
      of the REAL page inside a glass browser window (Win + Shot), with the URL in the bar. Crop to the one line or element that
      matters at a readable size: NEVER a raw paragraph on screen. Screenshot the pages yourself (pages/), crop tight.

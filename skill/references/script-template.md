@@ -1,3 +1,35 @@
+# Script rules v3: SHOW IT WORKING (LOCKED 2026-12-08, overrides v2 below where they differ)
+
+Why: our v2 reels copied the reference creators' hook SHAPE ("famous name + news verb") and stalled at ~190-245 views with
+0 shares (Claude on Apple Watch 188 views, 0 shares, 0 saves). Their live winners on 2026-12-08 work for a different reason:
+- "Claude Code can now build AAA-style games if you give it these 10 GitHub repos": 224K views, 4,762 shares. Frame 1 = real game footage.
+- "China just released an AI model that turns any image into an editable vector, completely free": 188K, 2,730 shares. Frame 1 = the fish turning into a vector.
+- "Claude + ChatGPT, one memory": 155K, 1,618 shares. "Never hitting your Claude limit is too easy": 58K (frame 1 = the limit warning everyone has seen).
+- Their plain company-news reels get 10-18K. The user (2026-12-08): "you need to show the real, like the setup, terminals, actual videos".
+
+## 1. Topic filter (drop the option if it fails)
+- A NEW POWER for the viewer with a tool they already use or can get free today ("[Claude/ChatGPT/your laptop] can now [outcome] if
+  you [simple condition]"), OR a pain they feel every day ("never hit your Claude limit"), OR real drama (a CEO out, a scandal).
+- Pure company/product news with nothing the viewer can do tonight is DROPPED (Claude on Apple Watch, model parameter counts).
+- REAL FOOTAGE MUST EXIST: an official demo video, a README GIF/MP4, a web app we can screen-record, or a CLI we can install and
+  run. No real footage = no reel. List the footage sources with every option.
+
+## 2. The share test (score every option 0-4, pick only 3+)
+1. Secret: would the viewer feel they found it before their friends (niche, new, hidden trick)?
+2. Who: can they name ONE friend to send it to? Say it in the script ("send this to your designer friend").
+3. Proof in 2 s: is the crazy part visible on screen in the first 2 seconds (the RESULT, not a logo)?
+4. Try it today: free, one step, works on what they already have?
+
+## 3. Hook = power + condition, paid off on screen
+- Line 1: "[Tool they know] can now [concrete outcome] if you [condition]" / "[outcome], and it's completely free" / a felt pain.
+  Borrow credibility from something famous ("the same physics engine used in Horizon Forbidden West").
+- FRAME 1 shows the result in motion (footage, before/after, the terminal output, the relatable screenshot) with the presenter's
+  face on screen. Never a logo-only or black opening.
+
+## 4. The DM gives a PACK, never a single link
+- "Comment WORD and I'll send you the full setup / these 10 repos / my prompts / the 5 best models." A list or setup is worth
+  saving and forwarding; an App Store link is not.
+
 # Script rules v2: the 108-script study (LOCKED 2026-12-07, overrides the beats below where they differ)
 
 From a full read of 108 reels by two reference AI-tools creators (54 each, median 22K and 122K views), with views, hooks,
