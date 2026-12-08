@@ -94,7 +94,10 @@ Stages and their automatic checks:
      +5% while it holds; on a product/page shot push much further, up to ~2x, into the one line being read so it is big),
      `Sheen` (light sweep across a card when it is named), `FocusList` (numbered list: unread rows blurred and dimmed, the
      spoken row turns sharp with a red edge + sheen), `StrikeList` (pains struck through with a red line on the word),
-     `ClipFan` (up to 3 real clips PLAYING in fanned portrait cards). Rules:
+     `ClipFan` (up to 3 real clips PLAYING in fanned portrait cards). v3 ADDS to the glass v4 style, it does not replace it
+     (user, 2026-12-08: "our glassy style could be used in some places"): keep using Glass/Win/Pill/Chip/Ring/Marker/Ghost for
+     real pages, product UI, terminals and short facts, and apply the v3 motion rules (hard cuts, entries on the word,
+     push-in, sheen) to those glass panels too. Mix both in every reel. Rules:
      - HARD CUTS between layouts (card shot / full-face / full-screen graphic). No crossfades, no slide transitions.
      - Every entry lands on its spoken word (words_cut.json), never before it. Counters land exactly on the spoken number.
      - Elements may carry over between beats (a logo or chip stays while the next beat builds around it).
