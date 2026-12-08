@@ -90,5 +90,23 @@
    "pauses_gt_0.35s": 2
   },
   "keyword": "CLIPS"
+ },
+ {
+  "date": "2026-12-09",
+  "story": "Chrome DevTools MCP: Google's free tool gives Claude Code eyes in real Chrome",
+  "type": "tool",
+  "sources": [
+   "https://developer.chrome.com/blog/devtools-for-agents-v1",
+   "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+   "https://developer.chrome.com/docs/devtools/agents/get-started"
+  ],
+  "duration_s": 39.8,
+  "pace": {
+   "words": 171,
+   "words_per_s_raw": 3.74,
+   "words_per_s_cut": 4.34,
+   "pauses_gt_0.35s": 0
+  },
+  "keyword": "CHROME"
  }
 ]
