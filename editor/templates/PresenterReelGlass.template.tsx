@@ -1,3 +1,4 @@
+// RETIRED 2026-12-09: the glass look is replaced by PresenterReelV5.template.tsx + src/kit/v5.tsx. Never copy this file.
 // TEMPLATE v4 GLASS + MOTION (LOCKED 2026-12-06): copy into src/compositions/Today.tsx and register it as "Today" with
 // defaultProps={{ stem: "all" }} (the quality gate also renders stem "voice" and stem "bed").
 // Everything comes from src/kit/glass.tsx (read its header: look + MOTION v2 rules). The sections below are the worked

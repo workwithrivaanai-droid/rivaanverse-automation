@@ -1,3 +1,4 @@
+// RETIRED 2026-12-09: the glass look is replaced by PresenterReelV5.template.tsx + src/kit/v5.tsx. Never copy this file.
 // TEMPLATE v3 (LOCKED 2026-12-05): copy into src/compositions/Today.tsx, register as "Today" with
 // defaultProps={{ stem: "all" }} (the quality gate renders stem "voice" and stem "bed" too).
 // Everything visual/sound comes from src/kit/premium.tsx; read its header for the rules. The SECTIONS below are the worked

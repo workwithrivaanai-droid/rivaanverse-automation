@@ -1,3 +1,4 @@
+// RETIRED 2026-12-09: the glass look is replaced by PresenterReelV5.template.tsx + src/kit/v5.tsx. Never copy this file.
 // RETIRED 2026-12-05: replaced by PresenterReelV3.template.tsx + src/kit/premium.tsx. Kept for reference only.
 // TEMPLATE: copy into src/compositions/ before use (imports are relative to src/compositions/). Data comes from public/today/.
 // Nov25 Muse reel, "ditto" of the user's layout reference (references/layout_ref/storytelling.mp4, studied 1 fps 2026-11-25):

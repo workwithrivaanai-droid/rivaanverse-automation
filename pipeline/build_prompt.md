@@ -7,7 +7,7 @@ there is no human to approve, so each "✋ approval" is replaced by the automati
 twice, STOP, write the reason to out/today/report.md, and exit. Never post anything; posting is a separate, human-approved step.
 
 Inputs and outputs (all paths relative to the repo root):
-- Editor project: `editor/` (Remotion). Template: `editor/templates/PresenterReelGlass.template.tsx` + `editor/src/kit/glass.tsx` (the LOCKED glass v4 + motion style, 2026-12-06; `PresenterReelV3` + `premium.tsx` are retired as a look, glass.tsx still re-exports their timing/sound helpers). Copy it
+- Editor project: `editor/` (Remotion). Template: `editor/templates/PresenterReelV5.template.tsx` + `editor/src/kit/v5.tsx` (style v5, LOCKED 2026-12-09; the glass, V3 and older looks are retired; the kit still uses glass.tsx/premium.tsx internally for shared helpers). Copy it
   into `editor/src/compositions/`, adapt it to today's story, and register it in `editor/src/Root.tsx` as `Today` (Composition).
   The cover is NOT made in Remotion any more: use `pipeline/make_cover.py` (step 6). `BrandCover.template.tsx` is retired.
 - Today's data goes in `editor/public/today/`: presenter.webm, voice.wav, words.json, lines.json, images/, pages/ (gitignored).
@@ -26,117 +26,42 @@ Stages and their automatic checks:
    speed 1.22 (fallback 1.18; target ~4.2 words/s after pause cutting, from the 2026-12-07 study), transparent webm; settings in references/heygen-presenter.md section 4). Never print HeyGen env values.
    Check: `editor/tools/pace_check.py` → 3.9-4.4 w/s and at most 4 pauses > 0.35 s; every script word matched in the transcript;
    alpha channel present. On a HeyGen plan-limit error: stop and report (do not retry, do not work around).
-4. **Edit (LOCKED glass v4 + motion, 2026-12-06; replaces premium v3).**
+4. **Edit: style v5 (LOCKED 2026-12-09; replaces glass v4 completely).** Read `skill/references/edit-style-v5.md` first:
+   it is THE style (look, motion, shot grammar, checks), from the 100-reel study of the reference creator. The user, 2026-12-09:
+   "forget about the glassy ones, just everything go with the research and techniques". Glass panels are retired: never use
+   Glass, Win, Pill, PillRow, Chip, Ghost, Hd or glassStyle, and never copy PresenterReelGlass/PresenterReelV3/PresenterReel.
    a. Cut the pauses: `python3 editor/tools/cut_pauses.py editor/public/today/presenter.webm editor/public/today/words.json editor/public/today/presenter_cut.webm editor/public/today/words_cut.json`
-      (words.json from transcribe.py). It prints the jump-cut times: put a visual change (new panel, build step or full-screen cut) on every one.
+      (words.json from transcribe.py). It prints the jump-cut times: put a hard cut (new shot or full-face punch-in) on every one.
    b. Head position: `python3 editor/tools/presenter_geom.py editor/public/today/presenter.webm editor/public/today/geom.json`.
-   c. Copy `editor/templates/PresenterReelGlass.template.tsx` to `editor/src/compositions/Today.tsx` and register it as `Today`
-      with `defaultProps={{ stem: "all" }}`. Build ONLY from `editor/src/kit/glass.tsx` (read its header and the MOTION v2
-      block). The template's sections are the worked example (the 2026-12-06 LocalAI reel): keep the structure and motion
-      vocabulary, replace the story, times, words and media with today's. `PresenterReelV3`/`PresenterReel` are retired.
-   Rules (the user's verdicts on 2026-12-05 and 2026-12-06):
-   - LOOK: flat charcoal ground + moving film grain. NO gradients, radial glows, red glows, dot grid or vignettes inside the
-     reel (user: "it should not look AI-generated"). GLASS panels (frosted fill, thin light rim, top highlight, dark shadow)
-     with a faint real logo/still partly behind them (Ghost) so the frosting reads. Headline = white bold sans line + italic
-     serif line with RED only on the key word. Logos real and white-mono. RED only as the spark (rims, dots, markers, rings).
-   - REAL FOOTAGE FIRST (user, 2026-12-08: "you need to show the real, like the setup, terminals, actual videos"; the reference
-     winners open on the thing working): at least half of the graphics time is the tool ACTUALLY RUNNING, in motion:
-     the official demo video, the README GIF/MP4, a Playwright screen recording of the web app doing the task, or the CLI
-     installed and run in this runner with its REAL output (record it; type the real stdout with Typed, never invented output).
-     FRAME 1 (t = 0) shows the RESULT in motion with the presenter card on screen: never a logo-only, black or title-only opening.
-     Screenshots/cards are support only. If chosen.json lists footage sources, use them; if one fails, find another real one.
-   - REAL PAGES: show the real source (GitHub repo with its star count, the product site, docs, install command) as a crop
-     of the REAL page inside a glass browser window (Win + Shot), with the URL in the bar. Crop to the one line or element that
-     matters at a readable size: NEVER a raw paragraph on screen. Screenshot the pages yourself (pages/), crop tight.
-   - MOTION (user, 2026-12-06: "when we render a scene there must be some highlighting or micro animations"): on every held
-     scene something small moves at least every ~1 s, TIMED TO A SPOKEN WORD (use words_cut.json times): Marker sweeps on the
-     spoken words of the real text, slow camera drift/zoom on the page (zoom into the element being named), useCount counters
-     that roll 0 -> N exactly on the number (stars, users, price), Pill/PillRow glass pills rising from below for short facts,
-     tile micro-loops, progress/speed bars, Ring + Cursor click on the real button, Under underlines on build steps, Typed
-     code/terminal text and the CTA keyword typed letter by letter with a bouncing arrow.
-   - NEVER (user rejected 2026-12-06: "it spoils our entire branding"): tilted stamps, solid red blocks slammed onto a page,
-     window shakes. Additions stay clean and glassy and enter from below or by de-blur.
-   - FOOTAGE stories (real product clips, e.g. the 2026-12-05 Pillowfort reel): the locked footage situations are in
-     `skill/references/style-lab/` (S12-S20 frames + build_scenes.py): hero clip in a glass window, full-bleed clip with
-     a glass caption bar, numbered steps with the clip in a window + glass step pill, zoom + ring on the real UI element,
-     fine-print/limits card, price + availability card, prompt-to-result split. Use OffthreadVideo inside Win.
-   - The presenter's head rises ABOVE the card edge (the kit does this from geom.json; never put the card edge above the head).
-   - Card geometry (measured from the reference creator's frames, 2026-12-08): sides 6.3% of the width, top 73.3% of the height,
-     height ~24%; the head rises ~4% of the height above the card top; caption centred at ~63-66% (just above the head).
-   - Priority order for the presenter (user, 2026-12-08): 1) the head is NEVER cut, 2) it looks natural, 3) the hand gestures show.
-     Use MEDIUM framing (head ~12% of the frame height) so gesturing hands land in the card. Check 6+ stills: if the hands are cut
-     on most of them, zoom out (never below head ~10%). If the gestures look stiff or odd in the clip, don't chase them: keep the
-     framing that looks natural with the full head.
-   - CALM AND READABLE (user, 2026-12-05): every panel stays up at least 2.5-3 s; motion happens INSIDE the panel, not by
-     swapping panels. Panel height fits its content (no big empty panels).
-   - NO EMPTY GLASS (Dec 7 reel showed an empty glass box for ~2 s before its content): a panel/tile/window appears in the
-     SAME frame as its content, never as a placeholder waiting for a later word. If content arrives later, the panel
-     arrives later too (or the content builds inside an already-filled panel). Never an empty Glass behind a Pop.
-   - EVERY ELEMENT FULLY VISIBLE once in (Dec 7: the "Free plan included" pill sat at ~20 % opacity): after its entrance,
-     opacity is 1 for text, pills, chips and logos. Dimming is only for "replaced" content (e.g. struck-out old code)
-     and never below 40 %. Pills/text never fade in slower than 0.5 s.
-   - Full-screen presenter punch-ins about every 8-12 s, at least 1.5 s each, on emotional/"you" lines and to hide jump
-     cuts. Never quick in-and-out cuts. Never add cuts or panels just to raise the gate's numbers.
-   - One caption word at a time above the head; key words in white italic serif (MOTION v3, 2026-12-08; was red).
-   - **STUDY RULES (2026-12-07, 108 reels of two reference creators; the gate checks the numbers):**
-     - **Open hard:** at least 4-5 visual changes in the first 3 s (theirs: 5, ours was 2): the famous logo/wordmark full-screen
-       on dark, the real product shot, the face. The first frame already shows the famous name.
-     - **15-25 hard cuts a minute** (theirs 19-33, ours was 9) between FULL-SCREEN REAL visuals: big famous logo/wordmark on
-       dark, real product UI, real screen recordings or demos, real photos, the face. Each shot still holds 2.5-3 s, so
-       calm-and-readable stays true; the change comes from cutting between clean shots, not from busier panels.
-     - Their hits used big real brand visuals and real screens; their flops used over-designed kinetic-text graphics with no
-       face. Prefer real media over designed cards.
-     - **End on the full-screen face** for the comment CTA (both creators do), with the "COMMENT WORD" card.
-   - **MOTION v3 (2026-12-08, 100-reel study of the reference creator; the user approved the rebuilt benchmark and asked for
-     it in the pipeline).** Kit pieces in glass.tsx (MOTION v3 block): `TypeHead` (headline types on word by word; its key word
-     gets a RED BAR wiped in behind it on the spoken word), `Kicker` (small red label above a headline), `In` (the standard
-     entry: de-blur + rise, or `pop`, ~0.25 s, starting ON the spoken word), `PushIn` (wrap each graphics shot: slow push-in
-     +5% while it holds; on a product/page shot push much further, up to ~2x, into the one line being read so it is big),
-     `Sheen` (light sweep across a card when it is named), `FocusList` (numbered list: unread rows blurred and dimmed, the
-     spoken row turns sharp with a red edge + sheen), `StrikeList` (pains struck through with a red line on the word),
-     `ClipFan` (up to 3 real clips PLAYING in fanned portrait cards). v3 ADDS to the glass v4 style, it does not replace it
-     (user, 2026-12-08: "our glassy style could be used in some places"): keep using Glass/Win/Pill/Chip/Ring/Marker/Ghost for
-     supporting pages, terminals and short facts on charcoal (the product demo itself goes on paper, below), and apply the v3 motion rules (hard cuts, entries on the word,
-     push-in, sheen) to those glass panels too. Mix both in every reel. Rules:
-     - HARD CUTS between layouts (card shot / full-face / full-screen graphic). No crossfades, no slide transitions.
-     - Every entry lands on its spoken word (words_cut.json), never before it. Counters land exactly on the spoken number.
-     - Elements may carry over between beats (a logo or chip stays while the next beat builds around it).
-     - Real video plays INSIDE graphics (ClipFan, Win with OffthreadVideo), never a still where a clip exists.
-     - Real logos for every product named, including platforms (Instagram, YouTube Shorts, TikTok tags) and Claude
-       (orange #D97757 spark, the official mark). When a setup is one command, SHOW the real command typed in a terminal (Typed).
-     - Captions: one word above the head; KEY words in white italic serif, bigger (the kit does it; pass them in `keys`).
-       Full-face shots get bigger captions (the kit does it).
-     - Backgrounds: charcoal for idea/claim beats. The REAL PRODUCT DEMO goes on LIGHT PAPER (user, 2026-12-08: "real pages
-       in demo in paper demo"): `Paper` ground + `PaperWin` with the real app screenshot or screen recording; type the real
-       input into it on the spoken words (Typed), Ring the button/result, push in (~2x) on the line being read, and show the
-       real RESULT on paper too. Dark ink headline (TypeHead color="#121212"), Captions `paper` set for those shots.
-       Glass stays for terminals, pills, chips and supporting pages on charcoal.
-     - **DEMO NEVER SMALL (user, 2026-12-08, said twice):** a phone viewer must read the demo without zooming. Within ~0.6 s of
-       a demo window appearing, the text being read/typed must be at least ~32 px tall on the 1080x1920 frame (40+ is better) (a desktop
-       screenshot shown 1000 px wide has ~15 px text: push in 2-2.5x on that area; `PaperWin.push` is required). Crop to the part
-       of the app that matters rather than showing the whole desktop window. The window uses the full width (x 40, w 1000).
-       Check: a still 1 s after every demo shot starts; measure the typed/read text height; if under ~32 px, push further.
-     - The presenter is ONE video layer (PresenterCard): never draw the head and the body as two layers (a seam line shows
-       across the forehead where they meet; seen and fixed in the benchmark 2026-12-08).
-     - Rooms: the card/full-face backgrounds come from `brand/rooms/`; the black-hoodie room had a cartoon poster that sat right
-       beside the head on full-face shots and was painted out (2026-12-08). If a room shows a poster, face or figure near
-       where the head lands, report it instead of using it.
-     - If the CTA keyword is a comment-for-link, do NOT show the repo path/URL readable on screen (it gives the link away);
-       show the star count and the logo instead (outside review 2026-12-08).
-   Check MOTION, not only stills (2026-12-09: a reel shipped with stuttering clip cards in its first 2 s; stills can't show
-   it): after the render, extract the first 3 s and every shot with a playing clip at full frame rate and measure the
-   frame-to-frame difference inside each moving card/window; a steady clip changes a similar amount every frame, while
-   repeated or skipped frames show as an uneven pattern (near-zero frames between jumps). Fix the cause (wrong clip fps,
-   a clip not frame-exact, a missing OffthreadVideo) before delivering.
-   Check: tsc passes; render stills at the first and last frame of every section AND at each motion beat (marker, counter,
-   pill, zoom) and verify: full head above the card edge, nothing cut off, no empty panel or empty gap with nothing on screen, no
-   glass box without content in ANY frame, no faded or half-transparent text/pill after its entrance,
-   no overlap with captions, markers sit on the right words, pills inside the frame.
+   c. Copy `editor/templates/PresenterReelV5.template.tsx` to `editor/src/compositions/Today.tsx`, register it as `Today` with
+      `defaultProps={{ stem: "all" }}`, and build ONLY from `editor/src/kit/v5.tsx`. The template is the worked example (the
+      approved AutoClip reel): keep its shot grammar and motion vocabulary, replace the story, words, times and media.
+   The rules that matter most (all detailed in edit-style-v5.md):
+   - FRAME 1 = the RESULT moving. If the first spoken words name a famous brand (Google, OpenAI, Apple, Anthropic...), the
+     first shot is that brand's `LogoHit` landing ON the word (big, REAL colours), then the result.
+   - REAL LOGOS IN REAL COLOURS everywhere (Chrome's 4 colours, Google's colours, Claude #D97757). Never white/mono logos,
+     never a text tile where a logo belongs. Official SVG/PNG only.
+   - THE REAL DEMO GOES ON LIGHT PAPER (`Paper` + `PaperWin`): the real app/page (Playwright screenshot or screen recording,
+     or the CLI's real output), the real input typed on the spoken words, PUSHED IN 2-2.5x on the line being read
+     (`PaperWin.push` is required). The real result on paper too. At least half of the graphics time shows the tool really
+     working. Never invent output: type the real stdout.
+   - BIG AND FULL WIDTH: every graphic >= 85% of the width; headline 76-96 px, body 44+ px, terminal/code 32+ px, demo text
+     32+ px after the push. Never a small box floating in an empty frame.
+   - HARD CUTS, 15-30 a minute, shots 1.5-4 s, a full-face punch-in at least every ~8 s; every entry ON its word in ~0.25 s;
+     slow push-in on every shot; counters land on the spoken number; lists sharpen/strike on their words.
+   - The presenter card and captions come from the kit (one presenter layer; key words in white italic serif).
+   - If the CTA is comment-for-link, keep the repo path/URL unreadable on screen (show the logo and the star count).
+   - One CTA only; end on the CTA headline (keyword on the red bar) + `DmPack`.
+   Check (all, before delivering): tsc passes; stills at the first and last frame of every shot and at every motion beat
+   (full head above the card, nothing cut off, sizes above the minimums, real-colour logos, no small floating boxes, nothing
+   half-transparent after its entrance); MOTION: extract the first 3 s and every playing-clip shot at full frame rate and
+   measure the frame-to-frame change inside each moving element (uneven = repeated/skipped frames, fix it); demo text
+   >= 32 px 1 s into each demo shot.
 5. **Sound (study 2026-12-07; user: follow the research, be careful with the sounds).** Use the kit's `Sound`: music `brand/music/bed_deep_pulse.mp3`
    (deep bass bed, continuous, soft: 12-20 dB under the voice), soft effects from `brand/sfx/soft/` only. Effects LAND ON
    VISUALS: a soft airy swish on full-screen cuts and logo/panel entries, a soft low thud only on big number reveals, an
    occasional gentle riser into the payoff. Only the files in `brand/sfx/soft/` via the kit's hit kinds: swish, thud, riser, glitch, and (user-picked 2026-12-07)
-   `tap` when a logo/tile lands, `click` for a small UI moment, `glass` for a light accent. Never add or download new sounds
+   `tap` when a logo/tile lands, `click` for a small UI moment, `glass` (a sound file, not the look) for a light accent. Never add or download new sounds
    in an unattended run. Not on every cut: about one visual change in three gets a sound (both reference
    creators ~33%). About 45-80 effects per minute, short (about 150 ms), and quiet: about 18 dB under the voice (the reference
    creators sit ~18 dB under; we were too loud). NEVER pops, ticks, taps or clicks (user: no

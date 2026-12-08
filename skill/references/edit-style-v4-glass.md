@@ -1,3 +1,5 @@
+> RETIRED 2026-12-09: replaced by edit-style-v5.md. Do not use this look; kept only as history.
+
 # Edit style v4: GLASS + MOTION (LOCKED 2026-12-06)
 
 Replaces `edit-style-v3.md` as the look (v3's calm/readable pacing, head-above-card, captions and sound rules still apply).

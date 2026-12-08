@@ -1,3 +1,5 @@
+> RETIRED 2026-12-09: replaced by edit-style-v5.md. Do not use this look; kept only as history.
+
 > **SUPERSEDED for the look on 2026-12-06 by `edit-style-v4-glass.md`** (glass panels, no gradients/glows, REAL page crops in glass
 
 > **2026-12-07 sound override (study + user rule; pipeline/build_prompt.md step 5 wins):** soft swishes/thuds/risers only, NO pops/ticks/taps/clicks; about 45-80 effects/min, short (~150 ms), about 18 dB under the voice (user: 18-24); a sound on about one visual change in three, landing on cuts and logo/panel entries; bed 12-20 dB under. Gate: edit_check.py.
