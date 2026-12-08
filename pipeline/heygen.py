@@ -19,10 +19,13 @@ MCP = "https://mcp.heygen.com/mcp/v1/"
 RESOURCE = "https://mcp.heygen.com"
 JOB_RT = os.path.join(os.environ.get("RUNNER_TEMP", "/tmp"), "heygen_rt")  # outside the repo; never uploaded
 # 2026-12-05: more body language (premium explainer style): frequent expressive hand gestures, kept natural.
-MOTION_PROMPT = ("Energetic, confident tech explainer talking to camera. Expressive hand gestures on most sentences: open palms, "
-                 "counting on fingers for lists and numbers, a small point toward the camera on 'you', hands framing size for "
-                 "'huge' or 'big', a light lean in on key points. Hands stay at chest height inside the frame, natural pace, "
-                 "steady head, warm engaged expression, occasional smile.")
+# 2026-12-08 user: "we should be showing the hand gestures or else it won't be good". The old prompt said chest height but the
+# hands still sat low (near the stomach) and fell below the card. Be physical about it: elbows bent, hands raised high.
+MOTION_PROMPT = ("Energetic, confident tech explainer talking to camera. Elbows bent and BOTH hands raised to upper-chest height, "
+                 "just below the chin, clearly visible in the upper half of the frame for most of the video. Expressive gestures on "
+                 "most sentences: open palms toward the camera, counting on fingers for lists and numbers, a small point toward the "
+                 "camera on 'you', hands framing size for 'huge' or 'big', a light lean in on key points. Never rest the hands low "
+                 "or out of frame. Natural pace, steady head, warm engaged expression, occasional smile.")
 
 
 def mask(v):

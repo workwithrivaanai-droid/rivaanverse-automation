@@ -61,6 +61,10 @@ Stages and their automatic checks:
      a glass caption bar, numbered steps with the clip in a window + glass step pill, zoom + ring on the real UI element,
      fine-print/limits card, price + availability card, prompt-to-result split. Use OffthreadVideo inside Win.
    - The presenter's head rises ABOVE the card edge (the kit does this from geom.json; never put the card edge above the head).
+   - Card geometry (measured from the reference creator's frames, 2026-12-08): sides 6.3% of the width, top 73.3% of the height,
+     height ~24%; the head rises ~4% of the height above the card top; caption centred at ~63-66% (just above the head).
+   - HANDS MUST SHOW (user, 2026-12-08): use MEDIUM framing (head ~12% of the frame height) so the gesturing hands are inside the
+     card. Check 6+ stills across the reel: if the hands are cut off on most of them, zoom out (never below head ~10%).
    - CALM AND READABLE (user, 2026-12-05): every panel stays up at least 2.5-3 s; motion happens INSIDE the panel, not by
      swapping panels. Panel height fits its content (no big empty panels).
    - NO EMPTY GLASS (Dec 7 reel showed an empty glass box for ~2 s before its content): a panel/tile/window appears in the
