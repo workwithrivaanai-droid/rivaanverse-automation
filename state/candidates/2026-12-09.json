@@ -1,0 +1,276 @@
+[
+ {
+  "n": 1,
+  "title": "Google Nano Banana 3: edit any image in layers, free",
+  "angle": "Google's new image model splits any flat image into editable layers and makes transparent stickers, free in the Gemini app.",
+  "seconds": 44,
+  "type": "tool",
+  "script": "Google just launched Nano Banana 3, and it's free for every Gemini user to edit any image layer by layer.\nIt's called Nano Banana 3, it's Google's new image model, and over 50 billion images were already made with the Nano Banana models.\nYou upload any flat photo or poster, and Gemini splits it into a background layer, an object layer and a text layer.\nIt even fills in what was hidden behind each piece, so you move a person, change the colour of a shirt or rewrite the text without touching anything else.\nPlus, you can make any background transparent, so stickers, logos and icons come out ready to use.\nAnd the best part is you tap an object, say what you want in plain words, and it edits only that.\nNormally you would need Photoshop and an hour. Instead, you just open Gemini, pick the image editor and type.\nSend this to the friend who designs your posters and still pays for editing software.\nSo if you want to try this for yourselves, just comment BANANA down below and I'll send you the link directly.",
+  "sources": [
+   {
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+    "outlet": "Google Blog",
+    "tier": "A",
+    "date": "2026-12-08"
+   },
+   {
+    "url": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/",
+    "outlet": "Google Blog (Gemini app)",
+    "tier": "A",
+    "date": "2026-12-08"
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/08/googles-new-image-model-nano-banana-3-brings-non-destructive-editing-chops-with-support-for-layers/",
+    "outlet": "TechCrunch",
+    "tier": "B",
+    "date": "2026-12-08"
+   }
+  ],
+  "quotes": [
+   "Nano Banana 3 fills in what was hidden behind each piece - https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+   "split a flat image into separate background, object, and text layers - same URL",
+   "All Gemini users 18 and older have access to Nano Banana 3, though limits vary depending on your subscription - https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/",
+   "Images can be generated with transparent backgrounds by default - same URL",
+   "more than 50 billion images with Nano Banana models (Google says) - TechCrunch URL"
+  ],
+  "visual_ideas": [
+   "Frame 1: a flat poster splitting into background, object and text layers, presenter in corner",
+   "Screen-record gemini.google.com/images: upload a photo, tap an object, type an edit",
+   "Move a person, recolor a shirt, text rewritten, untouched rest",
+   "Transparent background sticker cut-out",
+   "COMMENT BANANA card"
+  ],
+  "share": {
+   "score": 4,
+   "secret": "Brand new (Dec 8) Google model most people haven't opened yet; layers is a pro trick",
+   "who": "the friend who designs posters or pays for Photoshop",
+   "proof_2s": "Flat image splitting into layers and one object edited alone",
+   "try_today": "Free for Gemini users 18+, in the browser, one upload"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://gemini.google.com/images",
+    "shows": "Upload image, tap object, edit, transparent background (we record it; Google posts have no demo video). Note: layer split may be limited by plan, verify while recording"
+   }
+  ],
+  "pack": "Link to the Gemini image editor + 5 prompts (layers, transparent sticker, recolor, text rewrite, custom style) + how limits work",
+  "automation": {
+   "needed": true,
+   "why": "Resource is Google's official guide to the free editor",
+   "keyword": "BANANA",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's Nano Banana 3 plus 5 prompts to edit images layer by layer",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/",
+   "link_label": "Open Nano Banana 3",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 2,
+  "title": "Google's Chrome DevTools MCP gives Claude Code eyes",
+  "angle": "Claude Code opens real Chrome, finds why your page is slow, fixes it and rechecks, using a free Google tool.",
+  "seconds": 41,
+  "type": "tool",
+  "script": "Google just gave Claude Code eyes, and it's completely free.\nIt's called Chrome DevTools MCP, it's made by the Chrome team at Google, and it already has over 62,000 stars on GitHub.\nYou tell Claude Code your page feels slow, and it opens a real Chrome window by itself.\nThen it records a performance trace, reads the network requests and the console errors, and takes screenshots.\nNext, it finds the exact thing slowing you down and fixes the code, then runs the page again to check.\nAnd the best part is it can also run accessibility audits, hunt memory leaks and test on a slow phone connection.\nPlus, it connects to the browser you already have open, so you don't log in again.\nNormally you would copy errors from DevTools into your chat all day. Instead, you just type one line and Claude Code sees the page itself.\nSo if you want to try this for yourselves, just comment CHROME down below and I'll send you the full setup directly.",
+  "sources": [
+   {
+    "url": "https://developer.chrome.com/blog/devtools-for-agents-v1",
+    "outlet": "Chrome for Developers blog",
+    "tier": "A",
+    "date": "2026-05-19"
+   },
+   {
+    "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+    "outlet": "GitHub README (Chrome DevTools team)",
+    "tier": "A",
+    "date": "2026-12-09"
+   },
+   {
+    "url": "https://developer.chrome.com/docs/devtools/agents/get-started",
+    "outlet": "Chrome for Developers docs",
+    "tier": "A",
+    "date": "2026-12-09"
+   }
+  ],
+  "quotes": [
+   "control and inspect a live Chrome browser - GitHub README",
+   "Your MCP client should open the browser and record a performance trace. - GitHub README",
+   "/plugin marketplace add ChromeDevTools/chrome-devtools-mcp ; /plugin install chrome-devtools-mcp@chrome-devtools-plugins - https://developer.chrome.com/blog/devtools-for-agents-v1",
+   "Auto-connecting to your current browser session so an agent can work in an authenticated context (paraphrase of 1.0 post) - same URL",
+   "62.2k stars, Apache-2.0 - GitHub README"
+  ],
+  "visual_ideas": [
+   "Frame 1: Claude Code terminal with Chrome window opening and performance trace appearing",
+   "Screen-record: paste the 2 plugin commands in Claude Code",
+   "Prompt: Check the performance of my page; trace results",
+   "Before/after fix, rerun",
+   "COMMENT CHROME card"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "Most devs don't know Claude Code can drive real Chrome and read traces",
+   "who": "the developer friend who debugs slow sites",
+   "proof_2s": "Chrome opening itself and a trace being read in the terminal",
+   "try_today": "Free, 2 commands in Claude Code"
+  },
+  "footage": [
+   {
+    "kind": "cli run",
+    "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+    "shows": "Install plugin and run a performance check in Claude Code (we record it)"
+   },
+   {
+    "kind": "demo video",
+    "url": "https://www.youtube.com/watch?v=1AD81ZselPk",
+    "shows": "Google's official DevTools for agents demo (footage reference only, not a cited source)"
+   }
+  ],
+  "pack": "Setup (the 2 install commands), 5 example prompts (performance, accessibility, memory leak, slow network, console errors) and the repo link",
+  "automation": {
+   "needed": true,
+   "why": "Official Google setup guide delivers the promised setup",
+   "keyword": "CHROME",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the full setup for Chrome DevTools MCP plus 5 prompts to try in Claude Code",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://developer.chrome.com/docs/devtools/agents/get-started",
+   "link_label": "Open the setup guide",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 3,
+  "title": "Magnitude: run models bigger than your GPU, free",
+  "angle": "A free app that spreads a big AI model across GPU, RAM and SSD so it runs on a normal Mac or PC.",
+  "seconds": 44,
+  "type": "tool",
+  "script": "You don't need a 24 gigabyte graphics card to run huge AI models on your own computer anymore.\nIt's called Magnitude, it's a free open source app with over 12,900 stars on GitHub, and it runs big models on everyday Macs and PCs.\nNormally a big model has to fit entirely in your graphics memory or it won't run.\nMagnitude splits it across three places, your GPU memory, your system RAM and your SSD.\nIt keeps the busiest parts of the model on the fastest tier and streams the rest in as needed.\nFirst, you install the desktop app on Mac, Windows or Linux.\nNext, it checks your machine and recommends the models that fit it.\nThen it downloads, tunes and runs them, no API keys, no monthly bill.\nAnd the best part is it plugs into coding agents like Codex, so your own laptop can power them.\nPlus, it's Apache 2.0 licensed, so you can use it for anything.\nSo if you want to try this for yourselves, just comment MODELS down below and I'll send you the full setup directly.",
+  "sources": [
+   {
+    "url": "https://github.com/magnitudedev/magnitude",
+    "outlet": "GitHub README (Magnitude)",
+    "tier": "A",
+    "date": "2026-12-09"
+   },
+   {
+    "url": "https://magnitude.dev/benchmarks",
+    "outlet": "Magnitude benchmarks page",
+    "tier": "A",
+    "date": "2026-12-09"
+   }
+  ],
+  "quotes": [
+   "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. - GitHub README",
+   "decides how much of each model stays in memory and streams the rest - https://magnitude.dev/benchmarks",
+   "12.9k stars, Apache-2.0 - GitHub README",
+   "Supports Apple Silicon, NVIDIA, AMD, Intel, CPU-only; connects to agents like Codex - GitHub README"
+  ],
+  "visual_ideas": [
+   "Frame 1: the Magnitude app running a big model with tokens streaming",
+   "Screen-record install and model recommendation screen",
+   "Diagram of GPU / RAM / SSD tiers",
+   "Codex connected",
+   "COMMENT MODELS card"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "Trending now on GitHub, most people think big models need big GPUs",
+   "who": "the friend with a gaming PC or Mac who wants local AI",
+   "proof_2s": "A large model generating text live on a normal machine",
+   "try_today": "Free desktop installer, speed depends on SSD"
+  },
+  "footage": [
+   {
+    "kind": "cli run",
+    "url": "https://github.com/magnitudedev/magnitude",
+    "shows": "Install the desktop app and run a recommended model (we record it); README has no GIF"
+   }
+  ],
+  "pack": "Install link + which models fit 8/16/32 GB machines + how to connect it to a coding agent",
+  "automation": {
+   "needed": true,
+   "why": "Resource is the free open source repo with installers",
+   "keyword": "MODELS",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's Magnitude plus the setup steps to run big models locally",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://github.com/magnitudedev/magnitude",
+   "link_label": "Open Magnitude",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 4,
+  "title": "OpenAI and Anthropic say their AI found cracks in internet encryption",
+  "angle": "Two rival labs say unreleased models found flaws in widely used cryptography, and Claude is now banned from that research.",
+  "seconds": 46,
+  "type": "news",
+  "script": "OpenAI and Anthropic just said their AI found weaknesses in the cryptography that protects the internet.\nBoth companies announced it in a joint statement on December 5th.\nResearchers at each company separately found flaws in some widely used encryption while testing models that aren't released yet.\nAnd the best part, if you can call it that, is they say the flaws are in the underlying mathematics and have always existed.\nAccording to the New York Times, it involves elliptic curve cryptography, and Anthropic found it in October.\nThe companies say it's not an immediate threat to the public and does not affect the post-quantum standards.\nBut look at what happened next. Anthropic now bans Claude from researching ways to break widely used encryption, even for verified security professionals.\nSo the same models that found the hole are now locked away from that kind of work, on all 3 models it named.\nPlus, both companies are moving their own systems to post-quantum cryptography, aiming for the first half of 2027.\nSo if you want the real statement and a plain English breakdown, just comment CRYPTO down below and I'll send it to you directly.",
+  "sources": [
+   {
+    "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+    "outlet": "OpenAI",
+    "tier": "A",
+    "date": "2026-12-05"
+   },
+   {
+    "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+    "outlet": "Anthropic (Claude changelog)",
+    "tier": "A",
+    "date": "2026-12-08"
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/",
+    "outlet": "TechCrunch",
+    "tier": "B",
+    "date": "2026-12-08"
+   }
+  ],
+  "quotes": [
+   "flaws are in the underlying mathematics and have always existed (OpenAI/Anthropic joint statement, via fetched page) - https://openai.com/index/joint-statement-recent-advances-cryptography/",
+   "not an immediate threat to the public, do not affect NIST post-quantum standards (same page)",
+   "moving their own systems to post-quantum cryptography, aiming for the first half of 2027 (same page)",
+   "safeguards 'cover research aimed at finding new ways to break widely used cryptography'; apply to Mythos 5.2, Opus 5.5, Fable 5.2 and the Cyber Verification Program - TechCrunch URL",
+   "According to The New York Times, both identified a vulnerability in elliptic curve cryptography; Anthropic found it in October (as reported by TechCrunch) - TechCrunch URL"
+  ],
+  "visual_ideas": [
+   "Frame 1: the joint statement page with a padlock cracking",
+   "Highlight 'underlying mathematics' on the real page",
+   "Anthropic changelog entry on the new safeguard",
+   "Timeline Dec 2 NSA, Dec 5 statement, Dec 8 ban",
+   "COMMENT CRYPTO card"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "Big story most people haven't heard, rival labs publishing together",
+   "who": "the friend in security or crypto",
+   "proof_2s": "The real joint statement headline on screen",
+   "try_today": "Read the statement and the plain-English breakdown we send"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+    "shows": "Real statement page scroll and highlights (no product demo exists; documents only)"
+   }
+  ],
+  "pack": "Link to the joint statement + Anthropic policy update + a 5-line plain-English explainer of what changed and what to do",
+  "automation": {
+   "needed": true,
+   "why": "Resource is the primary joint statement the script discusses",
+   "keyword": "CRYPTO",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the joint statement plus a plain English explainer",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+   "link_label": "Read the statement",
+   "link_checked": true
+  }
+ }
+]
