@@ -29,6 +29,7 @@ jobs:
       HEYGEN_MOTION_LOOK_ID: ${{ secrets.HEYGEN_MOTION_LOOK_ID }}
       HEYGEN_VOICE_ID: ${{ secrets.HEYGEN_VOICE_ID }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}   # public setup guides in Rivaan's Space (pipeline/notion_guide.py)
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       GH_TOKEN: ${{ github.token }}
     steps:

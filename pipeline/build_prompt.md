@@ -167,6 +167,17 @@ Stages and their automatic checks:
    Check: open `out/today/cover_check.png` (cover + its 3:4 profile-grid crop): logo, face, tiles and both lines readable,
    nothing cut, text not touching the edges, the tiles not covering the face. Fix and re-render if not.
    Check: ffprobe duration/size.
+6b. **Setup guide (user, 2026-12-09: the DM should give a detailed setup doc, not only the bare link).** If
+   out/today/automation.json has `needed: true`, write `out/today/guide.md`; after you finish, `pipeline/notion_guide.py`
+   publishes it as a public page under "rivaanverse.ai Resources" and points the DM button at it (it falls back to the
+   tool link if anything fails; do not run it yourself). Facts ONLY from the official README/docs/site you read today.
+   Format (Markdown subset the publisher supports): line 1 `# <Tool>: <what it does>, full setup`; then
+   `**Get it free:** [link](https://...)` + license/stars if real; 1-2 sentences on what it does; `---`; one `## Option N: ...`
+   section per real install path (desktop app / one command / Docker / web), each with numbered steps, the REAL commands
+   in ``` fences, requirements, and first-run gotchas (macOS quarantine, Windows SmartScreen, API key vs free local mode);
+   `## Is it really free?` (honest: what costs money); `## Tips`; `## More links` (official docs only);
+   `Source: ... checked <date>.`; `---`; and last: `Follow @rivaanverse.ai for a new free AI tool every day.`
+   Plain text, no HTML, no tables, no images. 40-120 lines. Never invent commands, prices or numbers.
 7. **Caption.** Hook line, 2-3 short factual lines, then: if out/today/automation.json has `needed: true`, the comment CTA
    ("Comment KEYWORD and I'll DM you the link 👇", using its exact keyword); otherwise the closing question. 5-7 hashtags.
    Plain characters + emojis only. Never put the resource link itself in the caption (the DM delivers it).

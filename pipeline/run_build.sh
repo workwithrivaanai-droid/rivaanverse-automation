@@ -27,6 +27,8 @@ cd "$ROOT"
 claude -p "$PROMPT" --dangerously-skip-permissions --max-turns 400 --output-format text \
   | tee "$ROOT/logs/${PICK_DATE}-build.md" || echo "claude exited with an error" >&2
 python3 "$ROOT/pipeline/scrub.py" "$ROOT"/out/today/*.md "$ROOT"/out/today/*.txt "$ROOT"/out/today/*.json "$ROOT/logs/${PICK_DATE}-build.md"
+# The DM links to a full public setup guide (Notion) instead of the bare tool link; falls back to the tool link on any failure.
+python3 "$ROOT/pipeline/notion_guide.py" "$ROOT/out/today/guide.md" "$ROOT/out/today/automation.json" || true
 
 tg() { curl -sS -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/$1" "${@:2}"; }
 RUN="${GITHUB_RUN_ID:-0}"
