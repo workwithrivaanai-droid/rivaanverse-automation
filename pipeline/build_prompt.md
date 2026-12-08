@@ -77,7 +77,7 @@ Stages and their automatic checks:
      and never below 40 %. Pills/text never fade in slower than 0.5 s.
    - Full-screen presenter punch-ins about every 8-12 s, at least 1.5 s each, on emotional/"you" lines and to hide jump
      cuts. Never quick in-and-out cuts. Never add cuts or panels just to raise the gate's numbers.
-   - One caption word at a time above the head; key words red.
+   - One caption word at a time above the head; key words in white italic serif (MOTION v3, 2026-12-08; was red).
    - **STUDY RULES (2026-12-07, 108 reels of two reference creators; the gate checks the numbers):**
      - **Open hard:** at least 4-5 visual changes in the first 3 s (theirs: 5, ours was 2): the famous logo/wordmark full-screen
        on dark, the real product shot, the face. The first frame already shows the famous name.
@@ -87,6 +87,30 @@ Stages and their automatic checks:
      - Their hits used big real brand visuals and real screens; their flops used over-designed kinetic-text graphics with no
        face. Prefer real media over designed cards.
      - **End on the full-screen face** for the comment CTA (both creators do), with the "COMMENT WORD" card.
+   - **MOTION v3 (2026-12-08, 100-reel study of the reference creator; the user approved the rebuilt benchmark and asked for
+     it in the pipeline).** Kit pieces in glass.tsx (MOTION v3 block): `TypeHead` (headline types on word by word; its key word
+     gets a RED BAR wiped in behind it on the spoken word), `Kicker` (small red label above a headline), `In` (the standard
+     entry: de-blur + rise, or `pop`, ~0.25 s, starting ON the spoken word), `PushIn` (wrap each graphics shot: slow push-in
+     +5% while it holds; on a product/page shot push much further, up to ~2x, into the one line being read so it is big),
+     `Sheen` (light sweep across a card when it is named), `FocusList` (numbered list: unread rows blurred and dimmed, the
+     spoken row turns sharp with a red edge + sheen), `StrikeList` (pains struck through with a red line on the word),
+     `ClipFan` (up to 3 real clips PLAYING in fanned portrait cards). Rules:
+     - HARD CUTS between layouts (card shot / full-face / full-screen graphic). No crossfades, no slide transitions.
+     - Every entry lands on its spoken word (words_cut.json), never before it. Counters land exactly on the spoken number.
+     - Elements may carry over between beats (a logo or chip stays while the next beat builds around it).
+     - Real video plays INSIDE graphics (ClipFan, Win with OffthreadVideo), never a still where a clip exists.
+     - Real logos for every product named, including platforms (Instagram, YouTube Shorts, TikTok tags) and Claude
+       (orange #D97757 spark, the official mark). When a setup is one command, SHOW the real command typed in a terminal (Typed).
+     - Captions: one word above the head; KEY words in white italic serif, bigger (the kit does it; pass them in `keys`).
+       Full-face shots get bigger captions (the kit does it).
+     - Backgrounds: charcoal for idea/claim beats; a light paper window for a product/page shot is fine for contrast.
+     - The presenter is ONE video layer (PresenterCard): never draw the head and the body as two layers (a seam line shows
+       across the forehead where they meet; seen and fixed in the benchmark 2026-12-08).
+     - Rooms: the card/full-face backgrounds come from `brand/rooms/`; the black-hoodie room had a cartoon poster that sat right
+       beside the head on full-face shots and was painted out (2026-12-08). If a room shows a poster, face or figure near
+       where the head lands, report it instead of using it.
+     - If the CTA keyword is a comment-for-link, do NOT show the repo path/URL readable on screen (it gives the link away);
+       show the star count and the logo instead (outside review 2026-12-08).
    Check: tsc passes; render stills at the first and last frame of every section AND at each motion beat (marker, counter,
    pill, zoom) and verify: full head above the card edge, nothing cut off, no empty panel or empty gap with nothing on screen, no
    glass box without content in ANY frame, no faded or half-transparent text/pill after its entrance,

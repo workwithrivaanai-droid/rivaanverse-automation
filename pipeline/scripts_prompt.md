@@ -25,6 +25,10 @@ a pack (setup / list / repos), never a single link. Where v2 below disagrees, v3
   "Plus…", "Normally… / Instead…"), at least one sourced proof number.
 - **Ending: EVERY option ends on the comment CTA** (~11-25 words, nothing after it): "So if you want to try this for yourselves,
   just comment WORD down below and I'll send you the link directly." No closing questions, no "follow".
+  ONE CTA only (outside review, 2026-12-08: a "share this with a friend" line right before "comment WORD" read as a desperate
+  double CTA): no "send this to a friend" / "save this" line anywhere near the end.
+- **Proof early (same review):** by about 5 s the script should name what the viewer will SEE working (the input -> the
+  result), so the build can open on a before/after of the real tool, not only a star count or a feature list.
 - **Length:** 110-230 words (about 40 s is the sweet spot), spoken at about 4.2 words/s.
 
 **The 4 options:** at least 2 tool/feature reveals from famous names, at most 1 roundup ("These are the N best…"), at most 1

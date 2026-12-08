@@ -180,13 +180,13 @@ export const FullPresenter: React.FC<{ src: string; room: string; at: number; zo
   const st = { position: "absolute" as const, left, top, width: vw, height: vh };
   return (
     <AbsoluteFill style={{ overflow: "hidden", background: "#000" }}>
-      <Img src={staticFile(room)} style={{ ...st, objectFit: "cover", filter: "blur(6px) brightness(0.72)" }} />
+      <Img src={staticFile(room)} style={{ ...st, objectFit: "cover", filter: "blur(16px) brightness(0.62)" }} />
       <OffthreadVideo src={staticFile(src)} transparent muted style={st} />
     </AbsoluteFill>
   );
 };
 
-/** One word at a time above the head (premium rule); key words red; no glow. */
+/** One word at a time above the head; key words in white italic serif, bigger (2026-12-08 study: the reference creator's caption style). */
 export const Captions: React.FC<{ words: { w: string; s: number; e: number }[]; keys: Set<string>; full: (t: number) => boolean }> = ({ words, keys, full }) => {
   const t = useT();
   const i = words.findIndex((w, k) => t >= w.s - 0.04 && t < (words[k + 1]?.s ?? w.e + 0.3) - 0.04);
@@ -197,8 +197,9 @@ export const Captions: React.FC<{ words: { w: string; s: number; e: number }[]; 
   const p = spr(t, w.s - 0.04, { damping: 14, stiffness: 300, mass: 0.35 });
   const f = full(t);
   return (
-    <div style={{ position: "absolute", left: 0, right: 0, top: f ? 1430 : 1206, textAlign: "center", fontFamily: SANS, fontWeight: 800, fontSize: f ? 80 : 60,
-      letterSpacing: -1.2, color: key ? RED : "#fff", textShadow: "0 3px 16px rgba(0,0,0,0.85)", transform: `scale(${0.9 + 0.1 * p})` }}>{txt}</div>
+    <div style={{ position: "absolute", left: 0, right: 0, top: f ? 1400 : 1206, textAlign: "center", fontFamily: key ? SERIF : SANS, fontStyle: key ? "italic" : "normal",
+      fontWeight: key ? 400 : 800, fontSize: (f ? 84 : 60) * (key ? 1.3 : 1), letterSpacing: key ? 0 : -1.2, color: "#fff",
+      textShadow: "0 3px 16px rgba(0,0,0,0.85)", opacity: clamp01(p * 1.6), transform: `scale(${0.9 + 0.1 * p})`, filter: p < 0.9 ? `blur(${(1 - p) * 6}px)` : undefined }}>{txt}</div>
   );
 };
 
@@ -248,4 +249,113 @@ export const Cursor: React.FC<{ from: [number, number]; to: [number, number]; a:
       <path d="M4 2l16 9.5-7 1.6-3.6 6.6z" fill="#fff" stroke="#111" strokeWidth={1.2} strokeLinejoin="round" />
     </svg>
   );
+};
+
+// ---------- MOTION v3 (2026-12-08, 100-reel study of the reference creator; benchmark approved by the user) ----------
+// Measured rules: HARD CUTS between layouts (no crossfades); every entry lands ON the spoken word and takes ~0.2-0.3 s
+// (de-blur + small rise, or a pop); graphics keep a slow push-in while they hold (+5% over the shot); a light sheen
+// sweeps across a card when it is named; lists show unread rows blurred and the spoken row turns sharp; counters land
+// exactly on the spoken number; real video plays INSIDE the graphics; the headline types on word by word and its key word
+// gets a red bar wiped in behind it.
+
+/** Slow push-in on a whole shot (wrap the shot's graphics): 1 -> `to` over a..b, origin in stage px. */
+export const PushIn: React.FC<{ a: number; b: number; to?: number; ox?: number; oy?: number; children: React.ReactNode }> = ({ a, b, to = 1.05, ox = 540, oy = 760, children }) => {
+  const t = useT(); const s = 1 + (to - 1) * lin(t, a, b);
+  return <AbsoluteFill style={{ transform: `scale(${s})`, transformOrigin: `${ox}px ${oy}px` }}>{children}</AbsoluteFill>;
+};
+
+/** Light sheen that sweeps across its parent at `at` (parent needs position:relative/absolute + overflow hidden). */
+export const Sheen: React.FC<{ at: number; dur?: number }> = ({ at, dur = 0.55 }) => {
+  const t = useT(); const p = lin(t, at, at + dur); if (p <= 0 || p >= 1) return null;
+  const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+  return <div style={{ position: "absolute", inset: 0, overflow: "hidden", borderRadius: "inherit", pointerEvents: "none", zIndex: 8 }}>
+    <div style={{ position: "absolute", top: "-20%", bottom: "-20%", width: "40%", left: `${-60 + 200 * e}%`, transform: "skewX(-12deg)",
+      background: "linear-gradient(100deg,transparent,rgba(255,255,255,.13) 42%,rgba(255,255,255,.27) 50%,rgba(255,255,255,.13) 58%,transparent)" }} /></div>;
+};
+
+/** Entry the way the reference creator does it: de-blur + rise in ~0.25 s, landing on the word at `at`. */
+export const In: React.FC<{ at: number; dy?: number; pop?: boolean; style?: React.CSSProperties; children: React.ReactNode }> = ({ at, dy = 34, pop, style, children }) => {
+  const t = useT(); const p = easeOut(lin(t, at, at + (pop ? 0.24 : 0.28)));
+  if (p <= 0) return <div style={{ ...style, opacity: 0 }}>{children}</div>;
+  const over = pop ? Math.sin(Math.PI * p) * 0.06 : 0;
+  return <div style={{ ...style, opacity: clamp01(p * 1.5), transform: `translateY(${(1 - p) * (pop ? 0 : dy)}px) scale(${pop ? 0.55 + 0.45 * p + over : 1})`,
+    filter: p < 0.98 ? `blur(${(1 - p) * 14}px)` : undefined }}>{children}</div>;
+};
+
+/** Headline that types on word by word (de-blur + rise, ~0.09 s apart) from `at`; the `bar` word gets a red bar wiped in
+ *  behind it at `barAt` (text turns white on red). `serif` = italic serif line. */
+export const TypeHead: React.FC<{ at: number; text: string; bar?: string; barAt?: number; y?: number; size?: number; serif?: boolean; color?: string }> =
+  ({ at, text, bar, barAt, y = 150, size = 76, serif, color = "#fff" }) => {
+  const t = useT(); const words = text.split(" ");
+  return (
+    <div style={{ position: "absolute", top: y, left: 40, right: 40, textAlign: "center", lineHeight: 1.12, fontSize: size, color,
+      fontFamily: serif ? SERIF : SANS, fontStyle: serif ? "italic" : "normal", fontWeight: serif ? 400 : 800, letterSpacing: serif ? 0 : -1.6 }}>
+      {words.map((w, i) => {
+        const p = easeOut(lin(t, at + i * 0.09, at + i * 0.09 + 0.32));
+        const isBar = bar && w.replace(/[^\w-]/g, "") === bar.replace(/[^\w-]/g, "");
+        const bp = isBar && barAt !== undefined ? easeOut(lin(t, barAt, barAt + 0.3)) : 0;
+        return <span key={i} style={{ display: "inline-block", position: "relative", margin: "0 0.12em", padding: isBar ? "0 14px" : 0,
+          opacity: clamp01(p * 1.4), transform: `translateY(${(1 - p) * 34}px)`, filter: p < 0.98 ? `blur(${(1 - p) * 14}px)` : undefined, color: bp > 0.3 ? "#fff" : undefined }}>
+          {isBar && <i style={{ position: "absolute", inset: "8px 0 2px", background: RED, borderRadius: 4, transformOrigin: "0 50%", transform: `scaleX(${bp})`, zIndex: -1 }} />}{w}</span>;
+      })}
+    </div>
+  );
+};
+
+/** Small red kicker label above a headline ("WHAT IT DOES FOR YOU", "PLUS"). */
+export const Kicker: React.FC<{ at: number; y: number; children: React.ReactNode }> = ({ at, y, children }) => (
+  <div style={{ position: "absolute", top: y, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
+    <In at={at} pop><div style={{ background: RED, color: "#fff", fontFamily: SANS, fontWeight: 800, fontSize: 30, letterSpacing: "0.08em", padding: "8px 20px", borderRadius: 8, textTransform: "uppercase" }}>{children}</div></In>
+  </div>
+);
+
+/** Numbered list: rows arrive blurred and dimmed together at `at`; each row turns sharp (red edge, sheen) on its spoken word
+ *  time `on[i]` and stays sharp. Use for features/steps the voice walks through. */
+export const FocusList: React.FC<{ at: number; items: string[]; on: number[]; y?: number; gap?: number }> = ({ at, items, on, y = 540, gap = 146 }) => {
+  const t = useT();
+  return <>{items.map((txt, i) => {
+    const e = easeOut(lin(t, at + i * 0.07, at + i * 0.07 + 0.25)); if (e <= 0) return null;
+    const s = easeOut(lin(t, on[i], on[i] + 0.18));
+    return <div key={i} style={{ position: "absolute", left: 110, width: 860, height: 118, top: y + i * gap + (1 - e) * 30, borderRadius: 22, overflow: "hidden",
+      display: "flex", alignItems: "center", paddingLeft: 40, fontFamily: SANS, fontWeight: 800, fontSize: 50, color: "#fff",
+      background: `rgba(255,255,255,${0.043 + 0.075 * s})`, border: `2px solid rgba(255,255,255,${0.11 + 0.22 * s})`,
+      opacity: e * (0.55 + 0.45 * s), filter: `blur(${(1 - e) * 16 + 9 * (1 - s) * e}px)` }}>
+      <span style={{ fontFamily: MONO, fontWeight: 700, fontSize: 34, width: 96, color: s > 0.5 ? "#ff5a5f" : "rgba(255,255,255,.4)" }}>{String(i + 1).padStart(2, "0")}</span>{txt}
+      <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 10, background: RED, opacity: s }} />
+      <Sheen at={on[i]} dur={0.4} />
+    </div>;
+  })}</>;
+};
+
+/** Pain list that gets struck through: rows de-blur in from `at`; each row's red line draws across on `hit[i]` (the word). */
+export const StrikeList: React.FC<{ at: number; items: string[]; hit: number[]; y?: number; gap?: number }> = ({ at, items, hit, y = 520, gap = 156 }) => {
+  const t = useT();
+  return <>{items.map((txt, i) => {
+    const e = easeOut(lin(t, at + i * 0.1, at + i * 0.1 + 0.25)); if (e <= 0) return null;
+    const k = easeOut(lin(t, hit[i], hit[i] + 0.22));
+    return <div key={i} style={{ position: "absolute", left: 110, width: 860, height: 130, top: y + i * gap + (1 - e) * 30, borderRadius: 24,
+      display: "flex", alignItems: "center", paddingLeft: 44, fontFamily: SANS, fontWeight: 800, fontSize: 54, color: `rgba(255,255,255,${1 - 0.45 * k})`,
+      background: "rgba(255,255,255,0.043)", border: "2px solid rgba(255,255,255,0.11)", opacity: e, filter: e < 0.98 ? `blur(${(1 - e) * 12}px)` : undefined }}>
+      {txt}
+      <div style={{ position: "absolute", left: 30, right: 30, top: 61, height: 8, borderRadius: 4, background: RED, transformOrigin: "0 50%", transform: `scaleX(${k})` }} />
+      <div style={{ position: "absolute", right: 40, fontFamily: SANS, fontWeight: 900, fontSize: 50, color: RED, opacity: k }}>✕</div>
+    </div>;
+  })}</>;
+};
+
+/** Real clips PLAYING inside graphics: up to 3 portrait cards fanned out (centre one in front), entering on `at`.
+ *  Use the tool's real output / demo clips (OffthreadVideo, muted). */
+export const ClipFan: React.FC<{ at: number; clips: string[]; y?: number; w?: number }> = ({ at, clips, y = 440, w = 420 }) => {
+  const h = Math.round(w * 16 / 9);
+  const pos = [{ x: 540 - w / 2 - 300, r: -6, z: 1, d: 0.08 }, { x: 540 - w / 2, r: 0, z: 3, d: 0 }, { x: 540 - w / 2 + 300, r: 6, z: 2, d: 0.14 }];
+  const order = clips.length === 1 ? [1] : clips.length === 2 ? [0, 2] : [0, 1, 2];
+  return <>{clips.map((c, i) => { const P = pos[order[i]]; return (
+    <div key={i} style={{ position: "absolute", left: P.x, top: y + (P.r ? 70 : 0), width: w, height: h, zIndex: P.z, transform: `rotate(${P.r}deg)` }}>
+      <In at={at + P.d} pop style={{ width: "100%", height: "100%" }}>
+        <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: 34, overflow: "hidden", border: "1px solid rgba(255,255,255,.16)", boxShadow: "0 40px 80px rgba(0,0,0,.55)" }}>
+          <OffthreadVideo src={staticFile(c)} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+          <Sheen at={at + 0.5} dur={0.7} />
+        </div>
+      </In>
+    </div>); })}</>;
 };

@@ -44,3 +44,10 @@ In Remotion: OffthreadVideo inside Win, cut each clip by timestamp so it shows e
 ## Cover (v2, 2026-12-06)
 `pipeline/make_cover.py`: the covers KEEP the dot grid, the red glow behind the head and the logo-colour glow (user: "I wanted
 dotted bg ... gradient at back like the old one"); the two tiles are GLASS with white logos; the red box has no glow.
+
+## MOTION v3 addendum (2026-12-08)
+A 100-reel study of the reference creator (measured frame by frame) was rebuilt as a benchmark the user approved. Its motion
+rules and the new kit pieces (TypeHead, Kicker, In, PushIn, Sheen, FocusList, StrikeList, ClipFan) are in
+`editor/src/kit/glass.tsx` (MOTION v3 block) and `pipeline/build_prompt.md` (MOTION v3 rules): hard cuts, entries on the
+spoken word in ~0.25 s, slow push-in on graphics, real clips playing inside graphics, key-word captions in white italic serif,
+one presenter layer (no seam), clean rooms, and no readable repo link on screen when the CTA is comment-for-link.
