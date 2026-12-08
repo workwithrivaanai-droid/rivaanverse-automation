@@ -123,6 +123,11 @@ Stages and their automatic checks:
        where the head lands, report it instead of using it.
      - If the CTA keyword is a comment-for-link, do NOT show the repo path/URL readable on screen (it gives the link away);
        show the star count and the logo instead (outside review 2026-12-08).
+   Check MOTION, not only stills (2026-12-09: a reel shipped with stuttering clip cards in its first 2 s; stills can't show
+   it): after the render, extract the first 3 s and every shot with a playing clip at full frame rate and measure the
+   frame-to-frame difference inside each moving card/window; a steady clip changes a similar amount every frame, while
+   repeated or skipped frames show as an uneven pattern (near-zero frames between jumps). Fix the cause (wrong clip fps,
+   a clip not frame-exact, a missing OffthreadVideo) before delivering.
    Check: tsc passes; render stills at the first and last frame of every section AND at each motion beat (marker, counter,
    pill, zoom) and verify: full head above the card edge, nothing cut off, no empty panel or empty gap with nothing on screen, no
    glass box without content in ANY frame, no faded or half-transparent text/pill after its entrance,
