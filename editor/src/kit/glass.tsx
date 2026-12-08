@@ -187,7 +187,7 @@ export const FullPresenter: React.FC<{ src: string; room: string; at: number; zo
 };
 
 /** One word at a time above the head; key words in white italic serif, bigger (2026-12-08 study: the reference creator's caption style). */
-export const Captions: React.FC<{ words: { w: string; s: number; e: number }[]; keys: Set<string>; full: (t: number) => boolean }> = ({ words, keys, full }) => {
+export const Captions: React.FC<{ words: { w: string; s: number; e: number }[]; keys: Set<string>; full: (t: number) => boolean; paper?: (t: number) => boolean }> = ({ words, keys, full, paper }) => {
   const t = useT();
   const i = words.findIndex((w, k) => t >= w.s - 0.04 && t < (words[k + 1]?.s ?? w.e + 0.3) - 0.04);
   if (i < 0) return null;
@@ -198,8 +198,8 @@ export const Captions: React.FC<{ words: { w: string; s: number; e: number }[]; 
   const f = full(t);
   return (
     <div style={{ position: "absolute", left: 0, right: 0, top: f ? 1400 : 1206, textAlign: "center", fontFamily: key ? SERIF : SANS, fontStyle: key ? "italic" : "normal",
-      fontWeight: key ? 400 : 800, fontSize: (f ? 84 : 60) * (key ? 1.3 : 1), letterSpacing: key ? 0 : -1.2, color: "#fff",
-      textShadow: "0 3px 16px rgba(0,0,0,0.85)", opacity: clamp01(p * 1.6), transform: `scale(${0.9 + 0.1 * p})`, filter: p < 0.9 ? `blur(${(1 - p) * 6}px)` : undefined }}>{txt}</div>
+      fontWeight: key ? 400 : 800, fontSize: (f ? 84 : 60) * (key ? 1.3 : 1), letterSpacing: key ? 0 : -1.2, color: paper?.(t) && !f ? "#111" : "#fff",
+      textShadow: paper?.(t) && !f ? "none" : "0 3px 16px rgba(0,0,0,0.85)", opacity: clamp01(p * 1.6), transform: `scale(${0.9 + 0.1 * p})`, filter: p < 0.9 ? `blur(${(1 - p) * 6}px)` : undefined }}>{txt}</div>
   );
 };
 
@@ -358,4 +358,44 @@ export const ClipFan: React.FC<{ at: number; clips: string[]; y?: number; w?: nu
         </div>
       </In>
     </div>); })}</>;
+};
+
+// ---------- PAPER demo shot (MOTION v3, 2026-12-08) ----------
+// The REAL product demo sits on light paper (benchmark shots D and K: the app with the link typing in, then the real result).
+// Contrast with the charcoal idea beats makes the product pop. Headline in dark ink (TypeHead color="#121212"); captions
+// turn dark (pass `paper` to Captions); the presenter card stays as is.
+
+/** Light paper ground with a faint grid and multiply grain. Put it first in a paper shot. */
+export const Paper: React.FC = () => {
+  const f = useCurrentFrame();
+  return <AbsoluteFill style={{ background: "#EFEEE9" }}>
+    <AbsoluteFill style={{ backgroundImage: "linear-gradient(rgba(0,0,0,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.045) 1px,transparent 1px)", backgroundSize: "54px 54px" }} />
+    <AbsoluteFill style={{ backgroundImage: `url("${GRAIN}")`, backgroundPosition: `${(f * 73) % 260}px ${(f * 151) % 260}px`, opacity: 0.14, mixBlendMode: "multiply" }} />
+  </AbsoluteFill>;
+};
+
+/** Real app/page window on paper. `push` is REQUIRED (user, 2026-12-08: "make sure the demo doesn't come out small"):
+ *  a desktop screenshot at 1000 px wide has ~15 px text, unreadable on a phone; push in until the line being read is big.
+ *  Real app/page window on paper: a REAL screenshot or screen recording (`src`; .mp4/.webm plays), de-blurs in at `a`,
+ *  then pushes in from `push.at` to `push.scale` centred on the element being read (`push.x/y` in source px of the shown
+ *  width `w`), so the one line that matters ends up big. Children draw on top in the same coordinates (Typed text, Ring, Cursor). */
+export const PaperWin: React.FC<{ a: number; b: number; src: string; x?: number; y?: number; w?: number; h?: number;
+  push: { at: number; dur?: number; scale: number; x: number; y: number }; children?: React.ReactNode }> =
+  ({ a, b, src, x = 40, y = 430, w = 1000, h = 700, push, children }) => {
+  const t = useT(); if (t < a - 0.02 || t >= b) return null;
+  const e = easeOut(lin(t, a, a + 0.28));
+  const pp = easeOut(lin(t, push.at, push.at + (push.dur ?? 1.6)));
+  const sc = 1 + (push.scale - 1) * pp + 0.03 * lin(t, push.at, b);
+  const tx = (w / 2 - push.x * push.scale) * pp, ty = (h / 2 - push.y * push.scale) * pp;
+  const vid = /\.(mp4|webm|mov)$/i.test(src);
+  return (
+    <div style={{ position: "absolute", left: x, top: y, width: w, height: h, borderRadius: 24, overflow: "hidden", background: "#fff",
+      boxShadow: "0 50px 80px -30px rgba(0,0,0,.45), 0 10px 24px -10px rgba(0,0,0,.3)", opacity: clamp01(e * 1.4), filter: e < 0.98 ? `blur(${(1 - e) * 16}px)` : undefined }}>
+      <div style={{ position: "absolute", left: 0, top: 0, width: w, transformOrigin: "0 0", transform: `translate(${tx}px,${ty}px) scale(${sc})` }}>
+        {vid ? <OffthreadVideo src={staticFile(src)} muted style={{ width: w, display: "block" }} /> : <Img src={staticFile(src)} style={{ width: w, display: "block" }} />}
+        {children}
+      </div>
+      <Sheen at={a + 0.9} />
+    </div>
+  );
 };

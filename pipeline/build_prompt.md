@@ -96,7 +96,7 @@ Stages and their automatic checks:
      spoken row turns sharp with a red edge + sheen), `StrikeList` (pains struck through with a red line on the word),
      `ClipFan` (up to 3 real clips PLAYING in fanned portrait cards). v3 ADDS to the glass v4 style, it does not replace it
      (user, 2026-12-08: "our glassy style could be used in some places"): keep using Glass/Win/Pill/Chip/Ring/Marker/Ghost for
-     real pages, product UI, terminals and short facts, and apply the v3 motion rules (hard cuts, entries on the word,
+     supporting pages, terminals and short facts on charcoal (the product demo itself goes on paper, below), and apply the v3 motion rules (hard cuts, entries on the word,
      push-in, sheen) to those glass panels too. Mix both in every reel. Rules:
      - HARD CUTS between layouts (card shot / full-face / full-screen graphic). No crossfades, no slide transitions.
      - Every entry lands on its spoken word (words_cut.json), never before it. Counters land exactly on the spoken number.
@@ -106,7 +106,16 @@ Stages and their automatic checks:
        (orange #D97757 spark, the official mark). When a setup is one command, SHOW the real command typed in a terminal (Typed).
      - Captions: one word above the head; KEY words in white italic serif, bigger (the kit does it; pass them in `keys`).
        Full-face shots get bigger captions (the kit does it).
-     - Backgrounds: charcoal for idea/claim beats; a light paper window for a product/page shot is fine for contrast.
+     - Backgrounds: charcoal for idea/claim beats. The REAL PRODUCT DEMO goes on LIGHT PAPER (user, 2026-12-08: "real pages
+       in demo in paper demo"): `Paper` ground + `PaperWin` with the real app screenshot or screen recording; type the real
+       input into it on the spoken words (Typed), Ring the button/result, push in (~2x) on the line being read, and show the
+       real RESULT on paper too. Dark ink headline (TypeHead color="#121212"), Captions `paper` set for those shots.
+       Glass stays for terminals, pills, chips and supporting pages on charcoal.
+     - **DEMO NEVER SMALL (user, 2026-12-08, said twice):** a phone viewer must read the demo without zooming. Within ~0.6 s of
+       a demo window appearing, the text being read/typed must be at least ~32 px tall on the 1080x1920 frame (40+ is better) (a desktop
+       screenshot shown 1000 px wide has ~15 px text: push in 2-2.5x on that area; `PaperWin.push` is required). Crop to the part
+       of the app that matters rather than showing the whole desktop window. The window uses the full width (x 40, w 1000).
+       Check: a still 1 s after every demo shot starts; measure the typed/read text height; if under ~32 px, push further.
      - The presenter is ONE video layer (PresenterCard): never draw the head and the body as two layers (a seam line shows
        across the forehead where they meet; seen and fixed in the benchmark 2026-12-08).
      - Rooms: the card/full-face backgrounds come from `brand/rooms/`; the black-hoodie room had a cartoon poster that sat right
