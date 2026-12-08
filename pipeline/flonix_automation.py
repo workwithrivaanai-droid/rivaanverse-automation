@@ -18,6 +18,15 @@ import requests
 REQUIRED = ["keyword", "comment_reply", "dm_prompt", "entry_button", "delivery_message", "resource_url", "link_label"]
 
 
+def match_word(k):
+    """Flonix fires when the comment CONTAINS the keyword. Store the singular form so both forms trigger:
+    'CLIP' is inside 'clip' and 'clips' (2026-12-08: a viewer commented 'clip' on a 'CLIPS' reel and got nothing)."""
+    k = k.strip()
+    if len(k) > 3 and k[-1] in "sS" and k[-2] not in "sS":
+        k = k[:-1]
+    return k
+
+
 def create(args):
     a = json.load(open(args.values))
     if not a.get("needed"):
@@ -38,7 +47,7 @@ def create(args):
     defaults = json.load(open(os.path.join(os.path.dirname(__file__), "automation_defaults.json")))
     body = {
         "postId": args.post_id,
-        "keyword": a["keyword"],
+        "keyword": match_word(a["keyword"]),
         "name": a["keyword"].upper(),
         "commentReply": a["comment_reply"],
         "openingMessage": a["dm_prompt"],
