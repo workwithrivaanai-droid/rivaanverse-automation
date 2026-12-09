@@ -45,13 +45,15 @@ Stages and their automatic checks:
      or the CLI's real output), the real input typed on the spoken words, PUSHED IN 2-2.5x on the line being read
      (`PaperWin.push` is required). The real result on paper too. At least half of the graphics time shows the tool really
      working. Never invent output: type the real stdout.
+   - THE TOP HEADLINE is always `Head` (line 1 Inter ExtraBold, line 2 Instrument Serif italic, key word RED on its
+     spoken word), the brand headline of every earlier reel (user, 2026-12-09). Never the red-bar TypeHead for it.
    - BIG AND FULL WIDTH: every graphic >= 85% of the width; headline 76-96 px, body 44+ px, terminal/code 32+ px, demo text
      32+ px after the push. Never a small box floating in an empty frame.
    - HARD CUTS, 15-30 a minute, shots 1.5-4 s, a full-face punch-in at least every ~8 s; every entry ON its word in ~0.25 s;
      slow push-in on every shot; counters land on the spoken number; lists sharpen/strike on their words.
    - The presenter card and captions come from the kit (one presenter layer; key words in white italic serif).
    - If the CTA is comment-for-link, keep the repo path/URL unreadable on screen (show the logo and the star count).
-   - One CTA only; end on the CTA headline (keyword on the red bar) + `DmPack`.
+   - One CTA only; end on the CTA headline (keyword in red) + `DmPack`.
    Check (all, before delivering): tsc passes; stills at the first and last frame of every shot and at every motion beat
    (full head above the card, nothing cut off, sizes above the minimums, real-colour logos, no small floating boxes, nothing
    half-transparent after its entrance); MOTION: extract the first 3 s and every playing-clip shot at full frame rate and

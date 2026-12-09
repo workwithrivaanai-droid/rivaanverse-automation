@@ -15,9 +15,10 @@ Do NOT use the glass kit's look (Glass, Win, Pill, PillRow, Chip, Ghost, glassSt
   Never a small box floating in an empty frame. Never frosted/blurred glass panels.
 - **Real logos in their real colours.** Chrome is its 4-colour logo, Google its colours, Claude the #D97757 spark,
   Instagram its gradient. Never a white/mono logo, never a text tile where a logo belongs. Official SVG/PNG only.
-- **Headline:** two lines that type on word by word. Line 1 bold white sans; line 2 sans or italic serif. The key word
-  gets a RED BAR wiped in behind it on the spoken word (`TypeHead bar=... barAt=...`). Dark ink (#121212) on paper.
-- **Red only as the spark:** headline bar, kicker label, ring, strike line, list edge. No red glows, no gradients beyond
+- **Headline (the brand headline, same as every earlier reel; user 2026-12-09):** `Head`: line 1 Inter ExtraBold
+  (~66 px), line 2 Instrument Serif italic (~88 px) with the key word in RED, turning red ON its spoken word. Words type on
+  one by one with the voice. Dark ink on paper (`dark`). Never the red-bar (`TypeHead`) style for the top text.
+- **Red only as the spark:** the headline's key word, kicker label, ring, strike line, list edge. No red glows, no gradients beyond
   the soft light behind objects.
 - **Presenter:** the bottom card (sides 6.3% of width, top 73.3% of height, head rising ~4% above the card), ONE video
   layer (never head and body as two layers: a seam shows). Medium framing so gestures land in the card. Full-face
@@ -53,7 +54,7 @@ Do NOT use the glass kit's look (Glass, Win, Pill, PillRow, Chip, Ghost, glassSt
 6. Real output: `ClipFan` / `Clip` playing; `Tag` pills with REAL logos landing on their names.
 7. Integration / setup: `LogoPair` (real logos joined by a red line) + `Term` (the REAL command, full width, 32+ px).
 8. The real result on paper.
-9. CTA: headline with the keyword on the red bar + `DmPack` (what the DM gives: the setup guide). One CTA only.
+9. CTA: headline with the keyword in red + `DmPack` (what the DM gives: the setup guide). One CTA only.
 
 ## 4. Checks before delivering (all of them)
 - Stills at the first and last frame of every shot and at each motion beat: full head above the card, nothing cut off,

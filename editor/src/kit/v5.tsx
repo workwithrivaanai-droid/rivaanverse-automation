@@ -138,3 +138,25 @@ export const DmPack: React.FC<{ at: number; items: [string, string, string] }> =
     </div>);
   return <>{card(120, 560, -8, items[0], 0.12, 1)}{card(660, 560, 8, items[2], 0.24, 1)}{card(390, 520, 0, items[1], 0, 2)}</>;
 };
+
+/** THE HEADLINE (brand style, kept from v3/v4; user 2026-12-09: the top text must match the previous reels):
+ *  line 1 Inter ExtraBold, line 2 Instrument Serif italic with the key word in RED. Words type on one by one from their
+ *  times (v5 motion); the red word turns red ON its spoken word (`redAt`). On paper pass `dark`. */
+export const Head: React.FC<{ at: number; sans: string; at2: number; serif: string; red?: string; redAt?: number; y?: number; dark?: boolean; size?: number }> =
+  ({ at, sans, at2, serif, red, redAt, y = 130, dark, size = 66 }) => {
+  const t = useT();
+  const line = (text: string, a: number, isSerif: boolean) => text.split(" ").map((w, i) => {
+    const p = easeOut(lin(t, a + i * 0.09, a + i * 0.09 + 0.32));
+    const isRed = !!red && isSerif && red.split(" ").includes(w);
+    const rp = isRed ? (redAt === undefined ? 1 : easeOut(lin(t, redAt, redAt + 0.2))) : 0;
+    const base = isSerif ? (dark ? "#3a3a3a" : "#D9D9D6") : (dark ? "#121212" : "#F2F2F0");
+    return <span key={i} style={{ display: "inline-block", margin: "0 0.12em", opacity: clamp01(p * 1.4), transform: `translateY(${(1 - p) * 30}px)`,
+      filter: p < 0.98 ? `blur(${(1 - p) * 12}px)` : undefined, color: rp > 0.5 ? RED : base }}>{w}</span>;
+  });
+  return (
+    <div style={{ position: "absolute", top: y, left: 30, right: 30, textAlign: "center" }}>
+      <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: size, letterSpacing: -1.5, lineHeight: 1.08 }}>{line(sans, at, false)}</div>
+      <div style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 400, fontSize: size * 1.33, lineHeight: 1.05, marginTop: 4 }}>{line(serif, at2, true)}</div>
+    </div>
+  );
+};

@@ -5,6 +5,8 @@
 // replace the story, words, times and media with today's (media under public/today/v5/).
 //
 // Shot grammar (hard cuts; each shot holds 1.5-4 s; a full-face punch-in at least every ~8 s):
+// HEADLINE: always `Head` (line 1 Inter ExtraBold, line 2 Instrument Serif italic, key word RED on its spoken word) -
+// the brand headline from every earlier reel (user, 2026-12-09). Never TypeHead's red-bar style for the top text.
 //   1. HOOK (0 s): the RESULT moving at frame 1. If the first spoken words name a famous brand (Google, OpenAI, Apple...),
 //      the first shot is that brand's LogoHit (REAL colours) landing ON the word, then the result.
 //   2. Full-face punch-in on the "free / you" line.
@@ -23,7 +25,7 @@ import wordsRaw from "../../public/today/words_cut.json";
 import geomJson from "../../public/today/geom.json";
 import { Sound, Hit } from "../kit/premium";
 import {
-  Ink, Shot, Paper, PaperWin, TypeHead, Kicker, FocusList, StrikeList, ClipFan, BigNum, LogoPair, Term, Tag, DmPack,
+  Ink, Shot, Paper, PaperWin, Head, Kicker, FocusList, StrikeList, ClipFan, BigNum, LogoPair, Term, Tag, DmPack,
   PresenterCard, FullPresenter, Captions, Grain, Ring, Typed, In, useT, SANS, Geom,
 } from "../kit/v5";
 
@@ -67,24 +69,22 @@ const Graphics: React.FC = () => (
     {/* 1 HOOK 0-2.36: the result first, real clips playing; headline types on, red bar on "clipping" */}
     <Shot a={0} b={2.36} oy={800}>
       <Ink />
-      <TypeHead at={0} y={130} text="Stop paying for" />
-      <TypeHead at={0.9} y={222} text="clipping apps" bar="clipping" barAt={1.14} />
+      <Head at={0} sans="Stop paying for" at2={0.9} serif="clipping apps" red="clipping" redAt={1.14} />
       <ClipFan at={0} clips={[V + "clip4_loop.mp4", V + "clip1_loop.mp4", V + "clip5_loop.mp4"]} y={460} />
     </Shot>
 
     {/* 3 PROOF NUMBER 4.0-7.36: counts and LANDS on "20,000" */}
     <Shot a={4.0} b={7.36}>
       <Ink />
-      <Kicker at={4.0} y={150}>GitHub · open source</Kicker>
-      <TypeHead at={4.0} y={240} text="It's called AutoClip" serif size={96} />
+      <Kicker at={4.0} y={60}>GitHub · open source</Kicker>
+      <Head at={4.0} sans="It's called" at2={4.34} serif="AutoClip" red="AutoClip" y={150} />
       <BigNum at={4.0} land={5.6} to={23096} label="★ Stars on GitHub" sub="free · MIT license" logo={V + "128x128.png"} />
     </Shot>
 
     {/* 4 THE REAL DEMO ON PAPER 7.36-9.4: the link types in as it is said, pushed 2x so it is readable */}
     <Shot a={7.36} b={9.4}>
       <Paper />
-      <TypeHead at={7.36} y={150} text="Paste a link" color="#121212" />
-      <TypeHead at={8.02} y={240} text="or drop a video" bar="video" barAt={8.76} color="#121212" />
+      <Head at={7.36} sans="Paste a link" at2={8.02} serif="or drop a video" red="video" redAt={8.76} dark />
       <PaperWin a={7.36} b={9.4} src={V + "home_win.jpg"} push={{ at: 7.45, dur: 0.6, scale: 2.05, x: 405, y: 277 }}>
         <div style={{ position: "absolute", left: 181, top: 262, width: 560, height: 30, background: "rgb(33,31,34)", color: "#ececec", font: `500 15.5px ${SANS}`, paddingTop: 4, whiteSpace: "nowrap", overflow: "hidden" }}>
           <Typed a={7.6} b={8.6} text="youtube.com/watch?v=my-podcast-ep42" />
@@ -97,16 +97,14 @@ const Graphics: React.FC = () => (
     <Shot a={9.4} b={13.08}>
       <Ink />
       <Kicker at={9.4} y={60}>What it does for you</Kicker>
-      <TypeHead at={9.4} y={150} text="One long video" />
-      <TypeHead at={10.1} y={242} text="does the editing" bar="editing" barAt={10.4} />
+      <Head at={9.4} sans="One long video" at2={10.1} serif="does the editing" red="editing" redAt={10.4} />
       <FocusList at={9.45} items={["Finds the best moments", "Tracks the speaker", "Burns in captions"]} on={[9.9, 10.74, 11.8]} />
     </Shot>
 
     {/* 6 REAL OUTPUT 13.08-17.14: real clips playing, platform tags with REAL logos land on their names */}
     <Shot a={13.08} b={17.14} oy={700}>
       <Ink />
-      <TypeHead at={13.36} y={110} text="Covers + clips" />
-      <TypeHead at={14.28} y={200} text="ready to post" bar="post" barAt={14.5} />
+      <Head at={13.36} sans="Covers + clips" at2={14.28} serif="ready to post" red="post" redAt={14.5} y={100} />
       <ClipFan at={13.15} clips={[V + "clip1_loop.mp4", V + "clip5_loop.mp4", V + "clip4_loop.mp4"]} y={380} w={360} />
       <Tag at={15.1} x={60} y={1060} icon={V + "ig.svg"} label="Reels" iconBg="linear-gradient(45deg,#fdf497,#fd5949 45%,#d6249f 60%,#285AEB 90%)" />
       <Tag at={15.7} x={390} y={1060} icon={V + "shorts.svg"} label="Shorts" />
@@ -117,8 +115,7 @@ const Graphics: React.FC = () => (
     <Shot a={17.92} b={21.66}>
       <Ink />
       <Kicker at={17.92} y={60}>Runs on your computer</Kicker>
-      <TypeHead at={18.3} y={150} text="Your own computer" />
-      <TypeHead at={19.0} y={242} text="no strings" bar="strings" barAt={20.9} />
+      <Head at={18.3} sans="Your own computer" at2={19.0} serif="no strings attached" red="strings" redAt={20.9} />
       <StrikeList at={17.95} items={["Upload queues", "Monthly fee"]} hit={[19.66, 20.7]} y={560} gap={170} />
       <div style={{ position: "absolute", left: 0, right: 0, top: 960, display: "flex", justifyContent: "center" }}>
         <In at={21.0}><div style={{ padding: "22px 40px", borderRadius: 50, background: "rgba(255,255,255,.08)", border: "2px solid rgba(255,255,255,.3)", fontFamily: SANS, fontWeight: 800, fontSize: 44, color: "#fff" }}>
@@ -130,8 +127,7 @@ const Graphics: React.FC = () => (
     <Shot a={21.66} b={24.92} oy={770}>
       <Ink />
       <Kicker at={21.68} y={60}>Plus</Kicker>
-      <TypeHead at={22.2} y={150} text="Works with" />
-      <TypeHead at={22.56} y={242} text="Claude Code" serif size={96} color="#D97757" />
+      <Head at={22.2} sans="Works with" at2={22.56} serif="Claude Code" red="Claude Code" />
       <LogoPair at={21.7} lineAt={22.2} bAt={22.56} a={{ src: V + "128x128.png", name: "AutoClip" }} b={{ src: V + "claude.svg", name: "Claude Code" }} y={640} />
       <Term at={22.9} cmd="claude mcp add autoclip -- uvx autoclip-mcp" dur={1.1} y={1000} size={33} />
     </Shot>
@@ -139,16 +135,14 @@ const Graphics: React.FC = () => (
     {/* 8 THE REAL RESULT ON PAPER 27.26-28.32 */}
     <Shot a={27.26} b={28.32}>
       <Paper />
-      <TypeHead at={27.26} y={150} text="Not by hand" color="#121212" />
-      <TypeHead at={27.4} y={240} text="just click generate" bar="generate" barAt={27.62} color="#121212" />
+      <Head at={27.26} sans="Not by hand" at2={27.4} serif="just click generate" red="generate" redAt={27.62} dark />
       <PaperWin a={27.26} b={28.32} src={V + "result_win.jpg"} y={440} h={695} push={{ at: 27.3, dur: 0.9, scale: 1.6, x: 260, y: 300 }} />
     </Shot>
 
     {/* 9 CTA 31.08-end: keyword on the red bar + what the DM gives */}
     <Shot a={31.08} b={DURATION + 1} oy={800}>
       <Ink />
-      <TypeHead at={31.08} y={150} text="Comment" />
-      <TypeHead at={32.2} y={242} text={'"CLIPS" for the setup'} bar={'"CLIPS"'} barAt={32.44} />
+      <Head at={31.08} sans="Comment" at2={32.2} serif={'"CLIPS" for the setup'} red={'"CLIPS"'} redAt={32.44} />
       <DmPack at={31.5} items={["Setup guide", "AutoClip links", "Claude Code command"]} />
     </Shot>
   </>
