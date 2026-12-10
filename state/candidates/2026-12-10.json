@@ -1,0 +1,284 @@
+[
+ {
+  "n": 1,
+  "title": "Claude Code limit: Caveman cuts tokens (free)",
+  "angle": "Everyone hits the Claude limit; this free skill makes Claude Code answer in far fewer tokens, with a one-command setup.",
+  "seconds": 48,
+  "type": "tool",
+  "script": "Claude Code can now use far fewer tokens, so you hit your limit later, and it's completely free.\nIt's called Caveman, a free skill with over 125,000 stars on GitHub, and it makes your agent say less and read less.\nHere's the repo's own example: a normal answer about a React bug takes 63 tokens, and the caveman answer takes 20, with the same fix.\nYou just run one command in your terminal and press Enter, and it finds Claude Code on your machine and sets itself up.\nAfter that, plain claude stays in caveman mode, and the code stays exact.\nAnd the best part is Elastic tested it on eight real tasks and measured about 64 percent fewer tokens on average, with every field name and query preserved.\nPlus it works with Codex, Gemini CLI and more than 30 other agents.\nNow, a research paper found that shortening your own prompt can backfire, so this trims the answers, not your questions.\nNormally you pay for long polite answers. Instead you get the fix in a few words.\nSo if you want to try this for yourselves, just comment CAVEMAN down below and I'll send you the setup directly.",
+  "sources": [
+   {
+    "url": "https://github.com/JuliusBrussee/caveman",
+    "outlet": "GitHub README (JuliusBrussee/caveman)",
+    "tier": "A",
+    "date": "2026-12-08"
+   },
+   {
+    "url": "https://www.elastic.co/search-labs/blog/elastic-caveman-ai-token-reduction",
+    "outlet": "Elastic Search Labs",
+    "tier": "A",
+    "date": "2026-04-29"
+   },
+   {
+    "url": "https://arxiv.org/abs/2606.24083",
+    "outlet": "arXiv (Cavewoman paper)",
+    "tier": "A",
+    "date": "2026-06-23"
+   }
+  ],
+  "quotes": [
+   "Same fix. 63 token become 20. Brain still big. - https://github.com/JuliusBrussee/caveman",
+   "npx @caveman-ai/cli@latest ... works with 30+ agents - same URL",
+   "Elastic: average token reduction 63.6% across eight live MCP scenarios; 'Every field name, case ID, ES|QL query, account name, and sentiment score was preserved exactly.' - Elastic URL",
+   "arXiv: output compression cut realized cost 1.4 to 2.4 times on most API models; compressing the user's input raised net cost (about 1.15x mean) - arXiv URL",
+   "GitHub API: 125,855 stars on 2026-12-10"
+  ],
+  "visual_ideas": [
+   "Frame 1: the Claude Code usage-limit warning, then the 63-token vs 20-token answer side by side from the README",
+   "Terminal: run the one install command, caveman finds Claude Code, press Enter",
+   "Run a real Claude Code question normal vs caveman and show shorter answer",
+   "Elastic blog stat 63.6% highlighted, repo star count counter",
+   "COMMENT CAVEMAN card"
+  ],
+  "share": {
+   "score": 4,
+   "secret": "A trick to stretch your Claude limit that most people haven't heard of",
+   "who": "the friend who keeps hitting the Claude Code limit",
+   "proof_2s": "Claude limit warning, then 63 tokens shrinking to 20 with the same fix",
+   "try_today": "Free, one npx command, works with Claude Pro/Max login"
+  },
+  "footage": [
+   {
+    "kind": "cli run",
+    "url": "https://github.com/JuliusBrussee/caveman",
+    "shows": "npx @caveman-ai/cli@latest install, then the same Claude Code question answered normally vs caveman (we record it)"
+   },
+   {
+    "kind": "readme image",
+    "url": "https://github.com/JuliusBrussee/caveman",
+    "shows": "63 vs 20 token comparison table"
+   }
+  ],
+  "pack": "Install command, the repo link, the 3 caveman modes (caveman, ultracave, megacave) and a note that it shortens answers, not your prompts",
+  "automation": {
+   "needed": true,
+   "why": "Comment CTA; DM sends the setup pack and repo",
+   "keyword": "CAVEMAN",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the Caveman setup you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://github.com/JuliusBrussee/caveman",
+   "link_label": "Open the repo",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 2,
+  "title": "Claude Code never forgets your project: Hindsight (free)",
+  "angle": "Claude Code forgets everything each session; this free MIT memory system gives each repo its own memory.",
+  "seconds": 38,
+  "type": "tool",
+  "script": "Claude Code forgets your whole project the moment you close it, and this free tool fixes that.\nIt's called Hindsight, an open source memory system with over 68,000 stars on GitHub, and it's MIT licensed.\nYou install it with one command, and every repo you work in gets its own memory bank.\nSo Claude Code remembers your decisions, your corrections and how your project is built, session after session.\nAnd the best part is it learns from your corrections. In the team's own benchmark, corrections per task dropped from 0.85 to 0.36 with Claude Code.\nPlus it works with Cursor, Codex, GitHub Copilot and any MCP client, and you can run it on your own machine with Docker.\nNormally you re-explain everything every morning. Instead you just open your terminal and start working.\nSo if you want to try this for yourselves, just comment MEMORY down below and I'll send you the setup directly.",
+  "sources": [
+   {
+    "url": "https://github.com/hindsightai/hindsight",
+    "outlet": "GitHub README (Hindsight AI)",
+    "tier": "A",
+    "date": "2026-12-10"
+   },
+   {
+    "url": "https://hindsight.ai",
+    "outlet": "Hindsight AI (official site)",
+    "tier": "A",
+    "date": "2026-12-10"
+   }
+  ],
+  "quotes": [
+   "Hindsight is focused on making agents that learn, not just remember. - GitHub README",
+   "MIT license; one install command wires up Claude Code and other coding agents, each to a per-repo memory bank - hindsight.ai",
+   "Claude Code corrections per task: 0.85 down to 0.36 with Hindsight (AMB sdebench), vendor's own benchmark - hindsight.ai",
+   "GitHub API: 68,458 stars on 2026-12-10"
+  ],
+  "visual_ideas": [
+   "Frame 1: Claude Code in terminal asking 'what is this project?' with blank memory vs the same after Hindsight",
+   "README demo video (user-attachments mp4) in a glass window",
+   "Terminal: Docker run + install command",
+   "0.85 to 0.36 counter on screen",
+   "COMMENT MEMORY card"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "Fixes the 'Claude forgot everything' pain with an open source memory bank",
+   "who": "the developer friend who re-explains their repo to Claude every morning",
+   "proof_2s": "Claude Code answering with remembered project decisions",
+   "try_today": "Free, MIT, Docker or pip"
+  },
+  "footage": [
+   {
+    "kind": "demo video",
+    "url": "https://github.com/user-attachments/assets/48eb6efa-01b9-48eb-8ca4-8ef27ead2059",
+    "shows": "Hindsight learning demo from the README"
+   },
+   {
+    "kind": "cli run",
+    "url": "https://github.com/hindsightai/hindsight",
+    "shows": "Docker or pip install and a Claude Code session using memory (we record it)"
+   }
+  ],
+  "pack": "Setup (Docker and pip commands), the repo, the Claude Code install note and the list of supported agents",
+  "automation": {
+   "needed": true,
+   "why": "Comment CTA; DM sends setup pack",
+   "keyword": "MEMORY",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the Hindsight setup you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://github.com/hindsightai/hindsight",
+   "link_label": "Open the repo",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 3,
+  "title": "4 free GitHub repos that make Claude Code way better",
+  "angle": "A big-list roundup of the biggest Claude Code skill repos, each with 120K+ stars and a one-line install.",
+  "seconds": 36,
+  "type": "evergreen",
+  "script": "These are the 4 GitHub repos that make Claude Code way better, and they're all completely free.\nThe first is Superpowers, with over 330,000 stars, which gives Claude a full software development workflow.\nThe second is the official Anthropic skills repo, over 200,000 stars, with ready-made skills for things like PDFs and documents.\nThe third is UI UX Pro Max, over 160,000 stars, which gives Claude design intelligence for building professional interfaces.\nAnd finally, Addy Osmani's Agent Skills, over 120,000 stars, with 26 engineering skills you add with one command.\nEach one installs inside Claude Code with a plugin command, and some also work in Cursor and Codex.\nPlus there are more I couldn't fit in here, so you get the full list in the pack.\nSo if you want to try these for yourselves, just comment SKILLS down below and I'll send you the links directly.",
+  "sources": [
+   {
+    "url": "https://github.com/obra/superpowers",
+    "outlet": "GitHub (obra/superpowers)",
+    "tier": "A",
+    "date": "2026-12-09"
+   },
+   {
+    "url": "https://github.com/anthropics/skills",
+    "outlet": "GitHub (Anthropic skills)",
+    "tier": "A",
+    "date": "2026-12-04"
+   },
+   {
+    "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "outlet": "GitHub (ui-ux-pro-max-skill)",
+    "tier": "A",
+    "date": "2026-12-09"
+   },
+   {
+    "url": "https://github.com/addyosmani/agent-skills",
+    "outlet": "GitHub (addyosmani/agent-skills)",
+    "tier": "A",
+    "date": "2026-12-03"
+   }
+  ],
+  "quotes": [
+   "GitHub API 2026-12-10 stars: superpowers 335,544; anthropics/skills 206,416; ui-ux-pro-max-skill 161,748; agent-skills 123,820",
+   "Superpowers: 'An agentic skills framework & software development methodology that works.' install: /plugin install superpowers@claude-plugins-official",
+   "anthropics/skills: /plugin install document-skills@anthropic-agent-skills; 'Use the PDF skill to extract the form fields...'",
+   "agent-skills: 'install all 26 skills' via npx skills add addyosmani/agent-skills; Claude Code plugin install",
+   "ui-ux-pro-max: 'Install directly in Claude Code with two commands'"
+  ],
+  "visual_ideas": [
+   "Frame 1: the 4 repo pages with star counts ticking up, a skill running in Claude Code",
+   "Each repo in a glass window with star counter",
+   "README GIF from ui-ux-pro-max (Harness Village)",
+   "Terminal: /plugin install for one of them",
+   "COMMENT SKILLS card"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "The repos the power users install first",
+   "who": "the friend just starting with Claude Code",
+   "proof_2s": "Four repo pages with 335K, 206K, 161K, 123K stars",
+   "try_today": "All free, plugin install inside Claude Code"
+  },
+  "footage": [
+   {
+    "kind": "readme gif",
+    "url": "https://cdn.nextlevelbuilder.io/skills/3dviz/harness-village.gif",
+    "shows": "UI UX Pro Max output, a generated 3D village"
+   },
+   {
+    "kind": "cli run",
+    "url": "https://github.com/obra/superpowers",
+    "shows": "/plugin install inside Claude Code (we record it)"
+   }
+  ],
+  "pack": "The list of repos with one-line install commands for each plus 'more' beyond the four",
+  "automation": {
+   "needed": true,
+   "why": "Comment CTA; DM sends the repo list and install commands",
+   "keyword": "SKILLS",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here are the skill repos you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://github.com/anthropics/skills",
+   "link_label": "Open the repos",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 4,
+  "title": "Nvidia cuts Jensen Huang's salary to $1",
+  "angle": "A real SEC filing: Jensen back as CEO at $1 base, no bonus, no new equity, while the interim CEO got $20M in stock.",
+  "seconds": 39,
+  "type": "news",
+  "script": "Nvidia just cut Jensen Huang's salary to $1, after bringing him back as CEO.\nIt's in an 8-K that Nvidia filed with the SEC on December 9, after the market closed.\nAfter his reinstatement as CEO, the board committee decided, and Jensen agreed, to cut his base salary to $1.\nHe also won't take part in any cash bonus plan, and he won't get any new equity awards in the next annual round.\nThat runs through the end of Nvidia's fiscal year 2028.\nPlus, the same filing hands other top executives big stock grants.\nAnd the CFO, Colette Kress, got $20 million in stock plus a $250,000 cash stipend for serving as interim CEO in November.\nNormally a CEO's pay is the headline, but here the other executives got the money. Instead of a big package, Jensen gets a dollar.\nSo if you want to read the filing for yourselves, just comment NVIDIA down below and I'll send you the link directly.",
+  "sources": [
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/nvda-20261207.htm",
+    "outlet": "SEC Form 8-K (Nvidia)",
+    "tier": "A",
+    "date": "2026-12-09"
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/09/nvidia-has-reduced-jensen-huangs-salary-to-1/",
+    "outlet": "TechCrunch",
+    "tier": "B",
+    "date": "2026-12-09"
+   }
+  ],
+  "quotes": [
+   "the Committee determined, and Mr. Huang agreed, to reduce his annual base salary to $1 (after deductions for amounts necessary to cover employee benefit contributions), and that he will not participate in any cash incentive plan, through the end of ... Fiscal 2028, nor receive any new equity awards during the Fiscal 2028 annual executive compensation process - SEC 8-K",
+   "Ms. Kress would also receive (i) a cash stipend of $250,000 and, (ii) effective December 8, 2026, a grant of RSUs ... target value of $20,000,000 - SEC 8-K",
+   "TechCrunch: 8-K filed after the market closed on Wednesday, December 9 (as reported)"
+  ],
+  "visual_ideas": [
+   "Frame 1: the 8-K line with $1 highlighted next to Jensen on screen",
+   "SEC filing page crop with marker sweep on 'to $1'",
+   "Counter $20,000,000 and $250,000 on the Kress lines",
+   "TechCrunch headline crop",
+   "COMMENT NVIDIA card"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "Details most people only see as a headline, straight from the filing",
+   "who": "the friend who follows Nvidia stock",
+   "proof_2s": "The filing line with $1 highlighted",
+   "try_today": "Read the filing, no signup"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/nvda-20261207.htm",
+    "shows": "The 8-K page scrolled to the salary and Kress paragraphs (record in browser)"
+   }
+  ],
+  "pack": "The SEC filing link plus a short page with the key lines (salary, bonus, equity, Kress grant)",
+  "automation": {
+   "needed": true,
+   "why": "Comment CTA; DM sends the filing and a short summary",
+   "keyword": "NVIDIA",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the Nvidia filing you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/nvda-20261207.htm",
+   "link_label": "Open the filing",
+   "link_checked": false
+  }
+ }
+]

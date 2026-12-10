@@ -1,0 +1,15 @@
+{
+ "n": 1,
+ "why": "Everyone who uses Claude Code hits the limit, and the repo's own 63 to 20 token example gives frame 1 an instant result. It is free, one command, and backed by Elastic's test and a research paper.",
+ "runner_up": 3,
+ "avoid": [
+  {
+   "n": 4,
+   "why": "Pure company news with nothing to do tonight and weak footage (a filing page); also a Jensen follow-up to the Nov 24 reel"
+  },
+  {
+   "n": 2,
+   "why": "Unknown vendor with self-reported benchmarks, only first-party sources"
+  }
+ ]
+}
