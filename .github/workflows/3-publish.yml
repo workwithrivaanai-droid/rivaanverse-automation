@@ -58,7 +58,7 @@ jobs:
       - if: steps.sched.outputs.go == 'yes'
         run: pip install requests
       - uses: actions/download-artifact@v4
-        if: steps.sched.outputs.go == 'yes'
+        if: steps.sched.outputs.go == 'yes' && steps.sched.outputs.run_id != ''
         with:
           name: reel-${{ steps.sched.outputs.run_id }}
           run-id: ${{ steps.sched.outputs.run_id }}
@@ -85,18 +85,32 @@ jobs:
         run: |
           # A re-edited reel/cover can replace the morning build until 5:30 PM: upload reel.mp4 + cover.png to release $REPL.
           # Caption and comment automation still come from the build. Waits up to 30 min for the files, else posts the build.
+          # 2026-12-10: a reel made by hand on a day with no build (run_id "") brings everything in the release:
+          # reel.mp4, cover.png, caption.txt, automation.json and optionally guide.md (published to Notion below).
+          mkdir -p approved
           for i in $(seq 1 30); do
-            if gh release download "$REPL" -p reel.mp4 -p cover.png -D repl --clobber 2>/dev/null && [ -s repl/reel.mp4 ] && [ -s repl/cover.png ]; then
+            if gh release download "$REPL" -D repl --clobber 2>/dev/null && [ -s repl/reel.mp4 ] && [ -s repl/cover.png ]; then
+              if [ -z "${{ steps.sched.outputs.run_id }}" ]; then
+                [ -s repl/caption.txt ] && [ -s repl/automation.json ] || { echo "hand-made reel needs caption.txt + automation.json in $REPL"; exit 1; }
+                cp repl/caption.txt repl/automation.json approved/; [ -s repl/guide.md ] && cp repl/guide.md approved/
+              fi
               cp repl/reel.mp4 repl/cover.png approved/; echo "using the replacement from $REPL"; exit 0; fi
             echo "replacement not there yet ($i/30)"; sleep 60
           done
+          [ -z "${{ steps.sched.outputs.run_id }}" ] && { echo "no build and no replacement: nothing to post"; exit 1; }
           echo "no replacement found: posting the morning build"
+      - name: Publish the setup guide to Notion (hand-made reel with a guide.md)
+        if: steps.guard.outputs.go == 'yes' && steps.sched.outputs.run_id == '' && hashFiles('approved/guide.md') != ''
+        env: { NOTION_TOKEN: "${{ secrets.NOTION_TOKEN }}" }
+        run: |
+          pip install -q requests
+          python3 pipeline/notion_guide.py approved/guide.md approved/automation.json || echo "guide failed, the DM sends the fallback link"
       - name: Put the reel at a temporary public link (Instagram fetches it from there)
         id: link
         if: steps.guard.outputs.go == 'yes'
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          TAG="reel-${{ steps.sched.outputs.run_id }}"
+          TAG="reel-${{ steps.sched.outputs.run_id || github.run_id }}"
           gh release delete "$TAG" -y --cleanup-tag 2>/dev/null || true
           gh release create "$TAG" approved/reel.mp4 approved/cover.png --prerelease --title "temporary upload" --notes "Deleted right after posting."
           echo "video=https://github.com/${{ github.repository }}/releases/download/$TAG/reel.mp4" >> "$GITHUB_OUTPUT"
