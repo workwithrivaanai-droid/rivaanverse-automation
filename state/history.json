@@ -108,5 +108,22 @@
    "pauses_gt_0.35s": 0
   },
   "keyword": "CHROME"
+ },
+ {
+  "date": "2026-12-11",
+  "story": "grill-me: the free skill that makes Claude Code ask before it builds",
+  "type": "tool",
+  "sources": [
+   "https://github.com/mattpocock/skills",
+   "https://skills.sh/mattpocock/skills/grill-me"
+  ],
+  "duration_s": 37.2,
+  "pace": {
+   "words": 151,
+   "words_per_s_raw": 3.62,
+   "words_per_s_cut": 4.1,
+   "pauses_gt_0.35s": 0
+  },
+  "keyword": "GRILL"
  }
 ]
