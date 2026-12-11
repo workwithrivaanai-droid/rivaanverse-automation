@@ -1,0 +1,15 @@
+{
+ "n": 4,
+ "why": "Hitting the Claude limit is a pain everyone feels, and the real /usage screen is instant proof on frame 1 with a famous name and zero cost. Both docs sources are official.",
+ "runner_up": 1,
+ "avoid": [
+  {
+   "n": 3,
+   "why": "Anthropic docs say the document skills are not in Claude Code while the repo README says they install there, so test the install first"
+  },
+  {
+   "n": 2,
+   "why": "Not new (skill is months old); no fresh news hook"
+  }
+ ]
+}

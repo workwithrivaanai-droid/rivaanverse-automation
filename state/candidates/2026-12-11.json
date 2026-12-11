@@ -1,0 +1,258 @@
+[
+ {
+  "n": 1,
+  "title": "Google Nano Banana 3: edit one object, free in Gemini",
+  "angle": "Google's new image model lets anyone tap one object in a photo and change only that, plus layers and transparent stickers, in the Gemini app.",
+  "seconds": 44,
+  "type": "tool",
+  "script": "Google just launched Nano Banana 3, and every Gemini user can now edit one object in a photo without touching the rest.\nIt's called Nano Banana 3, Google's best image model yet, and it can isolate anything with a tap or a prompt.\nYou upload a photo, tap the jacket, type a new color, and only the jacket changes.\nNext, you can split any image into layers, the background, the objects and the text.\nThen you can make any background transparent, so you get a sticker or a logo cutout in one go.\nAnd the best part is you can generate up to 4 images at once, or up to 10 images on the paid plans.\nPlus it recolors with exact hex codes and upscales to 8K, which is 4 times the pixels of 4K.\nEvery image carries Google's invisible SynthID watermark, so it's labelled as AI.\nSo instead of opening Photoshop for a quick edit, you just tap and type.\nSo if you want to try this for yourselves, just comment BANANA down below and I'll send you the prompts and the link directly.",
+  "sources": [
+   {
+    "url": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/",
+    "outlet": "Google (The Keyword)",
+    "tier": "A",
+    "date": "2026-12-08"
+   },
+   {
+    "url": "https://9to5google.com/2026/12/08/nano-banana-3-launch/",
+    "outlet": "9to5Google",
+    "tier": "B",
+    "date": "2026-12-08"
+   }
+  ],
+  "quotes": [
+   "All Gemini users 18 and older have access to Nano Banana 3, though limits vary depending on your subscription. - Google blog",
+   "Gemini can identify individual objects on your canvas, so you can select and edit specific elements - Google blog",
+   "Isolate anything with a tap or prompt; Split any image into layers; Make any background transparent; Color and font control (hex codes); upscaling up to 8K; up to four images at once, or up to 10 for AI Pro and Ultra - 9to5Google",
+   "Every image made or edited carries SynthID watermark and C2PA Content Credentials - Google blog"
+  ],
+  "visual_ideas": [
+   "t=0 presenter + screen recording of Gemini: tap the jacket, type a new color, only the jacket changes",
+   "layers split view (background, object, text)",
+   "transparent-background sticker cutout",
+   "4 images generated at once grid",
+   "COMMENT BANANA card"
+  ],
+  "share": {
+   "score": 4,
+   "secret": "Photoshop-style object edits from a free app most friends haven't tried yet",
+   "who": "the friend who always asks you to edit their photos",
+   "proof_2s": "One jacket changing color while the rest of the photo stays identical",
+   "try_today": "Open the Gemini app, upload a photo, tap an object"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://gemini.google.com",
+    "shows": "Our own screen recording of Nano Banana 3 object select-and-edit, layers, transparent background"
+   },
+   {
+    "kind": "demo images",
+    "url": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/",
+    "shows": "Google's official editor screenshots and samples"
+   }
+  ],
+  "pack": "The 5 editing prompts we tested (object edit, layers, sticker, hex recolor, restyle) plus the link to open Gemini and the Google announcement",
+  "automation": {
+   "needed": true,
+   "why": "Reel promises a pack; comment keyword delivers it",
+   "keyword": "BANANA",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here are the Nano Banana 3 prompts and link you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/",
+   "link_label": "Open Nano Banana 3",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 2,
+  "title": "grill-me: the free skill that makes Claude Code ask before it builds",
+  "angle": "Claude guesses what you meant; this 340K-star skill makes it interview you first, so the first build is right.",
+  "seconds": 36,
+  "type": "tool",
+  "script": "Claude Code can now interview you before it writes any code, with a free skill that has 340,000 stars.\nIt's called grill-me, from Matt Pocock's skills repo, and it's free and MIT licensed.\nYou type slash grill-me and describe your plan.\nThen Claude asks you questions one round at a time, and each question comes with its own recommended answer.\nIt keeps going until every open decision is settled, and only then does it start building.\nAnd the best part is it works outside coding too, for any plan or decision.\nPlus the same repo has skills for tests, bug diagnosis and code review.\nNormally Claude guesses what you meant. Instead you get the right thing the first time.\nInstalling it is one command in your terminal.\nSo if you want to try this for yourselves, just comment GRILL down below and I'll send you the setup directly.",
+  "sources": [
+   {
+    "url": "https://github.com/mattpocock/skills",
+    "outlet": "GitHub README (mattpocock/skills)",
+    "tier": "A",
+    "date": "2026-12-10"
+   },
+   {
+    "url": "https://skills.sh/mattpocock/skills/grill-me",
+    "outlet": "skills.sh registry",
+    "tier": "A",
+    "date": "2026-12-11"
+   }
+  ],
+  "quotes": [
+   "README: /grill-me - for non-code uses; Get relentlessly interviewed about a plan or design until every branch of the design tree is resolved - github README",
+   "SKILL.md: A relentless interview to sharpen a plan or design. - github raw",
+   "GitHub API: 344,489 stars, MIT license, last push 2026-12-10 - api.github.com",
+   "Install: npx skills@latest add mattpocock/skills -a <agent>, or claude plugin install mattpocock-skills@claude-plugins-official - README"
+  ],
+  "visual_ideas": [
+   "t=0 terminal: /grill-me typed, Claude's first numbered question with a recommended answer",
+   "repo page with star counter 0 to 344K",
+   "install command typed",
+   "a second round of questions then build starts",
+   "COMMENT GRILL card"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "A skill most Claude Code users haven't installed even though it is the most installed one in the repo",
+   "who": "the friend who keeps rewriting what Claude built",
+   "proof_2s": "Terminal with /grill-me and Claude's numbered questions",
+   "try_today": "One npx command, free, MIT"
+  },
+  "footage": [
+   {
+    "kind": "cli run",
+    "url": "https://github.com/mattpocock/skills",
+    "shows": "We install it and record /grill-me on a real plan"
+   }
+  ],
+  "pack": "The install commands for Claude Code and Codex, the 3 best skills in the repo and a starter plan prompt to grill",
+  "automation": {
+   "needed": true,
+   "why": "Reel promises a pack; comment keyword delivers it",
+   "keyword": "GRILL",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here is the grill-me setup you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://github.com/mattpocock/skills",
+   "link_label": "Open the repo",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 3,
+  "title": "4 free skills Anthropic open-sourced: PDF, Excel, PowerPoint, Word",
+  "angle": "Anthropic's own skills repo (206K stars) gives Claude the document skills behind its file creation, free and Apache 2.0.",
+  "seconds": 38,
+  "type": "evergreen",
+  "script": "Anthropic open-sourced its own Claude skills, and the repo already has over 200,000 stars on GitHub.\nIt's called Anthropic Skills, and these are four that make Claude better, all free.\nThe first is the PDF skill, which fills forms and pulls out text.\nThe second is the Excel skill, which builds spreadsheets and reports with charts.\nThe third is the PowerPoint skill, which creates and edits slides.\nAnd finally, the Word skill, which creates and formats documents.\nPlus the repo has skills for testing web apps and building MCP servers.\nAnthropic says Claude loads a skill only when your task needs it, so it doesn't cost you context all day.\nYou add the repo to Claude Code with one plugin command, then just ask for the file you want.\nThe code is Apache 2.0 for the document skills.\nThere are more I couldn't fit in here, so comment SKILLS down below and I'll send you the setup directly.",
+  "sources": [
+   {
+    "url": "https://github.com/anthropics/skills",
+    "outlet": "GitHub README (anthropics/skills)",
+    "tier": "A",
+    "date": "2026-12-04"
+   },
+   {
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview",
+    "outlet": "Anthropic docs: Agent Skills",
+    "tier": "A",
+    "date": "2026-12-11"
+   }
+  ],
+  "quotes": [
+   "README: Document Skills docx, pdf, pptx, xlsx; install with /plugin marketplace add anthropics/skills then /plugin install document-skills@anthropic-agent-skills - github",
+   "GitHub API: 206,804 stars, last push 2026-12-04",
+   "Docs: Anthropic provides pre-built Agent Skills for common document tasks (PowerPoint, Excel, Word, PDF) - platform.claude.com",
+   "Docs: Level 1 metadata is always loaded (about 100 tokens per Skill); instructions load only when triggered - platform.claude.com",
+   "CAVEAT: the Anthropic docs say the pre-built document skills are not available in Claude Code while the repo README shows them installable as a plugin. Record the real install before building; if it fails, show claude.ai file creation instead."
+  ],
+  "visual_ideas": [
+   "t=0 Claude making a PowerPoint / Excel file from one prompt",
+   "repo page with 206K stars",
+   "/plugin marketplace add anthropics/skills typed",
+   "four skill cards PDF, Excel, PowerPoint, Word",
+   "COMMENT SKILLS card"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "Anthropic's own free skills most users don't know exist",
+   "who": "the friend who lives in Excel and slides",
+   "proof_2s": "A finished slide deck or spreadsheet appearing from one prompt",
+   "try_today": "Two plugin commands, free"
+  },
+  "footage": [
+   {
+    "kind": "cli run",
+    "url": "https://github.com/anthropics/skills",
+    "shows": "We install document-skills and ask for a spreadsheet and a deck"
+   }
+  ],
+  "pack": "The repo link, the two install commands, and 5 prompts that use the PDF, Excel, PowerPoint and Word skills",
+  "automation": {
+   "needed": true,
+   "why": "Reel promises a pack; comment keyword delivers it",
+   "keyword": "SKILLS",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here are the Anthropic skills you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://github.com/anthropics/skills",
+   "link_label": "Open the repo",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 4,
+  "title": "Claude Code /usage: see exactly what burns your limit",
+  "angle": "Everyone hits the Claude limit; a built-in command shows the percentage per skill, subagent, plugin and MCP server and fixes it with one key.",
+  "seconds": 43,
+  "type": "learning",
+  "script": "Claude Code has a command that shows exactly what is eating your usage limit, and most people never run it.\nIt's called slash usage, and it's built in, so it's completely free.\nOn Pro, Max and Team plans it breaks your usage down by skills, subagents, plugins and each MCP server, as a percentage.\nThen it adds recommendations, like trim your CLAUDE.md or switch from max to high effort.\nAnd the best part is you press f and Claude Code applies the fixes it can for you.\nPlus you can switch between the last 24 hours and the last 7 days.\nAnthropic's own docs say a long session can use far more of your limit than your activity suggests, because the full conversation is sent with every request.\nSo clear between tasks, and use slash compact before you step away.\nNormally you guess why you hit the limit. Instead you see the exact reason.\nSo if you want to try this for yourselves, just comment USAGE down below and I'll send you the full list of limit-saving tips directly.",
+  "sources": [
+   {
+    "url": "https://code.claude.com/docs/en/costs",
+    "outlet": "Claude Code docs: Manage costs",
+    "tier": "A",
+    "date": "2026-12-11"
+   },
+   {
+    "url": "https://code.claude.com/docs/en/whats-new/2026-w21",
+    "outlet": "Claude Code docs: Week 21 digest",
+    "tier": "A",
+    "date": "2026-05-22"
+   }
+  ],
+  "quotes": [
+   "/usage now shows a per-category breakdown of what's driving your plan limits, attributing recent usage to skills, subagents, plugins, and individual MCP servers - w21 digest",
+   "Recommendations: suggested changes, one per row, e.g. 25% Trim ~/code/api/CLAUDE.md - costs doc",
+   "When the /usage footer shows a hint such as f to fix 2 of 3, press f to have Claude Code act on the recommendations it can - costs doc",
+   "Press d or w to switch between the last 24 hours and the last 7 days - costs doc",
+   "A session that has been open for hours can use far more of your plan limits than your activity suggests - costs doc",
+   "Clear between tasks: Use /clear ... ; /compact - costs doc"
+  ],
+  "visual_ideas": [
+   "t=0 the Claude limit warning, cut to /usage breakdown screen",
+   "percent bars by skill, subagent, plugin, MCP",
+   "recommendation row then pressing f",
+   "d and w toggle",
+   "COMMENT USAGE card"
+  ],
+  "share": {
+   "score": 4,
+   "secret": "A built-in command most people have never run",
+   "who": "the friend who keeps hitting the Claude Code limit",
+   "proof_2s": "The /usage screen with percentages per MCP server and skill",
+   "try_today": "Type /usage in Claude Code, free, Pro or Max login"
+  },
+  "footage": [
+   {
+    "kind": "cli run",
+    "url": "https://code.claude.com/docs/en/costs",
+    "shows": "We record our own /usage screen with recommendations and the f shortcut"
+   }
+  ],
+  "pack": "A cheat sheet of 8 limit-saving habits from the docs (/usage, /clear, /compact, effort level, MCP trimming, CLAUDE.md under 200 lines) plus the docs link",
+  "automation": {
+   "needed": true,
+   "why": "Reel promises a pack; comment keyword delivers it",
+   "keyword": "USAGE",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here is the Claude limit cheat sheet you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://code.claude.com/docs/en/costs",
+   "link_label": "Open the guide",
+   "link_checked": true
+  }
+ }
+]
