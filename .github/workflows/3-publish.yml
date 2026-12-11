@@ -11,6 +11,12 @@ on:
     - cron: "20 11 * * *"  # 16:50 IST
     - cron: "50 11 * * *"  # 17:20 IST
     - cron: "40 12 * * *"  # 18:10 IST (last resort: late, but the reel still goes out)
+    # MORNING slot (2026-12-12): only acts when state/scheduled.json has "post_at" in the morning (e.g. "07:00").
+    # A run only proceeds when it starts within 150 min of post_at, so morning runs never pick up an evening reel.
+    - cron: "30 0 * * *"   # 06:00 IST
+    - cron: "50 0 * * *"   # 06:20 IST
+    - cron: "20 1 * * *"   # 06:50 IST
+    - cron: "0 2 * * *"    # 07:30 IST (late backup)
   workflow_dispatch:
     inputs:
       media_id:
@@ -48,9 +54,14 @@ jobs:
           subprocess.run(["git", "fetch", "-q", "origin", "main"], check=True)
           s = json.loads(subprocess.run(["git", "show", "origin/main:state/scheduled.json"], capture_output=True, text=True, check=True).stdout)
           today = datetime.date.today().isoformat()
-          ok = s.get("status") == "scheduled" and s.get("date") == today and not os.environ.get("ONLY_MEDIA")
+          post_at = s.get("post_at", "17:30")   # HH:MM IST; default is the evening slot
+          hh, mm = map(int, post_at.split(":"))
+          now = datetime.datetime.now(); at = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
+          in_window = now >= at - datetime.timedelta(minutes=150)   # too early for this slot: leave it to a later run
+          ok = s.get("status") == "scheduled" and s.get("date") == today and in_window and not os.environ.get("ONLY_MEDIA")
           print(f"go={'yes' if ok else 'no'}"); print(f"run_id={s.get('run_id','')}")
           print(f"replace={s.get('replace_release','')}")
+          print(f"post_at={post_at}")
           EOF
       - uses: actions/setup-python@v5
         if: steps.sched.outputs.go == 'yes'
@@ -67,11 +78,11 @@ jobs:
       - name: Get the live Instagram token from Flonix (auto-refreshed)
         if: steps.sched.outputs.go == 'yes'
         run: python3 pipeline/ig_token.py
-      - name: Wait until 5:30 PM IST
+      - name: Wait until the post time (5:30 PM IST unless scheduled.json sets post_at)
         if: steps.sched.outputs.go == 'yes' && github.event_name == 'schedule'
         run: |
-          NOW=$(date +%s); AT=$(date -d "today 17:30" +%s)
-          [ "$NOW" -lt "$AT" ] && { echo "waiting $(( (AT-NOW)/60 )) min"; sleep $((AT-NOW)); } || echo "already past 5:30 PM"
+          NOW=$(date +%s); AT=$(date -d "today ${{ steps.sched.outputs.post_at }}" +%s)
+          [ "$NOW" -lt "$AT" ] && { echo "waiting $(( (AT-NOW)/60 )) min"; sleep $((AT-NOW)); } || echo "already past ${{ steps.sched.outputs.post_at }}"
       - name: Last check right before posting (another run may have posted while this one waited)
         id: guard
         if: steps.sched.outputs.go == 'yes'
