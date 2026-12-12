@@ -1,0 +1,272 @@
+[
+ {
+  "n": 1,
+  "title": "Gemini in Chrome now runs Claude-style SKILL.md files",
+  "angle": "Google's Chrome now imports the same SKILL.md skills people build for Claude Code, with reference files and auto-use.",
+  "seconds": 44,
+  "type": "tool",
+  "script": "Google just made Chrome's Gemini run the exact same skill files that Claude Code uses.\nIt's called Skills in Gemini in Chrome, and you can import any SKILL.md straight into your browser.\nIt starts rolling out gradually in Chrome 157, with up to 100 active skills at a time, all inside Chrome.\nYou open chrome://skills, click Create, then Upload file.\nPick a SKILL.md, a skill folder, or a zip, and boom, it's installed.\nNext, you add reference files like a style guide, so you don't need a long prompt.\nThen you type a slash in Gemini, and your skill runs on the page you're looking at.\nAnd the best part is Gemini can pick the right skill by itself when it fits your task.\nPlus, every skill is safety scanned when you import it, and scripts are blocked, so it is 100 percent instructions, no code.\nSo the skills you built for Claude now work in your browser too.\nSo if you want to try this for yourselves, just comment SKILLS down below and I'll send you the setup and starter skills directly.",
+  "sources": [
+   {
+    "url": "https://blog.google/products-and-platforms/products/chrome/gemini-chrome-skills-update/",
+    "outlet": "Google (The Keyword)",
+    "tier": "A",
+    "date": "2026-12-10"
+   },
+   {
+    "url": "https://developer.chrome.com/blog/skills-in-gemini-in-chrome",
+    "outlet": "Chrome for Developers",
+    "tier": "A",
+    "date": "2026-11-17"
+   }
+  ],
+  "quotes": [
+   "Reference files: lets Gemini use context like a style guide without a long prompt - Google blog",
+   "Skills are rolling out gradually, starting in Chrome 157 - Chrome for Developers",
+   "Scripts and code files are not supported - Chrome for Developers",
+   "Chrome supports up to 100 active skills at a time; every skill is safety-scanned when you save or import it - Chrome for Developers"
+  ],
+  "visual_ideas": [
+   "t=0 presenter + screen recording: chrome://skills, drop in a SKILL.md, then a slash command running on a page",
+   "Create > Upload file dialog (Chrome blog screenshot)",
+   "reference file added to a skill",
+   "auto-use toggle per skill",
+   "COMMENT SKILLS card"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "Claude skills you already made work inside Chrome",
+   "who": "the friend who lives in Claude Code",
+   "proof_2s": "A SKILL.md dropped into chrome://skills and running on a live page",
+   "try_today": "Open chrome://skills, Create, Upload file (needs Chrome 157 rollout; hedge: gradual)"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "chrome://skills",
+    "shows": "Our own screen recording of importing a SKILL.md and running it with a slash"
+   },
+   {
+    "kind": "demo images",
+    "url": "https://developer.chrome.com/blog/skills-in-gemini-in-chrome",
+    "shows": "Three official PNG screenshots: library, upload dialog, download menu"
+   }
+  ],
+  "pack": "Setup steps for chrome://skills plus 3 starter SKILL.md files and the Google/Chrome pages",
+  "automation": {
+   "needed": true,
+   "why": "Reel promises a pack; the comment keyword delivers it",
+   "keyword": "SKILLS",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here is the Chrome skills setup you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://developer.chrome.com/blog/skills-in-gemini-in-chrome",
+   "link_label": "Open the setup guide",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 2,
+  "title": "DESIGN.md: make Claude Code copy Stripe, Apple or Tesla styling",
+  "angle": "A free 134-brand collection of design files that tells any coding agent how a UI should look.",
+  "seconds": 37,
+  "type": "tool",
+  "script": "Claude Code can now build apps that look like Stripe, Apple or Tesla if you give it one file.\nIt's called awesome DESIGN.md, a free GitHub collection with 134 brand design systems and over 139,000 stars.\nYou pick a brand, copy its DESIGN.md into your project root, and tell your agent to build a page in that style.\nYour agent now knows how the UI should look, instead of guessing.\nThere are three kinds I'd start with.\nThe first is fintech, like Stripe, PayPal and Revolut.\nThe second is dev tools, like Linear, Vercel and Raycast.\nAnd finally, cars, like Tesla, Ferrari and Bugatti.\nAnd the best part is it's MIT licensed, so it's free to use.\nPlus it works with any coding agent, not only Claude.\nSo if you want to try this for yourselves, just comment DESIGN down below and I'll send you the full list and the setup directly.",
+  "sources": [
+   {
+    "url": "https://github.com/VoltAgent/awesome-design-md",
+    "outlet": "GitHub (VoltAgent)",
+    "tier": "A",
+    "date": "2026-12-12"
+   },
+   {
+    "url": "https://getdesign.md",
+    "outlet": "getdesign.md (project site)",
+    "tier": "A",
+    "date": "2026-12-12"
+   }
+  ],
+  "quotes": [
+   "Drop it into your project root and any AI coding agent or Google Stitch instantly understands how your UI should look. - README",
+   "134 DESIGN.md files (repo badge); 139.2k stars; MIT license - GitHub page"
+  ],
+  "visual_ideas": [
+   "t=0 split: plain AI page vs same page after DESIGN.md in Stripe style",
+   "repo page with star count 139k",
+   "copy DESIGN.md into project root, terminal prompt",
+   "brand grid: Stripe, Linear, Tesla, Ferrari",
+   "COMMENT DESIGN card"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "One file makes AI-built UIs stop looking generic",
+   "who": "the designer or indie hacker friend building with Claude",
+   "proof_2s": "Same prompt rendered plain, then in Stripe style",
+   "try_today": "Copy one DESIGN.md into a project and prompt the agent"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://getdesign.md",
+    "shows": "Brand catalog and previews; plus our own Claude Code before/after run"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://github.com/VoltAgent/awesome-design-md",
+    "shows": "Repo page with stars and brand list"
+   }
+  ],
+  "pack": "The full brand list, the 3-step setup, and 5 starter prompts",
+  "automation": {
+   "needed": true,
+   "why": "Reel promises a pack; the comment keyword delivers it",
+   "keyword": "DESIGN",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here is the DESIGN.md list and setup you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://getdesign.md",
+   "link_label": "Open DESIGN.md",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 3,
+  "title": "3 free Claude Code add-ons: fewer tokens, safer code",
+  "angle": "Three free plugins that tackle the limit pain and security review, with install commands.",
+  "seconds": 43,
+  "type": "learning",
+  "script": "These are the 3 free Claude Code add-ons that cut your token use and catch security bugs.\nThe first is Context Mode, which keeps tool output out of your context window, and its own benchmark says a median of 99.4% of output bytes stay out.\nYou install it with two commands, plugin marketplace add, then plugin install.\nThe second is Ponytail, a skill with over 209,000 stars that makes your agent write as little code as possible.\nIts own benchmark shows 53% less code and 45% fewer tokens.\nAnd finally, Cloudflare's security audit skill, which runs a multi-phase audit of your whole codebase or just one branch.\nThe best part is the default audit runs no code, so it's safe to try on any repo.\nPlus, all three install in minutes, and the benchmarks are the authors' own numbers, so test them on your project.\nSo instead of paying for more tokens, you just add three plugins.\nSo if you want the full setup, just comment ADDONS down below and I'll send you all three install guides directly.",
+  "sources": [
+   {
+    "url": "https://github.com/mksglu/context-mode",
+    "outlet": "GitHub (mksglu)",
+    "tier": "A",
+    "date": "2026-12-12"
+   },
+   {
+    "url": "https://github.com/DietrichGebert/ponytail",
+    "outlet": "GitHub (DietrichGebert)",
+    "tier": "A",
+    "date": "2026-12-12"
+   },
+   {
+    "url": "https://github.com/cloudflare/security-audit-skill",
+    "outlet": "GitHub (Cloudflare)",
+    "tier": "A",
+    "date": "2026-12-12"
+   }
+  ],
+  "quotes": [
+   "the plugin keeps a median of 99.4% of output bytes out of the context. (36 bench rows, run 2026-11-01) - context-mode README",
+   "Headline: -53% code, -41% time, -26% cost, -45% tokens (39 tasks, Opus 5.5, 5 runs each; author's benchmark) - ponytail README",
+   "A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings; the default audit runs no code - cloudflare README",
+   "Install: claude plugin marketplace add mksglu/context-mode; /plugin marketplace add DietrichGebert/ponytail"
+  ],
+  "visual_ideas": [
+   "t=0 terminal: Claude Code session with context-mode, big raw output vs tiny context",
+   "context-mode live.mp4 from README",
+   "ponytail before/after code diff and benchmark chart",
+   "security audit skill running on a repo",
+   "COMMENT ADDONS card"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "Plugins most Claude Code users haven't installed",
+   "who": "the friend who keeps hitting their Claude limit",
+   "proof_2s": "281,261 B of raw output shrinking to 3,266 B in context",
+   "try_today": "Two install commands in Claude Code, free"
+  },
+  "footage": [
+   {
+    "kind": "demo video",
+    "url": "https://github.com/mksglu/context-mode/blob/main/docs/assets/readme/gateway/live.mp4",
+    "shows": "Context Mode live demo"
+   },
+   {
+    "kind": "cli run",
+    "url": "https://github.com/DietrichGebert/ponytail",
+    "shows": "Install and run in Claude Code ourselves"
+   },
+   {
+    "kind": "cli run",
+    "url": "https://github.com/cloudflare/security-audit-skill",
+    "shows": "Install the skill and audit a small repo ourselves"
+   }
+  ],
+  "pack": "All three install guides (commands for Claude Code) plus the repo links",
+  "automation": {
+   "needed": true,
+   "why": "Reel promises a pack; the comment keyword delivers it",
+   "keyword": "ADDONS",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here are the 3 Claude Code add-on guides you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://github.com/mksglu/context-mode",
+   "link_label": "Open the guides",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 4,
+  "title": "Andrew Ng's free OpenWorker: AI coworker on your own computer",
+  "angle": "An open source desktop agent that turns files into briefs and reports and keeps your keys local.",
+  "seconds": 36,
+  "type": "evergreen",
+  "script": "Andrew Ng built a free, open source AI coworker that runs on your own computer.\nIt's called OpenWorker, it has over 23,000 stars on GitHub, and it's still in open beta.\nYou give it your notes and files, and it hands back a brief, a spreadsheet or a report.\nNext, it connects to GitHub, Slack, email and your calendar.\nThen you can mention it in Slack and it takes the task from there.\nAnd the best part is it's local first, so your conversations and model keys stay on your machine.\nPlus you can run local models through Ollama, and it asks for your approval before it acts.\nSo instead of paying for another cloud assistant, you download the app and bring your own model.\nSo if you want to try this for yourselves, just comment WORKER down below and I'll send you the download links and setup directly.",
+  "sources": [
+   {
+    "url": "https://github.com/andrewyng/openworker",
+    "outlet": "GitHub (andrewyng)",
+    "tier": "A",
+    "date": "2026-12-12"
+   },
+   {
+    "url": "https://openworker.com",
+    "outlet": "OpenWorker",
+    "tier": "A",
+    "date": "2026-12-12"
+   }
+  ],
+  "quotes": [
+   "23.2k stars, MIT license; desktop app is in open beta - GitHub README",
+   "Local-first: conversations, connector tokens, and model keys stay on your machine - README",
+   "Requires approvals and can run local models through Ollama - README"
+  ],
+  "visual_ideas": [
+   "t=0 presenter + OpenWorker desktop app turning a folder of notes into a brief",
+   "GitHub page with 23k stars",
+   "Slack mention handing it a task",
+   "COMMENT WORKER card"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "A free open source alternative to paid AI coworkers, from a famous name",
+   "who": "the friend drowning in reports and spreadsheets",
+   "proof_2s": "A messy notes folder becoming a finished brief",
+   "try_today": "Download the Mac or Windows beta, bring your own key or Ollama"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://openworker.com",
+    "shows": "Our own recording of the desktop app on a first task (README has only static images)"
+   }
+  ],
+  "pack": "Download links for Mac and Windows, the first-task setup and the Ollama local-model steps",
+  "automation": {
+   "needed": true,
+   "why": "Reel promises a pack; the comment keyword delivers it",
+   "keyword": "WORKER",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here are the OpenWorker links you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://github.com/andrewyng/openworker",
+   "link_label": "Open OpenWorker",
+   "link_checked": true
+  }
+ }
+]

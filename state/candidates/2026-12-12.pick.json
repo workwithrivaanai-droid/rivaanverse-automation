@@ -1,0 +1,15 @@
+{
+ "n": 2,
+ "why": "Claude Code can build apps in the style of Stripe, Apple or Tesla is a visible before/after with huge name recognition and 139k stars. Free, one file, easy to try tonight.",
+ "runner_up": 1,
+ "avoid": [
+  {
+   "n": 4,
+   "why": "OpenWorker launched in July, so it is not fresh, and the README has no demo video"
+  },
+  {
+   "n": 3,
+   "why": "All sources are GitHub repos and the numbers are the authors' own benchmarks"
+  }
+ ]
+}
