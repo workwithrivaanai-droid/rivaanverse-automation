@@ -1,0 +1,273 @@
+[
+ {
+  "n": 1,
+  "title": "Claude Code can now make full videos: HeyGen's free HyperFrames",
+  "angle": "A new power for Claude Code users: type what video you want, Claude writes it as HTML and renders a real MP4, free and open source, from a famous video brand.",
+  "seconds": 42,
+  "type": "tool",
+  "script": "Claude Code can now make full videos for you, and it's completely free.\nIt's called HyperFrames, built by HeyGen, and it already has almost 100,000 stars on GitHub.\nYou just tell Claude what video you want, like a launch film, an explainer or animated captions.\nThen Claude writes every scene as HTML, and HyperFrames renders it into a real MP4.\nThe first step is adding the plugin with one command inside Claude Code.\nThe second is typing slash hyperframes and describing your video.\nAnd finally, you preview it live and render it on your own computer.\nAnd the best part is it's Apache 2.0 open source, so there are no per render fees.\nPlus it adds captions and voiceovers to your clips.\nSo instead of paying for a video editor, you just type what you want and Claude builds it.\nSo if you want to try this for yourselves, just comment VIDEO down below and I'll send you the setup and starter prompts directly.",
+  "sources": [
+   {
+    "url": "https://github.com/heygen-com/hyperframes",
+    "outlet": "GitHub (HeyGen)",
+    "tier": "A",
+    "date": "2026-12-13"
+   },
+   {
+    "url": "https://www.heygen.com/hyperframes",
+    "outlet": "HeyGen",
+    "tier": "A",
+    "date": "2026-12-13"
+   },
+   {
+    "url": "https://claude.com/plugins/hyperframes",
+    "outlet": "Claude plugin directory (Anthropic)",
+    "tier": "A",
+    "date": "2026-12-13"
+   }
+  ],
+  "quotes": [
+   "HyperFrames is HeyGen's AI video editor for people and agents. - github.com/heygen-com/hyperframes",
+   "Apache 2.0 license, with no per-render fees or commercial-use thresholds. - github.com/heygen-com/hyperframes",
+   "claude plugin marketplace add heygen-com/hyperframes ; claude plugin install hyperframes@hyperframes - github.com/heygen-com/hyperframes",
+   "About 99.6k stars on the repo page (checked 2026-12-13)",
+   "Write HTML, render video. - claude.com/plugins/hyperframes",
+   "Free and open source; An AI agent writes each scene as HTML, and HyperFrames previews it and renders it to video. - heygen.com/hyperframes"
+  ],
+  "visual_ideas": [
+   "t=0 presenter + a finished HyperFrames video playing (README Made-with clip)",
+   "terminal: the two claude plugin commands, then /hyperframes",
+   "prompt typed, live preview in Studio",
+   "README stars count and Apache 2.0 line",
+   "render to MP4 then COMMENT VIDEO card"
+  ],
+  "share": {
+   "score": 4,
+   "secret": "Claude Code can render real videos, almost nobody knows",
+   "who": "the friend who makes reels or YouTube videos",
+   "proof_2s": "A finished animated video made by Claude from one prompt",
+   "try_today": "Two claude plugin commands, then /hyperframes (needs Node 22.19+ and FFmpeg)"
+  },
+  "footage": [
+   {
+    "kind": "demo video",
+    "url": "https://github.com/heygen-com/hyperframes",
+    "shows": "README hero Studio launch MP4 and Made-with-HyperFrames clips"
+   },
+   {
+    "kind": "cli run",
+    "url": "https://github.com/heygen-com/hyperframes",
+    "shows": "npx hyperframes init / preview / render, or the plugin in Claude Code"
+   }
+  ],
+  "pack": "Setup (2 plugin commands + requirements), 5 starter prompts (launch film, captions, explainer), repo link",
+  "automation": {
+   "needed": true,
+   "why": "Every option promises a pack, sent by comment-to-DM",
+   "keyword": "VIDEO",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the pack you asked for with the HyperFrames setup and starter prompts",
+   "entry_button": "Send me the pack",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://github.com/heygen-com/hyperframes",
+   "link_label": "Open HyperFrames",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 2,
+  "title": "Google Nano Banana 3: Gemini splits any image into editable layers",
+  "angle": "Photoshop-style layers from a flat image, inside the free Gemini app, from Google, launched Dec 8.",
+  "seconds": 42,
+  "type": "news",
+  "script": "Google just made Gemini split any image into editable layers, like Photoshop, and it's rolling out free in the Gemini app.\nIt's called Nano Banana 3, and Google calls it its most precise image model yet.\nYou upload a flat image, and it separates the background, the objects and the text into layers.\nThen it fills in what was hidden behind each piece, so you can change one thing without breaking the rest.\nThe first trick is tapping or doodling on one object and editing only that.\nThe second is a transparent background, ready to drop into any design.\nAnd the best part is you can edit the text layer without redoing the whole picture.\nPlus it upscales from 2K to 4K, which is 4 times the pixels.\nSo instead of paying for a photo editor, you just upload your image to Gemini.\nSo if you want to try this for yourselves, just comment BANANA down below and I'll send you the prompts and the guide directly.",
+  "sources": [
+   {
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+    "outlet": "Google (The Keyword)",
+    "tier": "A",
+    "date": "2026-12-08"
+   },
+   {
+    "url": "https://analyticsindiamag.com/ai-news/googles-nano-banana-3-brings-layer-based-editing-to-ai-images",
+    "outlet": "Analytics India Magazine",
+    "tier": "B",
+    "date": "2026-12-09"
+   }
+  ],
+  "quotes": [
+   "identify and isolate the pixel boundaries of objects from a simple tap, doodle, or prompt description - blog.google",
+   "fills in what was hidden behind each piece - blog.google",
+   "Starting today, Nano Banana 3 is rolling out globally. - blog.google",
+   "native 1K and 2K outputs, with options to upscale up to 4K and 8K - blog.google",
+   "Availability and specific features will vary by product; users 18+ in certain products - blog.google",
+   "separate flat images into layers, including backgrounds, objects, and text - Analytics India Magazine"
+  ],
+  "visual_ideas": [
+   "t=0 presenter + flat image splitting into layers (our own Gemini screen recording)",
+   "tap an object and edit only it",
+   "transparent background export",
+   "text layer edited",
+   "COMMENT BANANA card"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "free layer editing inside Gemini, most people still use it only to generate",
+   "who": "the friend who designs posters or thumbnails",
+   "proof_2s": "A flat image splitting into background, object and text layers",
+   "try_today": "Open the Gemini app, upload an image, ask for layers (hedge: features vary by product and country)"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://gemini.google.com",
+    "shows": "Our own recording: upload an image, split into layers, edit one object"
+   },
+   {
+    "kind": "demo video",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+    "shows": "Official demo clips on the launch post"
+   }
+  ],
+  "pack": "5 tested layer-edit prompts + a short how-to guide for the Gemini app",
+  "automation": {
+   "needed": true,
+   "why": "Every option promises a pack, sent by comment-to-DM",
+   "keyword": "BANANA",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the pack you asked for with the Nano Banana 3 prompts",
+   "entry_button": "Send me the pack",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+   "link_label": "Open the guide",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 3,
+  "title": "Claude Code keeps working while your laptop is closed: scheduled tasks",
+  "angle": "A felt pain (Claude stops when you close the laptop) solved by an official Anthropic feature: schedule it in the cloud.",
+  "seconds": 42,
+  "type": "tool",
+  "script": "Claude Code can now keep working while your laptop is closed.\nIt's called scheduled tasks, built by Anthropic, and it runs on Anthropic's own cloud.\nYou save a prompt, pick a repo, then choose hourly, nightly, weekly, or one time.\nThen Claude runs it by itself, 24 hours a day, even while you sleep.\nThe first idea is a daily pull request review at 9am.\nThe second is cleaning up a feature flag in one week.\nAnd finally, you can trigger a task from a GitHub event.\nAnd the best part is you create one by just typing slash schedule inside Claude Code.\nPlus recent versions retry runs that hit a temporary problem, so you don't wake up to a failed job.\nJust note it's a research preview on Pro, Max, Ultra, Team and Enterprise plans.\nSo instead of babysitting Claude, you just schedule it.\nSo if you want to try this for yourselves, just comment SCHEDULE down below and I'll send you 5 ready to use prompts directly.",
+  "sources": [
+   {
+    "url": "https://code.claude.com/docs/en/web-scheduled-tasks",
+    "outlet": "Claude Code Docs (Anthropic)",
+    "tier": "A",
+    "date": "2026-12-13"
+   },
+   {
+    "url": "https://code.claude.com/docs/en/changelog",
+    "outlet": "Claude Code changelog (Anthropic)",
+    "tier": "A",
+    "date": "2026-12-10"
+   }
+  ],
+  "quotes": [
+   "Scheduled tasks execute on Anthropic-managed cloud infrastructure ... so they keep working when your laptop is closed. - docs",
+   "run on a recurring cadence like hourly, nightly, or weekly, or once at a specific future time - docs",
+   "Scheduled tasks are available on Pro, Max, Ultra, Team, and Enterprise plans. - docs",
+   "/schedule daily PR review at 9am ; /schedule clean up feature flag in one week - docs",
+   "Cloud scheduled tasks ... are in research preview - docs",
+   "2.1.345: one-time, Run now and API-triggered scheduled task runs: most that hit a temporary problem while starting are now retried instead of failing - changelog (Dec 10)"
+  ],
+  "visual_ideas": [
+   "t=0 presenter + laptop lid closing then a Claude PR review appearing on the phone",
+   "terminal: /schedule daily PR review at 9am",
+   "docs page: hourly / nightly / weekly options",
+   "the scheduled task page showing a completed run",
+   "COMMENT SCHEDULE card"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "Claude Code can run on Anthropic's cloud on a timer, few use it",
+   "who": "the dev friend who always leaves their laptop open for Claude",
+   "proof_2s": "The /schedule command creating a task, then a finished run",
+   "try_today": "Type /schedule in Claude Code (paid plan, research preview)"
+  },
+  "footage": [
+   {
+    "kind": "cli run",
+    "url": "https://code.claude.com/docs/en/web-scheduled-tasks",
+    "shows": "Our own recording of /schedule in Claude Code and the scheduled tasks page"
+   }
+  ],
+  "pack": "5 ready /schedule prompts (PR review, nightly tests, weekly summary, flag cleanup, dependency check) + setup steps",
+  "automation": {
+   "needed": true,
+   "why": "Every option promises a pack, sent by comment-to-DM",
+   "keyword": "SCHEDULE",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the pack you asked for with 5 ready /schedule prompts",
+   "entry_button": "Send me the pack",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://code.claude.com/docs/en/web-scheduled-tasks",
+   "link_label": "Open the guide",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 4,
+  "title": "Control Claude Code from your phone: Remote Control in 2 minutes",
+  "angle": "Start a Claude Code job at your desk and steer it from your phone or any browser, files stay on your machine.",
+  "seconds": 40,
+  "type": "learning",
+  "script": "Claude Code can now be controlled from your phone, and setting it up takes about 2 minutes.\nIt's called Remote Control, built by Anthropic, and it works with the Claude app on iPhone and Android.\nFirst, you type claude remote-control in your terminal.\nNext, you press the spacebar and a QR code appears.\nThen you scan it, and your running session shows up on your phone.\nAnd the best part is Claude keeps running on your own machine, so your files and your MCP servers stay put.\nPlus you can send messages from the terminal, the browser and your phone, and they all stay in sync.\nYou can even see live output from running commands, so you watch the work happen.\nSo instead of sitting at your desk, you start the job and steer it from the couch.\nSo if you want to try this for yourselves, just comment REMOTE down below and I'll send you the setup steps directly.",
+  "sources": [
+   {
+    "url": "https://code.claude.com/docs/en/remote-control",
+    "outlet": "Claude Code Docs (Anthropic)",
+    "tier": "A",
+    "date": "2026-12-13"
+   },
+   {
+    "url": "https://code.claude.com/docs/en/changelog",
+    "outlet": "Claude Code changelog (Anthropic)",
+    "tier": "A",
+    "date": "2026-12-08"
+   }
+  ],
+  "quotes": [
+   "Continue a local Claude Code session from your phone, tablet, or any browser using Remote Control. Works with claude.ai/code and the Claude mobile app. - docs",
+   "claude remote-control ... you can press spacebar to show a QR code for quick access from your phone - docs",
+   "Claude keeps running locally the entire time, so your code execution and filesystem access stay on your machine - docs",
+   "available on Pro, Max, Ultra, Team, and Enterprise plans. API keys are not supported. - docs",
+   "2.1.339: Added View live output to running commands in Remote Control sessions - changelog (Dec 7-8)"
+  ],
+  "visual_ideas": [
+   "t=0 presenter + phone screen showing a live Claude Code session",
+   "terminal: claude remote-control then spacebar QR",
+   "phone scanning the QR, session appearing",
+   "live output of a running command on the phone",
+   "COMMENT REMOTE card"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "Claude Code on your phone with your local files, not many know",
+   "who": "the friend who is always away from their desk",
+   "proof_2s": "A phone showing the live Claude Code session on the laptop",
+   "try_today": "Run claude remote-control (needs a paid claude.ai login)"
+  },
+  "footage": [
+   {
+    "kind": "cli run",
+    "url": "https://code.claude.com/docs/en/remote-control",
+    "shows": "Our own recording: terminal QR code and the phone view"
+   }
+  ],
+  "pack": "Step by step setup (3 commands, QR, phone), plan requirements, troubleshooting tips",
+  "automation": {
+   "needed": true,
+   "why": "Every option promises a pack, sent by comment-to-DM",
+   "keyword": "REMOTE",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the pack you asked for with the Remote Control setup",
+   "entry_button": "Send me the pack",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://code.claude.com/docs/en/remote-control",
+   "link_label": "Open the guide",
+   "link_checked": true
+  }
+ }
+]

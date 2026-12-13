@@ -1,0 +1,15 @@
+{
+ "n": 1,
+ "why": "Claude Code can now make real videos is a brand new power, free, from HeyGen, and the finished video is visible in frame 1. Almost 100,000 stars gives proof and it is easy to send to a creator friend.",
+ "runner_up": 2,
+ "avoid": [
+  {
+   "n": 3,
+   "why": "Paid plans only and research preview, so not free for everyone"
+  },
+  {
+   "n": 4,
+   "why": "Paid plans only and a mostly developer audience"
+  }
+ ]
+}
