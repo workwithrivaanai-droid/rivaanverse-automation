@@ -1,0 +1,15 @@
+{
+ "n": 2,
+ "why": "A famous name (Baidu), free, MIT, and the result is visible in frame 1 with a no-install browser demo anyone can try. Anyone who uses images can send it to a designer friend.",
+ "runner_up": 1,
+ "avoid": [
+  {
+   "n": 4,
+   "why": "Launched Nov 17 so not fresh, and free-tier limits are unverified"
+  },
+  {
+   "n": 3,
+   "why": "Overlaps repos already used in recent reels and one list item is a security tool"
+  }
+ ]
+}

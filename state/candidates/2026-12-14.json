@@ -1,0 +1,289 @@
+[
+ {
+  "n": 1,
+  "title": "Claude Code never hits its limit this fast: free Context Mode plugin",
+  "angle": "Everyone on Claude Code feels the limit pain; this free plugin claims 99% less junk in context.",
+  "seconds": 41,
+  "type": "tool",
+  "script": "Claude Code hits its limit way too fast, and this free plugin makes it last longer.\nIt's called Context Mode, and it already has over 39,000 stars on GitHub.\nEvery time Claude reads a log, runs a test or opens a page, all that output floods your context window.\nContext Mode runs those tools in a local sandbox instead.\nIt stores the full output on your machine and hands Claude only the part it asks for.\nIn the project's own benchmark, one debugging session dropped from 281,261 bytes to 3,266 bytes in context.\nThe median reply is 99.4 percent smaller than the raw output.\nAnd the best part is, the README says zero telemetry, so your data stays on your laptop.\nPlus it also works with Codex, Gemini CLI and Copilot CLI.\nInstalling takes two commands: add the marketplace, install the plugin, then restart and type slash ctx-doctor.\nSo if you want to try this for yourselves, just comment CONTEXT down below and I'll send you the full setup directly.",
+  "sources": [
+   {
+    "url": "https://github.com/mksglu/context-mode",
+    "outlet": "GitHub README (mksglu/context-mode)",
+    "tier": "A",
+    "date": "2026-12-13"
+   },
+   {
+    "url": "https://github.com/mksglu/context-mode/releases",
+    "outlet": "GitHub releases, v2.2.20",
+    "tier": "A",
+    "date": "2026-12-13"
+   }
+  ],
+  "quotes": [
+   "\"Free, local plugin that keeps tool output out of your coding agent's context window.\" - https://github.com/mksglu/context-mode",
+   "\"the plugin's median reply is 99.4% smaller than the raw output.\" - https://github.com/mksglu/context-mode",
+   "\"281,261 B raw to 3,266 B in context\" (project's own benchmark, macOS arm64) - https://github.com/mksglu/context-mode",
+   "\"Zero telemetry.\" - https://github.com/mksglu/context-mode",
+   "Stars: 39,220 via GitHub API on 2026-12-14. License ELv2 source-available, so never say open source. A separate paid Gateway exists; the plugin itself is free."
+  ],
+  "visual_ideas": [
+   "Frame 1: Claude Code 'limit reached' style warning on screen with presenter",
+   "Terminal: run the two plugin install commands",
+   "Before/after context size from a real debugging session",
+   "README benchmark table zoom on 99.4%",
+   "/ctx-doctor output"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "A plugin most Claude users have not heard of, 1,200+ new stars a day",
+   "who": "the friend who keeps hitting the Claude Code limit",
+   "proof_2s": "A Claude Code session and the context meter dropping after Context Mode",
+   "try_today": "Two install commands, free, needs Node 24.15 or later"
+  },
+  "footage": [
+   {
+    "kind": "cli run",
+    "url": "https://github.com/mksglu/context-mode",
+    "shows": "Install in Claude Code then run a tool-heavy task and /ctx-doctor"
+   },
+   {
+    "kind": "readme gif",
+    "url": "https://github.com/mksglu/context-mode",
+    "shows": "README hero image and benchmark charts (no GIF; Live screen has a live.mp4 linked)"
+   }
+  ],
+  "pack": "Full setup: the two install commands, the npm route for other agents, the /ctx-doctor check, and the benchmark repro command",
+  "automation": {
+   "needed": true,
+   "why": "The reel promises a pack the viewer will want to open",
+   "keyword": "CONTEXT",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send me the pack",
+   "delivery_message": "Here is the full setup: 1) claude plugin marketplace add mksglu/context-mode 2) claude plugin install context-mode@context-mode 3) restart and run /ctx-doctor. Any other agent: npm i -g context-mode then context-mode setup. Needs Node 24.15+. Repo:",
+   "resource_url": "https://github.com/mksglu/context-mode",
+   "link_label": "Open the setup",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 2,
+  "title": "Baidu's free AI turns any image into editable SVG code",
+  "angle": "Logo, chart or screenshot to editable vector in one drop, MIT licensed, with a free browser demo.",
+  "seconds": 39,
+  "type": "tool",
+  "script": "Baidu just open sourced an AI that turns any image into editable vector code, and it's completely free.\nIt's called Unlimited SVG, it's MIT licensed, and it already has over 5,000 stars on GitHub.\nYou drop in a photo, a screenshot, a diagram or a chart.\nThen it redraws the whole thing as a structured SVG with real text, paths and colors.\nNow you can open it and edit it, instead of tracing it by hand.\nIt does this with only half a billion active parameters.\nAnd the best part is, it keeps generating well past 10,000 tokens, which is what complex images need.\nPlus there is a free demo on Hugging Face, so you can try it without installing anything.\nSo instead of paying a designer to redraw your logo, you just upload it and get the code.\nSo if you want to try this for yourselves, just comment VECTOR down below and I'll send you the link directly.",
+  "sources": [
+   {
+    "url": "https://github.com/baidu/Unlimited-SVG",
+    "outlet": "GitHub README (baidu/Unlimited-SVG)",
+    "tier": "A",
+    "date": "2026-12-01"
+   },
+   {
+    "url": "https://huggingface.co/baidu/Unlimited-SVG",
+    "outlet": "Hugging Face model card",
+    "tier": "A",
+    "date": "2026-12-01"
+   },
+   {
+    "url": "https://unlimited-svg.github.io",
+    "outlet": "Project blog",
+    "tier": "A",
+    "date": "2026-12-01"
+   }
+  ],
+  "quotes": [
+   "\"redraws any image as a structured, editable SVG using just 0.5B activated parameters\" - https://github.com/baidu/Unlimited-SVG",
+   "\"sustains real-time generation well past 10,000 tokens\" - https://github.com/baidu/Unlimited-SVG",
+   "License: MIT (repo sidebar and model card). 5,118 stars via GitHub API 2026-12-14.",
+   "Local run needs an NVIDIA GPU on Linux; the HF Space demo needs nothing."
+  ],
+  "visual_ideas": [
+   "Frame 1: a photo turning into SVG code and a clean vector side by side",
+   "Screen-record the HF Space: upload, wait, result",
+   "Zoom into the SVG output to show editable text and paths",
+   "README case-study GIF",
+   "GitHub star count"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "Free image to editable vector from Baidu that most designers have not seen",
+   "who": "the designer or student friend who traces logos by hand",
+   "proof_2s": "The input image and the generated SVG side by side",
+   "try_today": "Open the free Hugging Face Space, upload an image"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://huggingface.co/spaces/akhaliq/Unlimited-SVG-ZeroGPU",
+    "shows": "Upload an image and get an SVG back"
+   },
+   {
+    "kind": "readme gif",
+    "url": "https://github.com/baidu/Unlimited-SVG",
+    "shows": "assets/unlimited-svg-case-studies.gif case studies"
+   }
+  ],
+  "pack": "Demo Space link, the GitHub repo with the run commands, and the model page",
+  "automation": {
+   "needed": true,
+   "why": "The reel promises a pack the viewer will want to open",
+   "keyword": "VECTOR",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send me the pack",
+   "delivery_message": "Free demo (no install): the link below. Code and weights are MIT: github.com/baidu/Unlimited-SVG and huggingface.co/baidu/Unlimited-SVG. Local runs need a Linux NVIDIA GPU. Demo:",
+   "resource_url": "https://huggingface.co/spaces/akhaliq/Unlimited-SVG-ZeroGPU",
+   "link_label": "Open the demo",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 3,
+  "title": "4 free GitHub repos that make Claude Code way better",
+  "angle": "A saveable list built from repos with 337K, 207K, 84K and 38K stars.",
+  "seconds": 32,
+  "type": "tool",
+  "script": "These are the 4 best free GitHub repos that make Claude Code way better.\nThe first is Superpowers, with over 337,000 stars, which makes Claude ask questions, write a plan, then build with tests and reviews.\nThe second is Anthropic's own skills repo, with over 207,000 stars, full of ready made skills you can drop in.\nThe third is last30days, with over 84,000 stars, which searches Reddit, X, YouTube and Hacker News and gives you one brief with citations.\nAnd finally, Claude BugHunter, with 85 skills for bug bounty work on systems you own or are allowed to test.\nEach one installs with a plugin command inside Claude Code.\nThere are more I couldn't fit in here, so comment SKILLS and I'll send you the full list with every install command.",
+  "sources": [
+   {
+    "url": "https://github.com/obra/superpowers",
+    "outlet": "GitHub obra/superpowers (MIT)",
+    "tier": "A",
+    "date": "2026-12-12"
+   },
+   {
+    "url": "https://github.com/anthropics/skills",
+    "outlet": "GitHub anthropics/skills",
+    "tier": "A",
+    "date": "2026-12-04"
+   },
+   {
+    "url": "https://github.com/mvanhorn/last30days-skill",
+    "outlet": "GitHub mvanhorn/last30days-skill (MIT)",
+    "tier": "A",
+    "date": "2026-12-13"
+   },
+   {
+    "url": "https://github.com/elementalsouls/Claude-BugHunter",
+    "outlet": "GitHub elementalsouls/Claude-BugHunter",
+    "tier": "A",
+    "date": "2026-12-13"
+   }
+  ],
+  "quotes": [
+   "\"a complete software development methodology for your coding agents\" - https://github.com/obra/superpowers",
+   "\"Google aggregates editors. /last30days searches people.\" - https://github.com/mvanhorn/last30days-skill",
+   "Claude-BugHunter: 85 skills, 16 slash commands; authorized use only. - https://github.com/elementalsouls/Claude-BugHunter",
+   "Stars via GitHub API 2026-12-14: superpowers 337,382; anthropics/skills 207,798; last30days 84,166; BugHunter 38,171. The anthropics/skills description was not opened; script only says 'ready made skills'."
+  ],
+  "visual_ideas": [
+   "Frame 1: four GitHub repo cards with star counters running up",
+   "Terminal: /plugin marketplace add then install for each",
+   "last30days README ad GIF",
+   "Superpowers asking clarifying questions in a real session"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "A short list of the repos Claude Code power users run",
+   "who": "the friend learning Claude Code",
+   "proof_2s": "Four repos with huge star counts on screen",
+   "try_today": "Each installs with one plugin command"
+  },
+  "footage": [
+   {
+    "kind": "readme gif",
+    "url": "https://github.com/mvanhorn/last30days-skill",
+    "shows": "last30days ad GIF"
+   },
+   {
+    "kind": "cli run",
+    "url": "https://github.com/obra/superpowers",
+    "shows": "Install Superpowers via /plugin install and run a task"
+   }
+  ],
+  "pack": "All 4 repos with the exact install command for each",
+  "automation": {
+   "needed": true,
+   "why": "The reel promises a pack the viewer will want to open",
+   "keyword": "SKILLS",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send me the pack",
+   "delivery_message": "The 4 repos: github.com/obra/superpowers, github.com/anthropics/skills, github.com/mvanhorn/last30days-skill, github.com/elementalsouls/Claude-BugHunter (only on systems you own or may test). First one:",
+   "resource_url": "https://github.com/obra/superpowers",
+   "link_label": "Open the list",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 4,
+  "title": "Google made Gemini's Tasks agent free in 190 countries",
+  "angle": "A background AI agent that was paid is now free, and India is covered.",
+  "seconds": 37,
+  "type": "news",
+  "script": "Google just made Gemini's agent mode completely free, and it works in 190 countries.\nIt's called Tasks, and Google says it's free of charge for users 18 and older.\nYou flip Gemini from Chat to Tasks and tell it what you need done.\nThen it works in the background and notifies you the moment your results are ready.\nIt connects to Gmail, Calendar, Drive, Docs and Sheets, plus more than 50 apps like OpenTable and Instacart.\nThe first example Google shows is a family calendar built from your school schedules.\nThe second is an expense report made from photos of your receipts.\nAnd the third is a Monday brief that recaps your emails every week at 9 AM.\nAnd the best part is, Gemini asks you to confirm before it buys anything.\nSo if you want to try this for yourselves, just comment TASKS down below and I'll send you the setup guide directly.",
+  "sources": [
+   {
+    "url": "https://gemini.google/overview/agent/",
+    "outlet": "Google Gemini Tasks page",
+    "tier": "A",
+    "date": "2026-12-14"
+   },
+   {
+    "url": "https://gemini.google/release-notes/",
+    "outlet": "Gemini release notes (2026.11.17)",
+    "tier": "A",
+    "date": "2026-11-17"
+   },
+   {
+    "url": "https://9to5google.com/2026/11/17/gemini-tasks-free/",
+    "outlet": "9to5Google",
+    "tier": "B",
+    "date": "2026-11-17"
+   }
+  ],
+  "quotes": [
+   "\"Tasks in Gemini are available free of charge for users that are 18 and older\" in 190 countries and territories (excludes EEA, Switzerland, UK, Nigeria) - https://gemini.google/overview/agent/",
+   "\"rolling out free of charge for hundreds of millions of users\" - https://gemini.google/release-notes/",
+   "\"notify you the moment your results are ready\" - https://gemini.google/overview/agent/",
+   "Examples on the page: family calendar from school schedules, expense report from receipt images, Monday Brief at 9:00 AM. 50+ third-party apps (off by default).",
+   "Not fresh: launch was 2026-11-17; Google's page now says 190 countries. Free tier limits not verified."
+  ],
+  "visual_ideas": [
+   "Frame 1: Gemini Chat/Tasks toggle flipping with a result arriving",
+   "Screen-record a Tasks run",
+   "Zoom on the examples list on the Google page",
+   "Confirm-before-buy prompt"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "Most people still think Gemini's agent is paid",
+   "who": "the friend who keeps doing boring admin by hand",
+   "proof_2s": "Gemini finishing a background task and sending a notification",
+   "try_today": "Open Gemini, switch to Tasks, free"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://gemini.google.com",
+    "shows": "Switching to Tasks and running a task (needs our own Gemini account)"
+   }
+  ],
+  "pack": "Setup guide: how to turn on Tasks, 5 starter tasks, the apps it connects to",
+  "automation": {
+   "needed": true,
+   "why": "The reel promises a pack the viewer will want to open",
+   "keyword": "TASKS",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send me the pack",
+   "delivery_message": "Here is how to start: open Gemini, flip Chat to Tasks, give it a job. Starter ideas: school calendar, expense report from receipts, Monday email brief. Google's page:",
+   "resource_url": "https://gemini.google/overview/agent/",
+   "link_label": "Open the guide",
+   "link_checked": true
+  }
+ }
+]
