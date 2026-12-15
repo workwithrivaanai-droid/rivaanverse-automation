@@ -1,15 +1,15 @@
 {
- "n": 2,
- "why": "Hitting the Claude limit is a pain every Claude Code user feels, and the install is two commands. 41K stars and a measured 99% context cut give it a hard proof number.",
+ "n": 4,
+ "why": "A big list of Anthropic-verified plugins with real install counts over 1,000,000 is easy to show and easy to send to a friend. It is fresh data pulled today from Anthropic's own pages.",
  "runner_up": 1,
  "avoid": [
   {
    "n": 3,
-   "why": "Little real footage, we must record it ourselves, and the audience is less Claude-focused"
+   "why": "Unknown name and a finance forecast tool, hedge needed; narrower audience"
   },
   {
-   "n": 4,
-   "why": "Overlaps options 1 and 2 and the covered repos have no official demo video"
+   "n": 2,
+   "why": "Auto mode has been the default since 2.1.283, so it is less of a secret"
   }
  ]
 }
