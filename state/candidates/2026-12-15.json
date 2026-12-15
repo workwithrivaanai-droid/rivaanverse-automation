@@ -1,0 +1,214 @@
+[
+ {
+  "n": 1,
+  "title": "Claude Code can now make lit, animated pixel art games: free pixelcore skill",
+  "angle": "A free Claude Code skill that turns a sentence into a lit, looping pixel-art scene or game screen; the GIFs sell it in frame 1.",
+  "seconds": 43,
+  "type": "tool",
+  "script": "Claude Code can now make pixel art games with real lighting, shadows and animation, and it's completely free.\nIt's called pixelcore, it's an MIT licensed skill, and it already has almost 3,000 stars on GitHub.\nYou just describe a scene, like a clock tower at dusk or a glasshouse in afternoon sun.\nThen Claude plans the layers, lights them with a built in WebGL engine, and animates the whole thing.\nNext, it records a six second loop you can save as an MP4 or a GIF.\nAnd the best part is, nothing comes from sprite sheets, so every scene is built fresh from your prompt.\nPlus it works for game screens, posters and animated characters too.\nInstall is one command, and then you just type what you want.\nSo instead of paying an artist for game art, you describe it and Claude draws it.\nSo if you want to try this for yourselves, just comment PIXEL down below and I'll send you the full setup directly.",
+  "sources": [
+   {
+    "url": "https://github.com/xikhar/pixelcore",
+    "outlet": "GitHub README (xikhar/pixelcore)",
+    "tier": "A",
+    "date": "2026-12-04"
+   },
+   {
+    "url": "https://github.com/xikhar/pixelcore/blob/main/CHANGELOG.md",
+    "outlet": "GitHub CHANGELOG (same repo)",
+    "tier": "A",
+    "date": "2026-12-05"
+   }
+  ],
+  "quotes": [
+   "\"An Agent Skill for making lit, layered, living pixel art: games, films and seamless loops, stills, posters, UI screens and animated characters\" - https://github.com/xikhar/pixelcore",
+   "\"Nothing is drawn from sprite sheets.\" - https://github.com/xikhar/pixelcore",
+   "\"npx skills add xikhar/pixelcore -a claude-code\" - https://github.com/xikhar/pixelcore",
+   "README gallery: 6 s seamless loops 'glasshouse in afternoon sun' and 'clock tower interior at dusk'. MIT license, 2,971 stars via GitHub API 2026-12-15. Needs Node 22+ and Chrome/Chromium; ffmpeg optional for MP4/GIF. Repo created 2026-12-04 (11 days old)."
+  ],
+  "visual_ideas": [
+   "Frame 1: the glasshouse loop GIF full screen with the presenter",
+   "Type the prompt in Claude Code terminal and run npx skills add",
+   "Clock tower dusk loop",
+   "README star count and MIT badge",
+   "Gallery stills grid"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "A hidden Claude Code skill that makes game art with real lighting; almost nobody has it yet",
+   "who": "the indie game dev or pixel art friend",
+   "proof_2s": "The glasshouse pixel-art loop animating on screen",
+   "try_today": "One npx command inside Claude Code, free"
+  },
+  "footage": [
+   {
+    "kind": "readme gif",
+    "url": "https://raw.githubusercontent.com/xikhar/pixelcore/HEAD/skills/pixelcore/assets/gallery/made-with-engine/glasshouse-afternoon-loop.gif",
+    "shows": "6 s seamless pixel-art loop"
+   },
+   {
+    "kind": "readme gif",
+    "url": "https://raw.githubusercontent.com/xikhar/pixelcore/HEAD/skills/pixelcore/assets/gallery/made-with-engine/clocktower-interior-dusk-loop.gif",
+    "shows": "clock tower loop"
+   },
+   {
+    "kind": "cli run",
+    "url": "https://github.com/xikhar/pixelcore",
+    "shows": "npx skills add then a prompt in Claude Code"
+   }
+  ],
+  "pack": "Install command, 3 starter prompts (platformer screen, 6 s loop, character sheet), requirements (Node 22+, Chrome) and the repo",
+  "automation": {
+   "needed": true,
+   "why": "The reel promises a setup pack the viewer will want to open",
+   "keyword": "PIXEL",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the setup you asked for",
+   "entry_button": "Send me the setup",
+   "delivery_message": "Install: npx skills add xikhar/pixelcore -a claude-code (needs Node 22+ and Chrome). Try: 'a 480x270 platformer screen' or 'a 6 second loop of a clock tower at dusk'. Repo:",
+   "resource_url": "https://github.com/xikhar/pixelcore",
+   "link_label": "Open pixelcore",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 2,
+  "title": "llmfit: the free tool that tells you which AI models your laptop can run",
+  "angle": "Everyone who tried local AI has downloaded a model that was too big; this checks first, with a live terminal demo.",
+  "seconds": 42,
+  "type": "tool",
+  "script": "Before you download any AI model, run this free tool, because it tells you which ones your laptop can actually run.\nIt's called llmfit, it's MIT licensed, and it has over 40,000 stars on GitHub.\nYou install it with one command, and it checks your CPU, your RAM and your graphics card.\nThen it ranks open source models by how well they will run on your exact machine.\nThe first thing you see is which ones fit comfortably. The second is which version to pick. And finally, how fast it should run.\nAnd the best part is, you can simulate a different computer, so you know what a new laptop could run before you buy it.\nPlus it can measure the real speed on your hardware once you download a model.\nSo instead of downloading a huge model that crashes, you just check first.\nSo if you want to try this for yourselves, just comment FIT down below and I'll send you the full setup directly.",
+  "sources": [
+   {
+    "url": "https://github.com/AlexsJones/llmfit",
+    "outlet": "GitHub README (AlexsJones/llmfit)",
+    "tier": "A",
+    "date": "2026-12-14"
+   },
+   {
+    "url": "https://github.com/AlexsJones/llmfit/releases",
+    "outlet": "GitHub releases (v1.1.26)",
+    "tier": "A",
+    "date": "2026-12-14"
+   }
+  ],
+  "quotes": [
+   "\"Find out which open-source Large Language Models (LLMs) your hardware can comfortably run. llmfit inspects your CPU, system RAM, GPU(s), VRAM, and accelerator configuration to recommend models across popular quantizations.\" - https://github.com/AlexsJones/llmfit",
+   "demo.gif alt: \"searching for a model, simulating different hardware, and planning a deployment\"",
+   "\"Download a model, serve it, and measure real tok/s on your hardware\" - README",
+   "MIT; 40,802 stars via GitHub API 2026-12-15; v1.1.26 released 2026-12-14; trending on GitHub 2026-12-15. Install: brew install llmfit / winget / scoop / curl script."
+  ],
+  "visual_ideas": [
+   "Frame 1: assets/demo.gif TUI ranking models",
+   "Terminal: run llmfit on our machine",
+   "Simulate other hardware screen",
+   "GitHub stars",
+   "Install commands"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "Tool most people trying local AI do not know exists",
+   "who": "the friend who keeps asking which model to download",
+   "proof_2s": "The terminal table ranking models by fit",
+   "try_today": "One brew/winget command, free"
+  },
+  "footage": [
+   {
+    "kind": "readme gif",
+    "url": "https://raw.githubusercontent.com/AlexsJones/llmfit/HEAD/assets/demo.gif",
+    "shows": "search, simulate hardware, plan deployment"
+   },
+   {
+    "kind": "cli run",
+    "url": "https://github.com/AlexsJones/llmfit",
+    "shows": "install and run llmfit"
+   }
+  ],
+  "pack": "Install commands for Mac, Windows and Linux, how to read the table, and 3 tips for picking a model",
+  "automation": {
+   "needed": true,
+   "why": "The reel promises a setup pack the viewer will want to open",
+   "keyword": "FIT",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the setup you asked for",
+   "entry_button": "Send me the setup",
+   "delivery_message": "Install: brew install llmfit (Mac), winget install --exact --id AlexsJones.llmfit (Windows), or curl -fsSL https://llmfit.axjns.dev/install.sh | sh. Then just run llmfit. Repo:",
+   "resource_url": "https://github.com/AlexsJones/llmfit",
+   "link_label": "Open llmfit",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 3,
+  "title": "Unsloth Desktop: free app runs ChatGPT-style AI offline on your laptop",
+  "angle": "One installer, no terminal: local chat, image gen and Claude Code on a local model, from a repo with 84K stars.",
+  "seconds": 40,
+  "type": "tool",
+  "script": "This free app lets you run ChatGPT style AI on your own computer, fully offline, with no subscription.\nIt's called Unsloth Desktop, it's open source, and the project already has over 84,000 stars on GitHub.\nYou download it, pick a model like Qwen4 or Gemma 4, and start chatting.\nThen you can connect Claude Code or Codex to it, so your coding agent runs on a local model.\nIt also does web search, image generation, and even trains your own model with no code.\nAnd the best part is, it can run entirely offline, with no telemetry.\nPlus local models can read your PDFs, fill out forms and even control your desktop.\nSo instead of paying every month for another AI, you just run one on your own laptop.\nSo if you want to try this for yourselves, just comment UNSLOTH down below and I'll send you the full setup directly.",
+  "sources": [
+   {
+    "url": "https://github.com/unslothai/unsloth",
+    "outlet": "GitHub README (unslothai/unsloth)",
+    "tier": "A",
+    "date": "2026-12-12"
+   },
+   {
+    "url": "https://unsloth.ai/docs/desktop",
+    "outlet": "Unsloth docs: Desktop",
+    "tier": "A",
+    "date": "2026-12-15"
+   },
+   {
+    "url": "https://github.com/unslothai/unsloth/releases",
+    "outlet": "GitHub releases (v0.1.934-beta)",
+    "tier": "A",
+    "date": "2026-12-12"
+   }
+  ],
+  "quotes": [
+   "\"Unsloth is the first desktop app to run and train models.\" - https://github.com/unslothai/unsloth",
+   "\"a free, open-source app\" and \"The app can run entirely offline.\" and \"No telemetry.\" - https://unsloth.ai/docs/desktop",
+   "\"Use local models with Claude Code, Codex, and MCP\" and \"Have local LLMs edit your desktop ... fill out forms, read PDFs\" - README",
+   "Apache-2.0; 84,045 stars via GitHub API 2026-12-15. Desktop is Beta; older hardware may not be well supported. Release v0.1.934-beta 2026-12-12 patched Qwen4 issues. Overlaps topic of 2026-12-06 LocalAI reel (different tool)."
+  ],
+  "visual_ideas": [
+   "Frame 1: README desktop screenshot / screen-record of a chat streaming",
+   "Install and pick model in Model hub",
+   "Claude Code connected to local model",
+   "Star count",
+   "Offline airplane-mode shot"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "A one-click desktop app for local AI that most people have not heard of",
+   "who": "the friend paying for several AI subscriptions",
+   "proof_2s": "A local model replying inside the desktop app",
+   "try_today": "Download installer, pick a model, chat; free"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://unsloth.ai/docs/desktop",
+    "shows": "official docs page with embedded demo video; we can screen-record the installed app"
+   },
+   {
+    "kind": "cli run",
+    "url": "https://github.com/unslothai/unsloth",
+    "shows": "download and run the desktop app / brew install --cask unsloth"
+   }
+  ],
+  "pack": "Download links per OS, the first-model steps, how to connect Claude Code, and model picks for 8GB/16GB laptops",
+  "automation": {
+   "needed": true,
+   "why": "The reel promises a setup pack the viewer will want to open",
+   "keyword": "UNSLOTH",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the setup you asked for",
+   "entry_button": "Send me the setup",
+   "delivery_message": "Download Unsloth Desktop (Mac, Windows, Linux), pick a model in Model hub and chat. It is Beta and older hardware may struggle. Guide:",
+   "resource_url": "https://unsloth.ai/docs/desktop",
+   "link_label": "Open the guide",
+   "link_checked": true
+  }
+ }
+]

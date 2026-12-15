@@ -1,0 +1,15 @@
+{
+ "n": 1,
+ "why": "Claude Code is the hottest audience and the glasshouse loop is a real result in frame 1. Free, MIT, one command, and only 11 days old.",
+ "runner_up": 3,
+ "avoid": [
+  {
+   "n": 3,
+   "why": "Overlaps the LocalAI reel from 12-06 and the app is still Beta"
+  },
+  {
+   "n": 2,
+   "why": "Terminal-table visuals are less striking and the audience is narrower"
+  }
+ ]
+}
