@@ -1,0 +1,307 @@
+[
+ {
+  "n": 1,
+  "title": "HeyGen HyperFrames: free AI video editor your Claude Code can drive",
+  "angle": "Famous brand (HeyGen) just made a free, watermark-free video editor for agents; 3,188 stars in one day, real demo MP4s exist.",
+  "seconds": 40,
+  "type": "tool",
+  "script": "Claude Code can now make real videos with a new video editor from the makers of HeyGen, and it's completely free.\nIt's called HyperFrames, and it already has over 106,000 stars on GitHub.\nYou just tell your AI agent what video you want.\nThen it writes every scene as plain HTML, and HyperFrames renders it to an MP4 on your own computer.\nNo watermark, no timeline, no editing skills.\nThe first thing it does is turn a website into a launch video.\nThe second is motion graphics, 3D titles and cartoon explainers.\nAnd the best part is that it even converts a Remotion project.\nPlus, it comes with about 450 ready-made blocks, so your agent doesn't start from zero.\nSo instead of paying for an editor, you type one command and ask for your video.\nSo if you want to try this for yourselves, just comment VIDEO down below and I'll send you the setup directly.",
+  "sources": [
+   {
+    "url": "https://github.com/heygen-com/hyperframes",
+    "outlet": "GitHub README (HeyGen)",
+    "tier": "A",
+    "date": "2026-12-15"
+   },
+   {
+    "url": "https://hyperframes.heygen.com",
+    "outlet": "HyperFrames site (HeyGen)",
+    "tier": "A",
+    "date": "2026-12-15"
+   },
+   {
+    "url": "https://github.com/heygen-com/hyperframes/releases",
+    "outlet": "GitHub releases v0.10.46",
+    "tier": "A",
+    "date": "2026-12-15"
+   }
+  ],
+  "quotes": [
+   "HeyGen's AI video editor for people and agents. - https://github.com/heygen-com/hyperframes",
+   "Make videos with your AI agent. Free and open source. - https://hyperframes.heygen.com",
+   "compositions are HTML files with data attributes. No React requirement, no proprietary timeline format. - https://github.com/heygen-com/hyperframes",
+   "videos rendered on your own computer have no watermark (site) ; 106.6k stars, Apache 2.0 - GitHub",
+   "about 450 ready-made blocks in the registry - README"
+  ],
+  "visual_ideas": [
+   "t=0: website-to-launch MP4 playing in a glass window with presenter",
+   "terminal: npx skills add heygen-com/hyperframes, then npx hyperframes init and render",
+   "preview window showing the HTML scene next to the rendered MP4",
+   "GitHub page with 106K star counter",
+   "Remotion-to-HyperFrames demo clip",
+   "comment VIDEO end card"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "A free HeyGen video editor driven by your coding agent, found before most people know it.",
+   "who": "the friend who makes YouTube or Instagram videos",
+   "proof_2s": "The website-to-launch video playing in full motion",
+   "try_today": "Free, Node 22 + FFmpeg, one npx command in Claude Code"
+  },
+  "footage": [
+   {
+    "kind": "demo video",
+    "url": "https://static.heygen.ai/hyperframes-oss/homepage/showcase/hq/website-to-launch-v1.mp4",
+    "shows": "website turned into a launch video"
+   },
+   {
+    "kind": "demo video",
+    "url": "https://static.heygen.ai/hyperframes-oss/site/studio-launch-nib-sf-audio.mp4",
+    "shows": "studio launch film"
+   },
+   {
+    "kind": "cli run",
+    "url": "https://github.com/heygen-com/hyperframes",
+    "shows": "npx hyperframes init / preview / render"
+   }
+  ],
+  "pack": "Setup pack: the npx skills add command, init/preview/render steps, requirements (Node 22.19+, FFmpeg) and the repo link.",
+  "automation": {
+   "needed": true,
+   "why": "Tool reveal with setup commands to send",
+   "keyword": "VIDEO",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the setup you asked for",
+   "entry_button": "Send me the setup",
+   "delivery_message": "Here you go: the HyperFrames repo with the install commands in the README:",
+   "resource_url": "https://github.com/heygen-com/hyperframes",
+   "link_label": "Open HyperFrames",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 2,
+  "title": "Context Mode: free plugin that stops Claude Code burning its limit",
+  "angle": "Felt daily pain (hitting the Claude limit); 41K stars, 99% smaller context claim (author benchmark).",
+  "seconds": 42,
+  "type": "tool",
+  "script": "Never hitting your Claude Code limit is easier than you think, and this plugin is completely free.\nIt's called Context Mode, and it has over 40,000 stars on GitHub.\nNormally every tool output gets dumped into your context window, and that's what burns your limit.\nInstead, Context Mode runs the work in a local sandbox and saves the full output in a SQLite index.\nThen your agent only gets the part it asks for.\nThe first install is two Claude Code commands.\nThe second is nothing, because it just works in the background.\nAnd the best part is the author's own benchmark: one debugging session went from about 281,000 bytes to 3,000 bytes in context.\nPlus, it works with Codex, Gemini CLI and eight more agents.\nSo if you want to try this for yourselves, just comment LIMIT down below and I'll send you the setup directly.",
+  "sources": [
+   {
+    "url": "https://github.com/mksglu/context-mode",
+    "outlet": "GitHub README (author)",
+    "tier": "A",
+    "date": "2026-12-15"
+   },
+   {
+    "url": "https://github.com/mksglu/context-mode/releases",
+    "outlet": "GitHub releases v2.2.20",
+    "tier": "A",
+    "date": "2026-12-13"
+   }
+  ],
+  "quotes": [
+   "A free, local plugin for 11 coding agents. - https://github.com/mksglu/context-mode",
+   "Median reply is 99.4% smaller than the raw output (36 bench rows, author benchmark). - README",
+   "Full debugging session: 281,261 B raw to 3,266 B in context. - README",
+   "Install: claude plugin marketplace add mksglu/context-mode ; claude plugin install context-mode@context-mode - README"
+  ],
+  "visual_ideas": [
+   "t=0: Claude Code context bar/limit warning then the same session after, tiny",
+   "terminal install commands",
+   "README benchmark table zoom 281,261 B to 3,266 B",
+   "GitHub 41K stars counter",
+   "comment LIMIT card"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "A plugin that cuts what eats your Claude limit.",
+   "who": "the friend always complaining they hit the Claude limit",
+   "proof_2s": "Limit warning then the context meter after install",
+   "try_today": "Free, two commands in Claude Code"
+  },
+  "footage": [
+   {
+    "kind": "cli run",
+    "url": "https://github.com/mksglu/context-mode",
+    "shows": "install and a real session, we record it ourselves"
+   },
+   {
+    "kind": "readme image",
+    "url": "https://github.com/mksglu/context-mode/raw/main/docs/assets/readme/hero-light.png",
+    "shows": "hero image (static)"
+   }
+  ],
+  "pack": "Setup pack: the 2 Claude Code install commands, the Gemini/npm variants and the repo link with the benchmark table.",
+  "automation": {
+   "needed": true,
+   "why": "Tool with install commands to send",
+   "keyword": "LIMIT",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the setup you asked for",
+   "entry_button": "Send me the setup",
+   "delivery_message": "Here you go: Context Mode with the install commands:",
+   "resource_url": "https://github.com/mksglu/context-mode",
+   "link_label": "Open Context Mode",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 3,
+  "title": "Hermes Agent: 273K-star free agent you chat with on Telegram",
+  "angle": "Huge open-source agent (273K stars, v1.0.4 Dec 14), free and MIT, mass appeal beyond developers.",
+  "seconds": 40,
+  "type": "tool",
+  "script": "This free AI agent has over 270,000 stars on GitHub, and you can run it from Telegram.\nIt's called Hermes Agent, built by Nous Research, and it's MIT licensed.\nYou install it with one line in your terminal.\nThen you pick any model you want, and chat with it on Telegram, Discord, Slack or WhatsApp.\nThe first thing it does is learn from your sessions and turn them into skills.\nThe second is a built-in scheduler, so it can run jobs for you and message you the result.\nAnd the best part is that it runs on a cheap server, Docker or your own laptop.\nPlus, native Windows works without WSL.\nSo instead of paying for another assistant app, you run your own.\nSo if you want to try this for yourselves, just comment HERMES down below and I'll send you the setup directly.",
+  "sources": [
+   {
+    "url": "https://github.com/NousResearch/hermes-agent",
+    "outlet": "GitHub README (Nous Research)",
+    "tier": "A",
+    "date": "2026-12-15"
+   },
+   {
+    "url": "https://hermes-agent.nousresearch.com/docs",
+    "outlet": "Hermes docs (Nous Research)",
+    "tier": "A",
+    "date": "2026-12-14"
+   },
+   {
+    "url": "https://github.com/NousResearch/hermes-agent/releases",
+    "outlet": "GitHub releases v1.0.4",
+    "tier": "A",
+    "date": "2026-12-14"
+   }
+  ],
+  "quotes": [
+   "The self-improving AI agent built by Nous Research. - README",
+   "It's the only agent with a built-in learning loop - README",
+   "Use any model you want - README",
+   "Built-in cron scheduler with delivery to any platform - README",
+   "Native Windows runs Hermes without WSL - README"
+  ],
+  "visual_ideas": [
+   "t=0: Telegram chat with Hermes answering (screen-record of our own install)",
+   "terminal curl install and hermes launch",
+   "README feature list zoom",
+   "273K star counter",
+   "comment HERMES card"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "A free agent you control from your phone chat app.",
+   "who": "the friend who wants a personal AI assistant without paying",
+   "proof_2s": "Telegram chat with the agent replying",
+   "try_today": "Free, one curl line"
+  },
+  "footage": [
+   {
+    "kind": "cli run",
+    "url": "https://github.com/NousResearch/hermes-agent",
+    "shows": "install and hermes in terminal, we record it ourselves"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://hermes-agent.nousresearch.com",
+    "shows": "product site"
+   }
+  ],
+  "pack": "Setup pack: install line for Mac/Linux and Windows, how to connect Telegram, and the docs link.",
+  "automation": {
+   "needed": true,
+   "why": "Tool with setup to send",
+   "keyword": "HERMES",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the setup you asked for",
+   "entry_button": "Send me the setup",
+   "delivery_message": "Here you go: Hermes Agent docs and install:",
+   "resource_url": "https://hermes-agent.nousresearch.com/docs",
+   "link_label": "Open the docs",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 4,
+  "title": "3 free GitHub repos that level up Claude Code",
+  "angle": "Roundup of three trending free repos (338K, 41K, 106K stars) with install commands, highly saveable.",
+  "seconds": 35,
+  "type": "learning",
+  "script": "These are the 3 free GitHub repos that make your Claude Code 10 times better, and they're all trending right now.\nThe first is Superpowers, with over 338,000 stars, which makes Claude brainstorm, plan, write tests first, and review its own code.\nThe second is Context Mode, which keeps tool output out of your context window so you hit your limit later.\nAnd finally, HyperFrames from HeyGen, which lets Claude Code render real videos from HTML.\nAll three install with one or two commands.\nPlus, they also work with Codex and Gemini CLI.\nThere's a fourth one I couldn't fit in here, so comment REPOS and I'll send you the full list with every install command.",
+  "sources": [
+   {
+    "url": "https://github.com/obra/superpowers",
+    "outlet": "GitHub README (obra)",
+    "tier": "A",
+    "date": "2026-12-12"
+   },
+   {
+    "url": "https://github.com/mksglu/context-mode",
+    "outlet": "GitHub README (author)",
+    "tier": "A",
+    "date": "2026-12-15"
+   },
+   {
+    "url": "https://github.com/heygen-com/hyperframes",
+    "outlet": "GitHub README (HeyGen)",
+    "tier": "A",
+    "date": "2026-12-15"
+   },
+   {
+    "url": "https://github.com/trending",
+    "outlet": "GitHub Trending",
+    "tier": "A",
+    "date": "2026-12-16"
+   }
+  ],
+  "quotes": [
+   "a complete software development methodology for your coding agents - https://github.com/obra/superpowers",
+   "Superpowers install: /plugin install superpowers@claude-plugins-official - README (338.5k stars, MIT)",
+   "A free, local plugin for 11 coding agents - https://github.com/mksglu/context-mode",
+   "HeyGen's AI video editor for people and agents - https://github.com/heygen-com/hyperframes"
+  ],
+  "visual_ideas": [
+   "t=0: Claude Code running a Superpowers plan with tests",
+   "three glass repo cards with star counters",
+   "terminal install lines for each",
+   "HyperFrames demo MP4 clip",
+   "comment REPOS card"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "Three trending repos most Claude Code users haven't installed.",
+   "who": "the developer friend using Claude Code",
+   "proof_2s": "Claude Code planning and writing tests, star counters on screen",
+   "try_today": "Free, install commands in the DM"
+  },
+  "footage": [
+   {
+    "kind": "cli run",
+    "url": "https://github.com/obra/superpowers",
+    "shows": "Claude Code brainstorm, plan, TDD loop recorded by us"
+   },
+   {
+    "kind": "demo video",
+    "url": "https://static.heygen.ai/hyperframes-oss/homepage/showcase/hq/website-to-launch-v1.mp4",
+    "shows": "HyperFrames output"
+   },
+   {
+    "kind": "cli run",
+    "url": "https://github.com/mksglu/context-mode",
+    "shows": "install and session"
+   }
+  ],
+  "pack": "The 3 repos with every install command (Codex and Gemini variants too), plus a fourth bonus repo: mattpocock/skills.",
+  "automation": {
+   "needed": true,
+   "why": "Roundup list to send",
+   "keyword": "REPOS",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the list you asked for",
+   "entry_button": "Send me the list",
+   "delivery_message": "Here you go: Superpowers, with the other two repos and install commands in the DM pack:",
+   "resource_url": "https://github.com/obra/superpowers",
+   "link_label": "Open Superpowers",
+   "link_checked": true
+  }
+ }
+]

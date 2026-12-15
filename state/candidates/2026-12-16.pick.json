@@ -1,0 +1,15 @@
+{
+ "n": 2,
+ "why": "Hitting the Claude limit is a pain every Claude Code user feels, and the install is two commands. 41K stars and a measured 99% context cut give it a hard proof number.",
+ "runner_up": 1,
+ "avoid": [
+  {
+   "n": 3,
+   "why": "Little real footage, we must record it ourselves, and the audience is less Claude-focused"
+  },
+  {
+   "n": 4,
+   "why": "Overlaps options 1 and 2 and the covered repos have no official demo video"
+  }
+ ]
+}
