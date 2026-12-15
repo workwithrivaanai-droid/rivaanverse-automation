@@ -1,289 +1,270 @@
 [
  {
   "n": 1,
-  "title": "Superpowers: Claude Code plans, tests and reviews before it codes (free)",
-  "angle": "Over 1,000,000 installs on Anthropic's marketplace; fixes the pain of messy AI code",
-  "seconds": 39,
+  "title": "OpenAI Skydive: ChatGPT runs your Mac at the speed of speech",
+  "angle": "The biggest name in AI launched a way to talk and watch your computer do the work, 17x faster than before",
+  "seconds": 38,
   "type": "tool",
-  "script": "Claude Code can now plan, test and review its own code, and it's completely free.\nIt's called Superpowers, and over 1,000,000 people have already installed it from Anthropic's own marketplace.\nYou type one command to install it. Then you tell Claude what you want to build.\nInstead of jumping straight into code, it asks you questions first and shows you a design to approve.\nNext, it breaks the work into small tasks, writes the tests first, and runs a fresh agent on each task.\nAnd the best part is that every task gets a code review before it moves on, so you catch bugs while they are small.\nPlus it works in its own git branch, so your main code stays safe.\nSo instead of fixing messy AI code for hours, you just approve the plan and let it work.\nSo if you want to try this for yourselves, just comment POWERS down below and I'll send you the setup directly.",
+  "script": "OpenAI just launched Skydive, and it lets ChatGPT use your Mac as fast as you can talk.\nIt's called Skydive, it lives inside the ChatGPT desktop app, and OpenAI says it is 17 times faster than ChatGPT's old computer use.\nYou just speak or type what you want.\nThen it sees your screen, clicks, types and moves between your apps while you watch.\nOn OpenAI's own benchmark, a task that took about 11 minutes now takes about 2.\nAnd the best part is you stay in control.\nMove your mouse and it hands control straight back to you.\nPlus it pauses and asks first before it sends a message or deletes a file for good.\nIt's rolling out now on Mac for Pro users outside the EU, UK and Switzerland, and for Business Premium users everywhere.\nSo if you want to try this for yourselves, just comment SKYDIVE down below and I'll send you the setup guide directly.",
   "sources": [
    {
-    "url": "https://github.com/obra/superpowers",
-    "outlet": "GitHub (obra/superpowers README)",
+    "url": "https://openai.com/index/meet-skydive/",
+    "outlet": "OpenAI",
     "tier": "A",
-    "date": "2026-12-16"
+    "date": "2026-12-14"
    },
    {
-    "url": "https://claude.com/plugins/superpowers",
-    "outlet": "claude.com plugin listing (Anthropic verified)",
-    "tier": "A",
-    "date": "2026-12-16"
+    "url": "https://www.cnbc.com/2026/12/14/openai-rolls-out-skydive-lets-users-control-computer-by-talking-to-it.html",
+    "outlet": "CNBC",
+    "tier": "B",
+    "date": "2026-12-14"
    }
   ],
   "quotes": [
-   "Installs 1,009,371; \"Core skills library for Claude Code: TDD, debugging, collaboration patterns, and proven techniques.\" - https://claude.com/plugins/superpowers",
-   "\"An agentic skills framework & software development methodology that works.\" - https://github.com/obra/superpowers",
-   "Install: /plugin install superpowers@claude-plugins-official - https://github.com/obra/superpowers"
+   "Response time is 17x faster on Default and 26x on Fastest vs existing computer use; OSWorld 2.1: about 2 minutes instead of 11 at similar accuracy - https://openai.com/index/meet-skydive/",
+   "Moving the mouse takes control back; pauses for review before sending a message or permanently deleting files - https://openai.com/index/meet-skydive/",
+   "Rolling out to Pro users outside the EEA, Switzerland and UK, and Business Premium users globally - https://openai.com/index/meet-skydive/"
   ],
   "visual_ideas": [
-   "Terminal: Claude asking clarifying questions and showing a design to approve",
-   "/plugin install superpowers@claude-plugins-official typed live",
-   "claude.com listing with 1,009,371 installs counter",
-   "README workflow list: brainstorming, writing-plans, worktrees, TDD, code review",
-   "Claude working a task list with subagents, tests going green"
+   "Official launch video: voice request, cursor moving by itself",
+   "Counter 0 to 17x faster",
+   "Bar: 11 min vs 2 min",
+   "Mouse moves, control returns",
+   "Pause prompt before send",
+   "Availability card"
   ],
   "share": {
    "score": 3,
-   "secret": "The plugin over a million Claude Code users already have that makes it plan first",
-   "who": "the friend who vibe-codes with Claude Code",
-   "proof_2s": "Terminal: Claude asks questions and shows a design plan before writing code",
-   "try_today": "One /plugin install command, free, MIT"
+   "secret": "Talk to your Mac and watch it work live",
+   "who": "the friend who lives in ChatGPT Pro",
+   "proof_2s": "Mac screen being operated by voice in the official launch clip",
+   "try_today": "Only Pro / Business Premium users on Mac Notes: Skydive is real (launched 2026-12-14). It is NOT free: Pro/Business Premium on Mac only, so try_today is limited."
   },
   "footage": [
    {
-    "kind": "cli run",
-    "url": "https://github.com/obra/superpowers",
-    "shows": "install and run a build; Claude brainstorms, plans, tests, reviews"
+    "kind": "demo video",
+    "url": "https://x.com/OpenAI/status/2132557293476823050",
+    "shows": "Official OpenAI launch post video: speak a request and Skydive operates the Mac screen"
    },
    {
-    "kind": "web app recording",
-    "url": "https://claude.com/plugins/superpowers",
-    "shows": "1,009,371 installs, Anthropic verified"
+    "kind": "demo video",
+    "url": "https://openai.com/index/meet-skydive/",
+    "shows": "Official page screenshots and link to the launch livestream (2048, email draft, graphic demos per CNBC)"
    }
   ],
-  "pack": "Setup: both install commands, the 7-step workflow list, and 3 starter prompts",
+  "pack": "Setup guide: the official page, update-the-app steps, safety controls, plan hours table",
   "automation": {
    "needed": true,
-   "why": "Resource is the repo with install commands",
-   "keyword": "POWERS",
+   "why": "Delivers the official page plus setup checklist",
+   "keyword": "SKYDIVE",
    "comment_reply": "Sent! Check your DMs",
-   "dm_prompt": "Hey! Here's the setup you asked for",
-   "entry_button": "Send me the setup",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send me the link",
    "delivery_message": "Here you go:",
-   "resource_url": "https://github.com/obra/superpowers",
-   "link_label": "Open Superpowers",
+   "resource_url": "https://openai.com/index/meet-skydive/",
+   "link_label": "Open the official page",
    "link_checked": true
   }
  },
  {
   "n": 2,
-  "title": "Claude Code auto mode: stop approving every command",
-  "angle": "The permission-prompt pain every Claude Code user feels, solved with a classifier on all plans",
-  "seconds": 39,
+  "title": "OpenAI just killed the tutorial video",
+  "angle": "Skydive circles where to click while you learn any app, or does the task itself",
+  "seconds": 37,
   "type": "tool",
-  "script": "Claude Code can now stop asking you permission for every single command, and it still blocks the dangerous ones.\nIt's called auto mode, it's available on all plans, and it's been the default since version 2.1.283.\nA second Claude model checks every action before it runs.\nNormally you sit there pressing yes again and again. Instead, safe things like editing files in your project and installing your listed packages just run.\nBut things like force pushes, production deploys, and curl pipe bash get blocked.\nAnd the best part is that it pauses itself and asks you again if it blocks 3 times in a row or 20 times in total.\nPlus you can start it with one line, claude dash dash permission mode auto, or press shift tab to switch.\nSo instead of babysitting your terminal, you just let Claude work.\nSo if you want to try this for yourselves, just comment AUTO down below and I'll send you the setup directly.",
+  "script": "OpenAI just killed the tutorial video, because ChatGPT can now show you exactly where to click.\nIt's called Skydive, and it watches your screen live while you talk to it.\nAsk it to teach you layer masks in a photo editor, and it circles the exact spot on your screen.\nThen you draw or type right on the screen, and it reads your notes as an overlay.\nYou can even change the colors of those annotations.\nAnd the best part is you can skip learning and let it do the task for you, at 17 times the speed of ChatGPT's old computer use.\nPlus you can stop it any time, with the stop button or by pressing Escape twice.\nIt's in the ChatGPT Mac app for Pro and Business Premium users, and Windows is coming soon.\nSo if you want to try this for yourselves, just comment LEARN down below and I'll send you the link directly.",
   "sources": [
    {
-    "url": "https://code.claude.com/docs/en/permission-modes",
-    "outlet": "Claude Code docs: permission modes",
+    "url": "https://openai.com/index/meet-skydive/",
+    "outlet": "OpenAI",
     "tier": "A",
-    "date": "2026-12-16"
+    "date": "2026-12-14"
    },
    {
-    "url": "https://code.claude.com/docs/en/changelog",
-    "outlet": "Claude Code changelog 2.1.347",
-    "tier": "A",
+    "url": "https://www.cnbc.com/2026/12/14/openai-rolls-out-skydive-lets-users-control-computer-by-talking-to-it.html",
+    "outlet": "CNBC",
+    "tier": "B",
     "date": "2026-12-14"
    }
   ],
   "quotes": [
-   "\"A classifier model reviews actions before they run and blocks the ones it judges risky.\" - permission-modes docs",
-   "\"Auto mode reduces permission prompts but does not guarantee safety.\" - permission-modes docs",
-   "\"if the classifier blocks an action 3 times in a row or 20 times total, auto mode pauses and Claude Code resumes prompting.\" - permission-modes docs",
-   "\"Added a prompt to allow an action that auto mode blocked, shown when Claude stops without it.\" - changelog 2.1.347 (Dec 14)",
-   "Blocked: \"Force push\", \"Downloading and executing code, like curl | bash\", \"Production deploys and migrations\" - docs; plans: \"All plans.\""
+   "Asking Skydive to teach layer masks in a photo editor, with it circling where to click on screen - https://openai.com/index/meet-skydive/",
+   "Using on-screen text, drawings, and annotations as an overlay, with customizable colors - https://openai.com/index/meet-skydive/",
+   "Stop with the on-screen stop button or pressing Escape twice - https://openai.com/index/meet-skydive/",
+   "Windows support coming soon - https://openai.com/index/meet-skydive/"
   ],
   "visual_ideas": [
-   "Terminal full of 'Allow this command? yes' prompts (the pain)",
-   "claude --permission-mode auto typed",
-   "Shift+Tab cycling the mode indicator to auto",
-   "Claude editing files and installing packages with no prompts",
-   "A force push getting blocked by the classifier"
+   "Photo editor with circle on the button (from official clip)",
+   "Drawing overlay in color",
+   "Escape key twice",
+   "17x counter",
+   "Mac app + Windows soon card"
   ],
   "share": {
    "score": 3,
-   "secret": "A built-in mode most people still run past with endless yes presses",
-   "who": "the friend who complains about Claude Code prompts",
-   "proof_2s": "Terminal flooded with permission prompts, then the same task running untouched",
-   "try_today": "One flag or Shift+Tab, free, on all plans"
+   "secret": "AI that teaches you apps live on your screen",
+   "who": "the friend learning Photoshop or video editing",
+   "proof_2s": "A red circle appearing on the exact button in a photo editor",
+   "try_today": "Pro/Business Premium on Mac only Notes: Skydive is real (launched 2026-12-14). It is NOT free: Pro/Business Premium on Mac only, so try_today is limited."
   },
   "footage": [
    {
-    "kind": "cli run",
-    "url": "https://code.claude.com/docs/en/permission-modes",
-    "shows": "same task in default vs auto mode; a blocked force push"
+    "kind": "demo video",
+    "url": "https://x.com/OpenAI/status/2132557293476823050",
+    "shows": "Official OpenAI launch post video: speak a request and Skydive operates the Mac screen"
+   },
+   {
+    "kind": "demo video",
+    "url": "https://openai.com/index/meet-skydive/",
+    "shows": "Official page screenshots and link to the launch livestream (2048, email draft, graphic demos per CNBC)"
    }
   ],
-  "pack": "Setup: the flag, the Shift+Tab trick, the settings.json default, and the list of what is blocked vs allowed",
+  "pack": "Link to the official page plus a list of example prompts to try",
   "automation": {
    "needed": true,
-   "why": "Official Anthropic guide delivers the setup",
-   "keyword": "AUTO",
+   "why": "Delivers the official page and starter prompts",
+   "keyword": "LEARN",
    "comment_reply": "Sent! Check your DMs",
-   "dm_prompt": "Hey! Here's the setup you asked for",
-   "entry_button": "Send me the setup",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send me the link",
    "delivery_message": "Here you go:",
-   "resource_url": "https://code.claude.com/docs/en/permission-modes",
-   "link_label": "Open the guide",
+   "resource_url": "https://openai.com/index/meet-skydive/",
+   "link_label": "Open the official page",
    "link_checked": true
   }
  },
  {
   "n": 3,
-  "title": "Kronos: free AI trained on 12B candlesticks forecasts price charts",
-  "angle": "Open-source ChatGPT-style model for stock and crypto charts, with a live demo",
-  "seconds": 39,
-  "type": "tool",
-  "script": "This free AI was trained on over 12 billion candlestick records from 45 global exchanges, and it forecasts price charts.\nIt's called Kronos, an open source model with nearly 50,000 stars on GitHub, accepted at AAAI 2026.\nYou give it the open, high, low, close and volume history of any chart.\nThen it predicts the next candles, the same way ChatGPT predicts the next word.\nThe first thing you can try is the live demo, which forecasts Bitcoin for the next 24 hours.\nThe second is the backtest example, which compares a strategy against a benchmark.\nAnd the best part is that the paper reports a 93 percent better ranking score than the leading time series model.\nPlus it's MIT licensed, so you can use it for free.\nNow, it's a forecast, not financial advice, so treat it like a research tool.\nSo if you want to try this for yourselves, just comment KRONOS down below and I'll send you the link directly.",
+  "title": "Skydive: two men with muscular dystrophy edit video by voice",
+  "angle": "The human side of the OpenAI launch: a computer you can run with your voice",
+  "seconds": 42,
+  "type": "story",
+  "script": "OpenAI just showed two men with muscular dystrophy editing a video with their voice, using Skydive.\nIt's called Skydive, a new ChatGPT mode on Mac that sees your screen, then clicks, types and navigates for you, up to 17 times faster than before.\nAt the launch, OpenAI showed Danny Kurtzman and Steve Way, who both have forms of muscular dystrophy, using it to edit a video.\nSam Altman said, \"You can work with your computer in a totally new way.\"\nHere's how it works.\nYou talk or type, it watches your screen live, and it does the clicking.\nPlus you can interrupt it at any moment, and OpenAI says it doesn't save your screen video or your microphone audio.\nAnd the best part is OpenAI says it could help anyone who struggles with typing or using a mouse.\nRight now it's for Pro users outside the EU, UK and Switzerland, and Business Premium users worldwide.\nSo if you want to see the full story for yourselves, just comment ACCESS down below and I'll send you the link directly.",
   "sources": [
    {
-    "url": "https://github.com/shiyu-coder/Kronos",
-    "outlet": "GitHub (Kronos README)",
+    "url": "https://openai.com/index/meet-skydive/",
+    "outlet": "OpenAI",
     "tier": "A",
-    "date": "2026-12-16"
+    "date": "2026-12-14"
    },
    {
-    "url": "https://arxiv.org/abs/2508.02739",
-    "outlet": "arXiv paper",
-    "tier": "A",
-    "date": "2025-08-02"
+    "url": "https://www.cnbc.com/2026/12/14/openai-rolls-out-skydive-lets-users-control-computer-by-talking-to-it.html",
+    "outlet": "CNBC",
+    "tier": "B",
+    "date": "2026-12-14"
    }
   ],
   "quotes": [
-   "\"over 12 billion K-line records from 45 global exchanges\" - https://arxiv.org/abs/2508.02739",
-   "\"Kronos excels in a zero-shot setting across a diverse set of financial tasks.\" - arXiv",
-   "RankIC improved 93% over the leading time series foundation model - arXiv abstract",
-   "\"Kronos has been accpeted by AAAI 2026\"; MIT License; 49.4k stars - GitHub README"
+   "Danny Kurtzman and Steve Way, who both have forms of muscular dystrophy, used Skydive to edit a video; Sam Altman: \"You can work with your computer in a totally new way.\" - https://www.cnbc.com/2026/12/14/openai-rolls-out-skydive-lets-users-control-computer-by-talking-to-it.html",
+   "Screen images, video and microphone audio are not saved during use; a transcript, screen summary and action record may be kept if safety checks flag a concern - https://openai.com/index/meet-skydive/"
   ],
   "visual_ideas": [
-   "Live demo page forecasting BTC/USDT next 24 h",
-   "README forecast plot: ground truth vs model",
-   "Backtest cumulative return chart",
-   "GitHub page: 49.4k stars, MIT",
-   "Candlestick chart with predicted candles appearing"
+   "Launch video clips of voice editing",
+   "Kurtzman/Way names card",
+   "Altman quote card",
+   "17x counter",
+   "Availability card"
   ],
   "share": {
    "score": 3,
-   "secret": "A free foundation model for charts most traders have never heard of",
-   "who": "the friend who trades crypto or stocks",
-   "proof_2s": "Chart with forecast candles drawing in",
-   "try_today": "Open the live demo in a browser, free"
+   "secret": "The launch story most people will miss",
+   "who": "anyone who works in accessibility or tech",
+   "proof_2s": "Video timeline being edited by voice",
+   "try_today": "Limited to Pro/Business Premium Mac users Notes: Skydive is real (launched 2026-12-14). It is NOT free: Pro/Business Premium on Mac only, so try_today is limited. Check the Way/Kurtzman clip exists in the livestream before building."
   },
   "footage": [
    {
-    "kind": "web app recording",
-    "url": "https://shiyu-coder.github.io/Kronos-demo/",
-    "shows": "24 h BTC/USDT forecast"
+    "kind": "demo video",
+    "url": "https://x.com/OpenAI/status/2132557293476823050",
+    "shows": "Official OpenAI launch post video: speak a request and Skydive operates the Mac screen"
    },
    {
-    "kind": "readme gif",
-    "url": "https://github.com/shiyu-coder/Kronos",
-    "shows": "forecast and backtest example plots (static figures)"
+    "kind": "demo video",
+    "url": "https://openai.com/index/meet-skydive/",
+    "shows": "Official page screenshots and link to the launch livestream (2048, email draft, graphic demos per CNBC)"
    }
   ],
-  "pack": "Link list: the live demo, the GitHub repo, the paper, and a plain-words note that it is research, not advice",
+  "pack": "The official page plus CNBC story and the launch livestream",
   "automation": {
    "needed": true,
-   "why": "Repo has the demo link, paper and code",
-   "keyword": "KRONOS",
+   "why": "Delivers the official page plus the CNBC story",
+   "keyword": "ACCESS",
    "comment_reply": "Sent! Check your DMs",
-   "dm_prompt": "Hey! Here's the setup you asked for",
-   "entry_button": "Send me the setup",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send me the link",
    "delivery_message": "Here you go:",
-   "resource_url": "https://github.com/shiyu-coder/Kronos",
-   "link_label": "Open Kronos",
+   "resource_url": "https://openai.com/index/meet-skydive/",
+   "link_label": "Open the official page",
    "link_checked": true
   }
  },
  {
   "n": 4,
-  "title": "5 free Claude Code plugins Anthropic verified, 1M+ installs",
-  "angle": "A ready-made shortlist ranked by real install counts",
-  "seconds": 37,
-  "type": "evergreen",
-  "script": "These are the 5 free Claude Code plugins that Anthropic itself verified, and they have millions of installs.\nThe first is Frontend Design, with over 1.1 million installs, which stops your apps looking like generic AI designs.\nThe second is Superpowers, with over 1 million installs, which makes Claude plan and test before it codes.\nThe third is Code Review, with over 438,000 installs, which runs several agents on every pull request.\nThe fourth is Context7, with over 417,000 installs, which pulls the latest docs so Claude stops using old code.\nAnd finally, Playwright, from Microsoft, with over 319,000 installs, which lets Claude open a real browser and test your app.\nEach one installs with a single plugin command inside Claude Code.\nThere are more verified plugins I couldn't fit in here.\nSo if you want to try this for yourselves, comment PLUGINS down below and I'll send you the full list.",
+  "title": "Skydive fine print: 5 things before you turn it on",
+  "angle": "Plans, weekly hours, speed tiers, brakes and privacy in one checklist",
+  "seconds": 40,
+  "type": "learning",
+  "script": "OpenAI's new Skydive can control your whole Mac, so here are the 5 things to know before you turn it on.\nThe first is who gets it: Pro users outside the EU, UK and Switzerland, and Business Premium users everywhere.\nThe second is the limit, because it shares your ChatGPT and Codex usage.\nIf you spent it all, OpenAI estimates 5 hours a week on Pro 100, 10 on Pro 200, and 25 on Pro 500.\nThe third is speed, because the Fastest mode is only for Pro 500, and it gives you about 2.7 hours.\nThe fourth is the brakes: move your mouse to take over, press Escape twice to stop, and it pauses before sending messages or permanently deleting files.\nAnd finally, privacy: screen images, video and mic audio aren't saved, but if safety checks flag something, OpenAI may keep a transcript and a record of actions.\nSo if you want the checklist, just comment LIMITS down below and I'll send you the link directly.",
   "sources": [
    {
-    "url": "https://claude.com/plugins",
-    "outlet": "claude.com plugins directory",
+    "url": "https://openai.com/index/meet-skydive/",
+    "outlet": "OpenAI",
     "tier": "A",
-    "date": "2026-12-16"
+    "date": "2026-12-14"
    },
    {
-    "url": "https://claude.com/plugins/frontend-design",
-    "outlet": "claude.com listing: Frontend Design",
-    "tier": "A",
-    "date": "2026-12-16"
-   },
-   {
-    "url": "https://claude.com/plugins/code-review",
-    "outlet": "claude.com listing: Code Review",
-    "tier": "A",
-    "date": "2026-12-16"
-   },
-   {
-    "url": "https://claude.com/plugins/context7",
-    "outlet": "claude.com listing: Context7",
-    "tier": "A",
-    "date": "2026-12-16"
-   },
-   {
-    "url": "https://claude.com/plugins/playwright",
-    "outlet": "claude.com listing: Playwright",
-    "tier": "A",
-    "date": "2026-12-16"
-   },
-   {
-    "url": "https://claude.com/plugins/superpowers",
-    "outlet": "claude.com listing: Superpowers",
-    "tier": "A",
-    "date": "2026-12-16"
+    "url": "https://www.cnbc.com/2026/12/14/openai-rolls-out-skydive-lets-users-control-computer-by-talking-to-it.html",
+    "outlet": "CNBC",
+    "tier": "B",
+    "date": "2026-12-14"
    }
   ],
   "quotes": [
-   "Frontend Design: Installs 1,134,112 - https://claude.com/plugins/frontend-design",
-   "Superpowers: Installs 1,009,371 - https://claude.com/plugins/superpowers",
-   "Code Review: 438,525 installs; \"Automated code review for pull requests using multiple specialized agents with confidence-based scoring\" - https://claude.com/plugins/code-review",
-   "Context7: 417,801 installs; \"Context7 pulls current documentation straight from source repositories.\" - https://claude.com/plugins/context7",
-   "Playwright: 319,887 installs; \"Browser automation and end-to-end testing MCP server by Microsoft.\" - https://claude.com/plugins/playwright"
+   "Weekly hours if spent on Skydive: Pro 100 5, Pro 200 10, Pro 500 25 (Default), Pro 500 Fastest 2.7, Business Premium 5; Fastest only on Pro 500 - https://openai.com/index/meet-skydive/",
+   "Draws from existing ChatGPT and Codex usage limits - https://openai.com/index/meet-skydive/",
+   "Retain transcript, text summary of the screen and record of actions if safety checks flag a concern - https://openai.com/index/meet-skydive/"
   ],
   "visual_ideas": [
-   "Plugin directory with Anthropic verified badges",
-   "Each listing's install counter ticking up on its number",
-   "Frontend Design before/after of a generic page vs designed page",
-   "Code Review agents commenting on a PR",
-   "Playwright opening a real browser from Claude Code"
+   "Plan hours table animating",
+   "Mouse override and Escape x2",
+   "Privacy card",
+   "Availability map card"
   ],
   "share": {
    "score": 3,
-   "secret": "The verified plugins everyone uses, ranked by installs",
-   "who": "the friend just starting with Claude Code",
-   "proof_2s": "Install counters over 1,000,000 on the listings",
-   "try_today": "Each is one /plugin install command, free"
+   "secret": "The limits nobody reads",
+   "who": "the friend deciding whether to pay for Pro",
+   "proof_2s": "The weekly hours table on screen",
+   "try_today": "Informational; Pro/Business Premium only Notes: Skydive is real (launched 2026-12-14). It is NOT free: Pro/Business Premium on Mac only, so try_today is limited."
   },
   "footage": [
    {
-    "kind": "web app recording",
-    "url": "https://claude.com/plugins",
-    "shows": "listings with install counts and verified badges"
+    "kind": "demo video",
+    "url": "https://x.com/OpenAI/status/2132557293476823050",
+    "shows": "Official OpenAI launch post video: speak a request and Skydive operates the Mac screen"
    },
    {
-    "kind": "cli run",
-    "url": "https://claude.com/plugins/playwright",
-    "shows": "plugin install then Claude driving a browser"
+    "kind": "demo video",
+    "url": "https://openai.com/index/meet-skydive/",
+    "shows": "Official page screenshots and link to the launch livestream (2048, email draft, graphic demos per CNBC)"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://openai.com/index/meet-skydive/",
+    "shows": "Plans and usage table on the official page"
    }
   ],
-  "pack": "The full verified list with install commands, install counts and what each does",
+  "pack": "One-page checklist plus the official page",
   "automation": {
    "needed": true,
-   "why": "Official directory delivers the list",
-   "keyword": "PLUGINS",
+   "why": "Delivers official page and the checklist",
+   "keyword": "LIMITS",
    "comment_reply": "Sent! Check your DMs",
-   "dm_prompt": "Hey! Here's the setup you asked for",
-   "entry_button": "Send me the setup",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send me the link",
    "delivery_message": "Here you go:",
-   "resource_url": "https://claude.com/plugins",
-   "link_label": "Open the plugin list",
+   "resource_url": "https://openai.com/index/meet-skydive/",
+   "link_label": "Open the official page",
    "link_checked": true
   }
  }

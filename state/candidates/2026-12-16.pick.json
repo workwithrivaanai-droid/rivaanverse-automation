@@ -1,15 +1,15 @@
 {
- "n": 4,
- "why": "A big list of Anthropic-verified plugins with real install counts over 1,000,000 is easy to show and easy to send to a friend. It is fresh data pulled today from Anthropic's own pages.",
- "runner_up": 1,
+ "n": 1,
+ "why": "OpenAI is the biggest name and Skydive is a brand-new power with a clear proof number (17x faster, 11 minutes to 2). The launch video gives real footage from frame one.",
+ "runner_up": 2,
  "avoid": [
   {
    "n": 3,
-   "why": "Unknown name and a finance forecast tool, hedge needed; narrower audience"
+   "why": "Relies on the Kurtzman/Way clip and one quote seen only via CNBC; check the footage first"
   },
   {
-   "n": 2,
-   "why": "Auto mode has been the default since 2.1.283, so it is less of a secret"
+   "n": 4,
+   "why": "Informational with no on-screen result in the first seconds"
   }
  ]
 }
