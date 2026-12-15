@@ -33,7 +33,7 @@ echo "$RUNS" > "$RUNS_FILE"
 
 PROMPT="$(cat "$ROOT/pipeline/scripts_prompt.md")
 Today is $DAY. Repo root: $ROOT. Write the options to: $OUT
-${REEL_TOPIC:+The user asked for this topic today: $REEL_TOPIC}
+${REEL_TOPIC:+MANDATORY TOPIC (overrides the topic filter, the 48 h freshness rule and any default story picks above): the user chose this topic: [$REEL_TOPIC]. ALL 4 options must be about exactly this topic, as 4 different angles on it. First web-search the topic as written (it is often a brand-new launch or news story, e.g. a product name you may not know yet: search it together with AI/tech company names before deciding what it means). Do NOT replace it with Claude Code or any other story. If after searching you truly cannot find what it refers to, still write all 4 options on your best-supported reading of it and say so in the notes of each option.}
 ${AVOID:+The user did not like these options offered earlier today; write 4 DIFFERENT stories (no repeats of these): $AVOID}"
 cd "$ROOT"
 claude -p "$PROMPT" --dangerously-skip-permissions --max-turns 200 --output-format text \
