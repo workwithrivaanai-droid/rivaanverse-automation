@@ -125,5 +125,22 @@
    "pauses_gt_0.35s": 0
   },
   "keyword": "GRILL"
+ },
+ {
+  "date": "2026-12-16",
+  "story": "OpenAI Skydive: ChatGPT runs your Mac at the speed of speech",
+  "type": "tool",
+  "sources": [
+   "https://openai.com/index/meet-skydive/",
+   "https://www.cnbc.com/2026/12/14/openai-rolls-out-skydive-lets-users-control-computer-by-talking-to-it.html"
+  ],
+  "duration_s": 39.8,
+  "pace": {
+   "words": 158,
+   "words_per_s_raw": 3.6,
+   "words_per_s_cut": 4.01,
+   "pauses_gt_0.35s": 0
+  },
+  "keyword": "SKYDIVE"
  }
 ]
