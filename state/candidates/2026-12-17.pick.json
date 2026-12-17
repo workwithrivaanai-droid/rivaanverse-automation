@@ -1,0 +1,15 @@
+{
+ "n": 2,
+ "why": "Claude Code plus a free repo from HeyGen (108K stars) shows a finished video in frame 1, and it is the style of Claude Code reels that hit 50-224K. It is a new power with a one-command install and scores 4 on the share test.",
+ "runner_up": 1,
+ "avoid": [
+  {
+   "n": 4,
+   "why": "Paid plans only (Pro, Max, Ultra), so most viewers cannot try it today"
+  },
+  {
+   "n": 1,
+   "why": "Not available in India yet, rollout is US, Canada, Australia, South Korea"
+  }
+ ]
+}

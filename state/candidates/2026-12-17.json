@@ -1,0 +1,257 @@
+[
+ {
+  "n": 1,
+  "title": "Google's free Gemini agent runs your errands",
+  "angle": "Google launched a free agent that handles Gmail, Calendar, price checks and even phone calls in one chat",
+  "seconds": 42,
+  "type": "tool",
+  "script": "Google just launched a free Gemini agent that runs your errands for you.\nIt's called the Gemini agent, it lives in a new Agent tab in the Gemini app, and it costs $0.\nYou just tell it what you need in one chat.\nThen it works across your apps and the web while you get on with your day.\nIt can put deadlines on your Calendar, draft replies in your Gmail, and compare prices online.\nAnd the best part is it sends a morning rundown and flags only what is urgent.\nPlus in the US it can call local businesses for you and check out with Google Pay.\nIt always asks for a quick approval before it sends a message or buys anything.\nIt's rolling out now in the US, Canada, Australia and South Korea, with more countries early next year.\nSo if you want to try this for yourselves, just comment AGENT down below and I'll send you the setup guide directly.",
+  "sources": [
+   {
+    "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+    "outlet": "Google (The Keyword)",
+    "tier": "A",
+    "date": "2026-12-14"
+   },
+   {
+    "url": "https://9to5google.com/2026/12/14/gemini-app-agent/",
+    "outlet": "9to5Google",
+    "tier": "B",
+    "date": "2026-12-14"
+   }
+  ],
+  "quotes": [
+   "help you tackle everyday tasks across your apps and the web in one continuous conversation - blog.google",
+   "at no cost to eligible users - blog.google",
+   "Starting today in the U.S., Canada, Australia, and South Korea; more countries early next year - blog.google",
+   "confirm important actions like sending messages or completing purchases with a quick voice or 1-tap approval - blog.google",
+   "calling businesses is only available in the U.S., CA, AU and NZ; Google Pay checkout only in the U.S. - blog.google",
+   "Published Dec 14 2026, free for all users, new Agent tab in side panel, morning briefing, nudges only when worth it - 9to5google"
+  ],
+  "visual_ideas": [
+   "Gemini app screen recording: tap the new Agent tab and type an errand",
+   "Gmail inbox with a drafted reply and a Calendar deadline appearing",
+   "Morning rundown notification on a phone",
+   "Approval prompt before a purchase or message",
+   "Map of the 4 countries"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "Most people have not opened the new Agent tab yet",
+   "who": "the friend who is always drowning in email",
+   "proof_2s": "Agent tab open, one chat showing it drafting a Gmail reply and adding a Calendar deadline",
+   "try_today": "Free in US, Canada, Australia, South Korea; open Gemini app and tap Agent (not available in India yet, say so in caption)"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://gemini.google.com",
+    "shows": "Agent tab running an errand across Gmail and Calendar (record on a US-eligible account) plus Google's launch visuals on the blog post"
+   }
+  ],
+  "pack": "Setup guide: how to find the Agent tab, how to link Gmail and Calendar, 5 starter errands to try, and the country list",
+  "automation": {
+   "needed": true,
+   "why": "Every option gets the comment-for-pack automation",
+   "keyword": "AGENT",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the pack you asked for",
+   "entry_button": "Send me the pack",
+   "delivery_message": "Here's your Gemini agent setup pack:",
+   "resource_url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+   "link_label": "Open the guide",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 2,
+  "title": "Claude Code can now make videos for free (HeyGen HyperFrames)",
+  "angle": "One free repo turns a plain prompt into a rendered MP4 inside Claude Code",
+  "seconds": 43,
+  "type": "tool",
+  "script": "Claude Code can now make full videos for you, completely free, if you install this one repo from HeyGen.\nIt's called HyperFrames, it has over 108,000 stars on GitHub, and it's open source.\nYou just type a prompt like, make a 15 second vertical promo with animated text and upbeat music.\nThen Claude Code builds the titles, captions, animation and layout, and renders an MP4.\nAnd the best part is rendering on your own computer is free, with no watermark.\nIt's super simple to set up.\nYou install Node and FFmpeg, run one install command for the skill, then start your prompt with Using slash hyperframes.\nPlus you can preview every change in the local Studio before you export.\nSo if you want to try this for yourselves, just comment VIDEO down below and I'll send you the full setup and prompts directly.",
+  "sources": [
+   {
+    "url": "https://github.com/heygen-com/hyperframes",
+    "outlet": "GitHub (HeyGen)",
+    "tier": "A",
+    "date": "2026-12-17"
+   },
+   {
+    "url": "https://help.heygen.com/en/articles/15001510-how-to-create-videos-with-hyperframes-by-heygen",
+    "outlet": "HeyGen Help Center",
+    "tier": "A",
+    "date": "2026-12-17"
+   }
+  ],
+  "quotes": [
+   "Open-source AI video editor: edit your own footage, or create and remake any video; 108.6k stars; a free, open-source framework (Apache 2.0); from AI coding agents like Claude Code, Codex and Cursor with skills - github.com/heygen-com/hyperframes (stars seen 2026-12-17)",
+   "The framework is free and open source, and rendering on your own computer is free; Videos from Studio and the command line have no watermark - help.heygen.com",
+   "Start your prompt with Using /hyperframes; install skills with npx skills add heygen-com/hyperframes; needs Node.js 22.19 or later and FFmpeg - help.heygen.com",
+   "Create a 15-second vertical video with warm colors, animated text, and upbeat music that ends with Visit us today - help.heygen.com"
+  ],
+  "visual_ideas": [
+   "README hero video of HyperFrames Studio making a launch video",
+   "Terminal: npx skills add heygen-com/hyperframes then a Using /hyperframes prompt",
+   "Rendered MP4 playing next to the prompt",
+   "GitHub page with 108.6k star counter",
+   "Studio preview with a change applied"
+  ],
+  "share": {
+   "score": 4,
+   "secret": "Almost nobody knows Claude Code can render finished video",
+   "who": "the friend who edits reels or runs a small brand",
+   "proof_2s": "Finished animated video playing, with the one-line prompt beside it",
+   "try_today": "Free, one npx command plus Node and FFmpeg"
+  },
+  "footage": [
+   {
+    "kind": "readme gif",
+    "url": "https://github.com/heygen-com/hyperframes",
+    "shows": "README hero video and Made with HyperFrames gallery"
+   },
+   {
+    "kind": "cli run",
+    "url": "https://help.heygen.com/en/articles/15001510-how-to-create-videos-with-hyperframes-by-heygen",
+    "shows": "Install the skill and render a 15 s promo in Claude Code"
+   }
+  ],
+  "pack": "Full setup (Node, FFmpeg, install command), 5 starter prompts, and the repo plus docs links",
+  "automation": {
+   "needed": true,
+   "why": "Every option gets the comment-for-pack automation",
+   "keyword": "VIDEO",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the pack you asked for",
+   "entry_button": "Send me the pack",
+   "delivery_message": "Here's your HyperFrames pack:",
+   "resource_url": "https://github.com/heygen-com/hyperframes",
+   "link_label": "Open the repo",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 3,
+  "title": "Gemini Live now keeps working after you hang up",
+  "angle": "Free voice AI that handles several tasks at once and finishes them across your apps after the call",
+  "seconds": 40,
+  "type": "tool",
+  "script": "Google just made Gemini Live keep working after you hang up, and it's completely free.\nIt's still called Gemini Live, and it now handles several requests at once, in over 70 languages.\nYou just talk, or point your camera or screen at something.\nThen it works across your apps, like sorting what it sees into a Google Sheets inventory list.\nGoogle says daily users have doubled in six months, and voice replies are more than 30 percent faster.\nAnd the best part is you can hang up and it keeps going, then notifies you when it's done.\nPlus it asks permission before it sends an email or edits a shared document.\nIt's rolling out on Android and iOS, though not in the UK or EEA yet.\nSo if you want to try this for yourselves, just comment LIVE down below and I'll send you the prompts directly.",
+  "sources": [
+   {
+    "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/",
+    "outlet": "Google (The Keyword)",
+    "tier": "A",
+    "date": "2026-12-14"
+   },
+   {
+    "url": "https://www.androidauthority.com/gemini-live-agentic-3746274/",
+    "outlet": "Android Authority",
+    "tier": "B",
+    "date": "2026-12-14"
+   }
+  ],
+  "quotes": [
+   "Gemini Live now handles multiple requests in parallel and continues working across your apps after you hang up - blog.google",
+   "rolling out for free in 70+ languages and dialects - blog.google",
+   "In the last six months, the number of people using Gemini Live each day has doubled; voice responses are more than 30 percent faster - blog.google",
+   "asks for permission before sending emails, editing shared documents, or updating calendar invites; Excludes the U.K. and EEA at this time - blog.google"
+  ],
+  "visual_ideas": [
+   "Phone screen: Gemini Live pointing camera at shelf items",
+   "Items appearing in a Google Sheets inventory list",
+   "Notification: task finished after hang up",
+   "Counter 30 percent faster and doubled",
+   "Permission prompt before sending an email"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "Live can finish jobs after the call, most people think it just chats",
+   "who": "the friend who runs a small shop or does inventory",
+   "proof_2s": "Camera on a shelf, Sheets list filling in",
+   "try_today": "Free on Android and iOS, update the Gemini app and open Live"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/",
+    "shows": "Google's launch demo visuals; plus our own screen recording of Gemini Live on a phone"
+   }
+  ],
+  "pack": "5 ready prompts for agentic Gemini Live plus the setup steps and what needs permission",
+  "automation": {
+   "needed": true,
+   "why": "Every option gets the comment-for-pack automation",
+   "keyword": "LIVE",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the pack you asked for",
+   "entry_button": "Send me the pack",
+   "delivery_message": "Here's your Gemini Live prompt pack:",
+   "resource_url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/",
+   "link_label": "Open the guide",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 4,
+  "title": "Claude can now build widgets for your phone Home Screen",
+  "angle": "Describe a widget in plain words and Claude puts it on your iPhone or Android Home Screen",
+  "seconds": 38,
+  "type": "story",
+  "script": "Claude can now build custom widgets for your phone's Home Screen, just by asking.\nIt works on iPhone and Android, and you describe the widget in plain words.\nYou just say, make me a widget with my next meeting and a join button.\nThen Claude pulls the details from a connected app and puts it on your Home Screen.\nAnthropic's own examples include meeting prep, a launch countdown and even a pickleball scoreboard.\nAnd the best part is it keeps updating after you close the app, usually every 15 to 60 minutes.\nPlus you can ask it to change the widget any time.\nNow, it's in beta on Pro, Max and Ultra plans only, and each widget counts toward your usage limits.\nSo if you want to try this for yourselves, just comment WIDGET down below and I'll send you the prompts directly.",
+  "sources": [
+   {
+    "url": "https://claude.com/blog/make-widgets",
+    "outlet": "Anthropic (Claude blog)",
+    "tier": "A",
+    "date": "2026-12-14"
+   },
+   {
+    "url": "https://www.macrumors.com/2026/12/14/claude-custom-home-screen-widgets-iphone/",
+    "outlet": "MacRumors",
+    "tier": "B",
+    "date": "2026-12-14"
+   }
+  ],
+  "quotes": [
+   "You can now build personal widgets for the things you want to check quickly on your phone - claude.com/blog/make-widgets",
+   "Widgets are available in beta on Pro, Max, and Ultra plans; require iOS 26.4 or later, or Android 12 or later - claude.com/blog/make-widgets",
+   "usually refreshing every 15 to 60 minutes; creating widgets and their requests count toward your plan's usage limits - claude.com/blog/make-widgets",
+   "Examples: meeting prep, launch countdown, pickleball scoreboard - claude.com/blog/make-widgets"
+  ],
+  "visual_ideas": [
+   "Phone Home Screen with a Claude meeting widget",
+   "Typing the widget prompt in the Claude app",
+   "Edit > Add Widget > Claude steps",
+   "Pickleball scoreboard and launch countdown examples",
+   "Plans card: Pro, Max, Ultra"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "A hidden Claude feature most users have not found",
+   "who": "the friend who lives in Claude or loves phone setups",
+   "proof_2s": "Finished widget on a Home Screen",
+   "try_today": "Paid plans only (Pro, Max, Ultra), so lower reach; one prompt"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://support.claude.com/en/articles/18999074",
+    "shows": "Screen-record the Claude app making a widget; Anthropic help guide for steps"
+   }
+  ],
+  "pack": "Widget prompt pack (5 ideas), setup steps for iPhone and Android, plan and limit notes",
+  "automation": {
+   "needed": true,
+   "why": "Every option gets the comment-for-pack automation",
+   "keyword": "WIDGET",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the pack you asked for",
+   "entry_button": "Send me the pack",
+   "delivery_message": "Here's your Claude widget pack:",
+   "resource_url": "https://claude.com/blog/make-widgets",
+   "link_label": "Open the guide",
+   "link_checked": true
+  }
+ }
+]
