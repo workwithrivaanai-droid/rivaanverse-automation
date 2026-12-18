@@ -142,5 +142,23 @@
    "pauses_gt_0.35s": 0
   },
   "keyword": "SKYDIVE"
+ },
+ {
+  "date": "2026-12-18",
+  "story": "Claude Code now has voice calls: Talk to Claude",
+  "type": "tool",
+  "sources": [
+   "https://claude.com/changelog/voice-conversations-in-claude-code",
+   "https://code.claude.com/docs/en/desktop",
+   "https://www.cnbc.com/2026/12/17/anthropic-claude-quick-write-voice-mode.html"
+  ],
+  "duration_s": 32.2,
+  "pace": {
+   "words": 136,
+   "words_per_s_raw": 3.97,
+   "words_per_s_cut": 4.34,
+   "pauses_gt_0.35s": 0
+  },
+  "keyword": "TALK"
  }
 ]
