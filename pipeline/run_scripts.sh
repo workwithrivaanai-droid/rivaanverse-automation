@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
-# 8 AM: Claude writes 4 script options to state/candidates/<date>.json; then each is sent to Telegram, plus a picker.
+# ~6 PM: Claude writes 4 script options for TOMORROW's 7 AM reel to state/candidates/<post date>.json; then each is sent to
+# Telegram, plus a picker. <post date> = tomorrow when run from noon on, else today (a manual morning run posts as soon as built).
 set -euo pipefail
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"; DAY="$(date +%F)"
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+if [ "$(date +%-H)" -ge 12 ]; then DAY="$(date -d tomorrow +%F)"; else DAY="$(date +%F)"; fi   # the POST date
 mkdir -p "$ROOT/state/candidates" "$ROOT/logs" "$HOME/.claude/skills"
 rm -rf "$HOME/.claude/skills/rivaan-reel"; cp -r "$ROOT/skill" "$HOME/.claude/skills/rivaan-reel"
 # Private references (brand rules, creator playbook): unpacked from a secret, never committed.
@@ -12,15 +14,15 @@ else
   echo "WARNING: PRIVATE_SKILL_BUNDLE not set; brand rules missing" >&2
 fi
 OUT="$ROOT/state/candidates/$DAY.json"
-# Don't send a second set on the same day when today's options already went out (e.g. after a manual run).
-if [ "${GITHUB_EVENT_NAME:-}" = "schedule" ] && [ -f "$OUT" ]; then echo "today's options already sent; skipping"; exit 0; fi
+# Don't send a second set when this post date's options already went out (e.g. after a manual run or the backup cron).
+if [ "${GITHUB_EVENT_NAME:-}" = "schedule" ] && [ -f "$OUT" ]; then echo "options for $DAY already sent; skipping"; exit 0; fi
 
 # Up to 3 sets of options per day: the "New scripts" button in Telegram asks for another set (REEL_RERUN=1).
 MAXRUNS=3; RUNS_FILE="$ROOT/state/candidates/$DAY.runs"
 RUNS="$(cat "$RUNS_FILE" 2>/dev/null || echo 0)"; RUNS=$((RUNS + 1))
 if [ "${REEL_RERUN:-}" = "1" ] && [ "$RUNS" -gt "$MAXRUNS" ]; then
   [ -n "${TELEGRAM_BOT_TOKEN:-}" ] && curl -sS -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
-    --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "text=Already made $MAXRUNS sets of scripts today (the daily limit). Pick one of the last set or skip today."
+    --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "text=Already made $MAXRUNS sets of scripts for $DAY (the daily limit). Pick one of the last set or skip."
   exit 0
 fi
 AVOID=""
@@ -32,9 +34,9 @@ fi
 echo "$RUNS" > "$RUNS_FILE"
 
 PROMPT="$(cat "$ROOT/pipeline/scripts_prompt.md")
-Today is $DAY. Repo root: $ROOT. Write the options to: $OUT
+Now: $(date '+%F %H:%M') IST. The reel posts on $DAY at 07:00 IST. Repo root: $ROOT. Write the options to: $OUT
 ${REEL_TOPIC:+MANDATORY TOPIC (overrides the topic filter, the 48 h freshness rule and any default story picks above): the user chose this topic: [$REEL_TOPIC]. ALL 4 options must be about exactly this topic, as 4 different angles on it. First web-search the topic as written (it is often a brand-new launch or news story, e.g. a product name you may not know yet: search it together with AI/tech company names before deciding what it means). Do NOT replace it with Claude Code or any other story. If after searching you truly cannot find what it refers to, still write all 4 options on your best-supported reading of it and say so in the notes of each option.}
-${AVOID:+The user did not like these options offered earlier today; write 4 DIFFERENT stories (no repeats of these): $AVOID}"
+${AVOID:+The user did not like these options offered earlier for $DAY; write 4 DIFFERENT stories (no repeats of these): $AVOID}"
 cd "$ROOT"
 claude -p "$PROMPT" --dangerously-skip-permissions --max-turns 200 --output-format text \
   | tee "$ROOT/logs/$DAY-scripts.md" || echo "claude exited with an error" >&2
@@ -45,7 +47,7 @@ tg() { curl -sS -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/
 
 if ! python3 -c "import json,sys;d=json.load(open('$OUT'));assert len(d)==4" 2>/dev/null; then
   tg sendMessage --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
-    --form-string "text=Today's 4 scripts could not be written. Log: ${GITHUB_SERVER_URL:-}/${GITHUB_REPOSITORY:-}/actions/runs/${GITHUB_RUN_ID:-}"
+    --form-string "text=The 4 scripts for $DAY could not be written. Log: ${GITHUB_SERVER_URL:-}/${GITHUB_REPOSITORY:-}/actions/runs/${GITHUB_RUN_ID:-}"
   exit 1
 fi
 
@@ -93,8 +95,8 @@ done < "$ROOT/state/candidates/.msgs"
 rm -f "$ROOT/state/candidates/.msgs"
 
 LEFT=$((MAXRUNS - RUNS)); MORE=""
-[ "$LEFT" -gt 0 ] && MORE=',{"text":"🔄 New scripts ('"$LEFT"' left today)","callback_data":"rerun:'"$DAY"'"}'
-KB='{"inline_keyboard":[[{"text":"1","callback_data":"pick:'"$DAY"':1"},{"text":"2","callback_data":"pick:'"$DAY"':2"},{"text":"3","callback_data":"pick:'"$DAY"':3"},{"text":"4","callback_data":"pick:'"$DAY"':4"}],[{"text":"❌ Skip today","callback_data":"skip:'"$DAY"'"}'"$MORE"']]}'
+[ "$LEFT" -gt 0 ] && MORE=',{"text":"🔄 New scripts ('"$LEFT"' left)","callback_data":"rerun:'"$DAY"'"}'
+KB='{"inline_keyboard":[[{"text":"1","callback_data":"pick:'"$DAY"':1"},{"text":"2","callback_data":"pick:'"$DAY"':2"},{"text":"3","callback_data":"pick:'"$DAY"':3"},{"text":"4","callback_data":"pick:'"$DAY"':4"}],[{"text":"❌ Skip this day","callback_data":"skip:'"$DAY"'"}'"$MORE"']]}'
 # Claude's own recommendation (written by the scripts run next to the options), shown above the buttons.
 PICK_FILE="${OUT%.json}.pick.json"; MY=""; STAR=""
 if [ -f "$PICK_FILE" ]; then
@@ -116,5 +118,5 @@ PY
 fi
 if [ -n "$STAR" ]; then KB="$(printf '%s' "$KB" | sed "s/{\"text\":\"$STAR\",/{\"text\":\"$STAR ⭐\",/")"; fi
 tg sendMessage --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
-  --form-string "text=${MY}Pick today's script. The reel will be built and posted at 5:30 PM." \
+  --form-string "text=${MY}Pick the script for $DAY. The reel will be built tonight and posted at 7:00 AM on $DAY." \
   --form-string "reply_markup=${KB}"

@@ -80,6 +80,8 @@ Keep a story only if it passes all five tests:
 
 Skip funding rounds, stock moves and infra news.
 
+**Content direction v4 (2026-12-19, overrides the mix below):** stories and news with real value first (models: "Which AI snitches on you?", the Karpathy reel, Postgres-style "boring tech quietly wins", Jensen). Not Claude-heavy: at most 1 of 4 options about Claude/Anthropic/Claude Code, none if one of the last 3 reels was Claude. Full rule: `pipeline/scripts_prompt.md` in the autopilot repo.
+
 **Weekly mix:** 2 Tier 1 news reels, 2 tool reveals, 1 evergreen save-worthy reel (free resources, prompts, roadmaps), 2 learning reels (one AI skill or concept the viewer can use; see `references/hook-bank.md`). **Every reel ends on the comment-for-link CTA** (2026-12-07, 108-script study: Script rules v2 at the top of `references/script-template.md`). Lead with a famous name + news verb, "free", or a big list; favour free tools from famous names. Don't repeat a topic from the last 14 days, or the same hook pattern two days running.
 
 **✋ Approval:** show 2-3 candidates. For each: one line, tier, format (news, tool, evergreen, learning or story), freebie or follow ending, main source. Wait for the user to pick.
@@ -224,7 +226,7 @@ Save each version in its own folder; never overwrite an approved one.
 ## Stage 7: Publish
 
 In this repo, publishing and the comment-to-DM automation are done by the GitHub workflows, never by the agent:
-`3-publish.yml` posts the approved reel at 6 PM IST and, if the chosen script needs it, switches on the comment
+`3-publish.yml` posts the approved reel at 7:00 AM IST (since 2026-12-19; scripts go to Telegram ~6 PM the evening before) and, if the chosen script needs it, switches on the comment
 automation through Flonix. The agent only writes the reel, cover, caption and `automation.json`.
 
 ## Stage 8: After posting

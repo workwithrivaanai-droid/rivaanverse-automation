@@ -36,7 +36,7 @@ async function dispatch(env, workflow, inputs) {
   return r.status === 204 ? null : `GitHub said ${r.status}`;
 }
 
-const HELP = "Commands:\n/scripts - write today's 4 script options now\n/scripts <topic> - same, about a topic you choose\n/help - this list";
+const HELP = "Commands:\n/scripts - write the 4 script options for the next 7 AM reel now\n/scripts <topic> - same, about a topic you choose\n/help - this list";
 
 async function setup(req, env) {
   const key = new URL(req.url).searchParams.get("key");
@@ -46,7 +46,7 @@ async function setup(req, env) {
     url, secret_token: env.TELEGRAM_WEBHOOK_SECRET, allowed_updates: ["callback_query", "message"],
   })).json();
   const cmds = await (await tg(env, "setMyCommands", { commands: [
-    { command: "scripts", description: "Write today's 4 script options now (add a topic to choose one)" },
+    { command: "scripts", description: "Write the 4 scripts for the next 7 AM reel now (add a topic to choose one)" },
     { command: "help", description: "List the commands" },
   ] })).json();
   return Response.json({ webhook: hook.ok, commands: cmds.ok });
@@ -63,7 +63,7 @@ async function onMessage(env, m) {
     const topic = rest.join(" ").slice(0, 200);
     const err = await dispatch(env, "1-scripts.yml", { rerun: "1", ...(topic ? { topic } : {}) });   // rerun=1 keeps the 3-sets-a-day limit
     await say(err ? `Could not start the scripts: ${err}` :
-      `Writing today's 4 scripts${topic ? ` about: ${topic}` : ""}. They arrive in about 5-10 min.`);
+      `Writing the 4 scripts for the next 7 AM reel${topic ? ` about: ${topic}` : ""}. They arrive in about 5-10 min.`);
   } else if (name === "/help" || name === "/start") {
     await say(HELP);
   }
@@ -99,7 +99,7 @@ export default {
     if (action === "pick" && /^\d{4}-\d{2}-\d{2}$/.test(a1) && /^[1-4]$/.test(a2)) {
       const err = await dispatch(env, "2-build.yml", { date: a1, choice: a2 });
       await done(err ? "Failed" : `Script ${a2} chosen`,
-        err ? `Could not start the build: ${err}` : `Building reel from script ${a2}. Preview comes in about 60-90 min; it posts at 5:30 PM.`);
+        err ? `Could not start the build: ${err}` : `Building reel from script ${a2}. Preview comes in about 60-90 min; it posts at 7:00 AM on ${a1}.`);
     } else if (action === "rerun" && /^\d{4}-\d{2}-\d{2}$/.test(a1)) {
       const err = await dispatch(env, "1-scripts.yml", { rerun: "1" });
       await done(err ? "Failed" : "Writing new scripts",
@@ -108,7 +108,7 @@ export default {
       await done("Skipped", "Skipped today. Nothing will be built or posted.");
     } else if (action === "cancel" && /^\d+$/.test(a1)) {
       const err = await dispatch(env, "cancel.yml", { run_id: a1 });
-      await done(err ? "Failed" : "Cancelling", err ? `Could not cancel: ${err}. Cancel it on GitHub before 5:30 PM.` : null);
+      await done(err ? "Failed" : "Cancelling", err ? `Could not cancel: ${err}. Cancel it on GitHub before 7:00 AM.` : null);
     } else {
       await tg(env, "answerCallbackQuery", { callback_query_id: cb.id, text: "Unknown action" });
     }

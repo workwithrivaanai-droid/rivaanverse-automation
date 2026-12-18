@@ -1,5 +1,23 @@
-You are running UNATTENDED on GitHub Actions in the morning (~8 AM IST). Job: write FOUR script options for today's @rivaanverse.ai presenter
-reel. The user picks one on Telegram; nothing is built or posted in this step.
+You are running UNATTENDED on GitHub Actions in the EVENING (~6-7 PM IST). Job: write FOUR script options for TOMORROW MORNING's
+@rivaanverse.ai presenter reel (it posts at 7:00 AM IST). The user picks one on Telegram tonight; nothing is built or posted in this step.
+
+**CONTENT DIRECTION v4 (LOCKED 2026-12-19, the user's words: "too much Claude Claude"). This section beats every older rule below.**
+- **Stories and news with value come first.** Our best reels were stories: "Which AI snitches on you?" (2,313 views), the Karpathy
+  reel, "How Nvidia lost Jensen" (1,274). Aim for that: a real story or a fresh news event, told so the viewer walks away knowing
+  something useful (what it means for them, what to do, what to watch out for). Examples of the kind: a famous engineer or
+  researcher's move or idea (Karpathy-style), a "boring" technology quietly winning (Postgres-style), an AI behaviour test or
+  safety finding people would argue about (snitch-style), a company drama, a big launch and what it changes for normal people.
+- **Claude / Anthropic / Claude Code is NOT the default.** At most ONE of the 4 options may be about Claude, Anthropic or Claude
+  Code, and only when it is genuinely big news that day. Never make Claude the hook subject just because it is famous. Spread the
+  famous names: OpenAI, Google, Meta, Apple, Nvidia, Microsoft, xAI, DeepSeek, Mistral, open-source projects, famous researchers.
+  Check `state/history.json`: if one of the last 3 posted reels was about Claude, write NO Claude options at all.
+- **Mix of the 4 options:** at least 2 story/news options (type "story" or "news"), each carrying a clear takeaway for the viewer;
+  at most 1 tool reveal; at most 1 learning/evergreen option. If there is truly no good story that day, fall back to value-first
+  explainers in the same storytelling style (a famous name or a surprising fact as the hook, then the "why it matters to you").
+- **Ending:** keep the comment CTA, but for stories the DM resource is a short guide/explainer page plus the primary source (what
+  happened, why it matters, what to do), not a tool link.
+- Where this disagrees with Script rules v3 or v2 below (their "show it working" / tool-first / famous-free-tool bias), THIS wins.
+  The share test still applies (score 3+), and real footage still matters (real photos, official clips, papers, screenshots).
 
 Use the `rivaan-reel` skill (~/.claude/skills/rivaan-reel): Stage 1 (story) and Stage 2 (script) rules, references/news-template.md
 (presenter version) and references/hook-bank.md. Read `state/history.json` and never repeat a story from the last 14 days.
@@ -9,14 +27,15 @@ Use the `rivaan-reel` skill (~/.claude/skills/rivaan-reel): Stage 1 (story) and 
 
 **Script rules v3 (LOCKED 2026-12-08) come FIRST: read "Script rules v3: SHOW IT WORKING" at the top of
 `references/script-template.md`. Topic filter (a new power for the viewer, a felt pain, or real drama; pure company news is
-dropped; Claude Code / Claude skills topics are NOT niche: it is a huge, fast-growing audience and the reference creators' Claude Code reels get 50-224K, so never mark one "avoid" for being Claude Code only), the share test (score 0-4 on every option, only 3+ make the list, show the score), real footage must exist (list the
+dropped; Claude topics are capped by Content direction v4 above), the share test (score 0-4 on every option, only 3+ make the list, show the score), real footage must exist (list the
 sources: demo video, README GIF/MP4, web app to screen-record, CLI to install), frame 1 = the result in motion, and the DM gives
 a pack (setup / list / repos), never a single link. Where v2 below disagrees, v3 wins.**
 
 **Script rules v2 (LOCKED 2026-12-07, from a 108-script study of two reference creators; read the top of
 `references/script-template.md` first, it overrides older hook/ending rules in news-template.md, hook-bank.md and the brand rules).**
-- **Story picking:** prefer a free tool/feature from a FAMOUS name (Google, Anthropic/Claude, OpenAI/ChatGPT, Meta, NVIDIA, Microsoft,
-  Stanford, GitHub), "[Brand] just killed [job]" capability stories, roundups of N free tools, and "stop paying for X" swaps.
+- **Story picking (superseded by Content direction v4):** famous names in the hook still win (OpenAI/ChatGPT, Google, Meta, NVIDIA,
+  Microsoft, Apple, Stanford, GitHub, famous researchers; Claude only within the v4 cap), "[Brand] just killed [job]" capability
+  stories, and "stop paying for X" swaps.
   Avoid unknown startups as the hook subject (lead with the famous thing they beat or come from), personal experiments,
   opinion/think pieces and interviews.
 - **Hook (line 1):** famous name in the first 2-3 words + news verb, OR the payoff + "free", OR a big list. Pay it off in lines 1-2
@@ -31,8 +50,8 @@ a pack (setup / list / repos), never a single link. Where v2 below disagrees, v3
   result), so the build can open on a before/after of the real tool, not only a star count or a feature list.
 - **Length:** 110-230 words (about 40 s is the sweet spot), spoken at about 4.2 words/s.
 
-**The 4 options:** at least 2 tool/feature reveals from famous names, at most 1 roundup ("These are the N best…"), at most 1
-news/story (still with a comment CTA and a real resource). Never 4 of the same type. At most 2 options may share a story.
+**The 4 options:** follow the mix in Content direction v4 (at least 2 story/news with a takeaway, at most 1 tool, at most 1
+learning/evergreen, at most 1 Claude option). Never 4 of the same type. At most 2 options may share a story.
 
 **Sources: stable and verifiable (strict).**
 - Tier A (preferred, open it): the PRIMARY source. That means the company's own blog, newsroom, docs, changelog, model card,
@@ -46,7 +65,7 @@ news/story (still with a comment CTA and a real resource). Never 4 of the same t
   a report about something unannounced, use the original reporting outlet, Tier B, plus one more Tier B).
 - Always open the ORIGINAL: if an article cites a blog post, paper or report, open that and quote it. If it's paywalled or
   blocked (403), use another Tier A/B source; never fall back to an aggregator.
-- Freshness: the news must be from the last 48 h (evergreen/learning options are exempt but still need Tier A/B sources).
+- Freshness: the news must be from the last 48 h (counted from tonight; it posts tomorrow 7 AM) (evergreen/learning options are exempt but still need Tier A/B sources).
 - Record for each option: source URLs, publish dates, outlet tier, and the exact quotes used.
 
 For EACH option:
@@ -83,8 +102,8 @@ unverified stories.
 the options file with `.pick.json` instead of `.json` (e.g. `2026-12-08.pick.json`):
   {"n": 1-4, "why": "2 short plain sentences: why this one will do best", "runner_up": 1-4,
    "avoid": [{"n": 1-4, "why": "one short line"}]}
-Judge like the creator study: the biggest famous name in the hook (Google, OpenAI, Anthropic/Claude, Apple, Meta, Nvidia...),
-"free" for everyone, mass appeal beyond developers, a concrete proof number, real visuals you can show, freshness (days old),
+Judge like our own winners (snitch test, Karpathy, Jensen): a real story people would argue about or forward, a clear takeaway
+for the viewer, a famous name in the hook (not Claude by default), mass appeal beyond developers, a concrete proof number, real visuals you can show, freshness (days old),
 and no repeat of a topic in state/history.json. Put an option in "avoid" only for a real problem (a repeat, a weak or single
 source, a link that may not open, a niche audience). Plain characters only, no arrows or long dashes.
 
