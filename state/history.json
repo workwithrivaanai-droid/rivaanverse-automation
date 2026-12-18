@@ -160,5 +160,23 @@
    "pauses_gt_0.35s": 0
   },
   "keyword": "TALK"
+ },
+ {
+  "date": "2026-12-19",
+  "story": "Google's hacking AI you can't use: Gemini Titanium",
+  "type": "news",
+  "sources": [
+   "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "https://venturebeat.com/security/google-unveils-gemini-titanium-a-cybersecurity-ai-model-that-found-more-than-100-critical-vulnerabilities-in-48-hours",
+   "https://thenewstack.io/gemini-titanium-cybersecurity-model/"
+  ],
+  "duration_s": 49.6,
+  "pace": {
+   "words": 182,
+   "words_per_s_raw": 3.71,
+   "words_per_s_cut": 3.71,
+   "pauses_gt_0.35s": 4
+  },
+  "keyword": "TITANIUM"
  }
 ]
