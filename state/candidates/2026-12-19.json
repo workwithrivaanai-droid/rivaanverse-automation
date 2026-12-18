@@ -93,5 +93,198 @@
     "popup": "sfx_08 on line 9 (update popup)"
    }
   }
+ },
+ {
+  "n": 2,
+  "title": "TRIAL: Titanium, faceless, new hook",
+  "angle": "Test: payoff-first hook, faceless, different voice, against the 7 AM version",
+  "seconds": 44,
+  "type": "news",
+  "script": "That Remind me later button might be the riskiest thing on your phone right now.\nIn just 48 hours, five security teams used Gemini Titanium to find more than a hundred security holes nobody knew existed.\nSounds terrifying, but those holes were already sitting in software you use every day.\nTitanium didn't make them, it found them first.\nPlus Google says it caught five times more verified Chrome bugs than rival models.\nSo you'd think this is pure good news, except the same skill that finds a hole can also break in.\nMandiant used it to rebuild 99 percent of a program byte for byte from the compiled file, where Google's older model managed under one percent.\nThat's why only vetted defenders get in, through a program called Fairwind Beacon.\nNormally those update popups on your phone are boring, but now every one could be a hole an AI found before an attacker did.\nSo stop hitting remind me later.\nIf you want the full breakdown with Google's own numbers, just comment TITANIUM down below and I'll send it to you directly.",
+  "sources": [
+   {
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+    "outlet": "Google blog",
+    "tier": "A",
+    "date": "2026-12-16"
+   },
+   {
+    "url": "https://venturebeat.com/security/google-unveils-gemini-titanium-a-cybersecurity-ai-model-that-found-more-than-100-critical-vulnerabilities-in-48-hours",
+    "outlet": "VentureBeat",
+    "tier": "B",
+    "date": "2026-12-16"
+   },
+   {
+    "url": "https://thenewstack.io/gemini-titanium-cybersecurity-model/",
+    "outlet": "The New Stack",
+    "tier": "B",
+    "date": "2026-12-16"
+   }
+  ],
+  "quotes": [
+   "more than 100 zero-day vulnerabilities in 48 hours of early access by five researchers and research groups (VentureBeat headline / Google post)",
+   "five times more verified Chrome vulnerabilities than competing models (Google)",
+   "Mandiant rebuilt about 99% of a standalone program byte for byte vs under 1% with the prior model (Google)",
+   "access only for vetted partners via the Fairwind Beacon tier (Google)"
+  ],
+  "visual_ideas": [
+   "L1 real phone popup 'Update available' with 'Remind me later' highlighted red, finger hovering",
+   "L2 '100+' counter ticking, 48h clock",
+   "L3 FLIP: Chrome + phone logos, holes glowing inside",
+   "L4 bugs lighting up inside the Chrome logo",
+   "L5 bar chart 5x",
+   "L6 FLIP: shield turning into a crowbar",
+   "L7 99% vs <1% side by side, real Mandiant logo",
+   "L8 vetting gate, APPROVED ONLY",
+   "L9 FLIP: real phone 'Update available' popup",
+   "L10 finger tapping 'Remind me later', red X",
+   "L11 CTA headline TITANIUM + DmPack"
+  ],
+  "share": {
+   "score": 4,
+   "secret": "Google built a hacking AI it won't release",
+   "who": "the friend who always taps remind me later",
+   "proof_2s": "Google logo + Titanium name + padlock",
+   "try_today": "install pending phone and browser updates"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+    "shows": "Google's announcement page and its numbers"
+   }
+  ],
+  "pack": "Short guide: what Titanium is, the real numbers from Google's post, who gets access, why updates matter, Google's post link",
+  "automation": {
+   "needed": true,
+   "why": "Story reel: DM sends an explainer guide plus the primary source",
+   "keyword": "TITANIUM",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the breakdown you asked for",
+   "entry_button": "Send me the breakdown",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "link_label": "Open the breakdown",
+   "link_checked": true
+  },
+  "build": {
+   "mode": "faceless",
+   "voice_id": "a3a4aa242aaf431ea8ec2c4b3bb332fa",
+   "voice_name": "Wade (HeyGen public, en-US)",
+   "style": "Micro-doc",
+   "reuse_from": "state/candidates/2026-12-19.json option 1",
+   "pace": "visual change every 0.7-1.2 s on voice-over lines, motion inside every shot (push, slide, text build), every image readable, big word-by-word captions",
+   "sounds": {
+    "music": "music_11",
+    "swish": [
+     "sfx_01",
+     "sfx_02"
+    ],
+    "flip": "sfx_04 on lines 3, 6 and 9",
+    "riser": "sfx_05 rising into line 6 ('can also break in')",
+    "glitch": "sfx_06 on line 2 (hacking)",
+    "popup": "sfx_08 on line 1 (the Remind me later button) and line 9"
+   }
+  },
+  "slot": "mid",
+  "trial": true
+ },
+ {
+  "n": 3,
+  "slot": "pm",
+  "title": "OpenAI says its AI solved a $1M math problem (Beal)",
+  "angle": "Relatable exam memory, then the $1M AI claim nobody has paid out",
+  "seconds": 45,
+  "type": "story",
+  "script": "Remember that one math question in your board exam that nobody in class could solve? There's one like that the whole planet has failed for over 30 years, with a million dollars on it. OpenAI says its AI just solved it, and nobody's been paid.\nIt's called Beal's conjecture, and a Texas billionaire, Andrew Beal, put up the money himself. The puzzle looks simple: A to the x, plus B to the y, equals C to the z. Beal bet that whenever every power is bigger than two, the three numbers always share a hidden common factor.\nOn December 14th, OpenAI posted a 45-page proof on GitHub that opens with 'We prove Beal's conjecture.' And a computer proof checker called Lean has already run through it.\nBut the million isn't paid: the rules say it has to be published in a respected peer-reviewed journal first. And MIT's Andrew Sutherland says passing the checker doesn't settle whether it proves what it claims.\nIf it holds, an AI solved what top mathematicians couldn't, and it proves Fermat's Last Theorem as a bonus.\nComment BEAL and I'll send you the paper with a simple breakdown.",
+  "sources": [
+   {
+    "url": "https://github.com/openai/math",
+    "outlet": "OpenAI math repo (preprint, Dec 14 2026)",
+    "tier": "A",
+    "date": "2026-12-14"
+   },
+   {
+    "url": "https://www.ctvnews.ca/sci-tech/article/openai-says-it-has-solved-another-million-dollar-math-problem/",
+    "outlet": "CTV News (AFP)",
+    "tier": "B",
+    "date": "2026-12-16"
+   },
+   {
+    "url": "https://ams.org/beal-prize",
+    "outlet": "American Mathematical Society, Beal Prize",
+    "tier": "A",
+    "date": "2026-12-19"
+   },
+   {
+    "url": "https://www.theneuron.ai/news/openai-beal-conjecture-million-dollar-math-problem/",
+    "outlet": "The Neuron",
+    "tier": "B",
+    "date": "2026-12-16"
+   }
+  ],
+  "quotes": [
+   "OpenAI said Tuesday that its AI had proved the Beal conjecture (CTV/AFP)",
+   "prize for a proof published in a refereed and respected mathematics publication (AMS)",
+   "Lean proof differs from the proof in the first paper (OpenAI notes, via The Neuron)",
+   "Sutherland: whether the papers prove what they claim is a separate question, not settled by these checks (CTV)"
+  ],
+  "visual_ideas": [
+   "$1,000,000 then UNPAID stamp",
+   "exam hall / unsolved question memory",
+   "Andrew Beal photo (Wikimedia, credited)",
+   "equation A^x + B^y = C^z typed out",
+   "exponent 3+ highlighted",
+   "calendar 1993 -> 2026",
+   "real openai/math GitHub page zoomed to its first line",
+   "green Lean checkmarks",
+   "prize-rules card: refereed journal required",
+   "Sutherland quote card",
+   "Fermat with a BONUS stamp",
+   "comment box typing BEAL"
+  ],
+  "share": {
+   "score": 4,
+   "secret": "AI claims a $1M math prize nobody has paid",
+   "who": "the friend who hated board-exam maths",
+   "proof_2s": "$1,000,000 with an UNPAID stamp",
+   "try_today": "read the paper's first page"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://github.com/openai/math",
+    "shows": "the real repo and the preprint's first line"
+   }
+  ],
+  "pack": "Simple breakdown: the puzzle in plain words, what OpenAI claims, what Lean checked, why the prize is unpaid, links to the paper and AMS rules",
+  "automation": {
+   "needed": true,
+   "why": "Story reel: DM sends the paper plus a simple breakdown",
+   "keyword": "BEAL",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the paper and the breakdown",
+   "entry_button": "Send me the breakdown",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://github.com/openai/math",
+   "link_label": "Open the breakdown",
+   "link_checked": true
+  },
+  "build": {
+   "mode": "faceless",
+   "style": "Micro-doc",
+   "pace": "visual change every 0.7-1.2 s on voice-over lines, motion inside every shot (push, slide, text build), every image readable, big word-by-word captions",
+   "sounds": {
+    "music": "music_11",
+    "swish": [
+     "sfx_01",
+     "sfx_02"
+    ],
+    "flip": "sfx_04 on 'But the million isn't paid' and 'If it holds'",
+    "riser": "sfx_05 into 'OpenAI says its AI just solved it'",
+    "glitch": "sfx_06 on the Lean checker line",
+    "popup": "sfx_08 on the comment box at the end"
+   }
+  }
  }
 ]

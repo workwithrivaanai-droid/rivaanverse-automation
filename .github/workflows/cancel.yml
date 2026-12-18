@@ -1,4 +1,4 @@
-# Started by the Telegram relay when you tap "Cancel" on the preview: unschedules the scheduled 7:00 AM post.
+# Started by the Telegram relay when you tap "Cancel" on the preview: unschedules that reel's post (any slot).
 name: "Cancel scheduled reel"
 
 on:
@@ -20,13 +20,15 @@ jobs:
       - run: |
           python3 - <<'EOF'
           import json, os
-          s = json.load(open("state/scheduled.json"))
-          if str(s.get("run_id")) == os.environ["RUN"] and s.get("status") == "scheduled":
-              s["status"] = "cancelled"; json.dump(s, open("state/scheduled.json", "w")); print("cancelled")
-          else:
-              print("nothing to cancel:", s)
+          done = False
+          for f in ("state/scheduled.json", "state/scheduled_mid.json", "state/scheduled_pm.json"):
+              if not os.path.exists(f): continue
+              s = json.load(open(f))
+              if str(s.get("run_id")) == os.environ["RUN"] and s.get("status") == "scheduled":
+                  s["status"] = "cancelled"; json.dump(s, open(f, "w")); print("cancelled", f); done = True
+          if not done: print("nothing to cancel")
           EOF
           git config user.name "rivaanverse-autopilot"; git config user.email "actions@users.noreply.github.com"
           git add state/; git commit -m "cancelled: run $RUN" || true; git pull --rebase --autostash -q; git push
           [ -n "$TELEGRAM_BOT_TOKEN" ] && curl -sS -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
-            --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "text=Cancelled. Today's reel will not be posted." || true
+            --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "text=Cancelled. That reel will not be posted." || true

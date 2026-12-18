@@ -34,7 +34,9 @@ tg() { curl -sS -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/
 RUN="${GITHUB_RUN_ID:-0}"
 if [ -f "$ROOT/out/today/reel.mp4" ]; then
   if [ -n "${TELEGRAM_BOT_TOKEN:-}" ]; then
-    WHEN="at 7:00 AM on $PICK_DATE"; { [ "$PICK_DATE" \< "$(date +%F)" ] || { [ "$PICK_DATE" = "$(date +%F)" ] && [ "$(date +%H%M)" -ge 0630 ]; }; } && WHEN="in about 30 minutes (tap Cancel before then to stop it)"
+    SLOT_T="$(python3 -c "import json;c=json.load(open('$ROOT/out/today/chosen.json'));print({'am':'0700','mid':'1200','pm':'1900'}[c.get('slot','am')])")"
+    WHEN="at ${SLOT_T:0:2}:${SLOT_T:2:2} on $PICK_DATE"; { [ "$PICK_DATE" \< "$(date +%F)" ] || { [ "$PICK_DATE" = "$(date +%F)" ] && [ "$(date +%H%M)" -ge $((10#$SLOT_T - 30 - (10#${SLOT_T:2:2} < 30 ? 40 : 0))) ]; }; } && WHEN="in about 30 minutes (tap Cancel before then to stop it)"
+    python3 -c "import json;c=json.load(open('$ROOT/out/today/chosen.json'));exit(0 if c.get('trial') else 1)" && WHEN="$WHEN as a TRIAL reel (non-followers only)"
     CRED="$(python3 -c "import json;c=json.load(open('$ROOT/out/today/credits.json'));print(f\"HeyGen: this reel used {c['used']} credits, {c['after']} left ({c['plan']}, resets {str(c['resets_at'])[:10]})\")" 2>/dev/null || echo "HeyGen credits: not recorded")"
     AUTO="$(python3 -c "import json;a=json.load(open('$ROOT/out/today/automation.json'));print(f\"Comment automation ON after posting: '{a.get('keyword')}' sends {a.get('resource_url')}\" if a.get('needed') else 'No comment automation for this reel.')")"
     KB='{"inline_keyboard":[[{"text":"❌ Cancel this post","callback_data":"cancel:'"$RUN"'"}]]}'

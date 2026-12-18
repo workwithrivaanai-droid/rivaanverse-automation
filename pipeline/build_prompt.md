@@ -44,6 +44,14 @@ voice-over with full-screen visuals. This saves about 60% of the HeyGen credits.
 - K5 Cover face: `--face-video editor/public/today/presenter.webm`.
 - Report the HeyGen credits from out/today/credits.json and state/credits.jsonl (speech + avatar) in report.md.
 
+**FACELESS MODE (2026-12-19). If chosen.json has `build.mode == "faceless"`: no avatar at all (0 avatar credits).**
+Do K1 (voice) with `--voice <build.voice_id>` when chosen.json sets one (else the default voice), skip K2, then K3/K4 with
+EVERY line as full-screen voice-over visuals in the "Micro-doc" look (dark documentary: real photos/pages pushed in, big
+word-by-word captions, a visual change every 0.7-1.2 s). No presenter layer. Cover: no face; build it as a Remotion still
+(1080x1920) with the story's real logo/photo big, two lines of text in the brand style (line 2 in the red box), then check it.
+If chosen.json has `trial: true`, it posts as an Instagram Trial Reel (non-followers only); say so in report.md.
+If `build.reuse_from` names an options file + option number, reuse that reel's sources and visual ideas.
+
 Stages and their automatic checks:
 1. **Story and script: already approved.** Use chosen.json. Re-open its sources only to grab real media and page crops.
    Write the script to out/today/spoken.txt (one sentence per line) for the line map.

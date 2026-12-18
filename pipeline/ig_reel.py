@@ -64,6 +64,9 @@ def publish(args):
               "is_ai_generated": "true"}
     if args.cover_url:
         params["cover_url"] = args.cover_url
+    if args.trial:  # Trial Reel (2026-12-19): shown to non-followers only; the user promotes winners in the app
+        params.pop("share_to_feed", None)
+        params["trial_params"] = json.dumps({"graduation_strategy": "MANUAL"})
     container = call("POST", f"{user_id}/media", **params)
     deadline = time.time() + 900
     while True:
@@ -95,6 +98,7 @@ post = commands.add_parser("publish")
 post.add_argument("--video-url", required=True)
 post.add_argument("--cover-url")
 post.add_argument("--caption-file", required=True)
+post.add_argument("--trial", action="store_true", help="post as an Instagram Trial Reel (non-followers only)")
 post.set_defaults(run=publish)
 args = parser.parse_args()
 args.run(args)

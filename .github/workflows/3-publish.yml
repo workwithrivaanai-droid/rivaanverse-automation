@@ -11,8 +11,19 @@ on:
     - cron: "20 1 * * *"   # 06:50 IST
     - cron: "0 2 * * *"    # 07:30 IST (late backup)
     - cron: "0 3 * * *"    # 08:30 IST (last resort: late, but the reel still goes out)
+    # MIDDAY trial slot (12:00 IST) and EVENING slot (19:00 IST), 2026-12-19. Each run picks the earliest slot that is due.
+    - cron: "0 6 * * *"    # 11:30 IST
+    - cron: "20 6 * * *"   # 11:50 IST
+    - cron: "0 7 * * *"    # 12:30 IST (late backup)
+    - cron: "0 13 * * *"   # 18:30 IST
+    - cron: "20 13 * * *"  # 18:50 IST
+    - cron: "0 14 * * *"   # 19:30 IST (late backup)
   workflow_dispatch:
     inputs:
+      slot:
+        description: "Slot to publish: am, mid or pm (empty = whichever is due)"
+        required: false
+        default: ""
       media_id:
         description: "AUTOMATION ONLY (never posts): Instagram media id of a reel that is already live"
         required: false
@@ -40,22 +51,32 @@ jobs:
       - uses: actions/checkout@v4
       - name: Is anything scheduled for today?
         id: sched
-        env: { ONLY_MEDIA: "${{ github.event.inputs.media_id }}" }
+        env: { ONLY_MEDIA: "${{ github.event.inputs.media_id }}", ONLY_SLOT: "${{ github.event.inputs.slot }}" }
         run: |
           python3 - <<'EOF' >> "$GITHUB_OUTPUT"
           import json, datetime, os
           import subprocess   # read the LIVE state on main, not the commit this run was triggered from (double post on 2026-12-07)
           subprocess.run(["git", "fetch", "-q", "origin", "main"], check=True)
-          s = json.loads(subprocess.run(["git", "show", "origin/main:state/scheduled.json"], capture_output=True, text=True, check=True).stdout)
-          today = datetime.date.today().isoformat()
-          post_at = s.get("post_at", "07:00")   # HH:MM IST; default is the morning slot (2026-12-19)
-          hh, mm = map(int, post_at.split(":"))
-          now = datetime.datetime.now(); at = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
-          in_window = now >= at - datetime.timedelta(minutes=150)   # too early for this slot: leave it to a later run
-          ok = s.get("status") == "scheduled" and s.get("date") == today and in_window and not os.environ.get("ONLY_MEDIA")
+          FILES = {"am": "state/scheduled.json", "mid": "state/scheduled_mid.json", "pm": "state/scheduled_pm.json"}
+          BASE = {"am": "07:00", "mid": "12:00", "pm": "19:00"}
+          want = os.environ.get("ONLY_SLOT") or ""
+          today = datetime.date.today().isoformat(); now = datetime.datetime.now()
+          pick = None
+          for slot in (["am", "mid", "pm"] if not want else [want]):
+              r = subprocess.run(["git", "show", f"origin/main:{FILES[slot]}"], capture_output=True, text=True)
+              if r.returncode: continue
+              s = json.loads(r.stdout)
+              post_at = s.get("post_at", BASE[slot]); hh, mm = map(int, post_at.split(":"))
+              at = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
+              in_window = now >= at - datetime.timedelta(minutes=150)   # too early for this slot: leave it to a later run
+              if s.get("status") == "scheduled" and s.get("date") == today and in_window:
+                  pick = (slot, s, post_at); break
+          ok = pick is not None and not os.environ.get("ONLY_MEDIA")
+          slot, s, post_at = pick if pick else ("am", {}, "07:00")
           print(f"go={'yes' if ok else 'no'}"); print(f"run_id={s.get('run_id','')}")
           print(f"replace={s.get('replace_release','')}")
-          print(f"post_at={post_at}")
+          print(f"post_at={post_at}"); print(f"file={FILES[slot]}"); print(f"slot={slot}")
+          print(f"trial={'yes' if s.get('trial') else 'no'}")
           EOF
       - uses: actions/setup-python@v5
         if: steps.sched.outputs.go == 'yes'
@@ -82,7 +103,7 @@ jobs:
         if: steps.sched.outputs.go == 'yes'
         run: |
           git fetch -q origin main
-          ST=$(git show origin/main:state/scheduled.json | python3 -c "import json,sys;print(json.load(sys.stdin).get('status'))")
+          ST=$(git show origin/main:${{ steps.sched.outputs.file }} | python3 -c "import json,sys;print(json.load(sys.stdin).get('status'))")
           if [ "$ST" = "scheduled" ]; then echo "go=yes" >> "$GITHUB_OUTPUT"; else echo "already $ST by another run: not posting again"; echo "go=no" >> "$GITHUB_OUTPUT"; fi
       - name: Use the replacement reel + cover (if one was uploaded for today)
         if: steps.guard.outputs.go == 'yes' && steps.sched.outputs.replace != ''
@@ -115,7 +136,7 @@ jobs:
         if: steps.guard.outputs.go == 'yes'
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          TAG="reel-${{ steps.sched.outputs.run_id || github.run_id }}"
+          TAG="reel-${{ steps.sched.outputs.run_id || github.run_id }}-${{ steps.sched.outputs.slot }}"
           gh release delete "$TAG" -y --cleanup-tag 2>/dev/null || true
           gh release create "$TAG" approved/reel.mp4 approved/cover.png --prerelease --title "temporary upload" --notes "Deleted right after posting."
           echo "video=https://github.com/${{ github.repository }}/releases/download/$TAG/reel.mp4" >> "$GITHUB_OUTPUT"
@@ -126,8 +147,9 @@ jobs:
         shell: bash -eo pipefail {0}
         run: |
           python3 pipeline/ig_reel.py check
-          python3 pipeline/ig_reel.py publish --video-url "${{ steps.link.outputs.video }}" --cover-url "${{ steps.link.outputs.cover }}" --caption-file approved/caption.txt 2>err.txt | tail -n 1 | tee result.json
-          python3 -c "import json;s=json.load(open('state/scheduled.json'));s['status']='posted';json.dump(s,open('state/scheduled.json','w'))"
+          python3 pipeline/ig_reel.py publish --video-url "${{ steps.link.outputs.video }}" --cover-url "${{ steps.link.outputs.cover }}" --caption-file approved/caption.txt ${{ steps.sched.outputs.trial == 'yes' && '--trial' || '' }} 2>err.txt | tail -n 1 | tee result.json
+          F="${{ steps.sched.outputs.file }}"; git fetch -q origin main && git show origin/main:$F > $F
+          python3 -c "import json,sys;f=sys.argv[1];s=json.load(open(f));s['status']='posted';json.dump(s,open(f,'w'))" "$F"
           git config user.name "rivaanverse-autopilot"; git config user.email "actions@users.noreply.github.com"
           git add state/; git commit -m "posted: run ${{ steps.sched.outputs.run_id }}"; git pull --rebase --autostash -q; git push
       - name: Remove the temporary link
@@ -160,7 +182,7 @@ jobs:
           if [ -s result.json ] && grep -q '"permalink"' result.json; then
             LINK=$(python3 -c "import json;print(json.load(open('result.json')).get('permalink',''))")
             [ -z "$AUTO_MSG" ] && [ "${{ steps.auto.outcome }}" = "failure" ] && AUTO_MSG="WARNING: the comment automation step crashed. Check Flonix by hand."
-            TEXT=$(printf 'Posted ✅ %s\n%s' "$LINK" "$AUTO_MSG")
+            TEXT=$(printf 'Posted ✅ (%s%s) %s\n%s' "${{ steps.sched.outputs.slot }}" "${{ steps.sched.outputs.trial == 'yes' && ', trial reel' || '' }}" "$LINK" "$AUTO_MSG")
           else
             ERR=$(tail -c 300 err.txt 2>/dev/null)
             TEXT=$(printf 'Posting FAILED (nothing was posted): %s\n%s' "$ERR" "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}")

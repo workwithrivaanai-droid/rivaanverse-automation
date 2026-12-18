@@ -67,14 +67,21 @@ jobs:
           python3 - <<'EOF'
           import json, os
           import datetime
-          # 7:00 AM on the post date; if the build finishes later, post 30 min after it (time to watch the preview and Cancel).
-          now = datetime.datetime.now(); post_at = "07:00"
-          if os.environ["PICK_DATE"] <= now.date().isoformat() and now.strftime("%H:%M") > "06:30":
+          # Slots (2026-12-19): am 07:00 (state/scheduled.json), mid 12:00 trial (scheduled_mid.json), pm 19:00 (scheduled_pm.json).
+          # The slot comes from the chosen option ("slot", default am). A build that finishes late posts 30 min after the
+          # preview, so Cancel still works.
+          c = json.load(open("out/today/chosen.json"))
+          slot = c.get("slot", "am"); base = {"am": "07:00", "mid": "12:00", "pm": "19:00"}[slot]
+          now = datetime.datetime.now(); post_at = base
+          hh, mm = map(int, base.split(":")); at = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
+          if os.environ["PICK_DATE"] < now.date().isoformat() or (os.environ["PICK_DATE"] == now.date().isoformat() and now > at - datetime.timedelta(minutes=30)):
               post_at = (now + datetime.timedelta(minutes=30)).strftime("%H:%M")
-          json.dump({"date": os.environ["PICK_DATE"], "run_id": os.environ["GITHUB_RUN_ID"], "status": "scheduled", "post_at": post_at},
-                    open("state/scheduled.json", "w"))
+          f = {"am": "state/scheduled.json", "mid": "state/scheduled_mid.json", "pm": "state/scheduled_pm.json"}[slot]
+          json.dump({"date": os.environ["PICK_DATE"], "run_id": os.environ["GITHUB_RUN_ID"], "status": "scheduled", "post_at": post_at,
+                     "slot": slot, "trial": bool(c.get("trial"))}, open(f, "w"))
+          open(os.environ["GITHUB_ENV"], "a").write(f"SLOT={slot}\nLATE={'1' if post_at != base else '0'}\n")
           EOF
           git config user.name "rivaanverse-autopilot"; git config user.email "actions@users.noreply.github.com"
           git add state/; git commit -m "scheduled: run $GITHUB_RUN_ID" || true; git pull --rebase --autostash -q; git push
-          # Built after 06:30: start the publish run now; it waits until post_at (30 min from now) before posting.
-          if [ "$PICK_DATE" \< "$(date +%F)" ] || { [ "$PICK_DATE" = "$(date +%F)" ] && [ "$(date +%H%M)" -ge 0630 ]; }; then gh workflow run 3-publish.yml; fi
+          # Built late: start the publish run now; it waits until post_at (30 min from now) before posting.
+          if [ "$LATE" = "1" ]; then gh workflow run 3-publish.yml -f slot="$SLOT"; fi
