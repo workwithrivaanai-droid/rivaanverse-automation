@@ -73,7 +73,7 @@ jobs:
         if: steps.sched.outputs.go == 'yes'
         run: python3 pipeline/ig_token.py
       - name: Wait until the post time (7:00 AM IST unless scheduled.json sets post_at)
-        if: steps.sched.outputs.go == 'yes' && github.event_name == 'schedule'
+        if: steps.sched.outputs.go == 'yes'   # also when dispatched by the build: it waits for post_at (the Cancel window)
         run: |
           NOW=$(date +%s); AT=$(date -d "today ${{ steps.sched.outputs.post_at }}" +%s)
           [ "$NOW" -lt "$AT" ] && { echo "waiting $(( (AT-NOW)/60 )) min"; sleep $((AT-NOW)); } || echo "already past ${{ steps.sched.outputs.post_at }}"

@@ -215,6 +215,169 @@ def render(a):
     sys.exit("HeyGen render timed out")
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# KEY-MOMENTS MODE (2026-12-19, user: "I don't want to show me full time, reduce the HeyGen credits").
+# 1) `speech`: the WHOLE script as one HeyGen voice track (the same voice clone): one continuous take, no voice jumps.
+# 2) `keyclips`: cut only the on-camera lines out of that track, join them, and lip-sync the avatar to just that audio.
+#    The edit shows the presenter only on those lines; everything else is voice-over with full-screen visuals.
+# 3) `sounds`: fetch the user-picked HeyGen library sounds by id (never committed: public repo).
+# ---------------------------------------------------------------------------------------------------------------
+def download(url, out):
+    with requests.get(url, stream=True, timeout=300) as r:
+        r.raise_for_status()
+        with open(out, "wb") as f:
+            for chunk in r.iter_content(1 << 20):
+                f.write(chunk)
+
+
+def find_url(d):
+    """First http(s) URL in a nested MCP result (field names differ between tools)."""
+    if isinstance(d, str):
+        return d if d.startswith("http") else None
+    if isinstance(d, dict):
+        for k in ("audio_url", "audioUrl", "url", "video_url"):
+            if isinstance(d.get(k), str) and d[k].startswith("http"):
+                return d[k]
+        d = list(d.values())
+    if isinstance(d, list):
+        for v in d:
+            u = find_url(v)
+            if u:
+                return u
+    return None
+
+
+def speech(a):
+    text = " ".join(open(a.script_file).read().split())
+    m = Mcp(access_token())
+    voice = a.voice or os.environ.get("HEYGEN_VOICE_ID") or sys.exit("HEYGEN_VOICE_ID missing")
+    before, resets, plan = credits(m)
+    args = {"voiceId": voice, "text": text, "speed": min(1.25, max(0.75, a.speed)), "title": f"rivaanverse voice {datetime.date.today()}"}
+    try:
+        res = m.call("create_speech_without_player", args)
+    except RuntimeError as e:
+        if "without_player" not in str(e) and "Unknown tool" not in str(e):
+            raise
+        res = m.call("create_speech", args)
+    url = find_url(res) or sys.exit(f"no audio url in speech result: {str(res)[:300]}")
+    raw = a.out + ".raw"
+    download(url, raw)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-ar", "48000", "-ac", "1", a.out], check=True)
+    os.remove(raw)
+    after, resets, plan = credits(m)
+    log_credits(before, after, resets, plan, "voice track (speech)")
+    print(json.dumps({"status": "completed", "out": a.out}))
+
+
+def _norm(w):
+    return "".join(ch for ch in w.lower() if ch.isalnum())
+
+
+def line_times(script_file, words_file):
+    """Start/end time of every script line, by aligning script words to the transcript (difflib)."""
+    import difflib
+    lines = [l.strip() for l in open(script_file) if l.strip()]
+    tw = [w for s in json.load(open(words_file))["segments"] for w in s.get("words", [])]
+    tt = [_norm(w["word"]) for w in tw]
+    st, owner = [], []
+    for i, l in enumerate(lines):
+        for w in l.split():
+            if _norm(w):
+                st.append(_norm(w)); owner.append(i)
+    sm = difflib.SequenceMatcher(None, st, tt, autojunk=False)
+    hit = {}
+    for b in sm.get_matching_blocks():
+        for k in range(b.size):
+            hit[b.a + k] = b.b + k
+    out = []
+    for i in range(len(lines)):
+        idx = [hit[j] for j, o in enumerate(owner) if o == i and j in hit]
+        if not idx:
+            sys.exit(f"line {i + 1} not found in the transcript")
+        out.append((tw[min(idx)]["start"], tw[max(idx)]["end"]))
+    return lines, out
+
+
+def keyclips(a):
+    lines, times = line_times(a.script_file, a.words)
+    want = sorted({int(x) for x in a.lines.split(",")})
+    gap, pad_in, pad_out = 0.35, 0.10, 0.18
+    tmp = os.path.join(os.environ.get("RUNNER_TEMP", "/tmp"), "keyclips"); os.makedirs(tmp, exist_ok=True)
+    parts, segs, pos = [], [], 0.0
+    sil = os.path.join(tmp, "gap.wav")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono", "-t", str(gap), sil], check=True)
+    for n in want:
+        s, e = times[n - 1]
+        prev_end = times[n - 2][1] if n > 1 else 0.0
+        nxt = times[n][0] if n < len(times) else e + 1
+        s0, e0 = max(prev_end, s - pad_in), min(nxt, e + pad_out)
+        f = os.path.join(tmp, f"l{n}.wav")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.voice, "-ss", f"{s0:.3f}", "-to", f"{e0:.3f}", "-ar", "48000", "-ac", "1", f], check=True)
+        d = e0 - s0
+        segs.append({"line": n, "text": lines[n - 1], "voice_start": round(s0, 3), "voice_end": round(e0, 3),
+                     "clip_start": round(pos, 3), "clip_end": round(pos + d, 3)})
+        parts += [f, sil]; pos += d + gap
+    lst = os.path.join(tmp, "list.txt")
+    open(lst, "w").write("".join(f"file '{p}'\n" for p in parts[:-1]))
+    keys = os.path.join(tmp, "keys.wav")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, keys], check=True)
+    json.dump({"segments": segs, "clip_seconds": round(pos - gap, 3)}, open(a.map, "w"), indent=1)
+    print(f"on-camera audio: {len(segs)} lines, {pos - gap:.1f} s", flush=True)
+    # HeyGen needs a public URL for the audio: a temporary prerelease, deleted right after the render.
+    repo = os.environ.get("GITHUB_REPOSITORY") or sys.exit("GITHUB_REPOSITORY missing")
+    tag = f"keyaudio-{os.environ.get('GITHUB_RUN_ID', int(time.time()))}"
+    subprocess.run(["gh", "release", "delete", tag, "-y", "--cleanup-tag"], capture_output=True)
+    subprocess.run(["gh", "release", "create", tag, keys, "--prerelease", "--title", "temporary audio", "--notes", "Deleted after the avatar render."], check=True)
+    try:
+        look = a.look or pick_look()
+        m = Mcp(access_token())
+        args = {"avatarId": look, "audioUrl": f"https://github.com/{repo}/releases/download/{tag}/keys.wav",
+                "outputFormat": "webm", "aspectRatio": a.aspect, "motionPrompt": MOTION_PROMPT,
+                "title": f"rivaanverse key moments {datetime.date.today()}"}
+        motion = os.environ.get("HEYGEN_MOTION_LOOK_ID")
+        if motion and motion != look:
+            args["engine"] = {"type": "heygen-avatar-6-turbo", "reference_look_id": motion}
+        before, resets, plan = credits(m)
+        v = m.call("create_video_from_avatar", args)
+        vid = v.get("video_id") or v.get("videoId") or sys.exit(f"no video id: {str(v)[:200]}")
+        print(f"key-moments render started (look ...{look[-6:]})", flush=True)
+        room = os.path.join("editor", "public", "brand", "rooms", f"{look}.png")
+        if os.path.isfile(room):
+            os.makedirs(os.path.join("editor", "public", "today"), exist_ok=True)
+            import shutil; shutil.copy(room, os.path.join("editor", "public", "today", "room.png"))
+        for _ in range(90):
+            time.sleep(30)
+            s = m.call("get_video", {"videoId": vid})
+            if s.get("status") == "completed":
+                download(s["video_url"], a.out)
+                after, resets, plan = credits(m)
+                log_credits(before, after, resets, plan, f"key-moments avatar {s.get('duration')} s")
+                print(json.dumps({"status": "completed", "duration": s.get("duration"), "out": a.out, "map": a.map}))
+                return
+            if s.get("status") == "failed":
+                sys.exit(f"HeyGen render failed: {s.get('failure_code')} {s.get('failure_message')}")
+        sys.exit("HeyGen render timed out")
+    finally:
+        subprocess.run(["gh", "release", "delete", tag, "-y", "--cleanup-tag"], capture_output=True)
+
+
+def sounds(a):
+    """Download user-picked HeyGen library sounds. spec: [{"name","id","query","type"}]; the id must come back for the query."""
+    m = Mcp(access_token())
+    os.makedirs(a.outdir, exist_ok=True)
+    got = 0
+    for it in json.load(open(a.spec)):
+        res = m.call("search_audio_sounds", {"query": it["query"], "type": it.get("type", "sound_effects"), "limit": 50, "minScore": 0.2})
+        hit = next((x for x in res.get("items", []) if x.get("id") == it["id"]), None)
+        if not hit:
+            print(f"WARNING: {it['name']} ({it['id']}) not returned for its query", flush=True); continue
+        ext = hit["audio_url"].split("?")[0].rsplit(".", 1)[-1]
+        out = os.path.join(a.outdir, f"{it['name']}.{ext}")
+        download(hit["audio_url"], out); got += 1
+        print(f"{it['name']}: {hit.get('duration')} s, peak at {hit.get('peak_offset')} s", flush=True)
+    print(json.dumps({"downloaded": got}))
+
+
 p = argparse.ArgumentParser()
 sub = p.add_subparsers(dest="cmd", required=True)
 sub.add_parser("whoami").set_defaults(run=whoami)
@@ -222,5 +385,18 @@ r = sub.add_parser("render")
 r.add_argument("--script-file", required=True); r.add_argument("--out", required=True)
 r.add_argument("--look"); r.add_argument("--aspect", default="16:9")  # looks are wide studio shots; more pixels on the presenter for the card
 r.set_defaults(run=render)
+sp = sub.add_parser("speech")
+sp.add_argument("--script-file", required=True); sp.add_argument("--out", required=True)
+sp.add_argument("--voice"); sp.add_argument("--speed", type=float, default=1.12)
+sp.set_defaults(run=speech)
+k = sub.add_parser("keyclips")
+k.add_argument("--voice", required=True); k.add_argument("--words", required=True); k.add_argument("--script-file", required=True)
+k.add_argument("--lines", required=True, help="1-based script line numbers to show on camera, e.g. 1,6,11")
+k.add_argument("--out", required=True); k.add_argument("--map", required=True)
+k.add_argument("--look"); k.add_argument("--aspect", default="16:9")
+k.set_defaults(run=keyclips)
+so = sub.add_parser("sounds")
+so.add_argument("--spec", required=True); so.add_argument("--outdir", required=True)
+so.set_defaults(run=sounds)
 a = p.parse_args()
 a.run(a)

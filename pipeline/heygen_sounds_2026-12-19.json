@@ -1,0 +1,48 @@
+[
+ {
+  "name": "sfx_01",
+  "id": "4ccf27cc5c5f2a48",
+  "query": "whoosh"
+ },
+ {
+  "name": "sfx_02",
+  "id": "a4855a82116cd4cc",
+  "query": "whoosh"
+ },
+ {
+  "name": "sfx_03",
+  "id": "d1546edf41ec7802",
+  "query": "riser impact hit thud"
+ },
+ {
+  "name": "sfx_04",
+  "id": "bfc1eb395fc8ef8d",
+  "query": "whoosh"
+ },
+ {
+  "name": "sfx_05",
+  "id": "f6995a6843e378b2",
+  "query": "whoosh"
+ },
+ {
+  "name": "sfx_06",
+  "id": "04bfc63393e3c338",
+  "query": "glitch digital computer error"
+ },
+ {
+  "name": "sfx_07",
+  "id": "ca238951552811fd",
+  "query": "glitch digital computer error"
+ },
+ {
+  "name": "sfx_08",
+  "id": "79690ddf004eae67",
+  "query": "glitch digital computer error"
+ },
+ {
+  "name": "music_11",
+  "id": "07e565e30ef14cc4874f237d5865d540",
+  "query": "tense dark tech documentary background, minimal pulse, no vocals",
+  "type": "music"
+ }
+]

@@ -1,0 +1,9 @@
+Remember that one math question in your board exam that nobody in class could solve? There's one like that the whole planet has failed for over 30 years, with a million dollars on it. OpenAI says its AI just solved it, and nobody's been paid.
+It's called Beal's conjecture, and a Texas billionaire, Andrew Beal, put up the money himself. The puzzle looks simple: A to the x, plus B to the y, equals C to the z. Beal bet that whenever every power is bigger than two, the three numbers always share a hidden common factor.
+On December 14th, OpenAI posted a 45-page proof on GitHub that opens with 'We prove Beal's conjecture.' And a computer proof checker called Lean has already run through it.
+But the million isn't paid: the rules say it has to be published in a respected peer-reviewed journal first. And MIT's Andrew Sutherland says passing the checker doesn't settle whether it proves what it claims.
+If it holds, an AI solved what top mathematicians couldn't, and it proves Fermat's Last Theorem as a bonus.
+Comment BEAL and I'll send you the paper with a simple breakdown.
+
+VISUALS: $1,000,000 then UNPAID stamp; Beal photo; equation typed out; exponent 3+ highlighted; calendar 1993 -> 2026; real GitHub page zoomed to first line; green Lean checkmarks; prize-rules card (refereed journal required); Sutherland quote card; Fermat with "bonus" stamp; comment box typing BEAL.
+STATUS: checked 19 Dec. Dec 14 date OK (openai/math repo folder dated December-14-2026). Two-year wait REMOVED: that is the Clay rule; AMS only states refereed publication.

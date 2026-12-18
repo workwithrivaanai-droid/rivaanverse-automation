@@ -34,7 +34,7 @@ tg() { curl -sS -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/
 RUN="${GITHUB_RUN_ID:-0}"
 if [ -f "$ROOT/out/today/reel.mp4" ]; then
   if [ -n "${TELEGRAM_BOT_TOKEN:-}" ]; then
-    WHEN="at 7:00 AM on $PICK_DATE"; { [ "$PICK_DATE" \< "$(date +%F)" ] || { [ "$PICK_DATE" = "$(date +%F)" ] && [ "$(date +%H%M)" -ge 0700 ]; }; } && WHEN="right now (7:00 AM has passed)"
+    WHEN="at 7:00 AM on $PICK_DATE"; { [ "$PICK_DATE" \< "$(date +%F)" ] || { [ "$PICK_DATE" = "$(date +%F)" ] && [ "$(date +%H%M)" -ge 0630 ]; }; } && WHEN="in about 30 minutes (tap Cancel before then to stop it)"
     CRED="$(python3 -c "import json;c=json.load(open('$ROOT/out/today/credits.json'));print(f\"HeyGen: this reel used {c['used']} credits, {c['after']} left ({c['plan']}, resets {str(c['resets_at'])[:10]})\")" 2>/dev/null || echo "HeyGen credits: not recorded")"
     AUTO="$(python3 -c "import json;a=json.load(open('$ROOT/out/today/automation.json'));print(f\"Comment automation ON after posting: '{a.get('keyword')}' sends {a.get('resource_url')}\" if a.get('needed') else 'No comment automation for this reel.')")"
     KB='{"inline_keyboard":[[{"text":"❌ Cancel this post","callback_data":"cancel:'"$RUN"'"}]]}'

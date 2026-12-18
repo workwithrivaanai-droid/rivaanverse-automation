@@ -1,0 +1,11 @@
+Google just built an AI so good at hacking that it won't let you use it.
+In just 48 hours, five security teams used Gemini Titanium to find more than a hundred security holes nobody knew existed.
+Sounds terrifying, but those holes were already sitting in software you use every day.
+Titanium didn't make them, it found them first.
+Plus Google says it caught five times more verified Chrome bugs than rival models.
+So you'd think this is pure good news, except the same skill that finds a hole can also break in.
+Mandiant used it to rebuild 99 percent of a program byte for byte from the compiled file, where Google's older model managed under one percent.
+That's why only vetted defenders get in, through a program called Fairwind Beacon.
+Normally those update popups on your phone are boring, but now every one could be a hole an AI found before an attacker did.
+So stop hitting remind me later.
+If you want the full breakdown with Google's own numbers, just comment TITANIUM down below and I'll send it to you directly.

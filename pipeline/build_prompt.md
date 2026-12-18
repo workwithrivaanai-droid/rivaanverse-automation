@@ -18,6 +18,32 @@ Inputs and outputs (all paths relative to the repo root):
 - History of past reels: `state/history.json` (append today's entry at the end).
 - Write the finished files to `out/today/`: `reel.mp4`, `cover.png`, `caption.txt`, `report.md`.
 
+**KEY-MOMENTS MODE (2026-12-19, user-approved). If out/today/chosen.json has `build.mode == "key_moments"`, these steps REPLACE
+steps 3, 4a and 5 below; everything else (style v5 kit, real logos, checks, cover, guide, caption) still applies.**
+The user appears on camera ONLY on the lines in `build.on_camera_lines` (1-based lines of spoken.txt). Every other line is
+voice-over with full-screen visuals. This saves about 60% of the HeyGen credits.
+- K1 Voice: `python3 pipeline/heygen.py speech --script-file out/today/spoken.txt --out editor/public/today/voice.wav`
+  (the whole script, ONE continuous take in the user's HeyGen voice clone). Then transcribe it:
+  `python3 editor/tools/transcribe.py editor/public/today/voice.wav -o editor/public/today/words.json --prompt "<names in the script>"`.
+  Pace check on voice.wav: 3.7-4.5 w/s is fine. Do NOT cut pauses on the voice (no cut_pauses.py): it is the master timeline.
+- K2 Avatar on key lines only: `python3 pipeline/heygen.py keyclips --voice editor/public/today/voice.wav --words editor/public/today/words.json --script-file out/today/spoken.txt --lines <on_camera_lines joined by commas> --out editor/public/today/presenter.webm --map editor/public/today/keymap.json`.
+  keymap.json lists each on-camera line with `voice_start/voice_end` (where it sits in voice.wav) and `clip_start/clip_end`
+  (where it sits in presenter.webm). In the composition, the voice ALWAYS plays from voice.wav; the presenter video is muted and
+  shown only during each on-camera line, offset so its clip_start lines up with voice_start (lip sync). Run presenter_geom.py on it.
+  Check lip sync by eye on a still sequence of every on-camera line (mouth open on vowels).
+- K3 Edit: on-camera lines use the presenter layer (full-face punch-in for the hook, the card for the flip and CTA, as in the
+  template). Voice-over lines are full-screen: a NEW visual every 0.7-1.2 s with motion inside every shot (push-in, slide,
+  text build), each image readable, big word-by-word captions (one to three words at a time, key word coloured). Follow
+  `build.visual_ideas`/`visual_ideas` line by line. The 'shots 1.5-4 s' rule of v5 does NOT apply to voice-over lines here.
+- K4 Sound: fetch the user-picked HeyGen library sounds (do not commit them; public repo):
+  `python3 pipeline/heygen.py sounds --spec pipeline/heygen_sounds_<date>.json --outdir editor/public/today/sfx` (date of the
+  options file), then follow `build.sounds` exactly: the music bed under the whole reel (soft, 18-22 dB under the voice),
+  the named effects on the named lines and cuts, quiet (about 18 dB under the voice), never on every cut. If a file is missing,
+  use the closest `brand/sfx/soft/` sound and say so in report.md. Run edit_check.py with `--words editor/public/today/words.json`;
+  its visual-pace numbers are informational in this mode (the pace target here is faster than v5).
+- K5 Cover face: `--face-video editor/public/today/presenter.webm`.
+- Report the HeyGen credits from out/today/credits.json and state/credits.jsonl (speech + avatar) in report.md.
+
 Stages and their automatic checks:
 1. **Story and script: already approved.** Use chosen.json. Re-open its sources only to grab real media and page crops.
    Write the script to out/today/spoken.txt (one sentence per line) for the line map.
