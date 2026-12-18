@@ -1,0 +1,15 @@
+{
+ "n": 3,
+ "why": "Claude Code is a fast-growing audience and voice calls are a visible new power with real footage we can record. Fresh (3 days old) with Tier A docs plus CNBC.",
+ "runner_up": 1,
+ "avoid": [
+  {
+   "n": 4,
+   "why": "Only Anthropic's own pages as sources, no Tier B outlet found"
+  },
+  {
+   "n": 2,
+   "why": "Region limited (US, CA, AU, KR) so many viewers cannot try it"
+  }
+ ]
+}

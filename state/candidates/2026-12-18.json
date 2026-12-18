@@ -1,0 +1,276 @@
+[
+ {
+  "n": 1,
+  "title": "Claude quick write: dictate into any app, free",
+  "angle": "Typing is a daily pain; Claude now types what you say into any app, even on the free plan.",
+  "seconds": 36,
+  "type": "tool",
+  "script": "Claude can now type for you in any app on your computer, and it's completely free.\nIt's called quick write, built by Anthropic, and Claude's voice now supports 50 languages, over 3 times more than before.\nYou click anywhere you want to type, an email, a doc, a website.\nThen you hold Right Command on Mac, or Right Control on Windows, and you just talk.\nClaude types your words right where your cursor is.\nAnd the best part is it cleans up your dictation as you go, so if you change your mind halfway through a sentence, it fixes it for you.\nPlus it works on the free plan, so you don't need to pay for anything.\nTo turn it on, open Claude Desktop, go to Settings, then Dictate anywhere.\nSo if you want to try this for yourselves, just comment DICTATE down below and I'll send you the full setup.",
+  "sources": [
+   {
+    "url": "https://claude.com/changelog/dictate-with-quick-write",
+    "outlet": "Anthropic changelog",
+    "tier": "A",
+    "date": "2026-12-17"
+   },
+   {
+    "url": "https://support.claude.com/en/articles/18981055",
+    "outlet": "Claude Help Center",
+    "tier": "A",
+    "date": "2026-12-17"
+   },
+   {
+    "url": "https://www.cnbc.com/2026/12/17/anthropic-claude-quick-write-voice-mode.html",
+    "outlet": "CNBC",
+    "tier": "B",
+    "date": "2026-12-17"
+   }
+  ],
+  "quotes": [
+   "Quick write lets you dictate with Claude in other apps on macOS, Windows, and Linux (X11); hold Right Command (macOS) or Right Ctrl (Windows and Linux), then speak - https://claude.com/changelog/dictate-with-quick-write",
+   "Quick write is available to free users and to Pro, Max, and Ultra subscribers; supported languages rose to 50, up from 15 - https://www.cnbc.com/2026/12/17/anthropic-claude-quick-write-voice-mode.html"
+  ],
+  "visual_ideas": [
+   "Presenter face + screen recording: hold Right Ctrl, speak, words appear in a Gmail draft",
+   "Settings > Desktop app > Dictate anywhere toggle",
+   "Same dictation into a web form and a doc",
+   "CNBC headline crop and 15 to 50 languages counter",
+   "Changelog page crop"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "A free built-in dictation that works in every app, little known",
+   "who": "the friend who types long emails",
+   "proof_2s": "Words typed into an email draft from voice at the cursor",
+   "try_today": "Claude Desktop > Settings > Dictate anywhere, free plan"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://claude.com/download",
+    "shows": "Install Claude Desktop, enable Dictate anywhere, dictate into an email (we record it ourselves)"
+   },
+   {
+    "kind": "demo video",
+    "url": "https://assets.claude.com/87d3809941efed2ffb9db6cd34dd8b32cbfbf965.png",
+    "shows": "Official screenshot: dictation bar below an email draft (still only)"
+   }
+  ],
+  "pack": "Setup steps for Mac/Windows/Linux, shortcut keys, 5 ways to use dictation, link to the help page",
+  "automation": {
+   "needed": true,
+   "why": "Reel promises a setup pack, so comment-for-DM delivers the guide",
+   "keyword": "DICTATE",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the setup you asked for",
+   "entry_button": "Send me the setup",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://support.claude.com/en/articles/18981055",
+   "link_label": "Open the setup guide",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 2,
+  "title": "Google Gemini agent calls businesses for you, free",
+  "angle": "Google's new Agent tab phones shops for quotes, runs Gmail/Calendar and keeps working after you lock your phone.",
+  "seconds": 35,
+  "type": "tool",
+  "script": "Google just made Gemini phone businesses for you, and it's free.\nIt's called the Gemini agent, built by Google, and it's rolling out to everyone in the US, Canada, Australia and South Korea.\nYou ask for something, like quotes from local repair shops.\nGemini calls them, asks about price and availability, and sums it all up in the chat.\nThen it reads your Gmail, Calendar and Drive, 3 apps, and gives you a morning rundown of your day.\nAnd the best part is it keeps working after you lock your phone, then notifies you when it's done.\nPlus Gemini Live now keeps going after you hang up, in 70 languages and counting.\nCalling is limited to a few countries at launch, so check yours.\nSo if you want to try this for yourselves, just comment AGENT down below and I'll send you the full setup.",
+  "sources": [
+   {
+    "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+    "outlet": "Google blog",
+    "tier": "A",
+    "date": "2026-12-14"
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/",
+    "outlet": "TechCrunch",
+    "tier": "B",
+    "date": "2026-12-14"
+   },
+   {
+    "url": "https://www.cnbc.com/2026/12/14/google-gemini-ai-agent-redesign.html",
+    "outlet": "CNBC",
+    "tier": "B",
+    "date": "2026-12-14"
+   },
+   {
+    "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/",
+    "outlet": "Google blog",
+    "tier": "A",
+    "date": "2026-12-14"
+   }
+  ],
+  "quotes": [
+   "Free for eligible users in the U.S., Canada, Australia, and South Korea, on Android, iOS, web, macOS, and Windows; can call businesses for quotes or availability - https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+   "Gemini 'keeps going after you hang up' and 'free in 70+ languages and dialects' - https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/",
+   "Keeps working after the phone is locked and notifies the user - https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/"
+  ],
+  "visual_ideas": [
+   "Presenter + Gemini app Agent tab with a task running",
+   "Prompt: get quotes from local repair shops, result summary in chat",
+   "Morning rundown from Gmail/Calendar",
+   "Phone lock then notification",
+   "Google blog and TechCrunch headline crops"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "Free agent that phones businesses, most people have not opened the Agent tab",
+   "who": "the friend who hates making phone calls",
+   "proof_2s": "Agent tab summarising call results from repair shops",
+   "try_today": "Open Gemini app, Agent tab (US, CA, AU, KR; calling limited at launch)"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://gemini.google/overview/gemini-live/",
+    "shows": "Gemini app Agent tab and Live, screen-recorded by us (needs eligible country)"
+   }
+  ],
+  "pack": "How to open the Agent tab, 5 starter prompts, country availability, Gemini Live tips",
+  "automation": {
+   "needed": true,
+   "why": "Reel promises a setup pack, so comment-for-DM delivers the guide",
+   "keyword": "AGENT",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the setup you asked for",
+   "entry_button": "Send me the setup",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+   "link_label": "Open the guide",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 3,
+  "title": "Claude Code now has voice calls: Talk to Claude",
+  "angle": "Claude Code is a huge, fast-growing audience; code by speaking while it builds.",
+  "seconds": 32,
+  "type": "tool",
+  "script": "Claude Code can now talk back to you, so you can code without typing a word.\nIt's called Talk to Claude, built by Anthropic, and Claude's voice now supports 50 languages, over 3 times more than before.\nYou click the button in the prompt box, and then you just speak.\nClaude answers out loud and passes your requests to the coding session.\nIt works in both cloud and local sessions.\nAnd the best part is you can keep talking while it builds, and it reports back when it's done.\nPlus you still approve permission prompts and plans on screen, so nothing runs behind your back.\nIt's in beta on Pro, Max, Ultra and Team plans.\nSo if you want to try this for yourselves, just comment TALK down below and I'll send you the full setup.",
+  "sources": [
+   {
+    "url": "https://claude.com/changelog/voice-conversations-in-claude-code",
+    "outlet": "Anthropic changelog",
+    "tier": "A",
+    "date": "2026-12-15"
+   },
+   {
+    "url": "https://code.claude.com/docs/en/desktop",
+    "outlet": "Claude Code docs",
+    "tier": "A",
+    "date": "2026-12-15"
+   },
+   {
+    "url": "https://www.cnbc.com/2026/12/17/anthropic-claude-quick-write-voice-mode.html",
+    "outlet": "CNBC",
+    "tier": "B",
+    "date": "2026-12-17"
+   }
+  ],
+  "quotes": [
+   "You can now have a voice conversation with Claude in Claude Code on web and desktop (beta on Pro, Max, Ultra, Team) - https://claude.com/changelog/voice-conversations-in-claude-code",
+   "To start a voice call, click the Talk to Claude button... Claude answers out loud and passes your requests to the session. Answer permission prompts and plan approvals on screen - https://code.claude.com/docs/en/desktop",
+   "Users can now have Claude complete tasks by voice; supported languages rose to 50, up from 15 (CNBC, voice mode generally) - https://www.cnbc.com/2026/12/17/anthropic-claude-quick-write-voice-mode.html"
+  ],
+  "visual_ideas": [
+   "Presenter + Claude Code desktop: click Talk to Claude, speak a request",
+   "Session building an app while the call continues",
+   "Permission prompt approved on screen",
+   "Changelog crop and official voice-call screenshot"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "Voice calls inside Claude Code just landed in beta",
+   "who": "the developer friend who lives in Claude Code",
+   "proof_2s": "Voice call UI above a coding session, Claude replying out loud",
+   "try_today": "Claude Code desktop or claude.ai/code, Talk to Claude button (Pro, Max, Ultra, Team)"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://claude.ai/code",
+    "shows": "Click Talk to Claude and build something by voice (we record ourselves)"
+   },
+   {
+    "kind": "demo video",
+    "url": "https://assets.claude.com/1ea85fa4b321b4534a622c4eb455cd9cdc0c99d9.png",
+    "shows": "Official screenshot of voice call (still)"
+   }
+  ],
+  "pack": "Setup steps, 10 voice prompts that work well, plan/availability notes, docs link",
+  "automation": {
+   "needed": true,
+   "why": "Reel promises a setup pack, so comment-for-DM delivers the guide",
+   "keyword": "TALK",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the setup you asked for",
+   "entry_button": "Send me the setup",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://code.claude.com/docs/en/desktop",
+   "link_label": "Open the guide",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 4,
+  "title": "Claude Code /buddy: a pet in your message box until Jan 3",
+  "angle": "Limited-time, fun, shareable; urgency of a Jan 3 deadline.",
+  "seconds": 30,
+  "type": "news",
+  "script": "Anthropic just gave every Claude Code user a pet, and it's only here until January 3.\nIt's called buddy, a little virtual pet that sits next to your message box, and it needs Claude Code version 2.1.347 or later.\nYou type slash buddy, press Enter to hatch it, and you can pet it just by clicking.\nAnd the best part is that whatever your buddy says doesn't count toward your usage limits.\nPlus it's the same buddy across 3 apps, the terminal, the desktop app and the browser.\nIt's on Pro, Max and Ultra, and after January 3 it leaves your message box.\nSo if you want to try this for yourselves, just comment BUDDY down below and I'll send you the full setup.",
+  "sources": [
+   {
+    "url": "https://claude.com/changelog/buddy-is-now-available-in-claude-code",
+    "outlet": "Anthropic changelog",
+    "tier": "A",
+    "date": "2026-12-15"
+   },
+   {
+    "url": "https://code.claude.com/docs/en/buddy",
+    "outlet": "Claude Code docs",
+    "tier": "A",
+    "date": "2026-12-15"
+   }
+  ],
+  "quotes": [
+   "Now hatching on Pro, Max, and Ultra accounts through Jan 3. To start, type /buddy in Claude Code - https://claude.com/changelog/buddy-is-now-available-in-claude-code",
+   "A buddy is a virtual pet in Claude Code. It sits beside the message box and sometimes comments on what you're working on. What your buddy says doesn't count toward your usage limits - https://code.claude.com/docs/en/buddy"
+  ],
+  "visual_ideas": [
+   "Presenter + terminal: type /buddy, press Enter, egg hatches",
+   "Pet it by clicking, speech bubble comment",
+   "Docs requirements crop (v2.1.347, fullscreen)",
+   "Official egg image"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "Hidden limited-time pet, ends Jan 3",
+   "who": "the dev friend who loves Claude Code",
+   "proof_2s": "Egg hatching beside the message box",
+   "try_today": "Update Claude Code to v2.1.347+, /tui fullscreen, /buddy"
+  },
+  "footage": [
+   {
+    "kind": "cli run",
+    "url": "https://code.claude.com/docs/en/buddy",
+    "shows": "Run /buddy in Claude Code and hatch the pet (we record ourselves)"
+   }
+  ],
+  "pack": "Requirements checklist, exact commands, deadline note, tips for terminal/desktop/web",
+  "automation": {
+   "needed": true,
+   "why": "Reel promises a setup pack, so comment-for-DM delivers the guide",
+   "keyword": "BUDDY",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the setup you asked for",
+   "entry_button": "Send me the setup",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://code.claude.com/docs/en/buddy",
+   "link_label": "Open the guide",
+   "link_checked": true
+  }
+ }
+]
