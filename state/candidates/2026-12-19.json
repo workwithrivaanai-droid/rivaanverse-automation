@@ -82,7 +82,7 @@
    "style": "News Flash",
    "pace": "visual change every 0.7-1.2 s on voice-over lines, motion inside every shot (push, slide, text build), every image readable, big word-by-word captions",
    "sounds": {
-    "music": "music_11",
+    "music": "music_suspense (fallback music_heartbeat)",
     "swish": [
      "sfx_01",
      "sfx_02"
@@ -92,7 +92,8 @@
     "glitch": "sfx_06 on line 2 (hacking)",
     "popup": "sfx_08 on line 9 (update popup)"
    }
-  }
+  },
+  "slot": "mid"
  },
  {
   "n": 2,
@@ -175,7 +176,7 @@
    "reuse_from": "state/candidates/2026-12-19.json option 1",
    "pace": "visual change every 0.7-1.2 s on voice-over lines, motion inside every shot (push, slide, text build), every image readable, big word-by-word captions",
    "sounds": {
-    "music": "music_11",
+    "music": "music_suspense (fallback music_heartbeat)",
     "swish": [
      "sfx_01",
      "sfx_02"
@@ -275,7 +276,7 @@
    "style": "Micro-doc",
    "pace": "visual change every 0.7-1.2 s on voice-over lines, motion inside every shot (push, slide, text build), every image readable, big word-by-word captions",
    "sounds": {
-    "music": "music_11",
+    "music": "music_suspense (fallback music_heartbeat)",
     "swish": [
      "sfx_01",
      "sfx_02"

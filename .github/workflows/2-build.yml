@@ -59,6 +59,7 @@ jobs:
             out/today/caption.txt
             out/today/report.md
             out/today/automation.json
+            out/today/parts/
           retention-days: 7
           if-no-files-found: warn
       - name: Schedule for 7:00 AM on the post date (or post now if that time has already passed)

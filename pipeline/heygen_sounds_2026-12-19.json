@@ -44,5 +44,17 @@
   "id": "07e565e30ef14cc4874f237d5865d540",
   "query": "tense dark tech documentary background, minimal pulse, no vocals",
   "type": "music"
+ },
+ {
+  "name": "music_suspense",
+  "id": "85e36643c3ad4928a392189844c7e15e",
+  "query": "suspenseful cinematic tension, thriller pulse, ticking, building suspense, no vocals, under narration",
+  "type": "music"
+ },
+ {
+  "name": "music_heartbeat",
+  "id": "62f947dc9d4a40eb92effe300a9bd164",
+  "query": "suspenseful cinematic tension, thriller pulse, ticking, building suspense, no vocals, under narration",
+  "type": "music"
  }
 ]

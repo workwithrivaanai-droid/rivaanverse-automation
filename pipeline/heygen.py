@@ -34,6 +34,15 @@ def mask(v):
 
 
 def access_token():
+    """One refresh at a time per job (2026-12-19: two heygen.py commands refreshed with the SAME rotating token in
+    parallel; HeyGen treats a reused refresh token as stolen and revoked the sign-in). A file lock serialises them."""
+    import fcntl
+    with open(JOB_RT + ".lock", "w") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        return _access_token()
+
+
+def _access_token():
     cid, rt = os.environ.get("HEYGEN_CLIENT_ID"), os.environ.get("HEYGEN_REFRESH_TOKEN")
     # A second render in the same job must use the token rotated by the first one (the env still holds the old one).
     if os.path.isfile(JOB_RT):

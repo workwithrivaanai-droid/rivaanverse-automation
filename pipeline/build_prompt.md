@@ -22,6 +22,8 @@ Inputs and outputs (all paths relative to the repo root):
 steps 3, 4a and 5 below; everything else (style v5 kit, real logos, checks, cover, guide, caption) still applies.**
 The user appears on camera ONLY on the lines in `build.on_camera_lines` (1-based lines of spoken.txt). Every other line is
 voice-over with full-screen visuals. This saves about 60% of the HeyGen credits.
+- NEVER run two `pipeline/heygen.py` commands at the same time (no `&`, no parallel tool calls): each one refreshes the
+  HeyGen sign-in, and two refreshes at once revoke it (happened 2026-12-19). Run them one after another.
 - K1 Voice: `python3 pipeline/heygen.py speech --script-file out/today/spoken.txt --out editor/public/today/voice.wav`
   (the whole script, ONE continuous take in the user's HeyGen voice clone). Then transcribe it:
   `python3 editor/tools/transcribe.py editor/public/today/voice.wav -o editor/public/today/words.json --prompt "<names in the script>"`.
@@ -41,6 +43,21 @@ voice-over with full-screen visuals. This saves about 60% of the HeyGen credits.
   the named effects on the named lines and cuts, quiet (about 18 dB under the voice), never on every cut. If a file is missing,
   use the closest `brand/sfx/soft/` sound and say so in report.md. Run edit_check.py with `--words editor/public/today/words.json`;
   its visual-pace numbers are informational in this mode (the pace target here is faster than v5).
+- K6 REAL VISUALS (user, 2026-12-19: "why there isn't any real assets"). Every voice-over line shows something REAL that
+  you captured today, not a drawing: the actual source pages (Playwright screenshots of the Google post, the news headlines
+  of each Tier A/B source, pushed in on the exact sentence being read with a highlight sweep), real product UI (the real
+  Chrome/Android update screen from official help pages or press images), real photos of named people/companies
+  (Wikimedia Commons with licence credit), real logos in real colours. Drawn graphics (padlocks, bars, counters, popups)
+  are only allowed ON TOP of a real image or for a number reveal, and at most 1 in 4 shots. NO empty frames: a caption on
+  a plain dark background is never a shot. Before rendering, list every shot with its real source file in report.md;
+  if a line has no real visual, find one (another source page, a screenshot of the quote) before you continue.
+- K7 SOUND THAT IS HEARD (user, 2026-12-19: "no sound effect, at least some suspense music, no sync"). The music bed is the
+  suspense bed named in build.sounds.music, audible: 12-15 dB under the voice (not 20), ducking 3 dB under the voice and
+  swelling into each flip line and into the CTA. Effects land EXACTLY on the visual cut they belong to (same frame as the
+  cut, peak_offset from heygen.py output aligned to the cut), on every flip, every number reveal, every logo landing and
+  about every second cut, 10-14 dB under the voice. Verify sync: list each effect with its cut frame in report.md, and
+  render 3 short stills+audio checks. Run edit_check with these targets; music_bed_vs_voice_db must be -15..-12.
+- K8 Keep the raw parts for re-edits: copy voice.wav, words.json, presenter.webm and keymap.json into out/today/parts/.
 - K5 Cover face: `--face-video editor/public/today/presenter.webm`.
 - Report the HeyGen credits from out/today/credits.json and state/credits.jsonl (speech + avatar) in report.md.
 
