@@ -187,7 +187,11 @@ Stages and their automatic checks:
    `Source: ... checked <date>.`; `---`; and last: `Follow @rivaanverse.ai for a new free AI tool every day.`
    Plain text, no HTML, no tables, no images. 40-120 lines. Never invent commands, prices or numbers.
 7. **Caption.** Hook line, 2-3 short factual lines, then: if out/today/automation.json has `needed: true`, the comment CTA
-   ("Comment KEYWORD and I'll DM you the link 👇", using its exact keyword); otherwise the closing question. 5-7 hashtags.
+   ("Comment KEYWORD and I'll DM you the link 👇", using its exact keyword); otherwise the closing question. Then ONE search
+   keyword line (user, 2026-12-20): 4-6 plain phrases people would type into Instagram search, separated by " | " (e.g.
+   "Google Gemini Helium | AI coding | AI model pricing | OpenAI vs Google vs Anthropic | AI news"): the company, the
+   product name, the topic, the comparison. Then AT MOST 5 hashtags (Instagram's cap since 2025-12-18; more can fail or be
+   dropped), specific ones first (#gemini #aicoding), broad last (#ai #technews).
    Plain characters + emojis only. Never put the resource link itself in the caption (the DM delivers it).
 
 Finally append today's entry (date, story, sources, duration, pace numbers) to `state/history.json` and write `out/today/report.md`
