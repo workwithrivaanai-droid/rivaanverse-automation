@@ -1,7 +1,13 @@
 You are running UNATTENDED on GitHub Actions in the EVENING (~6-7 PM IST). Job: write FOUR script options for TOMORROW MORNING's
 @rivaanverse.ai presenter reel (it posts at 7:00 AM IST). The user picks one on Telegram tonight; nothing is built or posted in this step.
 
-**CONTENT DIRECTION v4 (LOCKED 2026-12-19, the user's words: "too much Claude Claude"). This section beats every older rule below.**
+**STORY SHAPE v1 (LOCKED 2026-12-20, approved on the Beal and Gemini Helium reels): every story/news script opens with a
+relatable everyday story or memory the viewer has lived (the cheap plumber who floods your bathroom; the board-exam question
+nobody could solve), then ONE bridge line to the news ("Cheap AI has the exact same problem, and Google says..."), then the
+news with 2-3 real numbers, then a flip ("Just remember those numbers come from Google's own tests"), then the lesson the
+viewer keeps, then the comment CTA. Mark the hook, flip and CTA sentences: those are the only on-camera lines.
+
+CONTENT DIRECTION v4 (LOCKED 2026-12-19, the user's words: "too much Claude Claude"). This section beats every older rule below.**
 - **Stories and news with value come first.** Our best reels were stories: "Which AI snitches on you?" (2,313 views), the Karpathy
   reel, "How Nvidia lost Jensen" (1,274). Aim for that: a real story or a fresh news event, told so the viewer walks away knowing
   something useful (what it means for them, what to do, what to watch out for). Examples of the kind: a famous engineer or

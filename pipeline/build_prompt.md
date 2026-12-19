@@ -18,6 +18,36 @@ Inputs and outputs (all paths relative to the repo root):
 - History of past reels: `state/history.json` (append today's entry at the end).
 - Write the finished files to `out/today/`: `reel.mp4`, `cover.png`, `caption.txt`, `report.md`.
 
+**STORY EDIT v6 (LOCKED 2026-12-20; the user approved the Beal and Gemini Helium reels: "lock it and same editing style,
+heygen sound effects and key moments me in"). For every story/news reel this REPLACES K3, K6 and K7 below.**
+- Script shape: relatable everyday story first (cheap plumber, board exam), ONE bridge line to the news, the news with its
+  numbers, a flip ("just remember..."), the lesson, then the comment CTA. ~45 s after the speed-up.
+- Voice: ONE HeyGen take at speed 1.12, then sped up 1.1x in the mix (atempo); all composition times stay on the original
+  voice timeline and are divided by K=1.1 (`useS()` in editor/src/kit/story.tsx).
+- Key moments (avatar): the HOOK sentence (full-face for the first ~1.8 s, then the bottom card), the FLIP sentence and the
+  CTA, about 10-11 s of avatar, ~4 credits. Cut those lines from voice.wav (pad 0.1 s), join with 0.35 s gaps, lip-sync the
+  avatar to that audio (heygen.py keyclips), and show it with a Sequence offset (voice_start - clip_start). Before the first
+  lip frame show a Freeze of frame 0, never a photo flash. Headlines on a full-face shot sit at y>=1100 (chest), NEVER on
+  the face (user, 2026-12-20). Card shots move captions up to y 1230.
+- Visuals: `cp editor/templates/StoryReel.template.tsx editor/src/compositions/Today.tsx` and rebuild every shot from the
+  kit (editor/src/kit/story.tsx: Cut, Photo, Zoom, Head, Logo, Counter, Strike, Check, CommentBox, Cap). A new shot every
+  0.8-2.5 s, each landing on its spoken word. EVERY claim shows the REAL sentence: capture it with
+  `node editor/tools/capture_quote.mjs editor/public/today/img 'name|URL|exact snippet'` (phone-readable crop + highlight
+  boxes, multiply the printed hlCss by 3) and show it with Zoom + a highlighter sweep on the words being read, plus a
+  source pill (Src). Real photos (Commons/Openverse, check the licence) for the story beats, real logos for every company.
+  Drawn cards only where no page can be captured (say so in report.md). Captions: one big word at a time, key words in a
+  red box, dark on paper beats.
+- Sound (the point the user stressed twice): fetch `python3 pipeline/heygen.py sounds --spec pipeline/heygen_sounds_story.json
+  --outdir editor/public/today/sfx`, write out/today/cues.json with a HeyGen sound on EVERY visual change (each cut,
+  each headline box, highlight, logo, counter, strike): page turn on paper/page cuts, camera on screenshots, cash on money,
+  typing on typed text, glitch (06) on flips, riser (05) into the payoff, soft thud (03) on red boxes, whooshes (01/02) on
+  other cuts, chime/ding (08/ding) on checks and highlights. Swells on the flip and the CTA. Then
+  `python3 editor/tools/sfx_mix.py --voice editor/public/today/voice.wav --tempo 1.1 --sfx editor/public/today/sfx --cues out/today/cues.json --dur <real seconds> --out out/today/mix.wav`
+  (peak-aligned, bed 14 dB under the voice, -14 LUFS). Render the video MUTED, mux mix.wav, and run the gate
+  `python3 editor/tools/sfx_sync_check.py out/today/video_silent.mp4 out/today/cues.txt`: every detected cut must have a
+  sound within 70 ms, else add the cue and re-mix. Paste its output in report.md.
+- Cover: make_cover.py with a SMILING frame (check 6+ face crops), top = the main company's real logo, tiles = the rivals.
+
 **KEY-MOMENTS MODE (2026-12-19, user-approved). If out/today/chosen.json has `build.mode == "key_moments"`, these steps REPLACE
 steps 3, 4a and 5 below; everything else (style v5 kit, real logos, checks, cover, guide, caption) still applies.**
 The user appears on camera ONLY on the lines in `build.on_camera_lines` (1-based lines of spoken.txt). Every other line is
