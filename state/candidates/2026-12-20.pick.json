@@ -1,0 +1,15 @@
+{
+ "n": 1,
+ "why": "ChatGPT seeing through your camera is a power every viewer can try tonight, with a famous name and visible proof in the first frame. Fresh from yesterday, two Tier A/B sources, and no repeat in history.",
+ "runner_up": 4,
+ "avoid": [
+  {
+   "n": 3,
+   "why": "Second source is SiliconANGLE, not on the Tier B list, and the figures are Meta's own"
+  },
+  {
+   "n": 2,
+   "why": "Mostly pricing news and vendor-reported savings; narrower developer audience"
+  }
+ ]
+}
