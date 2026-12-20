@@ -178,5 +178,23 @@
    "pauses_gt_0.35s": 4
   },
   "keyword": "TITANIUM"
+ },
+ {
+  "date": "2026-12-20",
+  "story": "Cinetic v3: your coding agent makes launch films, free",
+  "type": "tool",
+  "sources": [
+   "https://github.com/Leonxlnx/cinetic",
+   "https://github.com/Leonxlnx/cinetic/releases",
+   "https://skills.sh/leonxlnx/cinetic/cinetic-studio"
+  ],
+  "duration_s": 46.6,
+  "pace": {
+   "words": 185,
+   "words_per_s_raw": 3.65,
+   "words_per_s_cut": 4.02,
+   "pauses_gt_0.35s": 0
+  },
+  "keyword": "CINETIC"
  }
 ]
