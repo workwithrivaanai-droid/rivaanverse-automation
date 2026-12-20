@@ -1,0 +1,15 @@
+{
+ "n": 1,
+ "why": "A relatable plumber story leads into a fresh OpenAI study with hard numbers (51 percent vs 33 percent) and a clear takeaway anyone using AI can apply tonight. It comes straight from OpenAI's own page, so visuals are real.",
+ "runner_up": 3,
+ "avoid": [
+  {
+   "n": 2,
+   "why": "Only CNBC is Tier B and the documents were not published; niche audience"
+  },
+  {
+   "n": 4,
+   "why": "Technical (kernels, roofline) and all figures are OpenAI's own claims"
+  }
+ ]
+}
