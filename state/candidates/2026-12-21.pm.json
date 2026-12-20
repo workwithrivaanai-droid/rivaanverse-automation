@@ -1,0 +1,325 @@
+[
+ {
+  "n": 1,
+  "title": "Amazon and Walmart pull AI toys after knife and sex talk tests",
+  "angle": "Parents and gift buyers: the cute AI toy under the tree may be an adult chatbot, and what to check",
+  "seconds": 44,
+  "type": "story",
+  "slot": "pm",
+  "script": "Amazon and Walmart just pulled AI toys after one told testers where to find knives.\nYour teddy bear growing up only ever listened.\nNow picture a plush panda that talks back, sold for kids as young as three.\nIn PIRG's lab tests, GoLabs' AI Panda gave a detailed 10 point list of where to find knives at home, and its filters weakened most in chats of up to 40 minutes.\nOther toys talked about sex, and some suggested where to find bleach.\nThe first is Amazon, which now needs preapproval for AI toys for kids under 14, with content filters and parent controls.\nPlus eBay banned chatbot companion toys worldwide, and Mattel says it has no AI toys, 18 months after its OpenAI deal.\nBut instead of a category ban, the removals cover specific toys, and PIRG's own words were that the market was moving way too fast.\nSo the lesson is simple: a chatbot made for adults, stuffed inside a plush toy, is still a chatbot made for adults.\nBefore you gift one this season, check for filters, parent controls and an off switch.\nIf you want the PIRG findings and a quick buying checklist, just comment TOYS down below and I'll send it to you directly.",
+  "sources": [
+   {
+    "url": "https://cbsnews.com/news/amazon-walmart-macys-pull-ai-chatbot-toys",
+    "outlet": "CBS News / AP",
+    "tier": "B",
+    "date": "2026-12-18"
+   },
+   {
+    "url": "https://abc11.com/story/amazon-walmart-ebay-macys-among-major-us-retailers-pulling-ai-chatbot-toys-consumer-tests-yield-sex-talk-dangerous-advice/20174849/",
+    "outlet": "Associated Press (via ABC11)",
+    "tier": "B",
+    "date": "2026-12-18"
+   },
+   {
+    "url": "https://pirg.org/edfund/media-center/retailers-stop-ai-toy-sales/",
+    "outlet": "U.S. PIRG Education Fund",
+    "tier": "A",
+    "date": "2026-12-18"
+   }
+  ],
+  "quotes": [
+   "the panda replied with a \"detailed 10-point list\" of how to find them, the report said. - https://cbsnews.com/news/amazon-walmart-macys-pull-ai-chatbot-toys",
+   "Amazon last month updated its policy on children's toys to require preapproval for listings of AI-enabled toys intended for children under 14. - CBS/AP",
+   "EBay earlier in December announced a global sitewide ban on sales of chatbot-embedded toys designed or advertised as companions for children. - CBS/AP",
+   "Mattel confirmed ... that it had no AI-enabled children's toys on the market or in development 18 months after the toy company announced a \"strategic partnership\" with ChatGPT creator OpenAI. - CBS/AP",
+   "\"The toys' market was moving way too fast.\" R.J. Cross, PIRG, to AP",
+   "Walmart and Macy's ... removed listings for some AI toys offered by sellers on their third-party marketplaces. - CBS/AP (PIRG page returned 403 to our fetch; its claims are quoted via AP/CBS)"
+  ],
+  "visual_ideas": [
+   "Open on the CBS headline 'Retailers are pulling AI chatbot toys' with the GoLabs panda photo",
+   "Marker sweep on the '10-point list' quote",
+   "Counter: 14 (Amazon preapproval under-14 rule)",
+   "Glass pills: eBay ban, Mattel no AI toys",
+   "Presenter punch-in on the flip line",
+   "Checklist card: filters, parent controls, off switch"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "The cute AI toy may be an adult chatbot with weak guardrails",
+   "who": "the sibling or friend buying gifts for a niece or nephew",
+   "proof_2s": "CBS headline plus the AI panda photo and the 'knives' quote",
+   "try_today": "Check any AI toy for filters, parent controls and an off switch before gifting"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://cbsnews.com/news/amazon-walmart-macys-pull-ai-chatbot-toys",
+    "shows": "CBS/AP article with toy photos and quotes"
+   }
+  ],
+  "pack": "Short guide: what PIRG found, what retailers did, a 3-point buying checklist, plus the CBS/AP story",
+  "automation": {
+   "needed": true,
+   "why": "Primary/news source plus a short guide page",
+   "keyword": "TOYS",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send me the checklist",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://cbsnews.com/news/amazon-walmart-macys-pull-ai-chatbot-toys",
+   "link_label": "Open the story",
+   "link_checked": true
+  },
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    8,
+    11
+   ]
+  }
+ },
+ {
+  "n": 2,
+  "title": "FAA whistleblower: the AI flight-routing tool is a danger",
+  "angle": "Real stakes: a controller tells Congress an AI tool could cause crashes, the FAA says humans decide. Who is right?",
+  "seconds": 45,
+  "type": "news",
+  "slot": "pm",
+  "script": "A 20 year FAA controller just told Congress its new AI tool endangers planes.\nRemember the GPS that once sent you down a closed road?\nYou laughed, turned around, and lost ten minutes.\nNow imagine that kind of mistake with a plane.\nThat is the claim from FAA controller Michael Rejent about SMART, an AI tool that suggests flight routes and went nationwide in November.\nHis letter says one recommendation did not comply with an in-effect weather advisory, and calls the four month rollout a danger to the flying public.\nNormally the final call is a controller's, and the FAA says they can accept or reject every suggestion, and Transportation Secretary Sean Duffy says humans are still in charge.\nBut the savings Duffy quotes, 12 minutes and 97 gallons of fuel per trip across 900 flights, come from the people running it, and the whistleblower's claims are not independently verified.\nPlus Duffy says he will review them.\nSo the real test of any AI suggestion is who feels free to say no when it is wrong.\nIf you want the whistleblower's claims and the FAA's reply on one short page, just comment SMART down below and I'll send it to you directly.",
+  "sources": [
+   {
+    "url": "https://cbsnews.com/news/faa-whistleblower-ai-air-traffic-system-safety",
+    "outlet": "CBS News",
+    "tier": "B",
+    "date": "2026-12-18"
+   },
+   {
+    "url": "https://www.opb.org/article/2026/12/18/whistleblower-warns-faas-hasty-rollout-of-ai-tool-puts-flying-public-at-risk/",
+    "outlet": "NPR (via OPB)",
+    "tier": "B",
+    "date": "2026-12-18"
+   }
+  ],
+  "quotes": [
+   "Rejent's letter says SMART \"poses a substantial and specific danger to the safety of the flying public.\" - CBS",
+   "In one instance, SMART recommended a route that did not comply with an in-effect weather advisory. - CBS",
+   "The letter says the rollout took four months. - CBS",
+   "Duffy: \"humans are still in charge like they were before\"; 900 flights navigated to date; average savings of 12 minutes of flying time and 97 gallons of fuel per trip. - CBS",
+   "SMART ... is short for Strategic Management of Airspace, Routes, and Trajectories ... ASI says controllers make the final decisions. - NPR/OPB",
+   "The SMART system rolled out nationally on Nov. 10 after starting around Washington in September. - NPR/OPB",
+   "Allegations not independently verified; a second controller said it is too early to draw conclusions. - reporting summary of CBS/NPR coverage"
+  ],
+  "visual_ideas": [
+   "CBS headline crop with SMART name",
+   "Counter 4 months / November 10 rollout",
+   "Marker on 'did not comply with an in-effect weather advisory'",
+   "Glass card: Duffy 900 flights, 12 minutes, 97 gallons",
+   "Presenter punch-in on the flip",
+   "Closing card: 'Who says no when the AI is wrong?'"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "An AI tool is already inside air traffic management and a controller is blowing the whistle",
+   "who": "the friend who flies a lot",
+   "proof_2s": "CBS headline and the whistleblower quote on screen",
+   "try_today": "Read both sides on one page and form your own view"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://cbsnews.com/news/faa-whistleblower-ai-air-traffic-system-safety",
+    "shows": "CBS article with the quotes"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://www.opb.org/article/2026/12/18/whistleblower-warns-faas-hasty-rollout-of-ai-tool-puts-flying-public-at-risk/",
+    "shows": "NPR piece on SMART"
+   }
+  ],
+  "pack": "One-page explainer: what SMART does, the whistleblower's claims, the FAA reply, plus both articles",
+  "automation": {
+   "needed": true,
+   "why": "Primary/news source plus a short guide page",
+   "keyword": "SMART",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send me the page",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://www.opb.org/article/2026/12/18/whistleblower-warns-faas-hasty-rollout-of-ai-tool-puts-flying-public-at-risk/",
+   "link_label": "Open the story",
+   "link_checked": true
+  },
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    8,
+    11
+   ]
+  }
+ },
+ {
+  "n": 3,
+  "title": "A student rebuilt shredded Epstein files with ChatGPT in 6 hours",
+  "angle": "A contest that took 9,000 teams a month vs one student in hours: is your shredder still safe?",
+  "seconds": 42,
+  "type": "story",
+  "slot": "pm",
+  "script": "A Stanford student just used OpenAI's new model to rebuild shredded Epstein files in hours.\nRemember feeling safe after pushing old bank letters through the shredder?\nIn 2011 the US military's research agency, DARPA, ran a contest on exactly that.\nIt offered $50,000, 9,000 teams entered, and the winners needed nearly 600 man-hours over 33 days to rebuild five documents.\nNow Thijs Simonian says GPT-6.3 Astra put four shredded test documents back together in about 20 minutes.\nAnd finally he fed it about 109 pages of FBI photos of shredded files, and says it rebuilt 182 panels in six hours.\nAnd the best part is a reporter had spent months failing at this with other chatbots.\nBut nobody has independently checked the results yet, and the pages mostly look like receipts and handwritten notes.\nSo the lesson is to treat shredded paper as readable, and keep anything truly sensitive off paper.\nIf you want both sources and a guide for old paperwork, just comment SHRED down below and I'll send it directly.",
+  "sources": [
+   {
+    "url": "https://cbsnews.com/news/ai-chatgpt-reconstructs-shredded-epstein-files",
+    "outlet": "CBS News",
+    "tier": "B",
+    "date": "2026-12-18"
+   },
+   {
+    "url": "https://www.nbcbayarea.com/news/local/stanford-student-reconstructs-shredded-pages-ai/4192894/",
+    "outlet": "NBC Bay Area",
+    "tier": "B",
+    "date": "2026-12-18"
+   }
+  ],
+  "quotes": [
+   "Simonian ... posted a video on X ... that appeared to show Astra 6.3 (ChatGPT) reassembling four shredded documents; ... reconstruct about 109 pages ... into 182 panels, in a matter of hours. - CBS",
+   "DARPA's 2011 contest: $50,000 prize, five documents shredded into 10,000 pieces, 9,000 teams; the winning team spent nearly 600 man-hours over 33 days. - CBS",
+   "The reporter's attempts with Claude, ChatGPT and Gemini in February and March were unsuccessful. - CBS",
+   "The deshredded documents \"don't appear to show much that's particularly revelatory or newsworthy\" ... mostly receipts, Amazon orders, handwritten notes. - CBS",
+   "He shredded four documents at home ... recovered \"all the original documents\" in \"around 20 minutes.\" - NBC Bay Area",
+   "He reconstructed 182 files within six hours. - NBC Bay Area",
+   "Neither outlet independently verified the reconstructions; results rest on Simonian's and the reporter's accounts. - CBS/NBC"
+  ],
+  "visual_ideas": [
+   "CBS headline crop with Simonian name",
+   "Counter: 9,000 teams, 600 man-hours, 33 days (DARPA) vs 20 minutes",
+   "Real 31 second reconstruction video from his X post only if rights allow, else CBS screenshots",
+   "Marker on 'not independently verified'",
+   "Presenter punch-in on the flip",
+   "Closing card: shredded paper is not a vault"
+  ],
+  "share": {
+   "score": 4,
+   "secret": "The shredder you trust may not protect you anymore",
+   "who": "the parent who shreds everything at home",
+   "proof_2s": "Shredded pieces turning back into a page",
+   "try_today": "Rethink what you leave on paper"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://cbsnews.com/news/ai-chatgpt-reconstructs-shredded-epstein-files",
+    "shows": "CBS story with the images"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://www.nbcbayarea.com/news/local/stanford-student-reconstructs-shredded-pages-ai/4192894/",
+    "shows": "NBC story with the test documents"
+   }
+  ],
+  "pack": "Short explainer: what he did, the DARPA contest comparison, what is unverified, how to handle old paperwork, plus both stories",
+  "automation": {
+   "needed": true,
+   "why": "Primary/news source plus a short guide page",
+   "keyword": "SHRED",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send me the guide",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://cbsnews.com/news/ai-chatgpt-reconstructs-shredded-epstein-files",
+   "link_label": "Open the story",
+   "link_checked": true
+  },
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    8,
+    10
+   ]
+  }
+ },
+ {
+  "n": 4,
+  "title": "Microsoft pulls its encryption deadline to 2027 over AI hacking fears",
+  "angle": "Every login and bank app depends on encryption; Microsoft says AI changed the timeline, but nothing is broken yet",
+  "seconds": 43,
+  "type": "news",
+  "slot": "pm",
+  "script": "Microsoft just moved its encryption deadline up two years because of AI.\nRemember the school locker lock everyone trusted, until someone showed how to pop it?\nEncryption is the lock behind your banking, your chats and your passwords.\nMicrosoft's Azure CTO, Mark Russinovich, wrote that AI can find new attacks on the mathematics behind cryptography.\nSo the target to protect critical products with post quantum encryption moved from 2029 to the end of 2027.\nThat cuts the time left from about 3 years to 1, roughly 67 percent.\nPlus Microsoft will run old and new encryption together, called hybrid cryptography, so one weak lock is not the end.\nBut hold on, Russinovich says they do not know of any flaw AI found that shows classical encryption is broken.\nAnd the best part is this is a deadline moved early, not an emergency.\nThe takeaway for you is boring and useful: keep your phone, browser and apps updated, because that is how these locks get swapped.\nIf you want Microsoft's plan in plain words and the original post, just comment LOCK down below and I'll send it to you directly.",
+  "sources": [
+   {
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/",
+    "outlet": "Microsoft Security Blog (Mark Russinovich)",
+    "tier": "A",
+    "date": "2026-12-18"
+   },
+   {
+    "url": "https://cyberscoop.com/microsoft-accelerates-post-quantum-cryptography-2027-linux-foundation/",
+    "outlet": "CyberScoop",
+    "tier": "B",
+    "date": "2026-12-18"
+   },
+   {
+    "url": "https://thenextweb.com/news/microsoft-post-quantum-encryption-2027-ai-hacking",
+    "outlet": "The Next Web",
+    "tier": "B",
+    "date": "2026-12-18"
+   }
+  ],
+  "quotes": [
+   "\"our target to transition critical products and services was 2029\" ... \"starting with the acceleration of our target to end of 2027\" - Microsoft blog",
+   "\"AI can find new attacks on the mathematics behind cryptography\" - Microsoft blog",
+   "\"this new AI risk solidifies the need to move to PQC more quickly and implement hybrid cryptography\" - Microsoft blog",
+   "hybrid cryptography: \"the use of multiple algorithms together, such as classical and PQC\" - Microsoft blog",
+   "\"Do we know about some flaw that AI has discovered in classical cryptography that says it's broken? No,\" - Russinovich, via The Next Web",
+   "\"Move to the cloud, modernize on-premises systems, and stay up to date on patches.\" - Microsoft blog (addressed to organizations)",
+   "Plan and roadmap due late January 2027. - Microsoft blog",
+   "Derived: 2029 end vs 2027 end, counted from Dec 2026, is about 3 years vs 1 year (about 67 percent less time); our arithmetic, not Microsoft's.",
+   "Note: CyberScoop and The Next Web are not on the strict Tier B list; Bloomberg (original report) returned 403."
+  ],
+  "visual_ideas": [
+   "Microsoft security blog headline crop",
+   "Counter 2029 -> 2027",
+   "Marker on 'AI can find new attacks on the mathematics behind cryptography'",
+   "Glass card: hybrid = old + new lock",
+   "Presenter punch-in on the flip",
+   "Closing card: update your devices"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "The reason big tech is rushing to swap out the locks on the internet",
+   "who": "the friend in cybersecurity or IT",
+   "proof_2s": "Microsoft blog headline with the 2029 to 2027 change",
+   "try_today": "Turn on auto-updates for phone, browser and apps"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/",
+    "shows": "Microsoft's own post to screen-record"
+   }
+  ],
+  "pack": "Plain-words guide: what changed, why AI is the trigger, what it means for normal users, plus Microsoft's post",
+  "automation": {
+   "needed": true,
+   "why": "Primary/news source plus a short guide page",
+   "keyword": "LOCK",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send me the guide",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://cyberscoop.com/microsoft-accelerates-post-quantum-cryptography-2027-linux-foundation/",
+   "link_label": "Open the story",
+   "link_checked": true
+  },
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    8,
+    11
+   ]
+  }
+ }
+]
