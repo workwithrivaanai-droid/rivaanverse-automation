@@ -6,6 +6,9 @@
 
 --long: documentary/story reels the user asked for at 60-90s (180-300 words).
 --question: creator A news template, last line is a question to the viewer.
+--story: story/news reel in STORY SHAPE v1 (locked 2026-12-20; the approved Beal and Gemini Helium reels): line 1 is an
+          everyday moment the viewer has lived ("That cheap plumber..."), with no company name, and the famous name comes in the
+          bridge line. The famous-name/"free"/number hook rule then checks lines 1-3 instead of line 1 only.
 --follow: follow-CTA reel (most reels since 2026-11-22); last line must start with "Follow".
 
 spoken.txt holds only the spoken words, one sentence per line. Line 1 is the hook.
@@ -39,8 +42,12 @@ STUDY_PROOF = r"(\d[\d,.]*\s*(k|m)?\s*(stars|users|people|downloads|%|percent|ti
 def study_checks(lines, flags):
     fails = []
     hook = lines[0].lower()
-    if not (re.search(STUDY_FAMOUS, hook) or "free" in hook or re.search(STUDY_LIST, hook)):
-        fails.append("hook needs a famous name (Google, Claude, OpenAI...), the word 'free', or a list number (study rule 1)")
+    # --story: the everyday opener comes first and the famous name arrives in the bridge line (STORY SHAPE v1, 2026-12-20).
+    opening = " ".join(lines[:3]).lower() if "--story" in flags else hook
+    if not (re.search(STUDY_FAMOUS, opening) or "free" in opening or re.search(STUDY_LIST, opening)):
+        fails.append("story opening (lines 1-3) needs a famous name in the bridge line, the word 'free', or a number (study rule 1)"
+                     if "--story" in flags else
+                     "hook needs a famous name (Google, Claude, OpenAI...), the word 'free', or a list number (study rule 1)")
     for b in STUDY_BANNED_OPENERS:
         if hook.startswith(b):
             fails.append(f"banned opener {b!r} (lost for both reference creators)")

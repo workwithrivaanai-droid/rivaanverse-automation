@@ -7,6 +7,10 @@ relatable everyday story or memory the viewer has lived (the cheap plumber who f
 nobody could solve), then ONE bridge line to the news ("Cheap AI has the exact same problem, and Google says..."), then the
 news with 2-3 real numbers, then a flip ("Just remember those numbers come from Google's own tests"), then the lesson the
 viewer keeps, then the comment CTA. Mark the hook, flip and CTA sentences: those are the only on-camera lines.
+LINE 1 IS THE EVERYDAY MOMENT, NOT THE HEADLINE (user, 2026-12-20). Do not open with "X just did Y" and put the relatable bit
+second. Line 1 names no company: "That cheap plumber who fixes your leak and floods your bathroom." / "That one exam question
+nobody in class could solve." The famous name arrives in the bridge line (line 2 or 3): "Cheap AI has the exact same problem,
+and Google just admitted it." Tool reels are exempt (they keep the tool reveal: famous name or "free" in line 1).
 
 CONTENT DIRECTION v4 (LOCKED 2026-12-19, the user's words: "too much Claude Claude"). This section beats every older rule below.**
 - **Stories and news with value come first.** Our best reels were stories: "Which AI snitches on you?" (2,313 views), the Karpathy
@@ -80,7 +84,8 @@ For EACH option:
 - Script: follow "Script rules v2" (top of `references/script-template.md`) and its 4 fill-in templates; tool details
   per the 8-beat template below it; news facts per `references/news-template.md` but WITH the v2 hook and the comment CTA ending.
   One sentence per line is fine here; the build step joins them for HeyGen.
-- Check: `python3 skill/scripts/check_script.py <script.txt> --creator-b` (add `--tool` for tool reveals) must PASS for every
+- Check: `python3 skill/scripts/check_script.py <script.txt> --creator-b` plus `--story` for every story/news option (the everyday
+  opener in line 1, famous name in the bridge line) or `--tool` for tool reveals; it must PASS for every
   option; plain characters only (no arrows, ..., bullets, long dashes, smart quotes).
 
 **Comment automation: needed for EVERY option (since 2026-12-07).**
