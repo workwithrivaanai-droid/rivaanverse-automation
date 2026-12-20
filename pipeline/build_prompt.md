@@ -96,7 +96,9 @@ Do K1 (voice) with `--voice <build.voice_id>` when chosen.json sets one (else th
 EVERY line as full-screen voice-over visuals in the "Micro-doc" look (dark documentary: real photos/pages pushed in, big
 word-by-word captions, a visual change every 0.7-1.2 s). No presenter layer. Cover: no face; build it as a Remotion still
 (1080x1920) with the story's real logo/photo big, two lines of text in the brand style (line 2 in the red box), then check it.
-If chosen.json has `trial: true`, it posts as an Instagram Trial Reel (non-followers only); say so in report.md.
+Trial Reels are OFF (2026-12-20: Instagram refused the post, "account does not meet the trial reel followers requirement").
+The 12:00 slot is a normal post: a FACELESS reel on a DIFFERENT topic from the 7 AM and 7 PM reels (voice only, ~1 credit).
+Ignore any `trial` flag in chosen.json.
 If `build.reuse_from` names an options file + option number, reuse that reel's sources and visual ideas.
 
 Stages and their automatic checks:
