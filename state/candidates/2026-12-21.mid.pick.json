@@ -1,0 +1,15 @@
+{
+ "n": 1,
+ "why": "A free tool with real footage from frame one (the finished film), and viewers can try it tonight, so it should get saves and shares. It is not about Claude and suits the faceless learning slot.",
+ "runner_up": 2,
+ "avoid": [
+  {
+   "n": 3,
+   "why": "Resignation is from Dec 10, outside the 48 hour freshness window, and overlaps the RSI story in option 2."
+  },
+  {
+   "n": 4,
+   "why": "Pew report is from Dec 9, outside the 48 hour window, and US-only."
+  }
+ ]
+}

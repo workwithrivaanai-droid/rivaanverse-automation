@@ -1,0 +1,282 @@
+[
+ {
+  "n": 1,
+  "title": "Cinetic v3: your coding agent makes launch films, free",
+  "angle": "Describe a launch film once and your agent writes, animates, scores and checks it; free and open source.",
+  "seconds": 44,
+  "type": "tool",
+  "script": "Your coding agent can now make a full launch film for you, and it's completely free. It's called Cinetic, an open-source skill with over 6,500 stars on GitHub. You give your agent a brief, like a product launch, a feature demo or an explainer. Then it writes the script, animates the artwork, cuts it to music and checks the export. You get a 60 second film in 1080p, plus an editable project you can tweak. Version 3 adds a studio with 8 compositing tools. The first lets a transition follow a real contour. The second matches two shots on a pixel grid. And the best part is it reviews its own export and flags stretches that lose momentum. Normally a launch film means paying an editor for days. Instead you describe it once and your agent does the cutting. This is the one to show your founder friend who still posts screenshots. You just need Python and FFmpeg, then one install line. So if you want to try this for yourselves, just comment CINETIC down below and I'll send you the setup directly.",
+  "sources": [
+   {
+    "url": "https://github.com/Leonxlnx/cinetic",
+    "outlet": "GitHub (Leonxlnx/cinetic README)",
+    "tier": "A",
+    "date": "2026-12-16"
+   },
+   {
+    "url": "https://github.com/Leonxlnx/cinetic/releases",
+    "outlet": "GitHub release v3.0.0",
+    "tier": "A",
+    "date": "2026-12-16"
+   },
+   {
+    "url": "https://skills.sh/leonxlnx/cinetic/cinetic-studio",
+    "outlet": "skills.sh listing",
+    "tier": "B",
+    "date": "2026-12-16"
+   }
+  ],
+  "quotes": [
+   "Cinematic launch films and motion design from code, directed by your coding agent. - https://github.com/Leonxlnx/cinetic",
+   "Cinetic v3 brings motion design to coding agents. - https://github.com/Leonxlnx/cinetic/releases",
+   "npx skills add Leonxlnx/cinetic --skill cinetic-studio (needs Python 3.10+ and FFmpeg) - https://github.com/Leonxlnx/cinetic/releases"
+  ],
+  "visual_ideas": [
+   "README GIF of the Cinetic v3 launch film full screen",
+   "Brief typed into the agent, then the plan appears",
+   "GitHub repo header with 6.5k stars counting up",
+   "Transition following a contour, then two shots matched on a grid (from the film)",
+   "Export review output flagging slow stretches",
+   "Terminal with the one-line install",
+   "Finished 60s 1080p film playing"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "A free skill most people have not heard of makes real launch films",
+   "who": "the founder friend who posts screenshots as launch posts",
+   "proof_2s": "the finished Cinetic v3 launch film playing from the README",
+   "try_today": "one npx line, needs Python and FFmpeg"
+  },
+  "footage": [
+   {
+    "kind": "readme gif",
+    "url": "https://github.com/Leonxlnx/cinetic",
+    "shows": "60s 1080p launch film made by an agent"
+   }
+  ],
+  "pack": "Install line, the skill folder link, a sample brief for a launch film and the list of the 8 compositing tools",
+  "automation": {
+   "needed": true,
+   "why": "Repo with install line and example film is what the reel promises",
+   "keyword": "CINETIC",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send it to me",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://github.com/Leonxlnx/cinetic",
+   "link_label": "Open Cinetic",
+   "link_checked": true
+  },
+  "slot": "mid",
+  "build": {
+   "mode": "faceless",
+   "style": "Micro-doc"
+  }
+ },
+ {
+  "n": 2,
+  "title": "AI building AI: Google's own numbers on RSI",
+  "angle": "Brin says Gemini helps build the next Gemini; Google's report shows how much humans still steer.",
+  "seconds": 42,
+  "type": "learning",
+  "script": "Google's Sergey Brin says Gemini now helps build the next Gemini. Picture a student who writes the textbook that teaches the next student. By year three, who is checking the book? Google's own safety report puts real numbers on that question. Over 75% of production code at Google DeepMind is now written by AI. Fully delegated pull requests rose from 7.5% in April to 11.9% in September. That means about 88% still need a human to steer or rewrite them. Plus, this idea has a name, recursive self improvement, or RSI. And the best part is Google admits the limit. Its report finds no significant end-to-end acceleration of AI research. Normally that would sound scary, but Brin only says Google is starting to get onto that treadmill. So when you read AI building AI, watch that 88% figure, because it is the number that tells you when humans stop steering. So if you want the plain-English RSI guide and the full report, just comment RSI down below and I'll send it to you directly.",
+  "sources": [
+   {
+    "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+    "outlet": "Google DeepMind Gemini 4 Argon Safety and Security Report",
+    "tier": "A",
+    "date": "2026-10-17"
+   },
+   {
+    "url": "https://thenextweb.com/news/sergey-brin-gemini-recursive-self-improvement-safety-report",
+    "outlet": "The Next Web",
+    "tier": "B",
+    "date": "2026-10-17"
+   }
+  ],
+  "quotes": [
+   "Google is \"starting to get onto that RSI treadmill\" - Brin, via TNW https://thenextweb.com/news/sergey-brin-gemini-recursive-self-improvement-safety-report",
+   "The report finds \"no significant end-to-end acceleration of AI R&D, AI-driven or otherwise.\" - https://thenextweb.com/news/sergey-brin-gemini-recursive-self-improvement-safety-report",
+   "Over 75% of production code at Google DeepMind is AI-written; fully delegated pull requests rose from 7.5% (April) to 11.9% (September); about 88% still need repeated human steering or human-written code - https://thenextweb.com/news/sergey-brin-gemini-recursive-self-improvement-safety-report (cites the report)"
+  ],
+  "visual_ideas": [
+   "Brin quote card over a real Gemini 4 Argon image",
+   "Safety report PDF cover, zoom to the 'no significant acceleration' line",
+   "Counter 0 to 75% on code share",
+   "Bar 7.5% to 11.9% then the 88% remainder highlighted",
+   "Text card: RSI = AI improving AI",
+   "TNW headline screenshot"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "The real numbers behind the AI building AI claim, from Google itself",
+   "who": "the friend who keeps saying AI will take over soon",
+   "proof_2s": "Brin quote and the Google report cover",
+   "try_today": "read the report summary, save the guide"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://thenextweb.com/news/sergey-brin-gemini-recursive-self-improvement-safety-report",
+    "shows": "article and the Google report PDF to screen-record"
+   }
+  ],
+  "pack": "Plain-English RSI guide with the 4 key numbers, the Google report and the TNW article",
+  "automation": {
+   "needed": true,
+   "why": "Primary report plus a short guide of the numbers",
+   "keyword": "RSI",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send it to me",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+   "link_label": "Open the report",
+   "link_checked": true
+  },
+  "slot": "mid",
+  "build": {
+   "mode": "faceless",
+   "style": "Micro-doc"
+  }
+ },
+ {
+  "n": 3,
+  "title": "A 14-year Google engineer quits over the weapons promise",
+  "angle": "Why a senior Translate engineer left, and what the broken pledge means for how you trust company promises.",
+  "seconds": 48,
+  "type": "story",
+  "script": "A 14 year Google engineer just quit and published his reason. You know that restaurant that swears it will never change the recipe, then quietly does? Most of us stop eating there. Jeff Klingner did the same with Google, after spending almost his whole career on Google Translate. Here is the timeline. In 2018 he signed a pledge against AI weapons, and Google's principles ruled them out. In 2025 Google published new principles without that ban. Plus his letter says, \"When AI is used to improve AI, things move faster than we can handle.\" His fear is real, since over 75% of production code at Google DeepMind is already AI-written. He is also urging others at frontier labs to resign, after Yoshua Bengio's open letter. Normally a letter like this ends with demands, but he does not propose any specific rules, and Google's own safety report rates the risk from AI building AI as currently low. So the takeaway is simple. When a company changes its principles, read the new version, not the old promise. So if you want to read his full letter and the sources behind it, just comment LETTER down below and I'll send them to you directly.",
+  "sources": [
+   {
+    "url": "https://whyileftgoogle.ai/",
+    "outlet": "Klingner's own resignation letter",
+    "tier": "A",
+    "date": "2026-12-10"
+   },
+   {
+    "url": "https://thenextweb.com/news/google-engineer-resigns-klingner-ai-weapons-self-improving-ai",
+    "outlet": "The Next Web",
+    "tier": "B",
+    "date": "2026-12-11"
+   },
+   {
+    "url": "https://www.businessinsider.com/google-resignation-jeff-klingner-ai-rsi-2026-12",
+    "outlet": "Business Insider",
+    "tier": "B",
+    "date": "2026-12-11"
+   },
+   {
+    "url": "https://thenextweb.com/news/sergey-brin-gemini-recursive-self-improvement-safety-report",
+    "outlet": "The Next Web (Argon report numbers)",
+    "tier": "B",
+    "date": "2026-10-17"
+   }
+  ],
+  "quotes": [
+   "\"I am alarmed about the reckless pace of AI development at Google and the other frontier labs.\" - https://whyileftgoogle.ai/",
+   "\"When AI is used to improve AI, things move faster than we can handle.\" - https://whyileftgoogle.ai/",
+   "\"Google broke this promise.\" - https://whyileftgoogle.ai/",
+   "2018 pledge signed, 2025 principles published without the weapons ban; 14 years at Google, mostly Translate - https://thenextweb.com/news/google-engineer-resigns-klingner-ai-weapons-self-improving-ai",
+   "The Argon report rates AI-driven AI R&D risk as \"currently low\"; over 75% of production code at DeepMind is AI-written - https://thenextweb.com/news/sergey-brin-gemini-recursive-self-improvement-safety-report"
+  ],
+  "visual_ideas": [
+   "whyileftgoogle.ai letter page, highlight the quote",
+   "TNW headline screenshot",
+   "Google Translate logo and Google AI principles page",
+   "Timeline card 2016, 2018, 2025, Dec 2026",
+   "Argon report line on risk currently low"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "What the viral resignation actually says and what it leaves out",
+   "who": "the friend who argues about AI safety",
+   "proof_2s": "the letter page with the quote highlighted",
+   "try_today": "read the letter and the new principles yourself"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://whyileftgoogle.ai/",
+    "shows": "the full letter to screen-record"
+   }
+  ],
+  "pack": "The letter, the TNW and Business Insider coverage and Google's Argon safety report",
+  "automation": {
+   "needed": true,
+   "why": "Primary source the reel is built on",
+   "keyword": "LETTER",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send it to me",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://whyileftgoogle.ai/",
+   "link_label": "Read the letter",
+   "link_checked": true
+  },
+  "slot": "mid",
+  "build": {
+   "mode": "faceless",
+   "style": "Micro-doc"
+  }
+ },
+ {
+  "n": 4,
+  "title": "Pew: 72% of Americans say AI is moving too fast",
+  "angle": "A big new poll shows the public mood on AI flipping, and why rules are likely coming.",
+  "seconds": 41,
+  "type": "news",
+  "script": "Pew says nearly three quarters of Americans think AI is moving too fast. Remember your mum telling you to slow down before you hurt yourself? She was not against the bike, just the speed. That is how people now talk about AI. Pew asked 5,273 adults in October, and 72% say AI is advancing too quickly, up from 63% in February. Plus 62% worry the government will not go far enough, more than worry it will go too far. And the biggest jump of all is the environment. 52% now expect a negative impact, up from 25% in 2024. Among adults under 30 it is 74%. Normally a poll like this is easy to dismiss, but remember this is a US survey, and it measures feelings, not facts. Still, when this many people want brakes, expect rules, so learn how you use AI before someone else decides. So if you want the Pew report and the charts in one place, just comment PEW down below and I'll send it to you directly.",
+  "sources": [
+   {
+    "url": "https://www.pewresearch.org/internet/2026/12/09/americans-views-of-ai-turned-more-negative-in-2026/",
+    "outlet": "Pew Research Center",
+    "tier": "A",
+    "date": "2026-12-09"
+   }
+  ],
+  "quotes": [
+   "\"Nearly three-quarters of U.S. adults now say that AI is advancing too quickly\" (72%, up from 63% in February) - Pew",
+   "Survey Oct 12-18, 2026, 5,273 US adults; 62% worry the government will not go far enough; environment: 52% expect a negative impact (25% in 2024), 74% of ages 18-29 - Pew"
+  ],
+  "visual_ideas": [
+   "Pew report page and headline",
+   "Counter to 72%",
+   "Bar 63% to 72%",
+   "Environment 25% to 52% then 74% under 30",
+   "Poll methodology line"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "The numbers behind the AI mood shift",
+   "who": "the friend who thinks everyone loves AI",
+   "proof_2s": "Pew headline with 72% counter",
+   "try_today": "open the report charts"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://www.pewresearch.org/internet/2026/12/09/americans-views-of-ai-turned-more-negative-in-2026/",
+    "shows": "report page and charts"
+   }
+  ],
+  "pack": "Report link plus a one-page summary of the key numbers",
+  "automation": {
+   "needed": true,
+   "why": "Primary report is what the reel cites",
+   "keyword": "PEW",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send it to me",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://www.pewresearch.org/internet/2026/12/09/americans-views-of-ai-turned-more-negative-in-2026/",
+   "link_label": "Open the Pew report",
+   "link_checked": true
+  },
+  "slot": "mid",
+  "build": {
+   "mode": "faceless",
+   "style": "Micro-doc"
+  }
+ }
+]
