@@ -11,12 +11,18 @@ if [ -n "${PRIVATE_SKILL_BUNDLE:-}" ]; then
 else
   echo "WARNING: PRIVATE_SKILL_BUNDLE not set; brand rules missing" >&2
 fi
-OPTS="$ROOT/state/candidates/${PICK_DATE}.json"
+PICK_SLOT="${PICK_SLOT:-am}"; case "$PICK_SLOT" in am|mid|pm) ;; *) echo "bad PICK_SLOT" >&2; exit 1;; esac
+OPTS="$ROOT/state/candidates/${PICK_DATE}.json"; if [ "$PICK_SLOT" != am ]; then OPTS="$ROOT/state/candidates/${PICK_DATE}.$PICK_SLOT.json"; fi
 test -f "$OPTS" || { echo "no options file for $PICK_DATE" >&2; exit 1; }
-python3 - "$OPTS" "$PICK_CHOICE" > "$ROOT/out/today/chosen.json" <<'PY'
+python3 - "$OPTS" "$PICK_CHOICE" "$PICK_SLOT" > "$ROOT/out/today/chosen.json" <<'PY'
 import json, sys
 opts = json.load(open(sys.argv[1])); n = int(sys.argv[2])
-print(json.dumps(next(o for o in opts if int(o["n"]) == n), ensure_ascii=False, indent=1))
+o = next(o for o in opts if int(o["n"]) == n)
+o["slot"] = sys.argv[3]   # the slot the user picked for decides the post time (am 07:00, mid 12:00, pm 19:00)
+if o["slot"] == "mid":
+    b = o.get("build") if isinstance(o.get("build"), dict) else {}
+    b["mode"] = "faceless"; o["build"] = b
+print(json.dumps(o, ensure_ascii=False, indent=1))
 PY
 # The automation decision travels with the reel to the 7:00 AM publish step.
 python3 -c "import json;c=json.load(open('$ROOT/out/today/chosen.json'));json.dump(c.get('automation') or {'needed': False}, open('$ROOT/out/today/automation.json','w'), ensure_ascii=False, indent=1)"

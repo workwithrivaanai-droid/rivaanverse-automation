@@ -1,5 +1,5 @@
 # Started by the Telegram relay when you tap a script number. Builds the reel for that script (HeyGen avatar, edit, cover,
-# caption), stores it, schedules it for 7:00 AM IST on the post date and sends you a preview with a Cancel button.
+# caption), stores it, schedules it for its slot (am 7:00, mid 12:00, pm 19:00 IST) on the post date and sends you a preview with a Cancel button.
 name: "2. Build reel (after you pick)"
 
 on:
@@ -7,18 +7,22 @@ on:
     inputs:
       date: { description: "Post date of the script options (YYYY-MM-DD)", required: true }
       choice: { description: "Chosen script number (1-4)", required: true }
+      slot: { description: "Which reel: am, mid or pm (default am)", required: false, default: "am" }
 
-concurrency: { group: build-reel, cancel-in-progress: false }
+# One queue per reel slot: a single shared group keeps only ONE pending run and cancels the rest, which would drop a pick when
+# all three reels are picked in a row (2026-12-20). The first step below still makes builds run one at a time (HeyGen sign-in).
+concurrency: { group: "build-reel-${{ github.event.inputs.slot || 'am' }}", cancel-in-progress: false }
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 360
     permissions: { contents: write, actions: write }
     env:
       TZ: Asia/Kolkata
       PICK_DATE: ${{ github.event.inputs.date }}
       PICK_CHOICE: ${{ github.event.inputs.choice }}
+      PICK_SLOT: ${{ github.event.inputs.slot || 'am' }}
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       PRIVATE_SKILL_BUNDLE: ${{ secrets.PRIVATE_SKILL_BUNDLE }}
       # HeyGen via MCP, billed to the Creator plan. Refresh token rotates each run; GH_SECRETS_PAT saves the new one.
@@ -33,6 +37,15 @@ jobs:
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       GH_TOKEN: ${{ github.token }}
     steps:
+      - name: Wait for any earlier reel build (two HeyGen sign-ins at once revoke each other)
+        run: |
+          for i in $(seq 1 150); do
+            n="$(gh run list -R "$GITHUB_REPOSITORY" --workflow 2-build.yml --status in_progress --json databaseId \
+                 -q "[.[] | select(.databaseId < $GITHUB_RUN_ID)] | length" || echo 0)"
+            [ "$n" = "0" ] && exit 0
+            echo "another reel is building; waiting ($i)"; sleep 60
+          done
+          echo "::warning::waited 150 min for another build; going ahead"
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: "22", cache: npm, cache-dependency-path: editor/package-lock.json }
@@ -79,7 +92,7 @@ jobs:
               post_at = (now + datetime.timedelta(minutes=30)).strftime("%H:%M")
           f = {"am": "state/scheduled.json", "mid": "state/scheduled_mid.json", "pm": "state/scheduled_pm.json"}[slot]
           json.dump({"date": os.environ["PICK_DATE"], "run_id": os.environ["GITHUB_RUN_ID"], "status": "scheduled", "post_at": post_at,
-                     "slot": slot, "trial": False}  # trial reels OFF (2026-12-20): Instagram refused, account below the trial-reel follower requirement, open(f, "w"))
+                     "slot": slot, "trial": False}, open(f, "w"))  # trial reels OFF (2026-12-20): Instagram refused, account below the trial-reel follower requirement
           open(os.environ["GITHUB_ENV"], "a").write(f"SLOT={slot}\nLATE={'1' if post_at != base else '0'}\n")
           EOF
           git config user.name "rivaanverse-autopilot"; git config user.email "actions@users.noreply.github.com"

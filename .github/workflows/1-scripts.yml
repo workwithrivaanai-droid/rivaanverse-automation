@@ -1,7 +1,7 @@
-# EVENING (2026-12-19): Claude researches the day's news and writes 4 script options for TOMORROW's 7 AM reel,
-# then sends them to Telegram with buttons 1-4.
+# EVENING (2026-12-19): Claude researches the day's news and writes 4 script options for EACH of TOMORROW's three reels
+# (2026-12-20: 7 AM news, 12 PM faceless, 7 PM story), then sends each set to Telegram with buttons 1-4.
 # Tapping a number (telegram-relay) starts "2. Build reel" with that choice.
-name: "1. Scripts (6 PM, for tomorrow 7 AM)"
+name: "1. Scripts (6 PM, for tomorrow's 3 reels)"
 
 on:
   schedule:
@@ -11,6 +11,10 @@ on:
     inputs:
       topic:
         description: "Optional: force a topic for the 4 options"
+        required: false
+        default: ""
+      slot:
+        description: "Optional: only this reel (am, mid or pm); empty = all three"
         required: false
         default: ""
       rerun:
@@ -23,12 +27,13 @@ concurrency: { group: scripts, cancel-in-progress: false }
 jobs:
   scripts:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 150
     permissions: { contents: write }
     env:
       TZ: Asia/Kolkata
       REEL_TOPIC: ${{ github.event.inputs.topic }}
       REEL_RERUN: ${{ github.event.inputs.rerun }}
+      ONLY_SLOT: ${{ github.event.inputs.slot }}
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       PRIVATE_SKILL_BUNDLE: ${{ secrets.PRIVATE_SKILL_BUNDLE }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -40,12 +45,18 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: npm install -g @anthropic-ai/claude-code && pip install requests
-      - name: Write 4 scripts and send them to Telegram
-        run: bash pipeline/run_scripts.sh
-      - name: Save the options (the build step reads them)
-        if: always()
+      - name: Write 4 scripts per reel, send each set to Telegram and save it (the build step reads it)
         run: |
           git config user.name "rivaanverse-autopilot"; git config user.email "actions@users.noreply.github.com"
-          git add state/ || true
-          git commit -m "scripts: $(date +%F)" || echo "nothing to commit"
-          for i in 1 2 3 4 5; do git pull --rebase --autostash -q && git push && break; echo "push retry $i"; sleep 5; done
+          save() {
+            git add state/ || true
+            git commit -m "scripts: $(date +%F) $1" || echo "nothing to commit"
+            for i in 1 2 3 4 5; do git pull --rebase --autostash -q && git push && break; echo "push retry $i"; sleep 5; done
+          }
+          FAIL=0
+          for s in ${ONLY_SLOT:-am mid pm}; do
+            # One slot failing must not stop the others; each set is pushed right away so a pick can be built at once.
+            REEL_SLOT="$s" bash pipeline/run_scripts.sh || { echo "::warning::scripts for $s failed"; FAIL=1; }
+            save "$s"
+          done
+          exit $FAIL

@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# ~6 PM: Claude writes 4 script options for TOMORROW's 7 AM reel to state/candidates/<post date>.json; then each is sent to
-# Telegram, plus a picker. <post date> = tomorrow when run from noon on, else today (a manual morning run posts as soon as built).
+# ~6 PM: Claude writes 4 script options for ONE of tomorrow's three reels; then each is sent to Telegram, plus a picker.
+# REEL_SLOT picks the reel (2026-12-20, the user: "it need to be three scripts"): am = 7 AM news with presenter at key moments
+# (state/candidates/<post date>.json), mid = 12 PM faceless (<post date>.mid.json), pm = 7 PM story with presenter at key
+# moments (<post date>.pm.json). 1-scripts.yml runs this once per slot. <post date> = tomorrow when run from noon on, else today (a manual morning run posts as soon as built).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 if [ "$(date +%-H)" -ge 12 ]; then DAY="$(date -d tomorrow +%F)"; else DAY="$(date +%F)"; fi   # the POST date
@@ -13,47 +15,80 @@ if [ -n "${PRIVATE_SKILL_BUNDLE:-}" ]; then
 else
   echo "WARNING: PRIVATE_SKILL_BUNDLE not set; brand rules missing" >&2
 fi
-OUT="$ROOT/state/candidates/$DAY.json"
+SLOT="${REEL_SLOT:-am}"
+case "$SLOT" in am|mid|pm) ;; *) echo "bad REEL_SLOT: $SLOT" >&2; exit 1;; esac
+SUF=""; if [ "$SLOT" != am ]; then SUF=".$SLOT"; fi
+LABEL="$(python3 -c "import sys;print({'am':'7 AM news','mid':'12 PM faceless','pm':'7 PM story'}[sys.argv[1]])" "$SLOT")"
+TIME="$(python3 -c "import sys;print({'am':'07:00','mid':'12:00','pm':'19:00'}[sys.argv[1]])" "$SLOT")"
+OUT="$ROOT/state/candidates/$DAY$SUF.json"
 # Don't send a second set when this post date's options already went out (e.g. after a manual run or the backup cron).
-if [ "${GITHUB_EVENT_NAME:-}" = "schedule" ] && [ -f "$OUT" ]; then echo "options for $DAY already sent; skipping"; exit 0; fi
+if [ "${GITHUB_EVENT_NAME:-}" = "schedule" ] && [ -f "$OUT" ]; then echo "$LABEL options for $DAY already sent; skipping"; exit 0; fi
 
 # Up to 3 sets of options per day: the "New scripts" button in Telegram asks for another set (REEL_RERUN=1).
-MAXRUNS=3; RUNS_FILE="$ROOT/state/candidates/$DAY.runs"
+MAXRUNS=3; RUNS_FILE="$ROOT/state/candidates/$DAY$SUF.runs"
 RUNS="$(cat "$RUNS_FILE" 2>/dev/null || echo 0)"; RUNS=$((RUNS + 1))
 if [ "${REEL_RERUN:-}" = "1" ] && [ "$RUNS" -gt "$MAXRUNS" ]; then
   [ -n "${TELEGRAM_BOT_TOKEN:-}" ] && curl -sS -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
-    --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "text=Already made $MAXRUNS sets of scripts for $DAY (the daily limit). Pick one of the last set or skip."
+    --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "text=Already made $MAXRUNS sets of $LABEL scripts for $DAY (the daily limit). Pick one of the last set or skip."
   exit 0
 fi
 AVOID=""
 if [ -f "$OUT" ]; then
   AVOID="$(python3 -c "import json,sys;print('; '.join(o.get('title','') for o in json.load(open(sys.argv[1]))))" "$OUT" 2>/dev/null || true)"
-  for f in "$ROOT"/state/candidates/$DAY.set*.json; do [ -f "$f" ] && AVOID="$AVOID; $(python3 -c "import json,sys;print('; '.join(o.get('title','') for o in json.load(open(sys.argv[1]))))" "$f" 2>/dev/null || true)"; done
-  mv "$OUT" "$ROOT/state/candidates/$DAY.set$((RUNS - 1)).json"
+  for f in "$ROOT"/state/candidates/$DAY$SUF.set*.json; do [ -f "$f" ] && AVOID="$AVOID; $(python3 -c "import json,sys;print('; '.join(o.get('title','') for o in json.load(open(sys.argv[1]))))" "$f" 2>/dev/null || true)"; done
+  mv "$OUT" "$ROOT/state/candidates/$DAY$SUF.set$((RUNS - 1)).json"
 fi
 echo "$RUNS" > "$RUNS_FILE"
+# Stories already offered for the OTHER slots of this post date: the three reels of a day must be on different topics.
+OTHERS=""
+for s in am mid pm; do
+  [ "$s" = "$SLOT" ] && continue; f="$ROOT/state/candidates/$DAY.json"; [ "$s" != am ] && f="$ROOT/state/candidates/$DAY.$s.json"
+  [ -f "$f" ] && OTHERS="$OTHERS; $(python3 -c "import json,sys;print('; '.join(o.get('title','') for o in json.load(open(sys.argv[1]))))" "$f" 2>/dev/null || true)"
+done
+OTHERS="${OTHERS#; }"
+case "$SLOT" in
+  am) BRIEF="SLOT am: the 7:00 AM IST reel, a NEWS reel with the presenter at key moments. A fresh news item told in the STORY SHAPE. In every option set \"slot\": \"am\" and \"build\": {\"mode\": \"key_moments\", \"on_camera_lines\": [the 1-based sentence numbers of the hook, flip and CTA sentences]}." ;;
+  mid) BRIEF="SLOT mid: the 12:00 PM IST reel, a FACELESS reel (voice-over with full-screen visuals, no presenter), on a DIFFERENT topic from the 7 AM and 7 PM reels. Lean towards learning value people save: a useful free tool working, a quick explainer or a how-to (the user wants a learning reel on days with several reels). The tools and Claude caps of CONTENT DIRECTION v4 still apply. In every option set \"slot\": \"mid\" and \"build\": {\"mode\": \"faceless\", \"style\": \"Micro-doc\"}." ;;
+  pm) BRIEF="SLOT pm: the 7:00 PM IST reel, a STORY reel with the presenter at key moments: a famous name plus drama or curiosity, the kind people argue about or forward (our winners: the snitch test, Karpathy, Postgres, Jensen). Told in the STORY SHAPE. In every option set \"slot\": \"pm\" and \"build\": {\"mode\": \"key_moments\", \"on_camera_lines\": [the 1-based sentence numbers of the hook, flip and CTA sentences]}." ;;
+esac
 
 PROMPT="$(cat "$ROOT/pipeline/scripts_prompt.md")
-Now: $(date '+%F %H:%M') IST. The reel posts on $DAY at 07:00 IST. Repo root: $ROOT. Write the options to: $OUT
+Now: $(date '+%F %H:%M') IST. The reel posts on $DAY at $TIME IST. Repo root: $ROOT. Write the options to: $OUT
+$BRIEF
+${OTHERS:+These stories are already offered for the other reels of $DAY; write DIFFERENT stories (no repeats of these topics): $OTHERS}
 ${REEL_TOPIC:+MANDATORY TOPIC (overrides the topic filter, the 48 h freshness rule and any default story picks above): the user chose this topic: [$REEL_TOPIC]. ALL 4 options must be about exactly this topic, as 4 different angles on it. First web-search the topic as written (it is often a brand-new launch or news story, e.g. a product name you may not know yet: search it together with AI/tech company names before deciding what it means). Do NOT replace it with Claude Code or any other story. If after searching you truly cannot find what it refers to, still write all 4 options on your best-supported reading of it and say so in the notes of each option.}
 ${AVOID:+The user did not like these options offered earlier for $DAY; write 4 DIFFERENT stories (no repeats of these): $AVOID}"
 cd "$ROOT"
 claude -p "$PROMPT" --dangerously-skip-permissions --max-turns 200 --output-format text \
-  | tee "$ROOT/logs/$DAY-scripts.md" || echo "claude exited with an error" >&2
-python3 "$ROOT/pipeline/scrub.py" "$OUT" "$ROOT/logs/$DAY-scripts.md"
+  | tee "$ROOT/logs/$DAY$SUF-scripts.md" || echo "claude exited with an error" >&2
+python3 "$ROOT/pipeline/scrub.py" "$OUT" "$ROOT/logs/$DAY$SUF-scripts.md"
+# The slot and build mode travel with each option to the build (it schedules by "slot"); fill them in if Claude left them out.
+python3 - "$OUT" "$SLOT" <<'PY' || true
+import json, sys
+p, slot = sys.argv[1], sys.argv[2]
+opts = json.load(open(p))
+for o in opts:
+    o["slot"] = slot
+    b = o.get("build") if isinstance(o.get("build"), dict) else {}
+    b.setdefault("mode", "faceless" if slot == "mid" else "key_moments")
+    if slot == "mid": b["mode"] = "faceless"; b.setdefault("style", "Micro-doc")
+    o["build"] = b
+json.dump(opts, open(p, "w"), ensure_ascii=False, indent=1)
+PY
 
 tg() { curl -sS -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/$1" "${@:2}"; }
 [ -z "${TELEGRAM_BOT_TOKEN:-}" ] && { echo "no telegram token; options saved to $OUT"; exit 0; }
 
 if ! python3 -c "import json,sys;d=json.load(open('$OUT'));assert len(d)==4" 2>/dev/null; then
   tg sendMessage --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
-    --form-string "text=The 4 scripts for $DAY could not be written. Log: ${GITHUB_SERVER_URL:-}/${GITHUB_REPOSITORY:-}/actions/runs/${GITHUB_RUN_ID:-}"
+    --form-string "text=The 4 $LABEL scripts for $DAY could not be written. Log: ${GITHUB_SERVER_URL:-}/${GITHUB_REPOSITORY:-}/actions/runs/${GITHUB_RUN_ID:-}"
   exit 1
 fi
 
 # One message per option (full script), then the picker.
-python3 - "$OUT" > "$ROOT/state/candidates/.msgs" <<'PY'
+python3 - "$OUT" "$LABEL" > "$ROOT/state/candidates/.msgs" <<'PY'
 import json, sys, urllib.request
+LABEL = sys.argv[2].upper()
 def link_ok(url):
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 rivaanverse-autopilot"})
@@ -85,7 +120,7 @@ for o in opts:
     sh = o.get("share") or {}
     share = (f"Share test: {sh.get('score','?')}/4 (send to: {sh.get('who','?')}; on screen at 0 s: {sh.get('proof_2s','?')})" if sh else "Share test: missing")
     foot = "\n".join(f"- {x.get('kind','?')}: {x.get('shows','')} {x.get('url','')}".strip() for x in (o.get("footage") or [])[:3]) or "- none listed"
-    print(json.dumps(f"[{o['n']}] {o['title']} ({o.get('type','?')})\nAngle: {o['angle']}\n~{o.get('seconds','?')} s\n{share}\n{auto}\nDM pack: {o.get('pack','?')}\n\n{o['script']}\n\nReal footage:\n{foot}\n\nSources:\n{src}"[:4000]))
+    print(json.dumps(f"{LABEL} [{o['n']}] {o['title']} ({o.get('type','?')})\nAngle: {o['angle']}\n~{o.get('seconds','?')} s\n{share}\n{auto}\nDM pack: {o.get('pack','?')}\n\n{o['script']}\n\nReal footage:\n{foot}\n\nSources:\n{src}"[:4000]))
 json.dump(opts, open(sys.argv[1], "w"), ensure_ascii=False, indent=1)  # keep link_checked for the build step
 PY
 while IFS= read -r line; do
@@ -95,8 +130,8 @@ done < "$ROOT/state/candidates/.msgs"
 rm -f "$ROOT/state/candidates/.msgs"
 
 LEFT=$((MAXRUNS - RUNS)); MORE=""
-[ "$LEFT" -gt 0 ] && MORE=',{"text":"🔄 New scripts ('"$LEFT"' left)","callback_data":"rerun:'"$DAY"'"}'
-KB='{"inline_keyboard":[[{"text":"1","callback_data":"pick:'"$DAY"':1"},{"text":"2","callback_data":"pick:'"$DAY"':2"},{"text":"3","callback_data":"pick:'"$DAY"':3"},{"text":"4","callback_data":"pick:'"$DAY"':4"}],[{"text":"❌ Skip this day","callback_data":"skip:'"$DAY"'"}'"$MORE"']]}'
+[ "$LEFT" -gt 0 ] && MORE=',{"text":"🔄 New scripts ('"$LEFT"' left)","callback_data":"rerun:'"$DAY"':'"$SLOT"'"}'
+KB='{"inline_keyboard":[[{"text":"1","callback_data":"pick:'"$DAY"':1:'"$SLOT"'"},{"text":"2","callback_data":"pick:'"$DAY"':2:'"$SLOT"'"},{"text":"3","callback_data":"pick:'"$DAY"':3:'"$SLOT"'"},{"text":"4","callback_data":"pick:'"$DAY"':4:'"$SLOT"'"}],[{"text":"❌ Skip this day","callback_data":"skip:'"$DAY"':'"$SLOT"'"}'"$MORE"']]}'
 # Claude's own recommendation (written by the scripts run next to the options), shown above the buttons.
 PICK_FILE="${OUT%.json}.pick.json"; MY=""; STAR=""
 if [ -f "$PICK_FILE" ]; then
@@ -118,5 +153,5 @@ PY
 fi
 if [ -n "$STAR" ]; then KB="$(printf '%s' "$KB" | sed "s/{\"text\":\"$STAR\",/{\"text\":\"$STAR ⭐\",/")"; fi
 tg sendMessage --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
-  --form-string "text=${MY}Pick the script for $DAY. The reel will be built tonight and posted at 7:00 AM on $DAY." \
+  --form-string "text=${MY}Pick the $LABEL script for $DAY. The reel will be built tonight and posted at $TIME on $DAY." \
   --form-string "reply_markup=${KB}"

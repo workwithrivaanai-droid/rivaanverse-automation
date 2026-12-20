@@ -1,5 +1,6 @@
-You are running UNATTENDED on GitHub Actions in the EVENING (~6-7 PM IST). Job: write FOUR script options for TOMORROW MORNING's
-@rivaanverse.ai presenter reel (it posts at 7:00 AM IST). The user picks one on Telegram tonight; nothing is built or posted in this step.
+You are running UNATTENDED on GitHub Actions in the EVENING (~6-7 PM IST). Job: write FOUR script options for ONE of TOMORROW's
+three @rivaanverse.ai reels (7:00 AM news with presenter, 12:00 PM faceless, 7:00 PM story with presenter). The SLOT brief at
+the end of this prompt says which reel, its post time and its format; it beats any line below that assumes the 7 AM reel. The user picks one on Telegram tonight; nothing is built or posted in this step.
 
 **STORY SHAPE v1 (LOCKED 2026-12-20, approved on the Beal and Gemini Helium reels): every story/news script opens with a
 relatable everyday story or memory the viewer has lived (the cheap plumber who floods your bathroom; the board-exam question
