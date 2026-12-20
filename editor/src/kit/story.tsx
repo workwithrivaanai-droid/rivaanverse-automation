@@ -55,15 +55,32 @@ export const Head: React.FC<{ at: number; text: string; red?: string; redAt?: nu
  *  centred at (540, cy). `hl` = highlighter sweeps over real text (image px rects), one after another from `at`. */
 export const Zoom: React.FC<{ a: number; b: number; src: string; iw: number; box: [number, number, number, number]; w0: number; w1: number; cy?: number;
   hl?: { at: number; r: [number, number, number, number][]; ats?: number[] }; children?: (sc: number, ox: number, oy: number) => React.ReactNode }> = ({ a, b, src, iw, box, w0, w1, cy = 700, hl, children }) => {
-  const s = useS(); const z = w0 + (w1 - w0) * easeOut(lin(s, a, Math.min(b, a + 1.6))) + (w1 * 0.04) * lin(s, a + 1.6, b);
-  const sc = z / (box[2] - box[0]); const cx = (box[0] + box[2]) / 2, cyy = (box[1] + box[3]) / 2;
-  const ox = 540 - cx * sc, oy = cy - cyy * sc;
+  // Fit rule (user, 2026-12-20: "while zooming few cards go out of screen"): the zoom box never grows past MAXW, and a quote
+  // card (a narrow crop, iw <= 1500) is never wider than MAXW, so its edges stay inside the 1080 frame with 50 px margins.
+  // Full-page screenshots (iw > 1500) may extend past the frame, but the highlighted box always stays inside.
+  const MAXW = 980;
+  const s = useS(); const zRaw = w0 + (w1 - w0) * easeOut(lin(s, a, Math.min(b, a + 1.6))) + (w1 * 0.04) * lin(s, a + 1.6, b);
+  const bw = box[2] - box[0];
+  const scMax = Math.min(MAXW / bw, iw <= 1500 ? MAXW / iw : Infinity);
+  const sc = Math.min(zRaw / bw, scMax); const cx = (box[0] + box[2]) / 2, cyy = (box[1] + box[3]) / 2;
+  let ox = 540 - cx * sc; const oy = cy - cyy * sc;
+  const fits = iw * sc <= 1080 - 100;
+  if (fits) ox = Math.min(Math.max(ox, 50), 1030 - iw * sc); // whole card fits: keep both edges inside
+  else ox = Math.min(Math.max(ox, 50 - box[0] * sc), 1030 - box[2] * sc); // big page: keep the highlighted box inside
+  // Big page: show it through a card window (50..1030 wide, box +-260 px tall) so nothing runs off the screen edges.
+  const win = fits ? null : { l: 50, t: Math.max(oy, oy + box[1] * sc - 260), r: 1030, b: oy + box[3] * sc + 260 };
   return (
     <AbsoluteFill>
       <PaperBg />
-      <div style={{ position: "absolute", left: ox, top: oy, width: iw * sc, boxShadow: "0 40px 120px rgba(0,0,0,.35)" }}>
-        <Img src={staticFile(A(src))} style={{ width: "100%", display: "block" }} />
-      </div>
+      {win ? (
+        <div style={{ position: "absolute", left: win.l, top: win.t, width: win.r - win.l, height: win.b - win.t, overflow: "hidden", borderRadius: 18, background: "#fff", boxShadow: "0 40px 120px rgba(0,0,0,.35)" }}>
+          <Img src={staticFile(A(src))} style={{ position: "absolute", left: ox - win.l, top: oy - win.t, width: iw * sc, display: "block" }} />
+        </div>
+      ) : (
+        <div style={{ position: "absolute", left: ox, top: oy, width: iw * sc, boxShadow: "0 40px 120px rgba(0,0,0,.35)" }}>
+          <Img src={staticFile(A(src))} style={{ width: "100%", display: "block" }} />
+        </div>
+      )}
       {hl ? hl.r.map((r, i) => {
         const st = hl.ats ? hl.ats[i] : hl.at + i * 0.3; const p = easeOut(lin(s, st, st + 0.32)); if (p <= 0) return null;
         return <div key={i} style={{ position: "absolute", left: ox + r[0] * sc - 6, top: oy + r[1] * sc - 4, width: ((r[2] - r[0]) * sc + 12) * p, height: (r[3] - r[1]) * sc + 8, background: "rgba(255,206,0,.62)", mixBlendMode: "multiply", borderRadius: 8 }} />;

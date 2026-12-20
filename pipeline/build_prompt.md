@@ -35,7 +35,10 @@ heygen sound effects and key moments me in"). For every story/news reel this REP
   `node editor/tools/capture_quote.mjs editor/public/today/img 'name|URL|exact snippet'` (phone-readable crop + highlight
   boxes, multiply the printed hlCss by 3) and show it with Zoom + a highlighter sweep on the words being read, plus a
   source pill (Src). Real photos (Commons/Openverse, check the licence) for the story beats, real logos for every company.
-  Drawn cards only where no page can be captured (say so in report.md). Captions: one big word at a time, key words in a
+  Drawn cards only where no page can be captured (say so in report.md).
+  Zoom FIT RULE (user, 2026-12-20: "while zooming few cards go out of screen"): no card may cross the frame edge at any
+  frame. kit Zoom caps cards at 980 px and shows big pages through a 50..1030 card window; check the LAST frame of every
+  zoom (max push) and zoom tables/lists into the readable part (text >= ~26 px), never a whole tiny table. Captions: one big word at a time, key words in a
   red box, dark on paper beats.
 - Sound (the point the user stressed twice): fetch `python3 pipeline/heygen.py sounds --spec pipeline/heygen_sounds_story.json
   --outdir editor/public/today/sfx`, write out/today/cues.json with a HeyGen sound on EVERY visual change (each cut,
