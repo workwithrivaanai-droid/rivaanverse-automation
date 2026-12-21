@@ -63,5 +63,6 @@ Do NOT use the glass kit's look (Glass, Win, Pill, PillRow, Chip, Ghost, glassSt
   frame-to-frame change inside each moving element; uneven values (near-zero frames between jumps) mean repeated or
   skipped frames. Fix before delivering.
 - Demo readability: 1 s after each demo shot starts, the text being read/typed is at least 32 px tall.
-- Sound: soft swish on about every hard cut, a soft thud on the number, taps when logos land, a gentle riser into the CTA;
+- Sound: MINIMAL (user, 2026-12-22): max 8 effects a minute, 3 s apart. A soft thud on the number, a swish on 2-3 section
+  changes, a gentle riser into the CTA; every other cut and logo is silent;
   bed 12-20 dB and effects ~18 dB under the voice; -14 LUFS.

@@ -40,15 +40,17 @@ heygen sound effects and key moments me in"). For every story/news reel this REP
   frame. kit Zoom caps cards at 980 px and shows big pages through a 50..1030 card window; check the LAST frame of every
   zoom (max push) and zoom tables/lists into the readable part (text >= ~26 px), never a whole tiny table. Captions: one big word at a time, key words in a
   red box, dark on paper beats.
-- Sound (the point the user stressed twice): fetch `python3 pipeline/heygen.py sounds --spec pipeline/heygen_sounds_story.json
-  --outdir editor/public/today/sfx`, write out/today/cues.json with a HeyGen sound on EVERY visual change (each cut,
-  each headline box, highlight, logo, counter, strike): page turn on paper/page cuts, camera on screenshots, cash on money,
-  typing on typed text, glitch (06) on flips, riser (05) into the payoff, soft thud (03) on red boxes, whooshes (01/02) on
-  other cuts, chime/ding (08/ding) on checks and highlights. Swells on the flip and the CTA. Then
+- Sound: MINIMAL (user, 2026-12-22: "its too much, i am not able to concentrate"; this replaces the old sound-on-every-change
+  rule). Fetch `python3 pipeline/heygen.py sounds --spec pipeline/heygen_sounds_story.json --outdir editor/public/today/sfx`,
+  then write out/today/cues.json with only 5-6 effects in a 45 s reel (hard limit 8 a minute, at least 3 s apart), on the
+  moments that matter: the hook landing, the bridge to the news, the ONE big number, the flip, the CTA. Every other cut,
+  caption box, highlight, logo and list row stays SILENT. Use the soft ones: whoosh (01/02), soft thud (03), page turn,
+  one chime (08). No typing, clock, cash, camera or glitch sounds unless the story is about that thing, and then once.
+  Swells on the flip and the CTA. Then
   `python3 editor/tools/sfx_mix.py --voice editor/public/today/voice.wav --tempo 1.1 --sfx editor/public/today/sfx --cues out/today/cues.json --dur <real seconds> --out out/today/mix.wav`
   (peak-aligned, bed 14 dB under the voice, -14 LUFS). Render the video MUTED, mux mix.wav, and run the gate
-  `python3 editor/tools/sfx_sync_check.py out/today/video_silent.mp4 out/today/cues.txt`: every detected cut must have a
-  sound within 70 ms, else add the cue and re-mix. Paste its output in report.md.
+  `python3 editor/tools/sfx_sync_check.py out/today/video_silent.mp4 out/today/cues.txt`: it fails when there are too MANY
+  sounds; silent cuts are correct. Each sound must land on its visual. Paste its output in report.md.
 - Cover: make_cover.py with a SMILING frame (check 6+ face crops), top = the main company's real logo, tiles = the rivals.
 
 **KEY-MOMENTS MODE (2026-12-19, user-approved). If out/today/chosen.json has `build.mode == "key_moments"`, these steps REPLACE
@@ -73,7 +75,8 @@ voice-over with full-screen visuals. This saves about 60% of the HeyGen credits.
 - K4 Sound: fetch the user-picked HeyGen library sounds (do not commit them; public repo):
   `python3 pipeline/heygen.py sounds --spec pipeline/heygen_sounds_<date>.json --outdir editor/public/today/sfx` (date of the
   options file), then follow `build.sounds` exactly: the music bed under the whole reel (soft, 18-22 dB under the voice),
-  the named effects on the named lines and cuts, quiet (about 18 dB under the voice), never on every cut. If a file is missing,
+  the named effects on the named lines and cuts, quiet (about 18 dB under the voice), never on every cut. If `build.sounds` names more than 8 effects a minute, keep
+  only the strongest (MINIMAL SOUND, user 2026-12-22). If a file is missing,
   use the closest `brand/sfx/soft/` sound and say so in report.md. Run edit_check.py with `--words editor/public/today/words.json`;
   its visual-pace numbers are informational in this mode (the pace target here is faster than v5).
 - K6 REAL VISUALS (user, 2026-12-19: "why there isn't any real assets"). Every voice-over line shows something REAL that
@@ -87,8 +90,8 @@ voice-over with full-screen visuals. This saves about 60% of the HeyGen credits.
 - K7 SOUND THAT IS HEARD (user, 2026-12-19: "no sound effect, at least some suspense music, no sync"). The music bed is the
   suspense bed named in build.sounds.music, audible: 12-15 dB under the voice (not 20), ducking 3 dB under the voice and
   swelling into each flip line and into the CTA. Effects land EXACTLY on the visual cut they belong to (same frame as the
-  cut, peak_offset from heygen.py output aligned to the cut), on every flip, every number reveal, every logo landing and
-  about every second cut, 10-14 dB under the voice. Verify sync: list each effect with its cut frame in report.md, and
+  cut, peak_offset from heygen.py output aligned to the cut), only on the hook, the main number, the flip and the CTA
+  (max 8 a minute, 3 s apart; user, 2026-12-22: the effects were too much to concentrate), about 14 dB under the voice. Verify sync: list each effect with its cut frame in report.md, and
   render 3 short stills+audio checks. Run edit_check with these targets; music_bed_vs_voice_db must be -15..-12.
 - K8 Keep the raw parts for re-edits: copy voice.wav, words.json, presenter.webm and keymap.json into out/today/parts/.
 - K5 Cover face: `--face-video editor/public/today/presenter.webm`.
@@ -146,12 +149,12 @@ Stages and their automatic checks:
    measure the frame-to-frame change inside each moving element (uneven = repeated/skipped frames, fix it); demo text
    >= 32 px 1 s into each demo shot.
 5. **Sound (study 2026-12-07; user: follow the research, be careful with the sounds).** Use the kit's `Sound`: music `brand/music/bed_deep_pulse.mp3`
-   (deep bass bed, continuous, soft: 12-20 dB under the voice), soft effects from `brand/sfx/soft/` only. Effects LAND ON
-   VISUALS: a soft airy swish on full-screen cuts and logo/panel entries, a soft low thud only on big number reveals, an
+   (deep bass bed, continuous, soft: 12-20 dB under the voice), soft effects from `brand/sfx/soft/` only. MINIMAL (user,
+   2026-12-22: too many effects, could not concentrate). Effects LAND ON VISUALS: a soft airy swish on a few section changes, a soft low thud on the one big number, an
    occasional gentle riser into the payoff. Only the files in `brand/sfx/soft/` via the kit's hit kinds: swish, thud, riser, glitch, and (user-picked 2026-12-07)
    `tap` when a logo/tile lands, `click` for a small UI moment, `glass` (a sound file, not the look) for a light accent. Never add or download new sounds
-   in an unattended run. Not on every cut: about one visual change in three gets a sound (both reference
-   creators ~33%). About 45-80 effects per minute, short (about 150 ms), and quiet: about 18 dB under the voice (the reference
+   in an unattended run. At most 8 effects per minute, at least 3 s apart, everything else silent
+   (this overrides the reference creators' rate). Short (about 150 ms), and quiet: about 18 dB under the voice (the reference
    creators sit ~18 dB under; we were too loud). NEVER pops, ticks, taps or clicks (user: no
    loud "tak tak"), laser zaps, plops, chirps, booms or bass drops. Vary the files so a list doesn't sound like a drum loop.
    **Quality gate:** render the reel plus three stems (`--props='{"stem":"voice"}'`, `'{"stem":"bed"}'` and `'{"stem":"sfx"}'` as .wav), then

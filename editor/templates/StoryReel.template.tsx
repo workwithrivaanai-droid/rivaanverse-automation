@@ -1,6 +1,6 @@
 // TEMPLATE (STORY EDIT v6). Copy to src/compositions/Today.tsx, rename, and REPLACE every shot with today's script.
 // Reference build: the Gemini Helium story reel (2026-12-20, 7 AM). Same local edit style as Beal: story opener (the cheap plumber), real Google
-// blog + CNBC crops on every claim, a HeyGen sound on every visual change (out/helium/mix.py, same cue times), and the user
+// blog + CNBC crops on every claim, only 5-6 soft HeyGen sounds on the key moments (MINIMAL SOUND, 2026-12-22), and the user
 // on camera only at key moments (hook, the "Google's own tests" flip, the CTA). Times are on the ORIGINAL voice timeline.
 import React from "react";
 import { AbsoluteFill, Freeze, Img, Sequence, staticFile, useCurrentFrame } from "remotion";

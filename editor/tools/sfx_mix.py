@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """STORY EDIT v6 audio mix (locked 2026-12-20, Beal + Helium reels): voice (optionally sped up), the suspense bed
-14 dB under the voice with swells, and a HeyGen sound on EVERY visual change, each placed so its PEAK lands on the cut.
+14 dB under the voice with swells, and a FEW soft HeyGen sounds, each placed so its PEAK lands on its visual.
+MINIMAL SOUND (user, 2026-12-22: "its too much, i am not able to concentrate"): at most 8 effects a minute (about 6 in a 45 s
+reel), at least 3 s apart, about 14 dB under the voice. The mix refuses a busier cue list: remove cues, never raise the limit.
 
   python3 editor/tools/sfx_mix.py --voice editor/public/today/voice.wav --tempo 1.1 --sfx editor/public/today/sfx \
       --cues out/today/cues.json --dur 45.5 --out out/today/mix.wav
@@ -14,8 +16,9 @@ import argparse, glob, json, os, subprocess
 import numpy as np
 
 SR = 48000
-TARGET = {"01": -24, "02": -24, "03": -22, "04": -22, "05": -24, "06": -23, "07": -24, "08": -25, "page": -23, "typing": -25,
-          "clock": -31, "cash": -23, "ding": -25, "camera": -23}   # LUFS of each hit: 6-9 dB under the -16 LUFS voice
+TARGET = {"01": -30, "02": -30, "03": -29, "04": -29, "05": -31, "06": -31, "07": -31, "08": -31, "page": -30, "typing": -32,
+          "clock": -36, "cash": -31, "ding": -31, "camera": -31}   # LUFS of each hit: 13-16 dB under the -16 LUFS voice
+MAX_PER_MIN, MIN_GAP = 8, 3.0                                        # real seconds; see MINIMAL SOUND above
 CLIP = {"typing": 0.38, "clock": 2.6}                                # long beds cut to a short burst
 
 
@@ -41,6 +44,10 @@ def main():
     ap.add_argument("--bed-under", type=float, default=14.0, help="dB the bed sits under the voice")
     a = ap.parse_args()
     spec = json.load(open(a.cues)); K = a.tempo
+    ts = sorted(c[0] / K for c in spec["cues"]); cap = max(1, round(MAX_PER_MIN * a.dur / 60))
+    close = [round(q, 2) for p, q in zip(ts, ts[1:]) if q - p < MIN_GAP - 0.01]
+    if len(ts) > cap or close:
+        raise SystemExit(f"TOO MANY SOUNDS: {len(ts)} cues (max {cap} for {a.dur:g} s), closer than {MIN_GAP:g} s at {close}. Keep only the key moments.")
     files = {}
     for f in sorted(glob.glob(os.path.join(a.sfx, "*.*"))):
         stem = os.path.splitext(os.path.basename(f))[0]; files[stem] = f; files.setdefault(stem.split("_")[0], f)
@@ -63,7 +70,7 @@ def main():
             x = x[: int(CLIP[name] * SR)]; n = int(0.06 * SR); x[-n:] *= np.linspace(1, 0, n)[:, None]; pk = int(0.03 * SR)
         else:
             pk = peak_i(x)
-        g = 10 ** ((TARGET.get(name, -24) + (vl + 16) - lufs(path)) / 20); at = int(t / K * SR) - pk
+        g = 10 ** ((TARGET.get(name, -30) + (vl + 16) - lufs(path)) / 20); at = int(t / K * SR) - pk
         if at < 0: x, at = x[-at:], 0
         mix[at: at + len(x)] += x[: max(0, N - at)] * g
         lines.append(f"{t / K:6.2f}s  frame {round(t / K * 30):4d}  {os.path.basename(path):30s} {what}")

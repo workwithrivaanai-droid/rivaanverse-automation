@@ -58,11 +58,8 @@ const full = (t: number) => PUNCH.some(([a, b]) => t >= a && t < b);
 const PAPER: [number, number][] = [[7.36, 9.4], [27.26, 28.32]];
 const paper = (t: number) => PAPER.some(([a, b]) => t >= a && t < b);
 
-// sound: a soft swish on about every hard cut, thud on the number, riser into the CTA (kit Sound handles levels)
-const HITS: Hit[] = [
-  ...[2.36, 4.0, 7.36, 9.4, 13.08, 17.14, 17.92, 21.66, 24.92, 27.26, 28.32, 31.08].map((t) => [t, "swish"] as Hit),
-  [5.54, "thud"], [15.1, "tap"], [15.7, "tap"], [16.32, "tap"], [19.42, "click"], [20.5, "click"], [30.6, "riser"],
-];
+// sound: MINIMAL (user, 2026-12-22): max 8 a minute, 3 s apart, key moments only; every other cut stays silent
+const HITS: Hit[] = [[5.54, "thud"], [13.08, "swish"], [21.66, "swish"], [30.6, "riser"]];
 
 const Graphics: React.FC = () => (
   <>
