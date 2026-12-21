@@ -79,9 +79,10 @@ PY
 tg() { curl -sS -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/$1" "${@:2}"; }
 [ -z "${TELEGRAM_BOT_TOKEN:-}" ] && { echo "no telegram token; options saved to $OUT"; exit 0; }
 
-if ! python3 -c "import json,sys;d=json.load(open('$OUT'));assert len(d)==4" 2>/dev/null; then
+# 2 or 3 well-sourced scripts are fine (2026-12-22): the prompt tells Claude to write fewer rather than pad.
+if ! python3 -c "import json,sys;d=json.load(open('$OUT'));assert 2<=len(d)<=4 and [o['n'] for o in d]==list(range(1,len(d)+1))" 2>/dev/null; then
   tg sendMessage --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
-    --form-string "text=The 4 $LABEL scripts for $DAY could not be written. Log: ${GITHUB_SERVER_URL:-}/${GITHUB_REPOSITORY:-}/actions/runs/${GITHUB_RUN_ID:-}"
+    --form-string "text=The $LABEL scripts for $DAY could not be written. Log: ${GITHUB_SERVER_URL:-}/${GITHUB_REPOSITORY:-}/actions/runs/${GITHUB_RUN_ID:-}"
   exit 1
 fi
 
@@ -131,7 +132,8 @@ rm -f "$ROOT/state/candidates/.msgs"
 
 LEFT=$((MAXRUNS - RUNS)); MORE=""
 [ "$LEFT" -gt 0 ] && MORE=',{"text":"🔄 New scripts ('"$LEFT"' left)","callback_data":"rerun:'"$DAY"':'"$SLOT"'"}'
-KB='{"inline_keyboard":[[{"text":"1","callback_data":"pick:'"$DAY"':1:'"$SLOT"'"},{"text":"2","callback_data":"pick:'"$DAY"':2:'"$SLOT"'"},{"text":"3","callback_data":"pick:'"$DAY"':3:'"$SLOT"'"},{"text":"4","callback_data":"pick:'"$DAY"':4:'"$SLOT"'"}],[{"text":"❌ Skip this day","callback_data":"skip:'"$DAY"':'"$SLOT"'"}'"$MORE"']]}'
+NUMS="$(python3 -c "import json,sys;print(','.join('{\"text\":\"%d\",\"callback_data\":\"pick:%s:%d:%s\"}'%(o['n'],sys.argv[2],o['n'],sys.argv[3]) for o in json.load(open(sys.argv[1]))))" "$OUT" "$DAY" "$SLOT")"   # one button per script (2-4)
+KB='{"inline_keyboard":[['"$NUMS"'],[{"text":"❌ Skip this day","callback_data":"skip:'"$DAY"':'"$SLOT"'"}'"$MORE"']]}'
 # Claude's own recommendation (written by the scripts run next to the options), shown above the buttons.
 PICK_FILE="${OUT%.json}.pick.json"; MY=""; STAR=""
 if [ -f "$PICK_FILE" ]; then

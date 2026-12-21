@@ -47,6 +47,7 @@ jobs:
           done
           echo "::warning::waited 150 min for another build; going ahead"
       - uses: actions/checkout@v4
+        with: { ref: main }   # the LATEST main after the wait above, not the commit from when the pick was tapped (2026-12-21)
       - uses: actions/setup-node@v4
         with: { node-version: "22", cache: npm, cache-dependency-path: editor/package-lock.json }
       - uses: actions/setup-python@v5
@@ -96,6 +97,7 @@ jobs:
           open(os.environ["GITHUB_ENV"], "a").write(f"SLOT={slot}\nLATE={'1' if post_at != base else '0'}\n")
           EOF
           git config user.name "rivaanverse-autopilot"; git config user.email "actions@users.noreply.github.com"
-          git add state/; git commit -m "scheduled: run $GITHUB_RUN_ID" || true; git pull --rebase --autostash -q; git push
+          SCHED="$(python3 -c "import json;print({'am':'state/scheduled.json','mid':'state/scheduled_mid.json','pm':'state/scheduled_pm.json'}[json.load(open('out/today/chosen.json')).get('slot','am')])")"
+          python3 pipeline/save_schedule.py "$SCHED" "scheduled: run $GITHUB_RUN_ID"
           # Built late: start the publish run now; it waits until post_at (30 min from now) before posting.
           if [ "$LATE" = "1" ]; then gh workflow run 3-publish.yml -f slot="$SLOT"; fi
