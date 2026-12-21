@@ -169,5 +169,100 @@
     11
    ]
   }
+ },
+ {
+  "n": 3,
+  "title": "Shreya Ghoshal took AI voice-cloning sites to court",
+  "angle": "A singer everyone in India knows, an AI that copies her voice, and what it means for the next call you get",
+  "seconds": 46,
+  "type": "story",
+  "slot": "pm",
+  "script": "You know that friend who can copy anyone's voice and fool the whole class?\nNow imagine a website doing that to a famous singer, for anyone who asks.\nThat's what Shreya Ghoshal says AI sites were doing with her voice, so she took them to the Bombay High Court.\nHer case names 5 AI platforms, and on December 17 the judge ordered a stop to unauthorised AI copies of her voice, name and face.\nHe said a singer's voice is as personal as her face and body.\nPlus he said putting an \"AI generated\" label on a degrading fake of her doesn't make it any less harmful.\nBut remember, this is a temporary order, the platforms haven't given their side yet, and the next hearing is in March.\nSo the lesson: a voice you recognise is no longer proof of who's talking.\nIf someone you know calls asking for money, hang up and call them back on their own number.\nIf you want the full story and a simple voice scam checklist, just comment VOICE down below and I'll send it to you directly.",
+  "sources": [
+   {
+    "url": "https://medianama.com/2026/12/223-bombay-hc-restrains-unauthorised-ai-shreya-ghoshals",
+    "outlet": "MediaNama",
+    "tier": "B",
+    "date": "2026-12-21"
+   },
+   {
+    "url": "https://www.freepressjournal.in/mumbai/bombay-hc-protects-shreya-ghoshals-personality-rights-restrains-unauthorised-ai-voice-cloning-and-deepfake-content",
+    "outlet": "Free Press Journal",
+    "tier": "B",
+    "date": "2026-12-18"
+   },
+   {
+    "url": "https://www.voiceoverherald.com/shreya-ghoshal-ai-voice-clone-bombay-high-court-order/",
+    "outlet": "Voice Over Herald (read the full 38-page order)",
+    "tier": "B",
+    "date": "2026-12-19"
+   },
+   {
+    "url": "https://lawchakra.in/high-court/bombay-high-court/shreya-ghoshal-voice-ai/",
+    "outlet": "LawChakra",
+    "tier": "B",
+    "date": "2026-12-18"
+   }
+  ],
+  "quotes": [
+   "\"A voice is as personal to a singer as her face and body.\" - Justice Kamal Khata, order of 17 Dec 2026 (all four sources)",
+   "\"A disclaimer that such content is AI-generated does not lessen the indignity caused to the Plaintiff, who has not consented to such depiction\" - about degrading fakes, not about voice models in general (Voice Over Herald)",
+   "Five platforms named: VoiceStars (Starbar Corporation), Lalals, ModelsLab, Jammable, Any Voice Lab. The degrading fakes are attributed to unidentified people, NOT to these platforms: never imply otherwise.",
+   "Ad-interim ex parte order: made before the platforms could answer; next hearing March 30, 2027."
+  ],
+  "visual_ideas": [
+   "Real article headline with highlighter sweep on her name",
+   "Counter: 5 AI platforms",
+   "Quote card: 'A voice is as personal to a singer as her face and body'",
+   "Date card: December 17",
+   "Stamp on the flip line: TEMPORARY ORDER, next hearing March 30, 2027",
+   "Phone call card: hang up, call back on their own number",
+   "Bombay High Court photo (Wikimedia Commons, credit the author). Never use or recreate her cloned voice, never make an AI image of her."
+  ],
+  "share": {
+   "score": 4,
+   "secret": "AI sites were letting anyone sing in Shreya Ghoshal's voice",
+   "who": "the friend who loves her songs, or a parent who trusts every phone call",
+   "proof_2s": "the real headline with her name highlighted",
+   "try_today": "agree a family code word and always call back on the saved number"
+  },
+  "footage": [
+   {
+    "kind": "web page capture",
+    "url": "https://medianama.com/2026/12/223-bombay-hc-restrains-unauthorised-ai-shreya-ghoshals",
+    "shows": "MediaNama headline and the judge's quote"
+   },
+   {
+    "kind": "web page capture",
+    "url": "https://www.freepressjournal.in/mumbai/bombay-hc-protects-shreya-ghoshals-personality-rights-restrains-unauthorised-ai-voice-cloning-and-deepfake-content",
+    "shows": "Free Press Journal headline and the platforms named"
+   },
+   {
+    "kind": "web page capture",
+    "url": "https://www.voiceoverherald.com/shreya-ghoshal-ai-voice-clone-bombay-high-court-order/",
+    "shows": "temporary order, next hearing, label quote"
+   }
+  ],
+  "pack": "Short guide: what the court ordered and what is still open, plus a simple voice scam checklist (hang up, call back on the saved number, family code word, never share OTPs), plus the source articles",
+  "automation": {
+   "needed": true,
+   "why": "Story guide plus voice scam checklist",
+   "keyword": "VOICE",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send me the checklist",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://medianama.com/2026/12/223-bombay-hc-restrains-unauthorised-ai-shreya-ghoshals",
+   "link_label": "Open the guide",
+   "link_checked": true
+  },
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    7,
+    10
+   ]
+  }
  }
 ]
