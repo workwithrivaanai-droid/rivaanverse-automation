@@ -1,0 +1,173 @@
+[
+ {
+  "n": 1,
+  "title": "OpenAI says its AI proved a $1M math problem. Who checked it?",
+  "angle": "A 60-year-old exam-style puzzle, a $1M prize, and a lesson on trusting AI claims you can verify",
+  "seconds": 41,
+  "type": "news",
+  "slot": "pm",
+  "script": "That one exam question nobody in class could solve, not even the topper.\nOpenAI says its AI just cracked the math version of that, a problem open for over 60 years.\nIt is the Birch and Swinnerton-Dyer conjecture, one of 7 Millennium Prize problems with a $1 million prize.\nThe first proof is about 900 pages long.\nPlus 23,600 Lean files, which is code that checks every logical step.\nAnd the best part is Scientific American reports an MIT mathematician checked that Lean proof overnight.\nBut remember, this is OpenAI's own claim, and the prize committee has not accepted it yet.\nIt says the result leaves part of the full formula open, and the committee wants 2 years of scrutiny.\nSo the lesson: a bold claim only counts when the proof can be checked.\nNext time you hear AI solved something, ask who checked it.\nIf you want the proof links and a simple explainer of what was solved, just comment PROOF down below and I'll send it to you directly.",
+  "sources": [
+   {
+    "url": "https://github.com/openai/math/blob/main/history.md",
+    "outlet": "OpenAI public math repository (history, 19 Dec entry)",
+    "tier": "A",
+    "date": "2026-12-19"
+   },
+   {
+    "url": "https://www.scientificamerican.com/article/openai-solves-million-dollar-math-problem-the-birch-and-swinnerton-dyer-conjecture/",
+    "outlet": "Scientific American",
+    "tier": "B",
+    "date": "2026-12-20"
+   },
+   {
+    "url": "https://thenextweb.com/news/openai-birch-swinnerton-dyer-rank-conjecture-proof",
+    "outlet": "The Next Web",
+    "tier": "B",
+    "date": "2026-12-20"
+   }
+  ],
+  "quotes": [
+   "Four manuscripts give proofs of the rank conjecture for every elliptic curve over Q ... The rank result over Q leaves the leading coefficient undetermined in general. - github.com/openai/math history.md, Dec 19 entry",
+   "Andrew Sutherland (MIT) finished independently confirming the Lean proof around 1 AM Eastern Sunday; OpenAI's result resolves the Clay problem as written and is a significant step toward the full conjecture. - Scientific American (paraphrase of the article; Sutherland: 'just too beautiful not to be true')",
+   "OpenAI 'has not said that anyone outside the company has checked the work'; main manuscript about 900 pages (per The Verge); 23,600 Lean files; Clay has not publicly accepted the result and requires publication plus at least two years of scrutiny. - The Next Web. NOTE: TNW and SciAm differ on outside verification, so the script attributes the overnight check to Scientific American only."
+  ],
+  "visual_ideas": [
+   "Open on the OpenAI math repo entry 'Four manuscripts give proofs...' with marker sweep",
+   "Counter 0 to 900 pages, then 23,600 Lean files tile loop",
+   "Clay Millennium Prize page with the $1 million figure",
+   "Scientific American headline with Sutherland quote highlighted",
+   "Presenter punch-in on the flip line 'this is OpenAI's own claim'",
+   "Glass checklist card: who checked it? published? two years?"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "A Millennium Prize problem may have just fallen, and the catch is who verifies it",
+   "who": "the friend who always says AI is just hype (or the maths-nerd friend)",
+   "proof_2s": "The OpenAI repo entry and the 900-page proof on screen next to the exam-question opener",
+   "try_today": "Open the public repo and the Clay problem page yourself; ask 'who checked it?' on any AI claim"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://github.com/openai/math/blob/main/history.md",
+    "shows": "Public repo entry for the 19 Dec release"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://www.scientificamerican.com/article/openai-solves-million-dollar-math-problem-the-birch-and-swinnerton-dyer-conjecture/",
+    "shows": "SciAm article with Sutherland quote"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://www.claymath.org/millennium/birch-and-swinnerton-dyer-conjecture/",
+    "shows": "Clay's official problem page"
+   }
+  ],
+  "pack": "Short explainer (what the BSD problem is, what OpenAI claims, what is not yet verified) plus the OpenAI repo entry, the SciAm story and Clay's problem page",
+  "automation": {
+   "needed": true,
+   "why": "Primary source plus short explainer pack",
+   "keyword": "PROOF",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send me the proof links",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://github.com/openai/math/blob/main/history.md",
+   "link_label": "Open the proof",
+   "link_checked": true
+  },
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    7,
+    11
+   ]
+  }
+ },
+ {
+  "n": 2,
+  "title": "Google's AI interpretability lead quits: 'AI Chernobyl' warning",
+  "angle": "The person paid to read AI's mind says the window to do that may close in 3 to 12 months",
+  "seconds": 46,
+  "type": "story",
+  "slot": "pm",
+  "script": "That one coworker who quits and says, it's not you, I just don't think we'll be ready in time.\nGoogle's top AI interpretability researcher just did exactly that.\nNeel Nanda led the DeepMind team that reads what AI models are really thinking.\nHis words: \"I recently resigned because I think AI is going way too fast and I do not expect safety and interpretability to keep up.\"\nAnd the best part is the number: he estimates just 3 to 12 months until a model's chain of thought stops giving real safety value.\nPlus Axios counts about 24 people, mostly senior safety staff and engineers, who have left OpenAI, Anthropic and Google since June.\nPlus he joins METR, an outside nonprofit that tests AI models, in January, and warns of an \"AI Chernobyl\".\nBut he says, \"I'm not a whistleblower here,\" and these are his estimates, not a measurement.\nSo the lesson: the reasoning a chatbot shows you is not proof of what it actually did.\nTreat it as a hint, and check the answer yourself.\nIf you want his post and the Guardian column, just comment NANDA down below and I'll send it to you directly.",
+  "sources": [
+   {
+    "url": "https://www.neelnanda.io/",
+    "outlet": "Neel Nanda's own website (homepage intro and state of interpretability)",
+    "tier": "A",
+    "date": "2026-12-20"
+   },
+   {
+    "url": "https://thenextweb.com/news/neel-nanda-deepmind-resigns-ai-chernobyl-metr",
+    "outlet": "The Next Web (quoting The Guardian and Axios)",
+    "tier": "B",
+    "date": "2026-12-20"
+   },
+   {
+    "url": "https://www.ibtimes.com/google-deepmind-researcher-warns-ai-chernobyl-3811094",
+    "outlet": "International Business Times",
+    "tier": "B",
+    "date": "2026-12-18"
+   }
+  ],
+  "quotes": [
+   "I recently resigned because I think AI is going way too fast and I do not expect safety and interpretability to keep up. - neelnanda.io homepage",
+   "I estimate we have three to twelve months until it stops providing significant safety value. - neelnanda.io (chain of thought). His Guardian column says six to 12 months; the script uses his own site's 3 to 12.",
+   "What the industry should be more worried about is that they're going to cause some AI Chernobyl. - Neel Nanda to The Guardian, via TNW",
+   "I'm not a whistleblower here. I'm not resigning because Google is doing some substantial secret harm. - Nanda to The Guardian, via TNW",
+   "About two dozen senior safety staff, engineers and ethics leaders have left OpenAI, Anthropic and Google since June (Axios), per TNW; Google declined to comment (IBTimes). Joins METR in January per TNW. Guardian, WaPo and Axios pages returned 403 to our fetch, so these are quoted via TNW/IBTimes."
+  ],
+  "visual_ideas": [
+   "neelnanda.io homepage with the 'I recently resigned' line highlighted",
+   "Counter 3 to 12 months on the chain-of-thought quote",
+   "Guardian column headline (real screenshot)",
+   "METR logo glass tile and Google DeepMind tile",
+   "Presenter punch-in on 'I'm not a whistleblower'",
+   "Glass card: reasoning shown is a hint, check the answer"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "The insider's own countdown on how long we can watch what AI is thinking",
+   "who": "the friend who uses ChatGPT or Gemini for everything and trusts its reasoning",
+   "proof_2s": "His own homepage line 'I recently resigned...' on screen with the Google DeepMind logo",
+   "try_today": "Next time a chatbot shows its reasoning, verify the answer yourself"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://www.neelnanda.io/",
+    "shows": "His site with the resignation line and chain-of-thought estimate"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://thenextweb.com/news/neel-nanda-deepmind-resigns-ai-chernobyl-metr",
+    "shows": "News write-up with quotes"
+   }
+  ],
+  "pack": "His site and Guardian column, plus a short explainer of what chain of thought is and why monitoring it matters",
+  "automation": {
+   "needed": true,
+   "why": "Primary source plus short explainer pack",
+   "keyword": "NANDA",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send me his post",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://www.neelnanda.io/",
+   "link_label": "Open his post",
+   "link_checked": true
+  },
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    8,
+    11
+   ]
+  }
+ }
+]
