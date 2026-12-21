@@ -1,0 +1,287 @@
+[
+ {
+  "n": 1,
+  "slot": "am",
+  "title": "The Senate just told Nvidia: track your chips",
+  "angle": "Jensen Huang admitted chips were diverted to China, and the Senate answered unanimously",
+  "seconds": 51,
+  "type": "news",
+  "script": "That friend who borrows your charger, swears he never passed it on, and then you spot it at someone else's house.\nThe US Senate just said the same thing to Nvidia about its AI chips.\nOn December 20 it passed a package of 3 bills with 100 percent agreement, and they make chipmakers track where advanced AI chips end up.\nIt also blocks the most powerful AI chips from going to adversaries like China and Iran.\nChuck Schumer said it throws up a giant stop sign telling Jensen Huang and Nvidia.\nThat is because Huang admitted under oath earlier this month that some of the company's chips had been diverted to China.\nNormally a chip sale ends at the shop, but this would make chipmakers track it afterwards.\nPlus, it pushes allies to limit chipmaking equipment sales, which Reuters says would hit ASML.\nNow remember, this is not law yet, because the House still has to pass it and the president has to sign it.\nAnd neither report quotes Nvidia on any of this.\nSo when any company says trust us, ask who checks the product after it leaves the shop.\nIf you want the bill breakdown and the source links, just comment CHIPS down below and I'll send them to you directly.",
+  "sources": [
+   {
+    "url": "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/",
+    "outlet": "TechCrunch",
+    "tier": "B",
+    "date": "2026-12-20"
+   },
+   {
+    "url": "https://engadget.com/2352041/senate-unanimously-passes-bill-to-curb-ai-chip-exports-amid-china-concerns",
+    "outlet": "Engadget",
+    "tier": "B",
+    "date": "2026-12-21"
+   }
+  ],
+  "quotes": [
+   "The Senate unanimously passed additional chip export controls; includes AI Overwatch Act, Chip Security Act, Match Act; now goes to the House - https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/",
+   "Schumer: it 'throws up a giant stop sign telling Jensen Huang and NVIDIA' - https://engadget.com/2352041/senate-unanimously-passes-bill-to-curb-ai-chip-exports-amid-china-concerns",
+   "Huang admitted under oath earlier this month that some chips had been diverted to China; Reuters: ASML and Japanese equipment makers would be affected; no Nvidia statement - Engadget"
+  ],
+  "visual_ideas": [
+   "Presenter over Senate chamber photo",
+   "Glass card: 3 bills combined",
+   "Pill: track every chip, block China and Iran",
+   "Schumer quote card with 'giant stop sign' in red",
+   "Nvidia logo + Jensen Huang photo",
+   "ASML logo pill",
+   "Stamp: NOT LAW YET, House next"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "The law that could decide who gets Nvidia chips, and Nvidia said nothing",
+   "who": "the friend who follows Nvidia stock",
+   "proof_2s": "Senate chamber and 'Senate passes new chip export controls' headline",
+   "try_today": "Watch whether the House votes Monday"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/",
+    "shows": "The source article and quoted lines"
+   }
+  ],
+  "pack": "Bill breakdown (3 bills, what each does) plus the TechCrunch and Engadget links",
+  "automation": {
+   "needed": true,
+   "why": "Source links plus a short explainer of the three bills",
+   "keyword": "CHIPS",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the breakdown you asked for",
+   "entry_button": "Send me the guide",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://engadget.com/2352041/senate-unanimously-passes-bill-to-curb-ai-chip-exports-amid-china-concerns",
+   "link_label": "Open the story",
+   "link_checked": true
+  },
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    9,
+    12
+   ]
+  }
+ },
+ {
+  "n": 2,
+  "slot": "am",
+  "title": "Meta's AI will share your chats with Instagram ads",
+  "angle": "Muse chat summaries go to Facebook and Instagram, on by default for new users",
+  "seconds": 46,
+  "type": "story",
+  "script": "That shopkeeper you mention your wedding to once, and then every neighbour is pitching you jewellery.\nMeta's Muse AI is about to do the same with your chats.\nOn December 18 Meta said Muse will get an Interests feature that sends a summary of your chats to Facebook and Instagram.\nFor new Muse users who have other Meta profiles, it is switched on by default.\nMeta says it will not use it to personalize ads before March 31, 2027.\nAnd the best part is that your full chats stay in Muse, 100 percent of them, and only 1 summary goes across.\nThings like political beliefs and sexual orientation are filtered out.\nPlus, if you turn it off, Meta may keep using information it already has.\nNow remember, these details come from an interview with Meta's head of AI products, and Meta has not said when Interests launches.\nSo before you tell any AI about your health, your money or your fights, check what it shares with the apps next to it.\nIf you want the settings checklist and the source link, just comment MUSE down below and I'll send it to you directly.",
+  "sources": [
+   {
+    "url": "https://www.macrumors.com/2026/12/18/meta-muse-chats-ad-targeting/",
+    "outlet": "MacRumors",
+    "tier": "B",
+    "date": "2026-12-18"
+   },
+   {
+    "url": "https://www.axios.com/2026/12/19/meta-muse-ai-ad-targeting-privacy",
+    "outlet": "Axios (original interview with Meta's Vishal Shah; page blocked 403 to our fetch, read via MacRumors)",
+    "tier": "B",
+    "date": "2026-12-19"
+   }
+  ],
+  "quotes": [
+   "Meta says it won't use Muse information to personalize ads before March 31, 2027 - MacRumors",
+   "For new Muse users with other Meta profiles the setting is on by default; sensitive info such as political beliefs and sexual orientation is filtered out - MacRumors",
+   "Turning it off stops new sharing, but Meta may keep using information it already has - MacRumors; details from Axios interview with Vishal Shah"
+  ],
+  "visual_ideas": [
+   "Presenter over Muse app screen",
+   "Pill: Interests summary -> Facebook + Instagram",
+   "Card: ON BY DEFAULT in red",
+   "Date card: March 31, 2027",
+   "Pill: sensitive topics filtered",
+   "Card: turning off does not erase what Meta has"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "A setting that quietly turns your AI chats into ad interests",
+   "who": "the friend who tells ChatGPT or Meta AI everything",
+   "proof_2s": "Muse chat with a summary card flying to Instagram",
+   "try_today": "Open Muse settings and check connectors when Interests arrives"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://www.macrumors.com/2026/12/18/meta-muse-chats-ad-targeting/",
+    "shows": "The source article and quoted lines"
+   }
+  ],
+  "pack": "Settings checklist for AI chat apps (what to check, what to switch off) plus source link",
+  "automation": {
+   "needed": true,
+   "why": "Source link plus a short AI privacy checklist",
+   "keyword": "MUSE",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the breakdown you asked for",
+   "entry_button": "Send me the guide",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://www.macrumors.com/2026/12/18/meta-muse-chats-ad-targeting/",
+   "link_label": "Open the story",
+   "link_checked": true
+  },
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    9,
+    11
+   ]
+  }
+ },
+ {
+  "n": 3,
+  "slot": "am",
+  "title": "In India, astrology apps just passed dating apps",
+  "angle": "190 million downloads, up 107 percent, driven by AI astrologers",
+  "seconds": 41,
+  "type": "story",
+  "script": "That family elder who opens your kundli before he even asks what job you do.\nIndia's phones have started doing the same thing, and AI is why.\nSensor Tower says astrology apps hit over 190 million downloads in India from January to November, up 107 percent.\nTechCrunch reports dating apps fell 15 percent to 171 million, and astrology first passed them in June.\nIndia is 67 percent of all astrology app downloads in the world.\nPlus, two AI-first apps, Astro99 and Reva, drove more than half of the growth in the third quarter.\nAnd the best part is that Reva's AI astrologer reads your kundli and answers your questions about it.\nNow remember, downloads are not money, because astrology apps' in-app revenue fell from 881,000 to 544,000 dollars while dating apps made 40 million.\nSo when an app looks huge, check whether people pay, not just whether they download.\nIf you want the full report and the numbers behind it, just comment ASTRO down below and I'll send them to you directly.",
+  "sources": [
+   {
+    "url": "https://sensortower.com/blog/india-astrology-app-market-2026",
+    "outlet": "Sensor Tower",
+    "tier": "A",
+    "date": "2026-12-20"
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/20/in-india-astrology-apps-have-overtaken-dating-apps-with-a-boost-from-ai/",
+    "outlet": "TechCrunch",
+    "tier": "B",
+    "date": "2026-12-20"
+   }
+  ],
+  "quotes": [
+   "Over 190 million downloads Jan-Nov 2026, up 107%; India 67% of global astrology downloads - Sensor Tower",
+   "Dating app downloads fell 15% to 171 million; astrology first passed dating in June; astrology in-app revenue fell from $881,000 to $544,000, dating rose 15% to $40 million (excludes payments outside app stores) - TechCrunch",
+   "Astro99 and Reva drove more than half of Q3 growth - TechCrunch; 'AI is becoming a headline selling point in India's growing astrology app market' - Sensor Tower"
+  ],
+  "visual_ideas": [
+   "Presenter over Indian phone with astrology app",
+   "Counter 0 -> 190M",
+   "Bar race: astrology vs dating",
+   "Pill: 67 percent of world downloads",
+   "Astro99 and Reva logos",
+   "Revenue card $881K -> $544K in red (flip)"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "AI is overtaking dating in India and nobody noticed",
+   "who": "the friend whose family loves kundli",
+   "proof_2s": "Bar race of astrology vs dating downloads",
+   "try_today": "Check app revenue, not only downloads, before believing hype"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://sensortower.com/blog/india-astrology-app-market-2026",
+    "shows": "The source article and quoted lines"
+   }
+  ],
+  "pack": "The Sensor Tower report plus TechCrunch breakdown with every number",
+  "automation": {
+   "needed": true,
+   "why": "Official Sensor Tower report plus the numbers explainer",
+   "keyword": "ASTRO",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the breakdown you asked for",
+   "entry_button": "Send me the guide",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://sensortower.com/blog/india-astrology-app-market-2026",
+   "link_label": "Open the report",
+   "link_checked": true
+  },
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    8,
+    10
+   ]
+  }
+ },
+ {
+  "n": 4,
+  "slot": "am",
+  "title": "Chalamet's SNL AI plea got a Senate leader to respond",
+  "angle": "A film star said 'guardrails' on live TV and Schumer promised a priority",
+  "seconds": 41,
+  "type": "news",
+  "script": "That one friend who says the scary thing everyone in the room was thinking, and the whole room goes quiet.\nTimothee Chalamet just did that on live TV, about AI.\nClosing Saturday Night Live on December 19, he said, please put some guardrails on, and admitted he is no expert.\nWithin hours, incoming Senate Majority Leader Chuck Schumer replied that Chalamet is 100 percent correct.\nSchumer promised guardrails will be a top priority in the new Congress, and four more senators backed it, including Warren and Slotkin.\nPlus, Congresswoman Sara Jacobs pointed to her SAFE AI Act.\nAnd the real part is that a pledge from 5 senators is only a start.\nNow remember, so far this is posts and promises, not a bill, and the new Congress has not even started.\nSo watch for the actual text of the law, because that is what decides how AI is allowed to work.\nIf you want the quotes and the senators' full replies, just comment GUARDRAILS down below and I'll send them to you directly.",
+  "sources": [
+   {
+    "url": "https://techcrunch.com/2026/12/20/timothee-chalamet-closes-snl-with-a-plea-for-ai-guardrails/",
+    "outlet": "TechCrunch",
+    "tier": "B",
+    "date": "2026-12-20"
+   },
+   {
+    "url": "https://www.nbcnewyork.com/entertainment/entertainment-news/democrats-praise-timothee-chalamet-snl-ai-guardrails-plea/6586973/",
+    "outlet": "NBC News (NBC New York)",
+    "tier": "B",
+    "date": "2026-12-20"
+   }
+  ],
+  "quotes": [
+   "'But the people that are experts on this artificial intelligence stuff, they're saying we need guardrails.' - TechCrunch",
+   "Schumer: 'Our Senate Democratic majority will make it a top priority in the new Congress' ; Chalamet is '100% correct' - NBC",
+   "Warren, Hickenlooper, Slotkin, Kelly backed; Rep. Sara Jacobs cited her SAFE AI Act - NBC"
+  ],
+  "visual_ideas": [
+   "Presenter over SNL stage photo",
+   "Quote card: please put some guardrails on",
+   "Schumer post card: 100% correct",
+   "Pills: Warren, Slotkin, Hickenlooper, Kelly",
+   "SAFE AI Act card",
+   "Stamp: posts, not a bill (flip)"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "A movie star moved AI politics in one night",
+   "who": "the friend who watches SNL",
+   "proof_2s": "SNL closing clip of Chalamet",
+   "try_today": "Look up the AI bill text when one is filed"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://techcrunch.com/2026/12/20/timothee-chalamet-closes-snl-with-a-plea-for-ai-guardrails/",
+    "shows": "The source article and quoted lines"
+   }
+  ],
+  "pack": "The quotes and each senator's reply plus the source links",
+  "automation": {
+   "needed": true,
+   "why": "Source stories plus a quote sheet",
+   "keyword": "GUARDRAILS",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the breakdown you asked for",
+   "entry_button": "Send me the guide",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://www.nbcnewyork.com/entertainment/entertainment-news/democrats-praise-timothee-chalamet-snl-ai-guardrails-plea/6586973/",
+   "link_label": "Open the story",
+   "link_checked": true
+  },
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    7,
+    10
+   ]
+  }
+ }
+]

@@ -1,0 +1,15 @@
+{
+ "n": 1,
+ "why": "Nvidia and Jensen Huang are a famous name, the Senate vote is days old, and Schumer's giant stop sign line is an easy argument starter. It also has a hard fact: Huang admitted under oath chips were diverted to China.",
+ "runner_up": 2,
+ "avoid": [
+  {
+   "n": 2,
+   "why": "Axios original was blocked to us, second source is MacRumors only"
+  },
+  {
+   "n": 3,
+   "why": "Audience niche to India and the dating comparison comes from TechCrunch, not Sensor Tower"
+  }
+ ]
+}
