@@ -1,0 +1,306 @@
+[
+ {
+  "n": 1,
+  "title": "Google's free check: is this photo AI?",
+  "angle": "A 10-second free test inside Gemini that tells you if a photo carries Google's AI watermark, and exactly what it cannot tell you.",
+  "seconds": 47,
+  "type": "learning",
+  "script": "Google has a free way to check if a photo is AI, and most people never use it. It's built into the Gemini app, and it looks for Google's invisible SynthID watermark. First, open gemini.google.com on a desktop browser and sign in. Then click Add files, and pick the photo from your device, Google Photos or Drive. Next, ask one question: is this AI-generated? That's it, and it takes about 10 seconds. Now here's the best part: you get about 10 image checks, 10 video checks and 10 audio checks every 24 hours, all free. Plus, files up to 100 megabytes work, and videos can be up to 90 seconds. But there's one catch you need to know. If it says no watermark found, that does not mean the photo is real, because Gemini only recognizes content made with Google's own AI. So use it as a quick first test, never as the final answer. And if it comes back inconclusive, crop tightly around the image and try again. If you want the full step by step guide and Google's official page, just comment SYNTH down below and I'll send it to you directly.",
+  "sources": [
+   {
+    "url": "https://support.google.com/gemini/answer/16722517",
+    "outlet": "Gemini Help (Google)",
+    "tier": "A",
+    "date": "2026-12-21"
+   },
+   {
+    "url": "https://blog.google/innovation-and-ai/products/ai-image-verification-gemini-app/",
+    "outlet": "Google blog",
+    "tier": "A",
+    "date": "2025-11-20"
+   },
+   {
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+    "outlet": "Google blog (Nano Banana 3)",
+    "tier": "A",
+    "date": "2026-12-08"
+   }
+  ],
+  "quotes": [
+   "Steps: open gemini.google.com, click Add files, choose the image, ask 'Is this AI-generated?' - https://support.google.com/gemini/answer/16722517",
+   "About 10 image checks, 10 video checks (up to 5 minutes total) and 10 audio checks (up to 3 hours total) in any 24-hour rolling window; file 100 MB or less; videos under 90 seconds - https://support.google.com/gemini/answer/16722517",
+   "If no SynthID watermark is detected, the image 'wasn't created or edited by Google AI' but may still be made by another AI system; some results are inconclusive - https://support.google.com/gemini/answer/16722517",
+   "Every image from Nano Banana 3 carries an 'imperceptible SynthID watermark and C2PA Content Credentials' and origin can be checked in the Gemini app - https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+  ],
+  "visual_ideas": [
+   "Real screen recording of gemini.google.com: Add files, pick a photo, type the question, answer appears",
+   "Close-up of the Help page steps",
+   "Counter 0 to 10 on the checks per day",
+   "Side by side: two similar photos, one flagged as Google AI",
+   "Help page line about no watermark found highlighted",
+   "Inconclusive message crop and re-upload"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "Gemini itself can check a photo for Google's invisible AI watermark, free",
+   "who": "the relative who forwards fake photos on WhatsApp",
+   "proof_2s": "A photo being dropped into Gemini and the answer appearing",
+   "try_today": "gemini.google.com, Add files, ask 'Is this AI-generated?'"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://gemini.google.com/",
+    "shows": "upload a photo and ask if it is AI-generated; screen-record the answer (use one image made in Gemini and one real photo)"
+   }
+  ],
+  "pack": "Step-by-step verification guide, the limits and what a negative result means, plus the official Google help page",
+  "automation": {
+   "needed": true,
+   "why": "Official how-to page plus a short guide on what a negative result means",
+   "keyword": "SYNTH",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send me the guide",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://support.google.com/gemini/answer/16722517",
+   "link_label": "Open the guide",
+   "link_checked": true
+  },
+  "slot": "mid",
+  "build": {
+   "mode": "faceless",
+   "style": "Micro-doc"
+  }
+ },
+ {
+  "n": 2,
+  "title": "Nano Banana 3: edit one object, free in Gemini",
+  "angle": "Fix one detail, recolor by hex code, split a photo into layers or cut out a sticker, free in the Gemini app.",
+  "seconds": 43,
+  "type": "tool",
+  "script": "Google's Nano Banana 3 edits one object in a photo and leaves the rest alone, free in Gemini. It's called Nano Banana 3, and Google calls it its most precise image model yet. Here's how it works. First, open gemini.google.com/images and upload any photo. Then tap, doodle on, or just describe the object you want to change. Next, recolor it with an exact hex code, or restyle the text by naming a font. And the best part is the layers: it splits a flat image into background, objects and text, and fills in what was hidden behind each one. Plus, you can ask for a transparent background, which is perfect for stickers and icons. It costs $0, you get up to 4 images at once, upscaled to 4K or 8K, and the result is saved with an invisible SynthID watermark. So instead of starting over to fix one small detail, you just fix that detail. If you want the full guide and my best prompts, just comment NANO down below and I'll send them to you directly.",
+  "sources": [
+   {
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+    "outlet": "Google blog (Nano Banana 3)",
+    "tier": "A",
+    "date": "2026-12-08"
+   },
+   {
+    "url": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/",
+    "outlet": "Google blog (Gemini app)",
+    "tier": "A",
+    "date": "2026-12-08"
+   }
+  ],
+  "quotes": [
+   "'Nano Banana 3 is our best and most precise image model yet.' - https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+   "Isolate objects by tapping, doodling or describing them; split a flat image into layers (background, objects, text) with hidden areas filled in; recolor by hex code; restyle text by naming a font; transparent backgrounds for stickers and icons - https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+   "'All Gemini users 18 and older have access to Nano Banana 3, though limits vary depending on your subscription.' Up to 4 images at once for all users, 10 for AI Pro and Ultra - https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/",
+   "Native 1K and 2K outputs with upscaling to 4K and 8K; imperceptible SynthID watermark and C2PA Content Credentials - https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+   "Free claim: 'Rolling out free of charge for all users globally' per the Gemini app X post, relayed by Digital Trends (not used as a source); Google's own post says limits vary by plan, so the script says free in Gemini and the DM notes limits vary"
+  ],
+  "visual_ideas": [
+   "Real screen recording of gemini.google.com/images editing one object in a photo",
+   "Tap/doodle on an object then the result with the rest unchanged",
+   "Hex code typed, object recolors",
+   "Layers panel: background, objects, text",
+   "Transparent background sticker on a checker grid",
+   "Counter 4 images at once, 4K and 8K labels",
+   "Official Google blog header crop"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "Edit one object, split layers and make stickers in a free Google tool most people have not opened yet",
+   "who": "the friend who designs posters or Instagram posts",
+   "proof_2s": "One object in a photo changing while everything else stays the same",
+   "try_today": "gemini.google.com/images, upload a photo, tap the object"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://gemini.google.com/images",
+    "shows": "upload photo, tap object, recolor and transparent background"
+   },
+   {
+    "kind": "demo video",
+    "url": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/",
+    "shows": "official sample images from Google's post"
+   }
+  ],
+  "pack": "Prompt list for object edits, hex recolors, layers and stickers, plus the official Google guide",
+  "automation": {
+   "needed": true,
+   "why": "Official Google guide plus a short prompt pack",
+   "keyword": "NANO",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send me the prompts",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/",
+   "link_label": "Open the guide",
+   "link_checked": true
+  },
+  "slot": "mid",
+  "build": {
+   "mode": "faceless",
+   "style": "Micro-doc"
+  }
+ },
+ {
+  "n": 3,
+  "title": "Mistral's free AI models, and the tiny print",
+  "angle": "Nano and Flash are downloadable open-weight models, but the licence has a catch most people never read.",
+  "seconds": 46,
+  "type": "news",
+  "script": "That free sample at the shop, and then you notice the tiny print. Mistral's new free AI models have the same tiny print, and it's worth reading. On December 17 it released Mistral 5 Nano and Flash, built with Nvidia, and you can download the weights. Flash scores 40.4 on the Artificial Analysis index, and Nano is about 10 times smaller than the average frontier model. Nano can run on a single Nvidia Hopper GPU, and Flash costs just 21 cents per million input tokens through Mistral. Normally a model this strong sits behind a paywall. And Mistral says Flash solves 77 percent of tasks in its own coding test. Now remember, those scores come from Mistral's own charts, and both models are still previews. Plus, the licence says, in Mistral's words, they are free to use unless you are making a lot of money from them. So open weights means you can download it, not that anything goes. Before you build on any free model, read the licence first. If you want the licence summary and the download links, just comment OPEN down below and I'll send them to you directly.",
+  "sources": [
+   {
+    "url": "https://www.mistral.ai/news/mistral-5",
+    "outlet": "Mistral AI",
+    "tier": "A",
+    "date": "2026-12-17"
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
+    "outlet": "TechCrunch",
+    "tier": "B",
+    "date": "2026-12-17"
+   }
+  ],
+  "quotes": [
+   "'Essentially, they are free to use unless you are making a lot of money from them' (licence: Mistral Ecosystem Open-Weight 5, a modified MIT license) - https://www.mistral.ai/news/mistral-5",
+   "Artificial Analysis Intelligence Index v5.0.2: Flash 40.4, Nano 35.6; Nano can run on a single NVIDIA Hopper GPU; Flash $0.21 per million input tokens, Nano $0.105 - https://www.mistral.ai/news/mistral-5",
+   "'Mistral 5 Nano delivers frontier-class intelligence at about 1/10th the size of the average frontier model' - https://www.mistral.ai/news/mistral-5",
+   "Internal coding eval: Flash solves 77% of 200 held-out merged PRs (Mistral's own test, preview models) - https://www.mistral.ai/news/mistral-5",
+   "Pierre Stock: 'These two models significantly advance the frontier of open-weight models'; Nano runs on a single Nvidia H100 - https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/"
+  ],
+  "visual_ideas": [
+   "Real photo of a shop sample stand or tiny print sign (stock) for line 1",
+   "Mistral news page header and the licence paragraph, marker sweep on 'unless you are making a lot of money'",
+   "Counter 0 to 40.4 for the index score",
+   "Nvidia chip photo for the single GPU line",
+   "Price card $0.21 per million tokens",
+   "TechCrunch headline crop"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "What 'open weights' really means and the one licence line to check before building on a free model",
+   "who": "the developer friend building on free models",
+   "proof_2s": "The licence line highlighted on Mistral's own page",
+   "try_today": "read the licence line, download Flash weights on Hugging Face"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://www.mistral.ai/news/mistral-5",
+    "shows": "official page with the licence, benchmark charts and pricing table to screen-record"
+   }
+  ],
+  "pack": "Licence summary in plain words, Mistral's page, the Hugging Face model link and a checklist for reading any model licence",
+  "automation": {
+   "needed": true,
+   "why": "Primary Mistral page carries the licence and download links",
+   "keyword": "OPEN",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send me the links",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://www.mistral.ai/news/mistral-5",
+   "link_label": "Open the page",
+   "link_checked": true
+  },
+  "marks": {
+   "hook": "That free sample at the shop, and then you notice the tiny print.",
+   "flip": "Now remember, those scores come from Mistral's own charts, and both models are still previews.",
+   "cta": "If you want the licence summary and the download links, just comment OPEN down below and I'll send them to you directly."
+  },
+  "slot": "mid",
+  "build": {
+   "mode": "faceless",
+   "style": "Micro-doc"
+  }
+ },
+ {
+  "n": 4,
+  "title": "Google's free Gemini agent, and who can't use it",
+  "angle": "A free agent that reads Gmail, Calendar and Drive and asks before it acts, but only in 4 countries, not India yet.",
+  "seconds": 42,
+  "type": "news",
+  "script": "That one friend who actually remembers your bill is due tomorrow. Google just built that friend into Gemini, and its page says it is available at no cost, so $0. It's called the Gemini agent, and it connects to your Gmail, Calendar and Drive. It builds a morning brief, flags schedule conflicts and unpaid bills, and drafts your email replies. It works on several tasks at once, across 5 platforms, and keeps going after you lock your phone. And the best part is Google says it's free on mobile in 70 plus languages. Plus, Google says Gemini always asks for your confirmation before sending messages, editing your calendar, booking, or paying. Now remember, it is only rolling out in 4 countries: the US, Canada, Australia and South Korea. So if you're in India, you can't switch it on yet. Before you hand any agent your inbox, check that it asks before it acts. If you want the setup steps and the safety checklist, just comment AGENT down below and I'll send them to you directly.",
+  "sources": [
+   {
+    "url": "https://gemini.google/overview/agent/",
+    "outlet": "Google Gemini",
+    "tier": "A",
+    "date": "2026-12-14"
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/",
+    "outlet": "TechCrunch",
+    "tier": "B",
+    "date": "2026-12-14"
+   },
+   {
+    "url": "https://www.cnbc.com/2026/12/14/google-gemini-ai-agent-redesign.html",
+    "outlet": "CNBC",
+    "tier": "B",
+    "date": "2026-12-14"
+   }
+  ],
+  "quotes": [
+   "'Gemini always asks for your confirmation before sending messages, editing your calendar, booking, or paying.' - https://gemini.google/overview/agent/",
+   "Page says it is 'available at no cost' (limits and subscriptions may apply); 'Free on mobile in 70+ languages and dialects.' - https://gemini.google/overview/agent/",
+   "Rolling out to 18+ users with personal accounts in the United States, Canada, Australia and South Korea - https://gemini.google/overview/agent/",
+   "Launching across Android, iOS, web, macOS and Windows; more countries next year; keeps working when the phone is locked - https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/",
+   "'Google is launching yet another AI agent' (TechCrunch, which does not state price; the free claim is Google's own) - https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/"
+  ],
+  "visual_ideas": [
+   "Phone reminder notification for a bill (stock) for line 1",
+   "Gemini agent page hero crop and the left-menu Agent tab",
+   "Morning brief example from Google's page",
+   "Confirmation prompt line highlighted",
+   "World map with US, Canada, Australia, South Korea lit and India dark",
+   "Counter 5 platforms",
+   "TechCrunch headline crop"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "A free agent from Google plus the one safety habit to check before giving any agent your inbox",
+   "who": "the friend who always misses bills and meetings",
+   "proof_2s": "The Agent tab and morning brief on screen",
+   "try_today": "Only in US, Canada, Australia, South Korea; elsewhere read the safety checklist"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://gemini.google/overview/agent/",
+    "shows": "official product page with the morning brief, tasks and confirmation line"
+   }
+  ],
+  "pack": "Setup steps, the confirmation and safety checklist, country list and the official Google page",
+  "automation": {
+   "needed": true,
+   "why": "Official Google page plus a short setup and safety checklist",
+   "keyword": "AGENT",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send me the guide",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://gemini.google/overview/agent/",
+   "link_label": "Open the guide",
+   "link_checked": true
+  },
+  "marks": {
+   "hook": "That one friend who actually remembers your bill is due tomorrow.",
+   "flip": "Now remember, it is only rolling out in 4 countries: the US, Canada, Australia and South Korea.",
+   "cta": "If you want the setup steps and the safety checklist, just comment AGENT down below and I'll send them to you directly."
+  },
+  "slot": "mid",
+  "build": {
+   "mode": "faceless",
+   "style": "Micro-doc"
+  }
+ }
+]

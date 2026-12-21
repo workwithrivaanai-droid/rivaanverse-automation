@@ -1,0 +1,15 @@
+{
+ "n": 2,
+ "why": "A free Google tool everyone already has, with visible before and after from frame one, so it should get saves and shares and works in India tonight. It is a different topic from the other reels and is not about Claude.",
+ "runner_up": 1,
+ "avoid": [
+  {
+   "n": 4,
+   "why": "Not available in India yet (only 4 countries) and the launch is a week old, so the Indian audience cannot try it."
+  },
+  {
+   "n": 3,
+   "why": "Niche developer audience, preview models and the benchmark scores are Mistral's own."
+  }
+ ]
+}
