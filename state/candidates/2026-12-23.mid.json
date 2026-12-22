@@ -1,0 +1,297 @@
+[
+ {
+  "n": 1,
+  "title": "3 free Google tricks that stop a scam",
+  "angle": "Three free checks from Google's own year-end tips list that protect the account your whole life is in.",
+  "seconds": 44,
+  "type": "learning",
+  "script": "That text saying your parcel is stuck, just pay a small fee, and you almost tapped the link.\nGoogle just published its 70 best AI tips of the year, and 3 of them can help you with exactly that.\nThe first is a scam check on Android.\nLong press the home button, circle the message, and Circle to Search shows you guidance and what to do next.\nThe second is for the day you get locked out.\nIn your Google Account, open Security and add Recovery Contacts, people you trust who can help you get back in.\nYou can add up to 10, and they never get access to your account.\nAnd the best part is the third one takes about 2 minutes.\nRun Google's Security Checkup, remove old apps you forgot about, and set up a passkey, so a fake login page can't trick you into handing over your password.\nJust remember, the scam check is a second opinion, and Google says results can vary.\nPlus, if a message asks for money in a hurry, check before you tap, not after.\nSo if you want all 3 steps with the official links, just comment SHIELD down below and I'll send them to you directly.",
+  "sources": [
+   {
+    "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+    "outlet": "Google blog",
+    "tier": "A",
+    "date": "2026-12-21"
+   },
+   {
+    "url": "https://support.google.com/android/answer/18633392?hl=en",
+    "outlet": "Android Help (Google)",
+    "tier": "A",
+    "date": "2026-12-22"
+   },
+   {
+    "url": "https://support.google.com/accounts/answer/16590793?hl=en",
+    "outlet": "Google Account Help",
+    "tier": "A",
+    "date": "2026-12-22"
+   },
+   {
+    "url": "https://techcrunch.com/2025/10/15/google-now-lets-you-add-friends-as-contacts-for-account-recovery",
+    "outlet": "TechCrunch",
+    "tier": "B",
+    "date": "2025-10-15"
+   }
+  ],
+  "quotes": [
+   "circle the message you're unsure about. You'll see an AI Overview with guidance and suggested next steps - https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+   "Run a two-minute Google Security Checkup to see signed-in devices and remove unused third-party apps connected to your Google Account, and set up passkeys so phishing lookalike sites can't trick you into handing over a password. - https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+   "You can add up to 10 recovery contacts, and they never get access to your account or personal information. - https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+   "Results, availability, and compatibility may vary. - https://blog.google/innovation-and-ai/technology/safety-security/circle-to-search-android-text-message-scams/"
+  ],
+  "visual_ideas": [
+   "A plain mock of a parcel-fee text, labelled as an example",
+   "Google tips page header with '70' and tip 68 highlighted",
+   "Google's official Circle to Search scam detection video",
+   "Recovery contacts help page with 'up to 10' highlighted",
+   "Security Checkup line from the tips page highlighted, 2 minutes",
+   "Help page line on passkeys",
+   "Three-item checklist card"
+  ],
+  "share": {
+   "score": 4,
+   "secret": "Your Android phone can check a suspicious text if you just circle it",
+   "who": "a parent who taps every parcel and bank link",
+   "proof_2s": "A suspicious text being circled and a warning appearing",
+   "try_today": "Long press home, circle the message; all three are free"
+  },
+  "footage": [
+   {
+    "kind": "demo video",
+    "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_videos/120_ScamDetection_ThinLine_1x1_tuozjoC.mp4",
+    "shows": "Google's official Circle to Search scam check on a phone (from https://blog.google/products/search/scam-detection-circle-to-search-lens/)"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://support.google.com/accounts/answer/16590793",
+    "shows": "the official Recovery Contacts steps, scrolled and highlighted"
+   }
+  ],
+  "pack": "3-step safety setup: scam check, Recovery Contacts, Security Checkup with passkeys, plus the official Google links",
+  "automation": {
+   "needed": true,
+   "why": "Short setup guide plus Google's official tips page",
+   "keyword": "SHIELD",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+   "link_label": "Open Google's tips",
+   "link_checked": true
+  },
+  "slot": "mid",
+  "build": {
+   "mode": "faceless",
+   "style": "Micro-doc"
+  }
+ },
+ {
+  "n": 2,
+  "title": "Google's 25 free AI videos a month (ends Jan 31)",
+  "angle": "A limited-time jump from 4 to 25 free AI videos a month that shop owners and creators can use now.",
+  "seconds": 38,
+  "type": "tool",
+  "script": "Google is giving you 25 free AI videos a month, but only until January 31.\nIt's called Google Vids, and that's more than 6 times the old limit of 4.\nHere's how it works.\nFirst, open vids.new and sign in with your Google account.\nThen choose to make an AI video clip, and describe the shot you want in plain words.\nYou can also start from a still photo and turn it into moving footage.\nAnd the best part is you don't need a paid AI plan for this.\nPlus, it can help you write a script and add an AI voice over.\nSo instead of staring at a blank timeline, you could make a promo for your shop, an intro for your channel, or a recap of your year.\nRemember the catch, the bigger limit ends on January 31, 2027.\nSo if you want the link and 5 ready prompts, just comment VIDS down below and I'll send it to you directly.",
+  "sources": [
+   {
+    "url": "https://blog.google/products-and-platforms/products/workspace/vids-25-videos-offer/",
+    "outlet": "Google blog",
+    "tier": "A",
+    "date": "2026-12-16"
+   },
+   {
+    "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+    "outlet": "Google blog (tips list, repeats the offer)",
+    "tier": "A",
+    "date": "2026-12-21"
+   },
+   {
+    "url": "https://www.bangkokpost.com/life/tech/3375641/google-boosts-free-ai-video-quota-on-google-vids-to-25-clips-a-month",
+    "outlet": "Bangkok Post",
+    "tier": "B",
+    "date": "2026-12-20"
+   }
+  ],
+  "quotes": [
+   "Through January 31, 2027, anyone with a personal Google or Google Workspace account can generate up to 25 AI videos in Google Vids at no cost. - https://blog.google/products-and-platforms/products/workspace/vids-25-videos-offer/",
+   "From now until January 31, 2027, anyone with a Google Account can generate 6 times more AI videos, jumping from 4 to 25 videos per month. - https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+   "allowing users with standard Google accounts to try the service without subscribing to a paid AI plan - https://www.bangkokpost.com/life/tech/3375641/google-boosts-free-ai-video-quota-on-google-vids-to-25-clips-a-month"
+  ],
+  "visual_ideas": [
+   "Google's official Vids video playing full screen at t=0",
+   "Announcement page with '25' and 'at no cost' highlighted",
+   "Counter 4 to 25",
+   "vids.new address typed",
+   "Official Vids footage of a prompt becoming a clip",
+   "Calendar with January 31 circled"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "The free limit is 6 times bigger for a few weeks",
+   "who": "the friend who runs a small shop or page",
+   "proof_2s": "An AI video clip playing with '25 free' over it",
+   "try_today": "Open vids.new and sign in"
+  },
+  "footage": [
+   {
+    "kind": "demo video",
+    "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_videos/Google_Vids_Launch.mp4",
+    "shows": "Google's official Vids demo (older launch clip from https://blog.google/products-and-platforms/products/workspace/gemini-omni-in-google-vids/, label it as Google's demo)"
+   }
+  ],
+  "pack": "Setup steps, 5 copy-paste video prompts and the official offer page",
+  "automation": {
+   "needed": true,
+   "why": "Official offer page plus setup steps and prompts",
+   "keyword": "VIDS",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://blog.google/products-and-platforms/products/workspace/vids-25-videos-offer/",
+   "link_label": "Open the offer",
+   "link_checked": true
+  },
+  "slot": "mid",
+  "build": {
+   "mode": "faceless",
+   "style": "Micro-doc"
+  }
+ },
+ {
+  "n": 3,
+  "title": "A robot got a piano lesson from a person",
+  "angle": "An AI-run robot takes teacher feedback and goes from missed notes to a clean passage, with real video.",
+  "seconds": 41,
+  "type": "story",
+  "script": "That one song you practiced for a week and still messed up in the same spot.\nOpenAI just gave a robot a piano lesson, with its new AI model, GPT-Ada, in control.\nA researcher had it practice Tchaikovsky's Dance of the Sugar Plum Fairy.\nThen they gave it feedback, much like a piano teacher would.\nBut here's the part most people miss.\nBetween takes, the AI tested different hand movements in a simulation before trying them on the real keys.\nIn one passage, it went from missing 12 of 59 notes to playing all 59 correctly in less than 20 minutes.\nJust remember, this is OpenAI's own demo, and that number is for one passage, not the whole piece.\nAnd you probably can't try it yet, because OpenAI is starting with a small group of companies and research groups.\nAnd the best part is the lesson works for you too.\nInstead of replaying the whole song, take the few notes you miss, get feedback, and picture the move before you play it.\nSo if you want to watch the robot play, just comment PIANO down below and I'll send you the video directly.",
+  "sources": [
+   {
+    "url": "https://openai.com/index/voyager/",
+    "outlet": "OpenAI",
+    "tier": "A",
+    "date": "2026-12-21"
+   },
+   {
+    "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/openai-voyager-debuts-for-ai-assisted-chip-design-and-the-next-generation-of-game-development-amd-and-epic-games-among-first-customers-using-new-gpt-ada-model",
+    "outlet": "Tom's Hardware",
+    "tier": "B",
+    "date": "2026-12-21"
+   }
+  ],
+  "quotes": [
+   "one of our researchers helped a robot practice Tchaikovsky's Dance of the Sugar Plum Fairy, giving it feedback much like a piano teacher might give a student - https://openai.com/index/voyager/",
+   "Between takes, the model tested different hand movements in simulation before trying them on the piano. In one passage, the robot went from missing 12 of 59 notes to playing all 59 correctly in less than 20 minutes. - https://openai.com/index/voyager/",
+   "We're starting OpenAI Voyager with a small group of these companies and research organizations. - https://openai.com/index/voyager/",
+   "It also showed a robot learning Dance of the Sugar Plum Fairy on a piano, prompting the model in between to fix the performance. - https://www.tomshardware.com/tech-industry/artificial-intelligence/openai-voyager-debuts-for-ai-assisted-chip-design-and-the-next-generation-of-game-development-amd-and-epic-games-among-first-customers-using-new-gpt-ada-model"
+  ],
+  "visual_ideas": [
+   "Official robot piano video at t=0, keys and hand filling the frame",
+   "OpenAI page line 'A robot's piano lesson' highlighted",
+   "On-screen feedback prompts from the video",
+   "Counter 47 of 59 to 59 of 59, labelled from OpenAI's figures",
+   "Availability line 'small group' highlighted",
+   "Robot playing to the end"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "A robot can be coached in plain words like a student",
+   "who": "the friend who plays piano or guitar",
+   "proof_2s": "A robot hand playing a real piano",
+   "try_today": "Use the practice method on your own hard passage"
+  },
+  "footage": [
+   {
+    "kind": "demo video",
+    "url": "https://cdn.openai.com/mdx-assets/9d62293a-2c41-4545-882c-e572feccec50/70e3ff37-08a7-4035-b610-a798e268324c.c11f38a1.mp4",
+    "shows": "piano demo on the Voyager page (voyager-figure-09); check the frame, the second file is https://cdn.openai.com/mdx-assets/9d62293a-2c41-4545-882c-e572feccec50/3014934c-cb06-4faf-aeec-eea423690de4.f24258a2.mp4"
+   }
+  ],
+  "pack": "Short explainer (what happened, the catch, a 3-step practice method) plus OpenAI's page with the video",
+  "automation": {
+   "needed": true,
+   "why": "Official page with the robot video plus a short explainer",
+   "keyword": "PIANO",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://openai.com/index/voyager/",
+   "link_label": "Watch the demo",
+   "link_checked": true
+  },
+  "slot": "mid",
+  "build": {
+   "mode": "faceless",
+   "style": "Micro-doc"
+  }
+ },
+ {
+  "n": 4,
+  "title": "OpenAI's AI built a game you can download",
+  "angle": "The notebook game idea everyone had, and an AI that built a playable world from a film's island, free to download.",
+  "seconds": 43,
+  "type": "news",
+  "script": "That game you and your school friend planned on the last page of a notebook, and never made.\nOpenAI just showed its new model, GPT-Ada, building a playable game world.\nA small OpenAI team, working with the makers of an animated film called Critterz, turned its island into a game.\nThe AI built the characters, the animations, the environment and the game mechanics.\nIn the demo, everything except the music was generated by the model.\nAnd the best part is you can download it yourself, for Mac or Windows.\nPlus, another model from the same program built a rally car scene, checking the road under each tire 480 times a second.\nJust remember, these are OpenAI's own demos, with its own team guiding the work.\nAnd GPT-Ada is starting with a small group of companies, not everyone.\nHere's what makes this matter for you: when building gets this fast, the idea is what counts.\nSo write yours down today, with a hero, a goal and one rule.\nSo if you want to play it, just comment ISLAND down below and I'll send you the download page directly.",
+  "sources": [
+   {
+    "url": "https://openai.com/index/voyager/",
+    "outlet": "OpenAI",
+    "tier": "A",
+    "date": "2026-12-21"
+   },
+   {
+    "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/openai-voyager-debuts-for-ai-assisted-chip-design-and-the-next-generation-of-game-development-amd-and-epic-games-among-first-customers-using-new-gpt-ada-model",
+    "outlet": "Tom's Hardware",
+    "tier": "B",
+    "date": "2026-12-21"
+   }
+  ],
+  "quotes": [
+   "a small team at OpenAI, working alongside the CRITTERZ team behind the animated film, used GPT-Ada to turn CRITTERZ Island into a playable game in Unreal Engine (download it for Mac and Windows) - https://openai.com/index/voyager/",
+   "the model built all the characters, animations, environment, and game mechanics ... Everything in the demo below, excluding the music, was generated by the model. - https://openai.com/index/voyager/",
+   "a candidate model for Voyager built a 3D scene of a rally car on a wet forest road using Blender ... checks the road beneath each tire 480 times a second - https://openai.com/index/voyager/",
+   "That game is available to download on Windows and Mac now. - https://www.tomshardware.com/tech-industry/artificial-intelligence/openai-voyager-debuts-for-ai-assisted-chip-design-and-the-next-generation-of-game-development-amd-and-epic-games-among-first-customers-using-new-gpt-ada-model"
+  ],
+  "visual_ideas": [
+   "Critterz Island gameplay video at t=0",
+   "OpenAI page line 'playable game' highlighted",
+   "Character swimming and gliding shots from the demo",
+   "Download for Mac and Windows links highlighted",
+   "Rally car wireframe to final render",
+   "Availability line 'small group' highlighted"
+  ],
+  "share": {
+   "score": 4,
+   "secret": "You can download a game an AI built",
+   "who": "the gamer friend with a game idea",
+   "proof_2s": "Gameplay of a character gliding over the island",
+   "try_today": "Download the Critterz demo for Mac or Windows"
+  },
+  "footage": [
+   {
+    "kind": "demo video",
+    "url": "https://cdn.openai.com/mdx-assets/9d62293a-2c41-4545-882c-e572feccec50/702bbf84-9419-4bae-b4f5-a351f520fb81.1edb5ea2.mp4",
+    "shows": "Critterz Island gameplay (voyager-figure-06); second file https://cdn.openai.com/mdx-assets/9d62293a-2c41-4545-882c-e572feccec50/b272b37d-14b1-4f75-911e-8b82eb371392.c24ae2af.mp4"
+   }
+  ],
+  "pack": "OpenAI's page with the Mac and Windows download, plus a one-page game idea template",
+  "automation": {
+   "needed": true,
+   "why": "Official page with the download links plus a short guide",
+   "keyword": "ISLAND",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://openai.com/index/voyager/",
+   "link_label": "Open the demo",
+   "link_checked": true
+  },
+  "slot": "mid",
+  "build": {
+   "mode": "faceless",
+   "style": "Micro-doc"
+  }
+ }
+]
