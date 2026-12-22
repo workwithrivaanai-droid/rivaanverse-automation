@@ -1,0 +1,366 @@
+[
+ {
+  "n": 1,
+  "title": "Jensen Huang's holiday email: 'I let you down'",
+  "angle": "The most famous boss in AI apologises to his whole company, and people will argue if a sorry is enough",
+  "seconds": 45,
+  "type": "story",
+  "slot": "pm",
+  "script": "That one sorry message you typed, deleted, and typed again before sending.\nNvidia boss Jensen Huang just sent his to the whole company.\nIn a holiday email on Monday, he wrote: I let you down.\nIt comes nearly a month after he got his CEO job back, following reports of affairs.\nCNBC says one was with a direct report, and another with an alleged Chinese spy.\nHe promised to work tirelessly to earn back trust, and pointed to new board oversight.\nNormally, a sorry email is where the story ends.\nBut remember, an apology is not a verdict: Huang denies wrongdoing, and Nvidia still faces several probes.\nAnd here's the part money people watch: NBC News says Nvidia's value fell from a $5.7 trillion peak to $3.4 trillion.\nSo the lesson: saying sorry takes one minute, and winning trust back takes far longer.\nIf you want the full email and a simple timeline, just comment TRUST down below and I'll send it to you directly.",
+  "sources": [
+   {
+    "url": "https://www.cnbc.com/2026/12/21/nvidia-jensen-huang-holiday-letter-employees-trust.html",
+    "outlet": "CNBC",
+    "tier": "B",
+    "date": "2026-12-21"
+   },
+   {
+    "url": "https://www.nbcnews.com/business/corporations/jensen-huang-nvidia-year-end-memo-rcna615850",
+    "outlet": "NBC News",
+    "tier": "B",
+    "date": "2026-12-21"
+   }
+  ],
+  "quotes": [
+   "The last several weeks have been incredibly difficult for you and humbling for me. I let you down. - https://www.cnbc.com/2026/12/21/nvidia-jensen-huang-holiday-letter-employees-trust.html",
+   "I will work tirelessly to earn back your trust and be a better leader for all of you. - https://www.cnbc.com/2026/12/21/nvidia-jensen-huang-holiday-letter-employees-trust.html",
+   "The letter comes nearly a month after Huang was reinstated as Nvidia's CEO following reports of his extramarital affairs, including one with a direct report and another with an alleged Chinese spy. - https://www.cnbc.com/2026/12/21/nvidia-jensen-huang-holiday-letter-employees-trust.html",
+   "We are strengthening how we protect our technology, with new board oversight and new compliance, security and intelligence leadership. - https://www.cnbc.com/2026/12/21/nvidia-jensen-huang-holiday-letter-employees-trust.html",
+   "Huang has repeatedly denied any wrongdoing. Nvidia is currently facing multiple federal, state and international probes related to a Singapore-based client, Megaspeed. - https://www.nbcnews.com/business/corporations/jensen-huang-nvidia-year-end-memo-rcna615850",
+   "its market value has shrunk from a peak of $5.7 trillion on Oct. 6 to $3.4 trillion as of Monday afternoon. - https://www.nbcnews.com/business/corporations/jensen-huang-nvidia-year-end-memo-rcna615850"
+  ],
+  "visual_ideas": [
+   "Phone message typed, deleted, typed again (presenter on camera)",
+   "Real photo of Jensen Huang from Wikimedia Commons with Nvidia logo",
+   "CNBC page with 'I let you down' highlight sweep",
+   "CNBC line on reinstatement and the reports",
+   "CNBC line about the alleged spy, attributed on screen",
+   "Email quote 'work tirelessly' highlighted",
+   "Calendar flip on Monday",
+   "Presenter on the flip line",
+   "Counter $5.7 trillion to $3.4 trillion with NBC News label",
+   "Two clocks: 1 minute vs a long road",
+   "Comment box typing TRUST"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "The actual staff email from the biggest name in AI chips",
+   "who": "the work friend who always has a take on office drama",
+   "proof_2s": "The 'I let you down' line from the email on screen with his photo",
+   "try_today": "Read the full email and decide: is it a real apology?"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://www.cnbc.com/2026/12/21/nvidia-jensen-huang-holiday-letter-employees-trust.html",
+    "shows": "The full staff email"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://www.nbcnews.com/business/corporations/jensen-huang-nvidia-year-end-memo-rcna615850",
+    "shows": "Memo quotes, denial, probes and market value figures"
+   }
+  ],
+  "pack": "The full staff email, a short timeline (affair reports, resignation, return, hearings, probes) and the NBC News write-up",
+  "automation": {
+   "needed": true,
+   "why": "The DM delivers the full email and a timeline",
+   "keyword": "TRUST",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send me the email",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://www.cnbc.com/2026/12/21/nvidia-jensen-huang-holiday-letter-employees-trust.html",
+   "link_label": "Read the full email",
+   "link_checked": true
+  },
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    8,
+    11
+   ]
+  }
+ },
+ {
+  "n": 2,
+  "title": "WhatsApp shut out rival AI helpers. India is looking",
+  "angle": "The app every Indian uses now decides which AI agent you get inside it",
+  "seconds": 44,
+  "type": "news",
+  "slot": "pm",
+  "script": "That one shop in your lane that only lets you buy its own brand.\nIndia's competition watchdog will now check whether Meta is doing that on WhatsApp, Reuters reports.\nOn December 14, rival general AI assistants were blocked on WhatsApp in most countries.\nTwo days later, Meta's own helper, Muse, arrived in India, where Meta has over 500 million users.\nA non-profit filed a complaint, and wants the block lifted while the case is checked.\nAnd here's the part most people miss: Britain has already ordered Meta to let rivals work while it investigates.\nBut remember, nothing is decided in India yet, and Meta argues people have many other AI options.\nPlus, if you used a helper called Instinct, it says you can still reach it on Telegram, Signal or its own apps.\nSo the lesson: whoever owns the app you open every day gets to decide who else comes in.\nIf you want the simple explainer and the source links, just comment CHOICE down below and I'll send it to you directly.",
+  "sources": [
+   {
+    "url": "https://www.deccanherald.com/business/companies/whatsapp-hit-with-antitrust-scrutiny-over-its-blocking-of-rival-ai-agents-4263554",
+    "outlet": "Reuters (carried by Deccan Herald)",
+    "tier": "B",
+    "date": "2026-12-22"
+   },
+   {
+    "url": "https://www.gov.uk/government/news/cma-launches-investigation-into-meta-preventing-rival-ai-agents-being-used-via-whatsapp",
+    "outlet": "UK Competition and Markets Authority (GOV.UK)",
+    "tier": "A",
+    "date": "2026-12-09"
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/",
+    "outlet": "TechCrunch",
+    "tier": "B",
+    "date": "2026-12-15"
+   }
+  ],
+  "quotes": [
+   "India's antitrust watchdog will examine allegations that Meta is abusing its dominant position in the country by blocking rival AI agents on WhatsApp, documents show - https://www.deccanherald.com/business/companies/whatsapp-hit-with-antitrust-scrutiny-over-its-blocking-of-rival-ai-agents-4263554",
+   "rival AI agents were blocked from WhatsApp on December 14, and Muse entered India two days later (as noted in the complaint) - https://www.deccanherald.com/business/companies/whatsapp-hit-with-antitrust-scrutiny-over-its-blocking-of-rival-ai-agents-4263554",
+   "its own personal AI agent Muse in India, where it has more than 500 million users. - https://www.deccanherald.com/business/companies/whatsapp-hit-with-antitrust-scrutiny-over-its-blocking-of-rival-ai-agents-4263554",
+   "In Britain, the competition regulator last week ordered Meta to allow rival agents while the investigation is ongoing. - https://www.deccanherald.com/business/companies/whatsapp-hit-with-antitrust-scrutiny-over-its-blocking-of-rival-ai-agents-4263554",
+   "Instinct has publicly apologised to its users for disruptions caused by the WhatsApp ban, saying they can continue using the agent on other channels like Telegram, Signal or its own apps. - https://www.deccanherald.com/business/companies/whatsapp-hit-with-antitrust-scrutiny-over-its-blocking-of-rival-ai-agents-4263554",
+   "The CMA is concerned that Meta is abusing its dominant position by preventing third-party AI agents from engaging with their users through WhatsApp - https://www.gov.uk/government/news/cma-launches-investigation-into-meta-preventing-rival-ai-agents-being-used-via-whatsapp",
+   "There are many AI options and people can use them from app stores - Meta spokesperson, https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/"
+  ],
+  "visual_ideas": [
+   "A real shop counter photo with one brand on the shelf",
+   "Reuters story page with 'will examine' highlight",
+   "WhatsApp logo with the date December 14",
+   "Muse India announcement page and a 500 million counter",
+   "Reuters line about the non-profit complaint",
+   "GOV.UK page with the CMA concern highlighted",
+   "Presenter on the flip line",
+   "Telegram and Signal logos",
+   "One door with a single key",
+   "Comment box typing CHOICE"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "Your WhatsApp now has a gatekeeper for AI helpers",
+   "who": "the friend who does everything on WhatsApp",
+   "proof_2s": "WhatsApp logo with the Reuters line about blocked rival AI agents",
+   "try_today": "Check which AI assistant you use inside WhatsApp and whether it has another app"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://www.deccanherald.com/business/companies/whatsapp-hit-with-antitrust-scrutiny-over-its-blocking-of-rival-ai-agents-4263554",
+    "shows": "Reuters report on the India review"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://www.gov.uk/government/news/cma-launches-investigation-into-meta-preventing-rival-ai-agents-being-used-via-whatsapp",
+    "shows": "UK regulator's own page on the WhatsApp restrictions"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/",
+    "shows": "Meta's Muse India launch"
+   }
+  ],
+  "pack": "A short explainer (what was blocked, where regulators stepped in, what you can use instead) plus the Reuters report and the UK regulator page",
+  "automation": {
+   "needed": true,
+   "why": "The DM delivers the report and a short explainer",
+   "keyword": "CHOICE",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send me the links",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://www.deccanherald.com/business/companies/whatsapp-hit-with-antitrust-scrutiny-over-its-blocking-of-rival-ai-agents-4263554",
+   "link_label": "Read the report",
+   "link_checked": true
+  },
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    7,
+    10
+   ]
+  }
+ },
+ {
+  "n": 3,
+  "title": "A Mumbai developer got around Strava's $80 year recap",
+  "angle": "Paying to see your own year annoys everyone, and someone from India built a free answer",
+  "seconds": 43,
+  "type": "story",
+  "slot": "pm",
+  "script": "That one moment an app puts your own memories behind a payment screen.\nRunners on Strava hit that wall, and one developer in Mumbai, India built a way around it.\nStrava's Year in Sport recap is only for subscribers, which Ars Technica puts at $80 a year in the US.\nSo Om Lahore built a free website called Yearbib, using an AI coding tool.\nThe funny part is that Lahore is not even a Strava user.\nInstead of connecting your account, you drop in the data file Strava already lets you download for free.\nAnd the best part is it turns that into seven cards made for your story.\nBut remember, Strava did not make this, and the promise that nothing gets uploaded comes from the developer.\nPlus, other people have built their own free versions too.\nSo the lesson: before you pay to see your own history, check if you can download it.\nIf you want the site, the code and the export steps, just comment RECAP down below and I'll send them to you directly.",
+  "sources": [
+   {
+    "url": "https://arstechnica.com/ai/2026/12/vibe-coders-take-on-stravas-80-year-in-sport-paywall/",
+    "outlet": "Ars Technica",
+    "tier": "B",
+    "date": "2026-12-21"
+   },
+   {
+    "url": "https://support.strava.com/hc/en-us/articles/22067973274509-Your-Year-in-Sport",
+    "outlet": "Strava Support",
+    "tier": "A",
+    "date": "2026-12-22"
+   },
+   {
+    "url": "https://github.com/omlahore/yearbib",
+    "outlet": "Yearbib GitHub repository (developer)",
+    "tier": "A",
+    "date": "2026-12-22"
+   }
+  ],
+  "quotes": [
+   "Strava's popular annual 'Year in Sport' recaps are available only to those who have subscriptions (which cost $80/year in the US) - https://arstechnica.com/ai/2026/12/vibe-coders-take-on-stravas-80-year-in-sport-paywall/",
+   "Om Lahore from Mumbai, India, created 'Yearbib' ... Lahore said that he's not even a Strava user - https://arstechnica.com/ai/2026/12/vibe-coders-take-on-stravas-80-year-in-sport-paywall/",
+   "Other users have created similar tools - https://arstechnica.com/ai/2026/12/vibe-coders-take-on-stravas-80-year-in-sport-paywall/",
+   "Year In Sport is a personalized recap of your year on Strava. It is only available to subscribers. - https://support.strava.com/hc/en-us/articles/22067973274509-Your-Year-in-Sport",
+   "Free, and it runs entirely in your browser: the zip is read on your device and nothing is uploaded. - https://github.com/omlahore/yearbib",
+   "Not made by or affiliated with Strava. - https://github.com/omlahore/yearbib"
+  ],
+  "visual_ideas": [
+   "A phone paywall screen recreated and labelled as an illustration",
+   "Ars Technica headline with '$80' highlighted",
+   "Strava support page line 'only available to subscribers'",
+   "Yearbib home page loading",
+   "Ars quote that Lahore is not a Strava user",
+   "Screen recording: drop a zip made with the repo's fake export tool",
+   "Seven story cards fanning out",
+   "Presenter on the flip line",
+   "ActiveYear, Year in Play, WrappedMiles names from the Ars page",
+   "Strava settings steps to request the archive",
+   "Comment box typing RECAP"
+  ],
+  "share": {
+   "score": 4,
+   "secret": "A free way to get a paid year recap from your own data",
+   "who": "the friend who posts every run",
+   "proof_2s": "The finished recap cards next to the $80 price",
+   "try_today": "Request your Strava archive and drop the zip into the site"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://yearbib.vercel.app",
+    "shows": "The free tool building cards from a test export"
+   },
+   {
+    "kind": "cli run",
+    "url": "https://github.com/omlahore/yearbib",
+    "shows": "tools/make_fake_export.mjs builds a fake export for the recording"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://arstechnica.com/ai/2026/12/vibe-coders-take-on-stravas-80-year-in-sport-paywall/",
+    "shows": "News report"
+   }
+  ],
+  "pack": "Setup: the Yearbib site, the GitHub code and the three steps to get your Strava export",
+  "automation": {
+   "needed": true,
+   "why": "Viewers will want the free site and the export steps",
+   "keyword": "RECAP",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://yearbib.vercel.app",
+   "link_label": "Open Yearbib",
+   "link_checked": true
+  },
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    8,
+    11
+   ]
+  }
+ },
+ {
+  "n": 4,
+  "title": "Fortnite's maker loves AI, but don't train it on Fortnite",
+  "angle": "A loudly pro-AI company just drew a line around its own games, and people call it hypocrisy",
+  "seconds": 44,
+  "type": "news",
+  "slot": "pm",
+  "script": "That one friend who copies your homework but never lets you copy theirs.\nA new AI rule from Epic Games, the maker of Fortnite, is raising exactly that question.\nIts new terms, live from January 21, ban using content from its games to train generative AI.\nYet Engadget reports Epic has pushed AI loudly, and even vibe coded its new launcher.\nNormally, you would expect a company like that to leave the door open.\nInstead, CEO Tim Sweeney says AI training is fine on Epic's own public work, like engine code.\nAnd here's the part that matters: he says Fortnite mixes in work owned by many other people.\nThat includes creators, who Tubefilter reports have earned $1 billion from it since 2023.\nBut remember, Engadget says it is unclear if or how Epic will enforce this.\nSo the lesson: before you feed anything to an AI, check whose work is inside it.\nIf you want the exact clause and Sweeney's full reply, just comment FAIR down below and I'll send it to you directly.",
+  "sources": [
+   {
+    "url": "https://legal.epicgames.com/en-US/epicgames/tos",
+    "outlet": "Epic Games Terms of Service",
+    "tier": "A",
+    "date": "2026-12-22"
+   },
+   {
+    "url": "https://www.engadget.com/2353369/epic-games-bans-the-use-of-its-game-code-and-content-for-ai-training/",
+    "outlet": "Engadget",
+    "tier": "B",
+    "date": "2026-12-21"
+   },
+   {
+    "url": "https://www.tubefilter.com/2026/06/17/epic-games-unreal-editor-for-fortnite-creator-payouts/",
+    "outlet": "Tubefilter (background payout figure, June)",
+    "tier": "B",
+    "date": "2026-06-17"
+   }
+  ],
+  "quotes": [
+   "Use code or content extracted from the Licensed Products as training input for any Generative AI Program or as prompt-based input where the Generative AI Program trains on input data. - https://legal.epicgames.com/en-US/epicgames/tos",
+   "the new terms take effect on January 21 - https://www.engadget.com/2353369/epic-games-bans-the-use-of-its-game-code-and-content-for-ai-training/",
+   "the new launcher it unveiled in October is a vibe-coded creation - https://www.engadget.com/2353369/epic-games-bans-the-use-of-its-game-code-and-content-for-ai-training/",
+   "Epic's fine with people training AI on OUR work we make publicly available: engine source, Epic's Fab content, etc. But Fortnite is a mix of Epic's work together with work owned by others - Tim Sweeney, quoted in https://www.engadget.com/2353369/epic-games-bans-the-use-of-its-game-code-and-content-for-ai-training/",
+   "It's also unclear if or how Epic will enforce this new prohibition - https://www.engadget.com/2353369/epic-games-bans-the-use-of-its-game-code-and-content-for-ai-training/",
+   "UEFN creators have earned $1 billion since 2023. - https://www.tubefilter.com/2026/06/17/epic-games-unreal-editor-for-fortnite-creator-payouts/"
+  ],
+  "visual_ideas": [
+   "Two school notebooks, one held shut",
+   "Fortnite official key art",
+   "Epic terms page with the training clause highlighted",
+   "Engadget line about the vibe-coded launcher",
+   "An open door that stops halfway",
+   "Sweeney's post embedded on the Engadget page",
+   "Highlight on 'work owned by others'",
+   "$1 billion counter with Tubefilter label",
+   "Presenter on the flip line",
+   "Magnifier over a file",
+   "Comment box typing FAIR"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "A pro-AI company quietly fenced off its own games",
+   "who": "the gamer friend who argues about AI art",
+   "proof_2s": "Fortnite art with the exact ban clause highlighted",
+   "try_today": "Check the AI training clause in the terms of an app you upload work to"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://legal.epicgames.com/en-US/epicgames/tos",
+    "shows": "The clause in Epic's own terms"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://www.engadget.com/2353369/epic-games-bans-the-use-of-its-game-code-and-content-for-ai-training/",
+    "shows": "Report with Sweeney's post"
+   }
+  ],
+  "pack": "The exact clause, Sweeney's reply and a short plain explainer on what it covers (games, not Unreal Engine)",
+  "automation": {
+   "needed": true,
+   "why": "The DM delivers the clause and the reply",
+   "keyword": "FAIR",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send me the clause",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://www.engadget.com/2353369/epic-games-bans-the-use-of-its-game-code-and-content-for-ai-training/",
+   "link_label": "Read the clause story",
+   "link_checked": true
+  },
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    9,
+    11
+   ]
+  }
+ }
+]
