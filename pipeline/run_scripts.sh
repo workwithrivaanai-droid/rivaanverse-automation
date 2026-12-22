@@ -76,7 +76,8 @@ for o in opts:
 json.dump(opts, open(p, "w"), ensure_ascii=False, indent=1)
 PY
 
-tg() { curl -sS -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/$1" "${@:2}"; }
+# Retries (2026-12-22: one reset connection stopped the 7 AM options before the pick buttons were sent).
+tg() { curl -sS --retry 5 --retry-delay 3 --retry-all-errors --connect-timeout 15 -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/$1" "${@:2}"; }
 [ -z "${TELEGRAM_BOT_TOKEN:-}" ] && { echo "no telegram token; options saved to $OUT"; exit 0; }
 
 # 2 or 3 well-sourced scripts are fine (2026-12-22): the prompt tells Claude to write fewer rather than pad.

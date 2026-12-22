@@ -36,7 +36,8 @@ python3 "$ROOT/pipeline/scrub.py" "$ROOT"/out/today/*.md "$ROOT"/out/today/*.txt
 # The DM links to a full public setup guide (Notion) instead of the bare tool link; falls back to the tool link on any failure.
 python3 "$ROOT/pipeline/notion_guide.py" "$ROOT/out/today/guide.md" "$ROOT/out/today/automation.json" || true
 
-tg() { curl -sS -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/$1" "${@:2}"; }
+# Retries (2026-12-22: one reset connection stopped the 7 AM options before the pick buttons were sent).
+tg() { curl -sS --retry 5 --retry-delay 3 --retry-all-errors --connect-timeout 15 -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/$1" "${@:2}"; }
 RUN="${GITHUB_RUN_ID:-0}"
 if [ -f "$ROOT/out/today/reel.mp4" ]; then
   if [ -n "${TELEGRAM_BOT_TOKEN:-}" ]; then
