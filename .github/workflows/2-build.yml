@@ -10,11 +10,51 @@ on:
       slot: { description: "Which reel: am, mid or pm (default am)", required: false, default: "am" }
 
 # One queue per reel slot: a single shared group keeps only ONE pending run and cancels the rest, which would drop a pick when
-# all three reels are picked in a row (2026-12-20). The first step below still makes builds run one at a time (HeyGen sign-in).
+# all three reels are picked in a row (2026-12-20). The gate job below still makes builds run one at a time (HeyGen sign-in).
 concurrency: { group: "build-reel-${{ github.event.inputs.slot || 'am' }}", cancel-in-progress: false }
 
 jobs:
+  # GitHub reads repo secrets when a run is QUEUED, not when it starts. A build that waited behind another one therefore held the
+  # HeyGen token the earlier build had already rotated: invalid_grant (2026-12-22, mid and pm reels lost). So after waiting, if the
+  # token was saved again since this run was created, start a fresh run (it reads the new token) and end this one.
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions: { contents: read, actions: write }
+    outputs: { go: "${{ steps.gate.outputs.go }}" }
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_SECRETS_PAT: ${{ secrets.GH_SECRETS_PAT }}
+      PICK_DATE: ${{ github.event.inputs.date }}
+      PICK_CHOICE: ${{ github.event.inputs.choice }}
+      PICK_SLOT: ${{ github.event.inputs.slot || 'am' }}
+    steps:
+      - name: Wait for any earlier reel build (two HeyGen sign-ins at once revoke each other)
+        id: gate
+        run: |
+          R="$GITHUB_REPOSITORY"; free=0
+          for i in $(seq 1 330); do
+            # Anything not completed counts: a run is briefly "queued" between its two jobs.
+            n="$(gh run list -R "$R" --workflow 2-build.yml --limit 50 --json databaseId,status \
+                 -q "[.[] | select(.databaseId < $GITHUB_RUN_ID and .status != \"completed\")] | length")" || n="?"
+            [ "$n" = "0" ] && { free=1; break; }
+            echo "another reel is building; waiting ($i, $n)"; sleep 60
+          done
+          [ "$free" = "1" ] || { echo "::error::waited 330 min for another build"; exit 1; }
+          CREATED="$(gh api "repos/$R/actions/runs/$GITHUB_RUN_ID" --jq .created_at)"
+          SAVED="$(GH_TOKEN="$GH_SECRETS_PAT" gh api "repos/$R/actions/secrets/HEYGEN_REFRESH_TOKEN" --jq .updated_at)"
+          echo "run created $CREATED, HeyGen token saved $SAVED"
+          if [[ ! "$SAVED" < "$CREATED" ]]; then
+            gh workflow run 2-build.yml -R "$R" --ref main -f date="$PICK_DATE" -f choice="$PICK_CHOICE" -f slot="$PICK_SLOT"
+            echo "::notice::the HeyGen token is newer than this run; started a fresh run that can read it"
+            echo "go=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=yes" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
+    needs: gate
+    if: needs.gate.outputs.go == 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 360
     permissions: { contents: write, actions: write }
@@ -37,15 +77,6 @@ jobs:
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       GH_TOKEN: ${{ github.token }}
     steps:
-      - name: Wait for any earlier reel build (two HeyGen sign-ins at once revoke each other)
-        run: |
-          for i in $(seq 1 150); do
-            n="$(gh run list -R "$GITHUB_REPOSITORY" --workflow 2-build.yml --status in_progress --json databaseId \
-                 -q "[.[] | select(.databaseId < $GITHUB_RUN_ID)] | length" || echo 0)"
-            [ "$n" = "0" ] && exit 0
-            echo "another reel is building; waiting ($i)"; sleep 60
-          done
-          echo "::warning::waited 150 min for another build; going ahead"
       - uses: actions/checkout@v4
         with: { ref: main }   # the LATEST main after the wait above, not the commit from when the pick was tapped (2026-12-21)
       - uses: actions/setup-node@v4
@@ -87,12 +118,13 @@ jobs:
           # preview, so Cancel still works.
           c = json.load(open("out/today/chosen.json"))
           slot = c.get("slot", "am"); base = {"am": "07:00", "mid": "12:00", "pm": "19:00"}[slot]
-          now = datetime.datetime.now(); post_at = base
+          now = datetime.datetime.now(); post_at = base; post_date = os.environ["PICK_DATE"]
           hh, mm = map(int, base.split(":")); at = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
           if os.environ["PICK_DATE"] < now.date().isoformat() or (os.environ["PICK_DATE"] == now.date().isoformat() and now > at - datetime.timedelta(minutes=30)):
-              post_at = (now + datetime.timedelta(minutes=30)).strftime("%H:%M")
+              # Publish only posts a reel dated today, so a late build must carry the day it really posts (2026-12-22).
+              late = now + datetime.timedelta(minutes=30); post_at = late.strftime("%H:%M"); post_date = late.date().isoformat()
           f = {"am": "state/scheduled.json", "mid": "state/scheduled_mid.json", "pm": "state/scheduled_pm.json"}[slot]
-          json.dump({"date": os.environ["PICK_DATE"], "run_id": os.environ["GITHUB_RUN_ID"], "status": "scheduled", "post_at": post_at,
+          json.dump({"date": post_date, "run_id": os.environ["GITHUB_RUN_ID"], "status": "scheduled", "post_at": post_at,
                      "slot": slot, "trial": False}, open(f, "w"))  # trial reels OFF (2026-12-20): Instagram refused, account below the trial-reel follower requirement
           open(os.environ["GITHUB_ENV"], "a").write(f"SLOT={slot}\nLATE={'1' if post_at != base else '0'}\n")
           EOF

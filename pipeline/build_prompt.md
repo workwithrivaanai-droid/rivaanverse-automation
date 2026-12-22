@@ -64,6 +64,8 @@ voice-over with full-screen visuals. This saves about 60% of the HeyGen credits.
   `python3 editor/tools/transcribe.py editor/public/today/voice.wav -o editor/public/today/words.json --prompt "<names in the script>"`.
   Pace check on voice.wav: 3.7-4.5 w/s is fine. Do NOT cut pauses on the voice (no cut_pauses.py): it is the master timeline.
 - K2 Avatar on key lines only: `python3 pipeline/heygen.py keyclips --voice editor/public/today/voice.wav --words editor/public/today/words.json --script-file out/today/spoken.txt --lines <on_camera_lines joined by commas> --out editor/public/today/presenter.webm --map editor/public/today/keymap.json`.
+  If the render finished but the DOWNLOAD failed, never pay for a second render: run `python3 pipeline/heygen.py fetch
+  --video-id <the id it printed> --out editor/public/today/presenter.webm` (keymap.json is already written).
   keymap.json lists each on-camera line with `voice_start/voice_end` (where it sits in voice.wav) and `clip_start/clip_end`
   (where it sits in presenter.webm). In the composition, the voice ALWAYS plays from voice.wav; the presenter video is muted and
   shown only during each on-camera line, offset so its clip_start lines up with voice_start (lip sync). Run presenter_geom.py on it.

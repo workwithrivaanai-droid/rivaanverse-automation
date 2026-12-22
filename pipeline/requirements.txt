@@ -1,4 +1,5 @@
 requests
 faster-whisper
+av<17
 numpy
 pillow

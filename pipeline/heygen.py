@@ -8,6 +8,7 @@ token for this repo only with "Secrets: read and write"). Tokens are masked in t
 Usage:
   heygen.py whoami
   heygen.py render --script-file spoken.txt --out presenter.webm [--look LOOK_ID] [--seconds-test]
+  heygen.py fetch --video-id ID --out presenter.webm      (download a finished render again, no new credits)
 Env: HEYGEN_CLIENT_ID, HEYGEN_REFRESH_TOKEN, GH_SECRETS_PAT (optional locally), GITHUB_REPOSITORY,
      HEYGEN_LOOK_ID / HEYGEN_LOOK_IDS (comma list, rotated by day), HEYGEN_MOTION_LOOK_ID, HEYGEN_VOICE_ID
 """
@@ -29,7 +30,8 @@ MOTION_PROMPT = ("Energetic, confident tech explainer talking to camera, relaxed
 
 
 def mask(v):
-    if os.environ.get("GITHUB_ACTIONS") and v:
+    # Under Claude Code the output goes to Claude, not to the GitHub log: ::add-mask:: would only leak the token there.
+    if os.environ.get("GITHUB_ACTIONS") and not os.environ.get("CLAUDECODE") and v:
         print(f"::add-mask::{v}", flush=True)
 
 
@@ -195,7 +197,7 @@ def render(a):
         args.pop("voiceId")  # fall back to the avatar's default voice
     before, resets, plan = credits(m)
     vid = start(m, args)
-    print(f"render started (look ...{look[-6:]})", flush=True)
+    print(f"render started (video id {vid}, look ...{look[-6:]})", flush=True)
     # The card shows this look's own (empty) studio: editor/public/brand/rooms/<look id>.png -> editor/public/today/room.png
     room = os.path.join("editor", "public", "brand", "rooms", f"{look}.png")
     if os.path.isfile(room):
@@ -206,11 +208,7 @@ def render(a):
         s = m.call("get_video", {"videoId": vid})
         st = s.get("status")
         if st == "completed":
-            with requests.get(s["video_url"], stream=True, timeout=300) as r:
-                r.raise_for_status()
-                with open(a.out, "wb") as f:
-                    for chunk in r.iter_content(1 << 20):
-                        f.write(chunk)
+            fetch_render(m, vid, a.out)
             print(json.dumps({"status": "completed", "duration": s.get("duration"), "out": a.out}))
             after, resets, plan = credits(m)
             log_credits(before, after, resets, plan, f"reel render {s.get('duration')} s")
@@ -237,6 +235,34 @@ def download(url, out):
         with open(out, "wb") as f:
             for chunk in r.iter_content(1 << 20):
                 f.write(chunk)
+
+
+def fetch_render(m, vid, out, tries=40):
+    """Download a finished transparent render without paying for it again. 2026-12-22: HeyGen returned a .mp4 link (403) for
+    a webm render while the same path ending in .webm worked, so the .webm form is always tried first."""
+    err = ""
+    for i in range(tries):
+        url = m.call("get_video", {"videoId": vid}).get("video_url") or ""
+        base, _, query = url.partition("?")
+        webm = (base[:-4] + ".webm" if base.endswith(".mp4") else base) + (f"?{query}" if query else "")
+        for u in dict.fromkeys(x for x in (webm, url) if x):
+            try:
+                download(u, out)
+            except requests.RequestException as e:
+                err = str(e).split("?")[0][:200]; continue
+            with open(out, "rb") as f:
+                if f.read(4) == b"\x1a\x45\xdf\xa3":   # webm/matroska: the mp4 form has no transparency
+                    return
+            err = "the file is not a webm (no transparency)"
+        print(f"render {vid} not downloadable yet ({i + 1}/{tries}): {err}", flush=True)
+        time.sleep(30)
+    sys.exit(f"HeyGen render {vid} finished but could not be downloaded: {err}. Do NOT render again; fetch it with: "
+             f"heygen.py fetch --video-id {vid} --out {out}")
+
+
+def fetch(a):
+    fetch_render(Mcp(access_token()), a.video_id, a.out)
+    print(json.dumps({"status": "completed", "out": a.out}))
 
 
 def find_url(d):
@@ -349,7 +375,7 @@ def keyclips(a):
         before, resets, plan = credits(m)
         v = m.call("create_video_from_avatar", args)
         vid = v.get("video_id") or v.get("videoId") or sys.exit(f"no video id: {str(v)[:200]}")
-        print(f"key-moments render started (look ...{look[-6:]})", flush=True)
+        print(f"key-moments render started (video id {vid}, look ...{look[-6:]})", flush=True)
         room = os.path.join("editor", "public", "brand", "rooms", f"{look}.png")
         if os.path.isfile(room):
             os.makedirs(os.path.join("editor", "public", "today"), exist_ok=True)
@@ -358,7 +384,7 @@ def keyclips(a):
             time.sleep(30)
             s = m.call("get_video", {"videoId": vid})
             if s.get("status") == "completed":
-                download(s["video_url"], a.out)
+                fetch_render(m, vid, a.out)
                 after, resets, plan = credits(m)
                 log_credits(before, after, resets, plan, f"key-moments avatar {s.get('duration')} s")
                 print(json.dumps({"status": "completed", "duration": s.get("duration"), "out": a.out, "map": a.map}))
@@ -404,6 +430,9 @@ k.add_argument("--lines", required=True, help="1-based script line numbers to sh
 k.add_argument("--out", required=True); k.add_argument("--map", required=True)
 k.add_argument("--look"); k.add_argument("--aspect", default="16:9")
 k.set_defaults(run=keyclips)
+fe = sub.add_parser("fetch")  # download an already paid render again
+fe.add_argument("--video-id", required=True); fe.add_argument("--out", required=True)
+fe.set_defaults(run=fetch)
 so = sub.add_parser("sounds")
 so.add_argument("--spec", required=True); so.add_argument("--outdir", required=True)
 so.set_defaults(run=sounds)
