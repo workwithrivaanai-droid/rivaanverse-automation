@@ -1,0 +1,11 @@
+{
+ "n": 1,
+ "why": "It is a fresh, odd and true story that people will argue about and forward, with OpenAI in the second line. The official report gives real text to highlight and a clear lesson about what AI agents can reach.",
+ "runner_up": 2,
+ "avoid": [
+  {
+   "n": 4,
+   "why": "The privacy flip rests on a month old Reuters report that we only have second hand."
+  }
+ ]
+}
