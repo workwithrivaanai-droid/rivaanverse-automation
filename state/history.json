@@ -233,5 +233,26 @@
    "pauses_gt_0.35s": 3
   },
   "keyword": "NANO"
+ },
+ {
+  "date": "2026-12-22",
+  "story": "Shreya Ghoshal took AI voice-cloning sites to court",
+  "type": "story",
+  "slot": "pm",
+  "mode": "key_moments",
+  "sources": [
+   "https://medianama.com/2026/12/223-bombay-hc-restrains-unauthorised-ai-shreya-ghoshals",
+   "https://www.freepressjournal.in/mumbai/bombay-hc-protects-shreya-ghoshals-personality-rights-restrains-unauthorised-ai-voice-cloning-and-deepfake-content",
+   "https://www.voiceoverherald.com/shreya-ghoshal-ai-voice-clone-bombay-high-court-order/",
+   "https://lawchakra.in/high-court/bombay-high-court/shreya-ghoshal-voice-ai/"
+  ],
+  "duration_s": 42.9,
+  "pace": {
+   "words": 184,
+   "words_per_s_raw": 3.95,
+   "words_per_s_final": 4.34,
+   "pauses_gt_0.35s": 4
+  },
+  "keyword": "VOICE"
  }
 ]
