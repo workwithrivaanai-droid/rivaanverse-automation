@@ -214,5 +214,24 @@
    "pauses_gt_0.35s": 1
   },
   "keyword": "CHIPS"
+ },
+ {
+  "date": "2026-12-22",
+  "story": "Nano Banana 3: edit one object, free in Gemini",
+  "type": "tool",
+  "slot": "mid",
+  "mode": "faceless",
+  "sources": [
+   "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+   "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/"
+  ],
+  "duration_s": 46.7,
+  "pace": {
+   "words": 181,
+   "words_per_s_raw": 3.57,
+   "words_per_s_final": 3.93,
+   "pauses_gt_0.35s": 3
+  },
+  "keyword": "NANO"
  }
 ]
