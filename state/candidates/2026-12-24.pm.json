@@ -1,0 +1,382 @@
+[
+ {
+  "n": 1,
+  "slot": "pm",
+  "title": "NASA's Christmas Eve emergency spacewalk",
+  "angle": "Two astronauts are scheduled to be outside the space station on Christmas Eve, about when this reel goes up",
+  "seconds": 45,
+  "type": "news",
+  "script": "That fridge that stops cooling on the one day the whole family is coming over.\nThe space station has its own version, and NASA is sending two astronauts outside to start fixing it tonight.\nOne of its two outside cooling loops shut down on Monday.\nNASA says the crew is safe, because the second loop is still working.\nNormally, you call a repair person. Up there, the crew has to be the repair person.\nThe spacewalk was set to begin at 6 in the evening, India time, on Christmas Eve.\nThe broken pump unit is about the size of a large fridge.\nAnd astronauts say 6 hours or more in that suit can feel like running a marathon.\nPlus, this is only step one, with a second walk planned for the 26th.\nBut here's the catch: if the other loop failed too, an older reference says the station could not support its crew.\nSo the lesson: a backup only buys you time, so fix the first failure fast.\nIf you want to watch the repair and see the plan, just comment SPACE down below and I'll send it to you directly.",
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    10,
+    12
+   ]
+  },
+  "sources": [
+   {
+    "url": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
+    "outlet": "NASA",
+    "tier": "A",
+    "date": "2026-12-22"
+   },
+   {
+    "url": "https://www.nasa.gov/blogs/spacestation/2026/12/21/nasa-troubleshooting-space-station-thermal-system-issue/",
+    "outlet": "NASA Space Station blog",
+    "tier": "A",
+    "date": "2026-12-21"
+   },
+   {
+    "url": "https://arstechnica.com/space/2026/12/nasa-schedules-emergency-spacewalks-for-space-station-due-to-thermal-issue/",
+    "outlet": "Ars Technica",
+    "tier": "B",
+    "date": "2026-12-22"
+   }
+  ],
+  "quotes": [
+   "The first spacewalk is scheduled to begin at 7:30 a.m. EST on Thursday, Dec. 24, with coverage starting at 6 a.m. - https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
+   "The crew is safe, and the station remains in a stable operational configuration with a second cooling loop, Loop A, operating normally. - https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
+   "At approximately 8:30 a.m. CST Monday, the affected loop, known as cooling Loop B, unexpectedly shut down. - https://www.nasa.gov/blogs/spacestation/2026/12/21/nasa-troubleshooting-space-station-thermal-system-issue/",
+   "On Saturday, Dec. 26, NASA will schedule a follow-on spacewalk, U.S. spacewalk 103 - https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
+   "These are fairly large pieces of equipment, similar in size to large refrigerators weighing 780 pounds (354 kg). - https://arstechnica.com/space/2026/12/nasa-schedules-emergency-spacewalks-for-space-station-due-to-thermal-issue/",
+   "for six hours or longer as being as physically demanding as running a marathon. - https://arstechnica.com/space/2026/12/nasa-schedules-emergency-spacewalks-for-space-station-due-to-thermal-issue/",
+   "If the other loop failed, or if any of the redundant equipment that it cooled broke, the station would no longer be viable for supporting the crew - https://arstechnica.com/space/2026/12/nasa-schedules-emergency-spacewalks-for-space-station-due-to-thermal-issue/"
+  ],
+  "visual_ideas": [
+   "Warm fridge in a full kitchen (presenter on camera)",
+   "NASA photo of the space station with the radiator panels",
+   "NASA blog crop: Loop B unexpectedly shut down",
+   "NASA line: crew is safe, highlight sweep",
+   "NASA spacewalk archive footage",
+   "NASA advisory: 7:30 a.m. EST with an India time chip reading 6 PM",
+   "Fridge outline next to the pump module photo",
+   "Ars line: six hours, marathon",
+   "Calendar: 24 then 26",
+   "Ars line about the other loop, labelled 2018 book",
+   "Two loop diagram, one dark, one lit (labelled drawing)",
+   "Comment box typing SPACE"
+  ],
+  "share": {
+   "score": 4,
+   "secret": "Most people do not know a repair is happening above them on Christmas Eve",
+   "who": "the space nerd friend",
+   "proof_2s": "Astronaut working outside the station, NASA footage",
+   "try_today": "Watch NASA's free live stream tonight"
+  },
+  "footage": [
+   {
+    "kind": "demo video",
+    "url": "https://plus.nasa.gov/",
+    "shows": "NASA+ live and archive spacewalk footage"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
+    "shows": "The official spacewalk times and tasks"
+   }
+  ],
+  "pack": "DM: NASA's official page with live stream options and the 3-walk plan, plus the India start time and what each walk does",
+  "automation": {
+   "needed": true,
+   "why": "The reel promises where to watch and the plan",
+   "keyword": "SPACE",
+   "comment_reply": "Sent! Check your DMs 📩",
+   "dm_prompt": "Hey! Here's the link you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go: NASA's page with where to watch. The Dec 24 walk was set for 6 PM India time, the next is planned for Dec 26. Times can change, so check the page.",
+   "resource_url": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
+   "link_label": "Watch the spacewalk",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 2,
+  "slot": "pm",
+  "title": "Madhuri Dixit goes to court over dance steps, GIFs and memes",
+  "angle": "Everyone has copied her steps or sent a GIF, so everyone will have an opinion",
+  "seconds": 47,
+  "type": "story",
+  "script": "That one Bollywood step every cousin copies at every family wedding.\nMadhuri Dixit just went to the Delhi High Court against Meta and others, and her signature dance steps are in the case.\nShe is also asking about her voice, her face, and GIFs, memes and stickers made from her photos.\nOn top of that, she flagged AI deepfakes, including vulgar ones.\nThe court heard it on Wednesday, and the judge told her side she is going to get an order.\nBut there is no order yet, and the next date is January 7.\nThe judge noted there are 400 to 500 links to go through.\nPlus, Meta's lawyer said about 50 percent of that content would be gone by then.\nAnd the best part is the real fight: Google argued she cannot claim sole rights over clips from her films and songs.\nSo before you panic about your reels: for now, she is pressing on commercial use and explicit AI content.\nThe lesson: sharing a meme is one thing, but selling with someone's face is another.\nIf you want the case in simple words, just comment STEPS down below and I'll send it to you directly.",
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    10,
+    12
+   ]
+  },
+  "sources": [
+   {
+    "url": "https://www.livelawbiz.com/personality-rights/delhi-high-court-to-pass-order-on-madhuri-dixits-personality-rights-plea-matter-listed-for-january-7-563826",
+    "outlet": "LiveLawBiz",
+    "tier": "B",
+    "date": "2026-12-23"
+   },
+   {
+    "url": "https://www.livelaw.in/high-court/delhi-high-court/bollywood-actress-madhuri-dixit-moves-delhi-high-court-seeking-protection-of-her-personality-rights-563819",
+    "outlet": "LiveLaw",
+    "tier": "B",
+    "date": "2026-12-23"
+   },
+   {
+    "url": "https://www.barandbench.com/news/litigation/madhuri-dixit-moves-delhi-high-court-to-protect-personality-rights-signature-dance-steps",
+    "outlet": "Bar & Bench",
+    "tier": "B",
+    "date": "2026-12-22"
+   },
+   {
+    "url": "https://www.medianama.com/2026/12/223-madhuri-dixit-personality-rights-lawsuit/",
+    "outlet": "MediaNama",
+    "tier": "B",
+    "date": "2026-12-23"
+   }
+  ],
+  "quotes": [
+   "Dixit has specifically sought protection for her signature dance steps and the characters associated with her. - https://www.barandbench.com/news/litigation/madhuri-dixit-moves-delhi-high-court-to-protect-personality-rights-signature-dance-steps",
+   "The suit also raises objections to the creation and circulation of GIFs, memes and stickers featuring her photographs - https://www.barandbench.com/news/litigation/madhuri-dixit-moves-delhi-high-court-to-protect-personality-rights-signature-dance-steps",
+   "\"You are going to get an order. There's no problem,\" Justice Vikas Mahajan indicated during the hearing. - https://www.livelawbiz.com/personality-rights/delhi-high-court-to-pass-order-on-madhuri-dixits-personality-rights-plea-matter-listed-for-january-7-563826",
+   "The matter was adjourned to January 7, 2027. No interim direction was passed on Wednesday. - https://www.livelawbiz.com/personality-rights/delhi-high-court-to-pass-order-on-madhuri-dixits-personality-rights-plea-matter-listed-for-january-7-563826",
+   "around 400 to 500 URLs were involved and would require detailed examination. - https://www.livelawbiz.com/personality-rights/delhi-high-court-to-pass-order-on-madhuri-dixits-personality-rights-plea-matter-listed-for-january-7-563826",
+   "half of the impugned content would go by then. - https://www.livelaw.in/high-court/delhi-high-court/bollywood-actress-madhuri-dixit-moves-delhi-high-court-seeking-protection-of-her-personality-rights-563819",
+   "Google LLC submitted that most of the flagged links on its GIF platform, Tenor, comprised snippets from films and songs featuring the actor. It argued, as a preliminary submission, that Dixit could not claim exclusive rights over such content. - https://www.livelawbiz.com/personality-rights/delhi-high-court-to-pass-order-on-madhuri-dixits-personality-rights-plea-matter-listed-for-january-7-563826",
+   "For the present, the actor pressed for protection against commercial exploitation and explicit AI-generated content. - https://www.livelawbiz.com/personality-rights/delhi-high-court-to-pass-order-on-madhuri-dixits-personality-rights-plea-matter-listed-for-january-7-563826"
+  ],
+  "visual_ideas": [
+   "Wedding dance floor, people copying a step (presenter on camera)",
+   "Madhuri Dixit photo from Wikimedia Commons with credit, Meta logo",
+   "Bar & Bench crop: signature dance steps, highlight",
+   "LiveLaw line on deepfakes and GIFs",
+   "LiveLawBiz quote: you are going to get an order",
+   "Calendar flip to January 7",
+   "Counter 400 to 500 links",
+   "LiveLaw line: half of the content",
+   "LiveLawBiz Google and Tenor line, highlight",
+   "Presenter on the flip line",
+   "Split card: meme vs advert",
+   "Comment box typing STEPS"
+  ],
+  "share": {
+   "score": 4,
+   "secret": "The case covers memes and GIFs, not only deepfakes",
+   "who": "the friend who only replies in Bollywood GIFs",
+   "proof_2s": "Her photo with the words dance steps highlighted from the court report",
+   "try_today": "Check whether your page or shop uses a star's face to sell something"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://www.livelawbiz.com/personality-rights/delhi-high-court-to-pass-order-on-madhuri-dixits-personality-rights-plea-matter-listed-for-january-7-563826",
+    "shows": "The hearing: judge's words and next date"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://www.barandbench.com/news/litigation/madhuri-dixit-moves-delhi-high-court-to-protect-personality-rights-signature-dance-steps",
+    "shows": "What the suit asks to protect"
+   }
+  ],
+  "pack": "DM: a short explainer (what she asked, what the court did, what it means for meme and reel makers) plus the hearing report",
+  "automation": {
+   "needed": true,
+   "why": "The reel promises the case in simple words",
+   "keyword": "STEPS",
+   "comment_reply": "Sent! Check your DMs 📩",
+   "dm_prompt": "Hey! Here's the link you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go. Short version: she asked the court to protect her name, face, voice and dance steps. No order yet, next date is Jan 7. Full hearing report below.",
+   "resource_url": "https://www.livelawbiz.com/personality-rights/delhi-high-court-to-pass-order-on-madhuri-dixits-personality-rights-plea-matter-listed-for-january-7-563826",
+   "link_label": "Read the hearing report",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 3,
+  "slot": "pm",
+  "title": "Meta says its glasses blur your face. Did anyone know?",
+  "angle": "Anyone can be filmed by camera glasses, and people will argue whether Meta's answer is enough",
+  "seconds": 45,
+  "type": "story",
+  "script": "That moment on the train when a stranger's glasses point right at you.\nMeta says its smart glasses blur faces and number plates before its AI works on them.\nA reporter at The Verge, who has covered these glasses for years, said it was news to them.\nOther journalists they asked were just as surprised.\nMeta pointed to a line folded inside a question and answer section on its privacy page.\nNormally, a company shouts about a privacy feature. This one was hard to find.\nAnd these are not rare: the maker sold over 7 million AI glasses in 2025 alone.\nPlus, when The Verge tested a pair this week, the AI did say faces were blurred.\nBut read it carefully: that line is about asking Meta AI, not every video the wearer saves.\nSo watch for the white light on the frame, because it blinks while a video is being recorded.\nThe lesson: a blur on a server is not the same as your permission.\nIf you want Meta's privacy page and what to watch for, just comment GLASSES down below and I'll send it to you directly.",
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    9,
+    12
+   ]
+  },
+  "sources": [
+   {
+    "url": "https://www.meta.com/ai-glasses/privacy/",
+    "outlet": "Meta AI glasses privacy page",
+    "tier": "A",
+    "date": "2026-12-23"
+   },
+   {
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1061155/meta-glasslighting-privacy-bystander-facial-audio-redaction-smart-glasses",
+    "outlet": "The Verge",
+    "tier": "B",
+    "date": "2026-12-23"
+   },
+   {
+    "url": "https://www.cnbc.com/2026/02/11/ray-ban-maker-essilorluxottica-triples-sales-of-meta-ai-glasses.html",
+    "outlet": "CNBC",
+    "tier": "B",
+    "date": "2026-02-11"
+   },
+   {
+    "url": "https://arstechnica.com/tech-policy/2026/12/pervert-glasses-are-just-the-start-of-the-wearable-surveillance-nightmare/",
+    "outlet": "Ars Technica",
+    "tier": "B",
+    "date": "2026-12-22"
+   }
+  ],
+  "quotes": [
+   "faces and license plates are automatically blurred if they appear in the frame - https://www.meta.com/ai-glasses/privacy/",
+   "When capturing video, it continues to blink for as long as you are recording. - https://www.meta.com/ai-glasses/privacy/",
+   "They were all just as surprised as I was. - https://www.theverge.com/ai-artificial-intelligence/1061155/meta-glasslighting-privacy-bystander-facial-audio-redaction-smart-glasses",
+   "The information is buried in a collapsible FAQ under the question \"What happens when I query Meta AI?\" - https://www.theverge.com/ai-artificial-intelligence/1061155/meta-glasslighting-privacy-bystander-facial-audio-redaction-smart-glasses",
+   "On a pair I tested this week, however, Meta's AI tells me that faces are \"blurred.\" - https://www.theverge.com/ai-artificial-intelligence/1061155/meta-glasslighting-privacy-bystander-facial-audio-redaction-smart-glasses",
+   "said it sold over 7 million AI glasses last year. - https://www.cnbc.com/2026/02/11/ray-ban-maker-essilorluxottica-triples-sales-of-meta-ai-glasses.html"
+  ],
+  "visual_ideas": [
+   "Train seat, glasses pointed at camera (presenter on camera)",
+   "Meta privacy page crop: faces and license plates automatically blurred",
+   "The Verge headline crop",
+   "Verge line: just as surprised",
+   "Meta page FAQ being opened",
+   "Cursor hunting through the page",
+   "CNBC line: over 7 million, counter",
+   "Verge line: faces are blurred",
+   "Presenter on the flip line",
+   "Meta page Capture LED image",
+   "Blurred face next to a question mark",
+   "Comment box typing GLASSES"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "Meta says a face blur exists that even reporters had not heard of",
+   "who": "the friend who wears camera glasses",
+   "proof_2s": "Meta's own line about blurring faces, highlighted",
+   "try_today": "Spot the recording light next time you see camera glasses"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://www.meta.com/ai-glasses/privacy/",
+    "shows": "The blur line and the recording light"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1061155/meta-glasslighting-privacy-bystander-facial-audio-redaction-smart-glasses",
+    "shows": "The reporter's account"
+   }
+  ],
+  "pack": "DM: Meta's privacy page plus 3 tips (look for the blinking light, the blur line is about Meta AI queries, you can ask not to be filmed)",
+  "automation": {
+   "needed": true,
+   "why": "The reel promises the privacy page and what to watch for",
+   "keyword": "GLASSES",
+   "comment_reply": "Sent! Check your DMs 📩",
+   "dm_prompt": "Hey! Here's the link you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go. 3 things: 1) a blinking white light means video is recording, 2) the blur line is about Meta AI queries, 3) it is fine to ask someone to stop filming you.",
+   "resource_url": "https://www.meta.com/ai-glasses/privacy/",
+   "link_label": "Open Meta's privacy page",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 4,
+  "slot": "pm",
+  "title": "The fake login page trick behind ShinyHunters",
+  "angle": "One login link that looks real is the trick, and it caught a software engineer too",
+  "seconds": 43,
+  "type": "news",
+  "script": "That email asking you to log in again, and it looks completely real.\nUS prosecutors say that trick helped hackers called ShinyHunters break into over 60 companies.\nAn indictment unsealed on Monday names two French men, aged 23 and 27.\nHere's what makes it scary: they allegedly copied the login pages of services companies already trust.\nOne software engineer clicked a fake link and handed over access to company data.\nPlus, one of them is accused of demanding over 30 million dollars from victims.\nAnd the best part is the twist: prosecutors say he even cheated his own partners on ransom money.\nBut remember, these are charges, not a conviction, and both are still waiting to face trial in France.\nSo instead of clicking the link in an email, type the website yourself.\nThen check the address bar before you enter any password.\nThe lesson: a page can look perfect and still be fake, so trust the address, not the design.\nIf you want a quick fake login checklist, just comment LOGIN down below and I'll send it to you directly.",
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    8,
+    12
+   ]
+  },
+  "sources": [
+   {
+    "url": "https://therecord.media/shinyhunters-breachforums-suspects-us-indictment-unsealed",
+    "outlet": "The Record",
+    "tier": "B",
+    "date": "2026-12-21"
+   },
+   {
+    "url": "https://www.bleepingcomputer.com/news/security/us-charges-shinyhunters-members-over-breachforums-operation/",
+    "outlet": "BleepingComputer",
+    "tier": "B",
+    "date": "2026-12-22"
+   },
+   {
+    "url": "https://arstechnica.com/tech-policy/2026/12/us-unseals-indictment-unmasking-two-allegedly-key-shinyhunters-hackers/",
+    "outlet": "Ars Technica",
+    "tier": "B",
+    "date": "2026-12-22"
+   }
+  ],
+  "quotes": [
+   "Federal prosecutors unsealed an indictment Monday that names two suspects - https://therecord.media/shinyhunters-breachforums-suspects-us-indictment-unsealed",
+   "They hacked and stole data from over 60 companies between 2020 and 2021, prosecutors said. - https://therecord.media/shinyhunters-breachforums-suspects-us-indictment-unsealed",
+   "allegedly demanding more than $30 million while being paid $6.9 million. - https://therecord.media/shinyhunters-breachforums-suspects-us-indictment-unsealed",
+   "set up an email phishing scheme by spoofing login pages of the companies' legitimate service providers. - https://arstechnica.com/tech-policy/2026/12/us-unseals-indictment-unmasking-two-allegedly-key-shinyhunters-hackers/",
+   "A software engineer based at a Washington tech company was successfully targeted in that scheme, clicking the spoofed link and sharing access to his company's internal data, the DOJ said. - https://arstechnica.com/tech-policy/2026/12/us-unseals-indictment-unmasking-two-allegedly-key-shinyhunters-hackers/",
+   "Not only did El Mainy lie to companies to obtain ransom payments, he also stole from other hackers by lying about the amount of ransom payments - https://therecord.media/shinyhunters-breachforums-suspects-us-indictment-unsealed",
+   "arrested in France in 2025, where they also face prosecution. - https://www.bleepingcomputer.com/news/security/us-charges-shinyhunters-members-over-breachforums-operation/"
+  ],
+  "visual_ideas": [
+   "Phone with a real looking login email (presenter on camera, labelled drawing)",
+   "The Record headline crop",
+   "Indictment line: two men",
+   "Ars line: spoofing login pages",
+   "Ars line: engineer clicked the link",
+   "Counter to 30 million dollars with 'alleged' label",
+   "The Record quote about partners",
+   "Presenter on the flip line",
+   "Cursor typing a site address",
+   "Zoom on an address bar (labelled drawing)",
+   "Real vs fake address side by side, labelled drawing",
+   "Comment box typing LOGIN"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "The big trick was a copied login page, not movie style hacking",
+   "who": "the family member who clicks every link",
+   "proof_2s": "A login screen that looks real with a wrong address",
+   "try_today": "Type the site yourself instead of using an email link"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://therecord.media/shinyhunters-breachforums-suspects-us-indictment-unsealed",
+    "shows": "The charges"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://arstechnica.com/tech-policy/2026/12/us-unseals-indictment-unmasking-two-allegedly-key-shinyhunters-hackers/",
+    "shows": "How the fake login trick worked"
+   }
+  ],
+  "pack": "DM: a 4 step fake login checklist plus the full report",
+  "automation": {
+   "needed": true,
+   "why": "The reel promises a fake login checklist",
+   "keyword": "LOGIN",
+   "comment_reply": "Sent! Check your DMs 📩",
+   "dm_prompt": "Hey! Here's the link you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go. Checklist: 1) don't log in from an email link, 2) type the site yourself, 3) read the address before the password, 4) turn on passkeys or 2 step login. Full story below.",
+   "resource_url": "https://arstechnica.com/tech-policy/2026/12/us-unseals-indictment-unmasking-two-allegedly-key-shinyhunters-hackers/",
+   "link_label": "Read how it worked",
+   "link_checked": true
+  }
+ }
+]
