@@ -1,0 +1,323 @@
+[
+ {
+  "n": 1,
+  "title": "SpaceX caught its whole rocket coming home",
+  "angle": "The most watchable tech moment of the week, with one clear catch to watch: it has not flown again yet",
+  "type": "story",
+  "sources": [
+   {
+    "url": "https://www.spacex.com/launches/starship-flight-16",
+    "outlet": "SpaceX",
+    "tier": "A",
+    "date": "2026-12-22"
+   },
+   {
+    "url": "https://www.cnbc.com/2026/12/22/spacex-wraps-starship-test-flight-with-recovery-of-booster-and-rocket.html",
+    "outlet": "CNBC",
+    "tier": "B",
+    "date": "2026-12-22"
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/22/spacex-recovered-starship-and-its-booster-together-for-the-first-time/",
+    "outlet": "TechCrunch",
+    "tier": "B",
+    "date": "2026-12-22"
+   }
+  ],
+  "quotes": [
+   "Starship Flight 16 marked the first time that an orbital rocket has been recovered in its entirety. — https://www.spacex.com/launches/starship-flight-16",
+   "It spent approximately 22 hours in space — https://www.spacex.com/launches/starship-flight-16",
+   "Starship deployed 24 Starlink V3 satellites — https://www.spacex.com/launches/starship-flight-16",
+   "Both ship and booster are in good shape and will be reflown (Musk) — https://www.cnbc.com/2026/12/22/spacex-wraps-starship-test-flight-with-recovery-of-booster-and-rocket.html",
+   "SpaceX has not said when it will reuse Starship (paraphrase of the outlet) — https://techcrunch.com/2026/12/22/spacex-recovered-starship-and-its-booster-together-for-the-first-time/"
+  ],
+  "visual_ideas": [
+   "Scooter left at a market stall (real stock photo)",
+   "Official launch footage of Flight 16",
+   "Booster caught by the tower arms, Monday",
+   "Starlink satellites deploying",
+   "Ship flip and tower catch, Tuesday",
+   "SpaceX page line about recovered in its entirety",
+   "Caveat card over the caught ship: not reflown yet"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "The part most clips skip: catching is not reusing",
+   "who": "the friend who loves space",
+   "proof_2s": "The tower arms catching the ship",
+   "try_today": "Watch the official catch and follow for the first reflight"
+  },
+  "footage": [
+   {
+    "kind": "demo video",
+    "url": "https://www.spacex.com/launches/starship-flight-16",
+    "shows": "official Flight 16 webcast with both catches"
+   },
+   {
+    "kind": "demo video",
+    "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-ship-upper-stage-chopsticks-catch-starbase",
+    "shows": "ship catch coverage with video and photos"
+   }
+  ],
+  "pack": "Official flight page plus a 3 point plain explainer: what was caught, what is new, what is still unproven",
+  "automation": {
+   "needed": true,
+   "why": "The reel offers the official flight page",
+   "keyword": "ROCKET",
+   "comment_reply": "Sent! Check your DMs 📩",
+   "dm_prompt": "Hey! Here's what you asked for 👇",
+   "entry_button": "Send it to me",
+   "delivery_message": "Here you go 🚀\n1. Booster caught Monday, ship caught Tuesday.\n2. First time a whole orbital rocket came back.\n3. Still to prove: flying the same Starship again.\nOfficial flight page:",
+   "resource_url": "https://www.spacex.com/launches/starship-flight-16",
+   "link_label": "See Flight 16",
+   "link_checked": true
+  },
+  "script": "Nobody throws their scooter away after one ride to the market.\nFor decades, rockets mostly worked that way, and Elon Musk's SpaceX just caught an entire one coming home.\nThe giant Starship rocket has two parts.\nOn Monday the booster flew back, and the launch tower caught it with two huge metal arms.\nPlus, the ship stayed up for about 22 hours and dropped off 24 Starlink internet satellites.\nOn Tuesday it flipped over, fired its engines, and the same tower caught it too.\nSpaceX says this is the first time an orbital rocket has been recovered in its entirety.\nAnd the best part is what Musk says comes next: both pieces will fly again.\nBut catching it is not the same as flying it again.\nSpaceX has not reused a Starship yet, and it has not said when.\nSo the thing to watch is the second flight, because that is what could make space much cheaper.\nSo if you want to see the official flight page yourself, just comment ROCKET down below and I'll send you the link directly.",
+  "seconds": 43,
+  "slot": "mid",
+  "build": {
+   "mode": "faceless",
+   "style": "Micro-doc"
+  }
+ },
+ {
+  "n": 2,
+  "title": "Ads inside Google's AI answers: how to spot them",
+  "angle": "Everyone in India reads AI answers now, and some of them can carry paid picks",
+  "type": "news",
+  "sources": [
+   {
+    "url": "https://support.google.com/google-ads/answer/18826097?hl=en",
+    "outlet": "Google Ads Help",
+    "tier": "A",
+    "date": "2026-12-23"
+   },
+   {
+    "url": "https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q2-2026/",
+    "outlet": "Google blog",
+    "tier": "A",
+    "date": "2026-07-22"
+   },
+   {
+    "url": "https://gizmodo.com/google-tries-to-find-its-way-out-of-a-self-inflicted-ai-monetization-problem-2000855265",
+    "outlet": "Gizmodo",
+    "tier": "B",
+    "date": "2026-12-22"
+   }
+  ],
+  "quotes": [
+   "clearly labeled as 'Sponsored' — https://support.google.com/google-ads/answer/18826097?hl=en",
+   "AI explainers, which are concise, independent text generated by Google's Gemini models. — https://support.google.com/google-ads/answer/18826097?hl=en",
+   "Since expanding AI Mode globally last October, we've surpassed 1 billion monthly active users. — https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q2-2026/",
+   "The tech giant is also reportedly looking into adding a conversational Sponsored section into the AI-powered answers. — https://gizmodo.com/google-tries-to-find-its-way-out-of-a-self-inflicted-ai-monetization-problem-2000855265",
+   "Google is testing new ad formats in AI Overviews and AI Mode to convince you to click on sponsored products. — https://gizmodo.com/google-tries-to-find-its-way-out-of-a-self-inflicted-ai-monetization-problem-2000855265"
+  ],
+  "visual_ideas": [
+   "Real photo of a shop counter",
+   "Screen recording of a Google search with an AI Overview",
+   "Google Ads Help page, marker on India in the country list",
+   "Pichai 1 billion line highlighted",
+   "Headline of the report about new formats",
+   "Zoom and ring on the word Sponsored",
+   "Help page line about Gemini explainers",
+   "Two tabs side by side comparing a second source"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "The one word to look for before trusting an AI product pick",
+   "who": "the friend who buys whatever the AI suggests",
+   "proof_2s": "An AI answer with the word Sponsored ringed (record a real one; use the help page if none shows)",
+   "try_today": "Search a product and look for Sponsored"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://www.google.com/search?q=best+phone+under+20000",
+    "shows": "AI answer and Sponsored labels, if ads appear for the recorder"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://support.google.com/google-ads/answer/18826097?hl=en",
+    "shows": "Google's own page on ads in AI answers, India listed"
+   }
+  ],
+  "pack": "A 4 step ad spotting checklist in the DM plus Google's official help page",
+  "automation": {
+   "needed": true,
+   "why": "The reel offers a checklist",
+   "keyword": "ADS",
+   "comment_reply": "Sent! Check your DMs 📩",
+   "dm_prompt": "Hey! Here's what you asked for 👇",
+   "entry_button": "Send it to me",
+   "delivery_message": "Here you go 🔎\n1. Look for the word Sponsored.\n2. Treat any product pick next to it as an ad.\n3. Check one more source you trust.\n4. Compare the price on the seller's own site.\nGoogle's official page:",
+   "resource_url": "https://support.google.com/google-ads/answer/18826097?hl=en",
+   "link_label": "Read Google's page",
+   "link_checked": true
+  },
+  "script": "That shopkeeper who always recommends the brand that pays them the biggest commission.\nGoogle's AI answers have a version of that, and you should know how to spot it.\nGoogle shows ads inside AI Overviews and AI Mode, and India is one of 12 countries getting them in English.\nGoogle's AI Mode alone has more than 1 billion monthly users.\nNow the Wall Street Journal reports that Google is testing new ad formats, and looking at a sponsored section inside the answer itself.\nNormally, you get a list of links and you pick one.\nBut with AI you get one confident answer, so an ad inside it can feel like advice.\nAnd the best part is that there is a simple check.\nGoogle says these ads are clearly labeled Sponsored, so look for that word before you trust a product pick.\nPlus, some ads can carry a short explainer written by Google's Gemini.\nThat sounds like a neutral friend, but it sits next to something a company paid for.\nJust remember, the new formats are a reported test, not a finished feature.\nAn AI answer is a starting point, so compare one more source before you pay.\nWant my simple checklist for spotting ads in AI answers?\nJust comment ADS down below and I'll send it to you directly.",
+  "seconds": 52,
+  "slot": "mid",
+  "build": {
+   "mode": "faceless",
+   "style": "Micro-doc"
+  }
+ },
+ {
+  "n": 3,
+  "title": "Free Google tool: see if your number shows in Search",
+  "angle": "Spam callers and leaked details are a daily pain, and this is free and two minutes of setup",
+  "type": "tool",
+  "sources": [
+   {
+    "url": "https://blog.google/products-and-platforms/products/search/results-about-you-government-id-numbers/",
+    "outlet": "Google blog",
+    "tier": "A",
+    "date": "2026-02-10"
+   },
+   {
+    "url": "https://support.google.com/websearch/answer/12719076?hl=en",
+    "outlet": "Google Search Help",
+    "tier": "A",
+    "date": "2026-12-23"
+   },
+   {
+    "url": "https://techcrunch.com/2025/02/26/google-makes-it-easier-to-delete-personal-info-from-search-results/",
+    "outlet": "TechCrunch",
+    "tier": "B",
+    "date": "2025-02-26"
+   }
+  ],
+  "quotes": [
+   "Over 10 million people have used the 'Results about you' tool — https://blog.google/products-and-platforms/products/search/results-about-you-government-id-numbers/",
+   "Removal from Search does not delete the info from the source page (paraphrase of the help page) — https://support.google.com/websearch/answer/12719076?hl=en",
+   "Thailand, India, and Indonesia (end of the list of countries where it is available) — https://techcrunch.com/2025/02/26/google-makes-it-easier-to-delete-personal-info-from-search-results/",
+   "Results on government, educational, and newspaper sites are often kept (paraphrase of the help page) — https://support.google.com/websearch/answer/12719076?hl=en"
+  ],
+  "visual_ideas": [
+   "Google's official setup video",
+   "Big counter to 10 million",
+   "Phone showing an unknown caller (real photo)",
+   "Google app, profile picture, Results about you",
+   "Form with name, phone, address (dummy data only)",
+   "Google's official notification video",
+   "Request to remove button with ring",
+   "Request status list",
+   "Help page line: the website still has it"
+  ],
+  "share": {
+   "score": 4,
+   "secret": "A privacy tool inside the Google app that many people never open",
+   "who": "a friend or parent who keeps getting spam calls",
+   "proof_2s": "Google's own video of a match notification",
+   "try_today": "Free, set up in the Google app today"
+  },
+  "footage": [
+   {
+    "kind": "demo video",
+    "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_videos/New_user_setup.mp4",
+    "shows": "official setup flow"
+   },
+   {
+    "kind": "demo video",
+    "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_videos/Result_notification.mp4",
+    "shows": "official match notification"
+   }
+  ],
+  "pack": "Step by step setup, what it can and cannot remove, and the direct link",
+  "automation": {
+   "needed": true,
+   "why": "The reel offers steps and the direct link",
+   "keyword": "REMOVE",
+   "comment_reply": "Sent! Check your DMs 📩",
+   "dm_prompt": "Hey! Here's what you asked for 👇",
+   "entry_button": "Send it to me",
+   "delivery_message": "Here you go 🔒\n1. Open the link and sign in.\n2. Tap Get started and add your name, phone, address or email.\n3. Turn on notifications.\n4. In To review, tap Request to remove.\nNote: the website itself still has the info until you ask them.\nDirect link:",
+   "resource_url": "https://myactivity.google.com/results-about-you",
+   "link_label": "Open Results about you",
+   "link_checked": true
+  },
+  "script": "Google has a free tool that shows if your phone number is sitting in its search results.\nIt's called Results about you, and over 10 million people have already used it.\nThink of that random caller who somehow knows your name and address.\nThis works in India too.\nYou just open the Google app, tap your profile picture, and choose Results about you.\nThen you add your name, phone number, home address or email.\nAnd the best part is that Google can notify you when it finds a match.\nSo instead of searching your own name again and again, you just check the list.\nTap a result, choose Request to remove, and Google reviews it.\nPlus, you can track every request in the same place.\nBut be clear about one thing.\nThis only hides it from Google Search, so the website still has your details until you ask it to delete them.\nSome pages, like government sites and news, may also stay.\nSo if you want the steps and the direct link, just comment REMOVE down below and I'll send it to you directly.",
+  "seconds": 44,
+  "slot": "mid",
+  "build": {
+   "mode": "faceless",
+   "style": "Micro-doc"
+  }
+ },
+ {
+  "n": 4,
+  "title": "3 ChatGPT privacy controls to check tonight",
+  "angle": "People type salary, health and family matters into ChatGPT and rarely open the settings",
+  "type": "learning",
+  "sources": [
+   {
+    "url": "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt",
+    "outlet": "OpenAI Help Center",
+    "tier": "A",
+    "date": "2026-12-23"
+   },
+   {
+    "url": "https://help.openai.com/en/articles/8590148-memory-in-chatgpt",
+    "outlet": "OpenAI Help Center",
+    "tier": "A",
+    "date": "2026-12-23"
+   },
+   {
+    "url": "https://openai.com/index/expanding-access-to-ai-with-chatgpt-ads/",
+    "outlet": "OpenAI",
+    "tier": "A",
+    "date": "2026-08-31"
+   }
+  ],
+  "quotes": [
+   "Data controls let you choose whether your conversations help train OpenAI models. — https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt",
+   "may be retained for up to 30 days for safety purposes — https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt",
+   "Turning off Memory does not delete your past chats. — https://help.openai.com/en/articles/8590148-memory-in-chatgpt",
+   "helps keep ChatGPT available to more than 1 billion weekly active users — https://openai.com/index/expanding-access-to-ai-with-chatgpt-ads/"
+  ],
+  "visual_ideas": [
+   "Phone with a half typed personal message (dummy text)",
+   "Counter to 1 billion",
+   "Settings, Data controls, toggle off",
+   "Temporary Chat button",
+   "Help page line with 30 days highlighted",
+   "Settings, Personalization, Memory",
+   "Delete one memory item",
+   "Three item recap card"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "Temporary chats can still be kept for 30 days",
+   "who": "the friend who tells ChatGPT everything",
+   "proof_2s": "The training toggle being switched off",
+   "try_today": "Free, about two minutes"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://chatgpt.com/",
+    "shows": "the three settings, recorded on a test account with dummy data"
+   }
+  ],
+  "pack": "The 3 settings as a checklist with the official help pages",
+  "automation": {
+   "needed": true,
+   "why": "The reel offers the steps in one place",
+   "keyword": "PRIVACY",
+   "comment_reply": "Sent! Check your DMs 📩",
+   "dm_prompt": "Hey! Here's what you asked for 👇",
+   "entry_button": "Send it to me",
+   "delivery_message": "Here you go 🔐\n1. Settings, Data controls: turn off Improve the model for everyone.\n2. Use Temporary Chat for sensitive things (may be kept up to 30 days).\n3. Settings, Personalization, Memory: review, delete or turn off.\nOfficial guide:",
+   "resource_url": "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt",
+   "link_label": "Open the guide",
+   "link_checked": true
+  },
+  "script": "That moment you type something personal into a chat box and then wonder who keeps it.\nMore than 1 billion users open ChatGPT every week, and these three privacy controls are easy to miss.\nThe first is training.\nOpen Settings, then Data controls, and turn off Improve the model for everyone.\nYour old chats stay, but new ones are not used to train OpenAI's models.\nThe second is Temporary Chat, for the things you don't want in your history.\nIt does not create memories and it is not used for training.\nBut OpenAI may still keep a copy for up to 30 days for safety.\nThe third is memory.\nGo to Settings, then Personalization, then Memory, and read what ChatGPT has saved about you.\nYou can delete one item, or switch memory off completely.\nAnd the best part is that all of this takes about two minutes.\nPlus, turning memory off does not delete your old chats, so delete those yourself if you want them gone.\nSo if you want these steps in one place, just comment PRIVACY down below and I'll send it to you directly.",
+  "seconds": 45,
+  "slot": "mid",
+  "build": {
+   "mode": "faceless",
+   "style": "Micro-doc"
+  }
+ }
+]
