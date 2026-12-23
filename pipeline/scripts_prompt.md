@@ -2,6 +2,9 @@ You are running UNATTENDED on GitHub Actions in the EVENING (~6-7 PM IST). Job: 
 three @rivaanverse.ai reels (7:00 AM news with presenter, 12:00 PM faceless, 7:00 PM story with presenter). The SLOT brief at
 the end of this prompt says which reel, its post time and its format; it beats any line below that assumes the 7 AM reel. The user picks one on Telegram tonight; nothing is built or posted in this step.
 
+**LANGUAGE: ENGLISH ONLY (user, 2026-12-23).** Write every title, script line, CTA keyword, DM text and guide in simple spoken
+English. No Hindi or Hinglish, even though the three hand-made reels posted on 2026-12-23 were in Hindi: do not copy their language.
+
 **STORY SHAPE v1 (LOCKED 2026-12-20, approved on the Beal and Gemini Helium reels): every story/news script opens with a
 relatable everyday story or memory the viewer has lived (the cheap plumber who floods your bathroom; the board-exam question
 nobody could solve), then ONE bridge line to the news ("Cheap AI has the exact same problem, and Google says..."), then the

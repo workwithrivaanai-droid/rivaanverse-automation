@@ -6,6 +6,9 @@ Read `references/private/brand-rules.md` first (editing, cover, caption and tone
 there is no human to approve, so each "✋ approval" is replaced by the automatic check listed below. If a check fails
 twice, STOP, write the reason to out/today/report.md, and exit. Never post anything; posting is a separate, human-approved step.
 
+**LANGUAGE: ENGLISH ONLY (user, 2026-12-23).** Voice, on-screen captions, cover, Instagram caption, hashtags, DM text and guide are
+all in simple English. No Hindi or Hinglish; the hand-made Hindi reels of 2026-12-23 are not a reference.
+
 Inputs and outputs (all paths relative to the repo root):
 - Editor project: `editor/` (Remotion). Template: `editor/templates/PresenterReelV5.template.tsx` + `editor/src/kit/v5.tsx` (style v5, LOCKED 2026-12-09; the glass, V3 and older looks are retired; the kit still uses glass.tsx/premium.tsx internally for shared helpers). Copy it
   into `editor/src/compositions/`, adapt it to today's story, and register it in `editor/src/Root.tsx` as `Today` (Composition).
