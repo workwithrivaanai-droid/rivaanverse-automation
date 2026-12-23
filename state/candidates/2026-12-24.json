@@ -1,0 +1,358 @@
+[
+ {
+  "n": 1,
+  "title": "Update your iPhone tonight: Apple fixed a flaw used in attacks",
+  "angle": "Almost everyone delays updates, and this one has a real reported attack and a 20 second fix.",
+  "type": "news",
+  "script": "That phone update you keep pushing to tonight, and then to next week.\nThis week that habit is risky, because Apple just fixed an iPhone flaw that may already have been used to attack people.\nThe update is iOS 27.3.1, and Apple released it on December 21.\nThe scary part sits inside backup, where a booby-trapped file could let an attacker run their own code.\nApple says it may have been used in an extremely sophisticated attack on specific targeted people.\nOne of the two researchers credited with finding it works at OpenAI.\nThe next day, the US government added it to its list of flaws used in real attacks, and gave its agencies just 72 hours to act.\nPlus, the same update closes a leak that could show your IP address even with Private Relay on.\nJust remember, Apple says the reported attack was on software older than iOS 27.3 and aimed at specific people, so don't panic.\nInstead, open Settings, then General, then Software Update, and install it on your iPhone 11 or newer tonight.\nAn update is a lock that only works after you turn the key.\nSo if you want my 5 minute phone safety checklist, comment UPDATE and I'll send it to you.",
+  "sources": [
+   {
+    "url": "https://support.apple.com/en-us/150281",
+    "outlet": "Apple Support",
+    "tier": "A",
+    "date": "2026-12-21"
+   },
+   {
+    "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+    "outlet": "CISA Known Exploited Vulnerabilities catalog",
+    "tier": "A",
+    "date": "2026-12-22"
+   },
+   {
+    "url": "https://www.macrumors.com/2026/12/21/ios-27-3-1-vulnerability-fix/",
+    "outlet": "MacRumors (extra, not counted)",
+    "tier": "extra",
+    "date": "2026-12-21"
+   }
+  ],
+  "quotes": [
+   "\"Released December 21, 2026\" - https://support.apple.com/en-us/150281",
+   "\"Processing a maliciously crafted SQLite database may lead to arbitrary code execution. Apple is aware of a report that this issue may have been exploited in an extremely sophisticated attack against specific targeted individuals on versions of iOS before iOS 27.3.\" - https://support.apple.com/en-us/150281",
+   "\"CVE-2026-145459: Maddie Stone of OpenAI and Bill Marczak of The Citizen Lab\" - https://support.apple.com/en-us/150281",
+   "\"A website may be able to determine a user's IP address with Private Relay turned on\" - https://support.apple.com/en-us/150281",
+   "\"Available for: iPhone 11 and later\" - https://support.apple.com/en-us/150281",
+   "\"processing a maliciously crafted SQLite database during backup may lead to arbitrary code execution\" - https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+   "\"\"dateAdded\": \"2026-12-22\", \"dueDate\": \"2026-12-25\"\" - https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+  ],
+  "visual_ideas": [
+   "1: a real iPhone update notification, finger tapping remind me later",
+   "2: Apple security page for iOS 27.3.1, highlight 'may have been exploited'",
+   "3: same page, highlight 'Released December 21, 2026'",
+   "4: highlight the MobileBackup impact line",
+   "5: highlight 'specific targeted individuals'",
+   "6: highlight 'Maddie Stone of OpenAI'",
+   "7: CISA catalog row for CVE-2026-145459 with date added and due date",
+   "8: highlight the Private Relay line",
+   "10: screen recording of Settings, General, Software Update",
+   "12: comment UPDATE card"
+  ],
+  "share": {
+   "score": 4,
+   "secret": "Most people have no idea their pending update fixes a reported attack.",
+   "who": "the parent or friend who never updates their phone",
+   "proof_2s": "A real update notification being swiped away, then Apple's own warning line",
+   "try_today": "Settings, General, Software Update"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://support.apple.com/en-us/150281",
+    "shows": "Apple's own security notes with the exploited warning and credits"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+    "shows": "the US exploited flaws catalog entry"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://support.apple.com/en-us/100100",
+    "shows": "list of releases dated 21 Dec"
+   }
+  ],
+  "pack": "5 step phone safety checklist plus Apple's security notes",
+  "automation": {
+   "needed": true,
+   "why": "DM a short checklist with Apple's own notes",
+   "keyword": "UPDATE",
+   "comment_reply": "Sent! Check your DMs 📩",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send it to me",
+   "delivery_message": "Your 5 minute phone check 👇\n1. Settings, General, Software Update, install it\n2. Turn on Automatic Updates there\n3. Check your iPad and Mac too\n4. Older iPhone like XS or XR? It has its own update, install it\n5. Forward this to the person who never updates\nApple's notes are below.",
+   "resource_url": "https://support.apple.com/en-us/150281",
+   "link_label": "Read Apple's notes",
+   "link_checked": true
+  },
+  "seconds": 50,
+  "slot": "am",
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    9,
+    12
+   ]
+  }
+ },
+ {
+  "n": 2,
+  "title": "OpenAI claims a $1M maths proof. Mathematicians: show your work",
+  "angle": "Everyone has been told to show their working; now the same fight is about AI.",
+  "type": "news",
+  "script": "That maths test where you wrote the answer, and the teacher still said, show your working.\nOpenAI is getting a version of that right now, over a maths problem with a 1 million dollar prize on it.\nOn December 19, the company said one of its models had proved the Birch and Swinnerton-Dyer conjecture.\nIt's about a family of curves, and it is one of the most famous unsolved problems in maths.\nThe working it handed in is 896 pages long.\nPlus, there is a version written for computers, at nearly 2.1 million lines.\nAn MIT mathematician ran that computer version and confirmed it checks out.\nBut here's the part people miss, experts have not had time to unpack the proof in detail.\nThe Verge reports that frustrated mathematicians now want the company to show its work, not just drop results on them.\nJust remember, a computer saying yes is a strong sign, but this does not prove the full formula those two mathematicians wrote down.\nSo the next time AI hands you an answer, ask it to explain each step until you can repeat it yourself.\nIf you want my prompt that makes AI show its working, comment PROOF and I'll send it to you.",
+  "sources": [
+   {
+    "url": "https://www.quantamagazine.org/updates/transformation/openai-claims-another-millennium-prize-problem/",
+    "outlet": "Quanta Magazine",
+    "tier": "B (editorial science magazine, not on the listed examples)",
+    "date": "2026-12-21"
+   },
+   {
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize",
+    "outlet": "The Verge (read from its public feed excerpt only)",
+    "tier": "B",
+    "date": "2026-12-22"
+   },
+   {
+    "url": "https://www.scientificamerican.com/article/openai-solves-million-dollar-math-problem-the-birch-and-swinnerton-dyer-conjecture/",
+    "outlet": "Scientific American",
+    "tier": "B (not on the listed examples)",
+    "date": "2026-12-20"
+   }
+  ],
+  "quotes": [
+   "\"That formal proof has been independently verified\" - https://www.quantamagazine.org/updates/transformation/openai-claims-another-millennium-prize-problem/",
+   "\"experts have not yet had time to unpack the proof in detail\" - https://www.quantamagazine.org/updates/transformation/openai-claims-another-millennium-prize-problem/",
+   "\"a formal proof in the programming language Lean totaling nearly 2.1 million lines\" - https://www.quantamagazine.org/updates/transformation/openai-claims-another-millennium-prize-problem/",
+   "\"each assigned a $1-million prize by the Clay Mathematics Institute at the turn of the millennium\" - https://www.scientificamerican.com/article/openai-solves-million-dollar-math-problem-the-birch-and-swinnerton-dyer-conjecture/",
+   "\"Sutherland finished independently confirming that the Lean proof was correct\" - https://www.scientificamerican.com/article/openai-solves-million-dollar-math-problem-the-birch-and-swinnerton-dyer-conjecture/",
+   "\"OpenAI's result doesn't fully prove that formula\" - https://www.scientificamerican.com/article/openai-solves-million-dollar-math-problem-the-birch-and-swinnerton-dyer-conjecture/",
+   "\"they seem reluctant to follow the field's cardinal rule - \"show your work\"\" - https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize",
+   "\"both companies keep dropping \"results\" on mathematicians en masse without apparent care for how they land\" - https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize"
+  ],
+  "visual_ideas": [
+   "1: a real school answer sheet with 'show your working' written in red (own photo or Wikimedia)",
+   "2: Scientific American headline, highlight '$1-million prize'",
+   "3: Quanta article with the December 19 announcement",
+   "5: counter to 896 pages over the Quanta page",
+   "6: counter to 2.1 million lines",
+   "7: highlight 'independently verified'",
+   "8: highlight 'have not yet had time to unpack'",
+   "9: The Verge headline 'show its receipts'",
+   "10: highlight 'doesn't fully prove that formula'",
+   "12: comment PROOF card"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "The proof passed a computer check, but humans have not unpacked it yet.",
+   "who": "the friend who was best at maths in school",
+   "proof_2s": "A red 'show your working' on an answer sheet next to the 896 page number",
+   "try_today": "Ask any chatbot to explain its answer step by step"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://www.quantamagazine.org/updates/transformation/openai-claims-another-millennium-prize-problem/",
+    "shows": "the claim, page count and verification lines"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://www.scientificamerican.com/article/openai-solves-million-dollar-math-problem-the-birch-and-swinnerton-dyer-conjecture/",
+    "shows": "prize and what is not proved"
+   }
+  ],
+  "pack": "copy-paste show-your-working prompt, 3 checks for any AI answer, and the source article",
+  "automation": {
+   "needed": true,
+   "why": "DM a prompt plus checks and the explainer article",
+   "keyword": "PROOF",
+   "comment_reply": "Sent! Check your DMs 📩",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send it to me",
+   "delivery_message": "Copy this prompt 👇\nExplain your answer step by step. For each step say why it is true, and mark anything you are not sure of.\nThen check: 1. Can you repeat the steps? 2. Does a second source agree? 3. What did it NOT prove?\nThe story is below.",
+   "resource_url": "https://www.quantamagazine.org/updates/transformation/openai-claims-another-millennium-prize-problem/",
+   "link_label": "Read the story",
+   "link_checked": true
+  },
+  "seconds": 49,
+  "slot": "am",
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    10,
+    12
+   ]
+  }
+ },
+ {
+  "n": 3,
+  "title": "The US just sued Roblox over child safety",
+  "angle": "Parents, siblings and uncles all know a kid on Roblox, so this gets forwarded.",
+  "type": "story",
+  "script": "That time you typed a fake birthday just to get into a game.\nThe US government and 2 states just sued Roblox, and one thing they point at is how easy it is for a kid to sign up.\nAccording to the complaint, you need only a birth date, a username and a password.\nFor a parent's permission, it relied on a box that gets ticked.\nThe FTC says Roblox told parents it was safe for children, while kids were exposed to predators.\nIt also says text chat is not filtered in many places, and voice chat is not filtered.\nPlus, until November 2024, anyone of any age could chat with anyone else by default, including adults.\nAnd Roblox says it had 138 million daily users from July to September.\nJust remember, these are allegations that a court still has to decide, and Roblox says it disagrees.\nBut the best part is that you don't have to wait for a judge.\nInstead, sit with your child tonight, open the chat settings together, and ask who they talk to in there.\nA safety setting you never opened is not protecting anyone.\nSo if you want my 5 point parent checklist, comment SAFE and I'll send it to you.",
+  "sources": [
+   {
+    "url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-states-sue-roblox-putting-children-risk-online-sexual-predation-deceiving-users-about-safety",
+    "outlet": "US Federal Trade Commission",
+    "tier": "A",
+    "date": "2026-12-22"
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/22/ftc-sues-roblox-for-allegedly-deceiving-parents-about-child-safety/",
+    "outlet": "TechCrunch",
+    "tier": "B",
+    "date": "2026-12-22"
+   },
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/0001315098/000162828026068235/ex991-q32026earningsshar.htm",
+    "outlet": "Roblox Q3 2026 shareholder letter (SEC filing)",
+    "tier": "A",
+    "date": "2026-10 (background number)"
+   }
+  ],
+  "quotes": [
+   "\"To sign up for an account, Roblox requires users to provide only a birth date, username and password.\" - https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-states-sue-roblox-putting-children-risk-online-sexual-predation-deceiving-users-about-safety",
+   "\"instead relies on users to check a box to affirm their parents have consented\" - https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-states-sue-roblox-putting-children-risk-online-sexual-predation-deceiving-users-about-safety",
+   "\"Text chat, for example, is not filtered in numerous places on Roblox.\" - https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-states-sue-roblox-putting-children-risk-online-sexual-predation-deceiving-users-about-safety",
+   "\"The FTC alleges the company does not filter voice chat.\" - https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-states-sue-roblox-putting-children-risk-online-sexual-predation-deceiving-users-about-safety",
+   "\"users of any age could chat with any other user—including adults—by default.\" - https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-states-sue-roblox-putting-children-risk-online-sexual-predation-deceiving-users-about-safety",
+   "\"Roblox has known for years that its failure to provide a meaningful opportunity for parental oversight\" - https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-states-sue-roblox-putting-children-risk-online-sexual-predation-deceiving-users-about-safety",
+   "\"exposed children to sexual predators, yet it consistently failed to take basic steps\" - https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-states-sue-roblox-putting-children-risk-online-sexual-predation-deceiving-users-about-safety",
+   "\"disagrees with these flawed claims\" - https://techcrunch.com/2026/12/22/ftc-sues-roblox-for-allegedly-deceiving-parents-about-child-safety/",
+   "\"Daily active users (DAUs) grew 12% quarter-over-quarter to 138 million\" - https://www.sec.gov/Archives/edgar/data/0001315098/000162828026068235/ex991-q32026earningsshar.htm"
+  ],
+  "visual_ideas": [
+   "1: a sign up screen with a birthday picker (real Roblox sign up page)",
+   "2: FTC press release headline, highlight 'Sue Roblox'",
+   "3: highlight the birth date, username, password line",
+   "4: highlight the check box line",
+   "5: highlight the FTC quote",
+   "6: highlight 'voice chat is not filtered'",
+   "8: counter to 138 million over Roblox's own shareholder letter",
+   "9: TechCrunch page, highlight Roblox's response",
+   "11: real Roblox parental controls help page",
+   "13: comment SAFE card"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "Parental chat controls may not cover every chat feature, the FTC alleges.",
+   "who": "a parent or older sibling of a kid who plays Roblox",
+   "proof_2s": "A birthday picker set to a fake year",
+   "try_today": "Open the chat and parental settings with your child"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-states-sue-roblox-putting-children-risk-online-sexual-predation-deceiving-users-about-safety",
+    "shows": "the FTC's own allegations"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://techcrunch.com/2026/12/22/ftc-sues-roblox-for-allegedly-deceiving-parents-about-child-safety/",
+    "shows": "the lawsuit report and Roblox response"
+   }
+  ],
+  "pack": "5 point parent checklist plus the official FTC release",
+  "automation": {
+   "needed": true,
+   "why": "DM a parent checklist and the official release",
+   "keyword": "SAFE",
+   "comment_reply": "Sent! Check your DMs 📩",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send it to me",
+   "delivery_message": "Parent checklist 👇\n1. Check the age on your child's account is real\n2. Set up parental controls from your own account\n3. Check text AND voice chat, not just one\n4. Look at the friends list together\n5. Tell them: if anyone asks to move apps or keep a secret, tell me\nThe official case is below.",
+   "resource_url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-states-sue-roblox-putting-children-risk-online-sexual-predation-deceiving-users-about-safety",
+   "link_label": "Read the FTC release",
+   "link_checked": false
+  },
+  "seconds": 49,
+  "slot": "am",
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    9,
+    13
+   ]
+  }
+ },
+ {
+  "n": 4,
+  "title": "Grammarly pays up to $3.5M for using writers' names in AI",
+  "angle": "An AI put real people's names on advice they never gave, and now there is a price tag.",
+  "type": "story",
+  "script": "That one friend who drags your name into an argument you never joined, just to win it.\nGrammarly did a version of that with AI, and now its owner has agreed to pay up to 3.5 million dollars.\nThe feature was called Expert Review.\nYou pasted in your writing, and you got feedback under the names of famous authors and journalists.\nThe problem is they never agreed to it.\nThe New York Times reports the tool drew on about 279,000 experts, including Stephen King.\nNormally a company asks before it puts your name on advice, but here the writers say nobody did.\nJournalist Julia Angwin sued, and the company switched the feature off in March.\nPlus, if something like it comes back in the next 3 years, those authors must be asked and paid.\nJust remember, a judge still has to approve this deal before anyone gets money.\nSo when an AI says a famous expert would tell you this, treat it as a guess wearing a name tag.\nYour name is yours, even when software can copy your style.\nIf you want my 3 step check for fake expert advice, comment NAME and I'll send it to you.",
+  "sources": [
+   {
+    "url": "https://www.engadget.com/2354978/grammarly-settle-lawsuit-expert-review-ai-tool/",
+    "outlet": "Engadget",
+    "tier": "B (not on the listed examples)",
+    "date": "2026-12-23"
+   },
+   {
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
+    "outlet": "The Verge (read from its public feed excerpt only)",
+    "tier": "B",
+    "date": "2026-12-22"
+   }
+  ],
+  "quotes": [
+   "\"Grammarly parent company Superhuman has agreed to pay $3 million to $3.5 million to settle a lawsuit over its \"Expert Review\" AI feature that used the names of Verge staff members and other experts without permission.\" - https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
+   "\"Grammarly disabled Expert Review in March\" - https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
+   "\"about 279,000 experts, including Stephen King, per The New York Times (paraphrase)\" - https://www.engadget.com/2354978/grammarly-settle-lawsuit-expert-review-ai-tool/",
+   "\"For three years, a similar feature needs authors' consent and pay; settlement needs judicial approval (paraphrase)\" - https://www.engadget.com/2354978/grammarly-settle-lawsuit-expert-review-ai-tool/"
+  ],
+  "visual_ideas": [
+   "1: a chat bubble quoting a friend's name (simple real phone screen)",
+   "2: Engadget headline, highlight '$3.5 million'",
+   "4: the real Expert Review screenshot from the news coverage",
+   "6: Stephen King photo from Wikimedia Commons with credit",
+   "8: The Verge headline, highlight 'without permission'",
+   "10: highlight the approval line",
+   "13: comment NAME card"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "The names on the AI advice had not agreed to it.",
+   "who": "the friend who writes and uses Grammarly",
+   "proof_2s": "The 3.5 million dollar headline with a famous author's face",
+   "try_today": "Ask any AI for the real source when it quotes an expert"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://www.engadget.com/2354978/grammarly-settle-lawsuit-expert-review-ai-tool/",
+    "shows": "settlement headline and details"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
+    "shows": "the settlement headline"
+   }
+  ],
+  "pack": "3 step fake expert check plus the settlement story",
+  "automation": {
+   "needed": true,
+   "why": "DM a 3 step check and the story",
+   "keyword": "NAME",
+   "comment_reply": "Sent! Check your DMs 📩",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send it to me",
+   "delivery_message": "3 step check 👇\n1. Ask the AI: did this person really say it? Give me the link\n2. Open the link and find the exact words\n3. No link? Treat it as the AI's own guess\nThe full story is below.",
+   "resource_url": "https://www.engadget.com/2354978/grammarly-settle-lawsuit-expert-review-ai-tool/",
+   "link_label": "Read the story",
+   "link_checked": true
+  },
+  "seconds": 48,
+  "slot": "am",
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    10,
+    13
+   ]
+  }
+ }
+]
