@@ -254,5 +254,58 @@
    "pauses_gt_0.35s": 4
   },
   "keyword": "VOICE"
+ },
+ {
+  "date": "2026-12-23",
+  "story": "Hindi: build a game with Claude, submit it to CrazyGames",
+  "type": "tool",
+  "slot": "am",
+  "mode": "faceless",
+  "language": "hi",
+  "sources": [
+   "https://docs.crazygames.com/faq/",
+   "https://docs.crazygames.com/requirements/intro/"
+  ],
+  "duration_s": 45.7,
+  "pace": {
+   "words": 190,
+   "words_per_s_final": 4.16
+  },
+  "keyword": "LAUNCH"
+ },
+ {
+  "date": "2026-12-23",
+  "story": "Hindi: OpenAI's AI agents planned their own wedding",
+  "type": "story",
+  "slot": "mid",
+  "mode": "key_moments",
+  "language": "hi",
+  "sources": [
+   "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"
+  ],
+  "duration_s": 50.4,
+  "pace": {
+   "words": 216,
+   "words_per_s_final": 4.29
+  },
+  "keyword": "SHAADI"
+ },
+ {
+  "date": "2026-12-23",
+  "story": "Hindi: Open Higgsfield Skills, a free film crew in Claude Code",
+  "type": "tool",
+  "slot": "pm",
+  "mode": "faceless",
+  "language": "hi",
+  "sources": [
+   "https://github.com/mojomast/open-higgsfield-skills",
+   "https://higgsfield.ai/pricing"
+  ],
+  "duration_s": 52.4,
+  "pace": {
+   "words": 209,
+   "words_per_s_final": 3.99
+  },
+  "keyword": "FILM"
  }
 ]
