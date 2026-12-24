@@ -1,0 +1,351 @@
+[
+ {
+  "n": 1,
+  "title": "A Dutch court just stopped Meta selling its camera glasses",
+  "angle": "Anyone can be filmed by glasses that look normal, and a court has now said that is not okay.",
+  "type": "news",
+  "script": "That moment someone points a phone at you, and you suddenly stop laughing.\nNow imagine the camera is hiding in a normal pair of glasses, which is why a Dutch court just stopped Meta selling its smart glasses.\nThe ruling came on December 24, and it covers the camera glasses made with Ray-Ban and Oakley.\nThe judges said the discreet design and a weak little recording light make secret filming easier.\nAnd here's the part that surprised me.\nThe court file says that light stays off when the camera looks around to answer a Meta AI question.\nMeta also has to stop using recordings of people living there to train its AI.\nIf it doesn't comply from January 18, it pays 100,000 euros a day, up to 10 million.\nJust remember, this is an early ruling, Meta says it will appeal, and nothing says people must throw away glasses they already own.\nSo instead of trusting a tiny light, ask the person wearing them if the camera is on.\nA warning you can't see is not really a warning.\nSo if you want my quick guide to spotting camera glasses, comment GLASSES and I'll send it to you.",
+  "sources": [
+   {
+    "url": "https://www.rechtspraak.nl/organisatie-en-contact/organisatie/rechtbanken/rechtbank-amsterdam/nieuws/2027/12/verkoop-meta-bril-in-nederland-verboden",
+    "outlet": "Amsterdam District Court (rechtspraak.nl)",
+    "tier": "A",
+    "date": "2026-12-24"
+   },
+   {
+    "url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o",
+    "outlet": "BBC",
+    "tier": "B",
+    "date": "2026-12-24"
+   },
+   {
+    "url": "https://www.theverge.com/tech/1062676/meta-glasses-ban-sales-court-netherlands",
+    "outlet": "The Verge",
+    "tier": "B",
+    "date": "2026-12-24"
+   }
+  ],
+  "quotes": [
+   "\"De voorzieningenrechter verbiedt Meta per direct om de Meta-bril in Nederland aan te bieden.\" - https://www.rechtspraak.nl/organisatie-en-contact/organisatie/rechtbanken/rechtbank-amsterdam/nieuws/2027/12/verkoop-meta-bril-in-nederland-verboden",
+   "\"de discrete vormgeving en de gebrekkige effectiviteit van het ledlampje, dat knippert bij het maken van opnames, de drempel voor onopgemerkt opnemen\" (verlagen) - https://www.rechtspraak.nl/organisatie-en-contact/organisatie/rechtbanken/rechtbank-amsterdam/nieuws/2027/12/verkoop-meta-bril-in-nederland-verboden",
+   "\"Ook mag Meta geen opnamen van in Nederland woonachtige personen meer verwerken en gebruiken voor het trainen van AI-modellen.\" - https://www.rechtspraak.nl/organisatie-en-contact/organisatie/rechtbanken/rechtbank-amsterdam/nieuws/2027/12/verkoop-meta-bril-in-nederland-verboden",
+   "\"vanaf maandag 18 januari 2027 een dwangsom betalen van 100 duizend euro per dag, met een maximum van 10 miljoen euro\" - https://www.rechtspraak.nl/organisatie-en-contact/organisatie/rechtbanken/rechtbank-amsterdam/nieuws/2027/12/verkoop-meta-bril-in-nederland-verboden",
+   "\"Bij het maken van opnames voor de beantwoording van vragen door Meta AI licht de ledlamp niet op (blijft uit).\" (ruling, para 2.8) - https://data.rechtspraak.nl/uitspraken/content?id=ECLI:NL:RBAMS:2026:12601",
+   "\"Meta said it would appeal the interim decision\" - https://www.bbc.co.uk/news/articles/cqdrrd642v36o",
+   "\"it is not thought that usage of previously purchased pairs has been made illegal\" - https://www.bbc.co.uk/news/articles/cqdrrd642v36o",
+   "\"Meta's smart glasses, made with the Ray-Ban and Oakley brands\" - https://www.bbc.co.uk/news/articles/cqdrrd642v36o"
+  ],
+  "visual_ideas": [
+   "1: real footage of a group laughing, a phone lifts, faces change",
+   "2: Meta's official glasses product video, then the court page headline",
+   "3: court page with the date highlighted",
+   "4: highlight the line on discreet design and the LED light",
+   "5: presenter or zoom on the glasses LED",
+   "6: ruling paragraph 2.8 highlighted with an English translation under it",
+   "7: highlight the AI training line",
+   "8: highlight 100 duizend euro per dag and 10 miljoen",
+   "9: BBC page, highlight 'would appeal'",
+   "10: close up of glasses on a face",
+   "12: comment GLASSES card"
+  ],
+  "share": {
+   "score": 4,
+   "secret": "The court file says the recording light stays off when Meta AI is looking.",
+   "who": "the friend who owns or wants Meta glasses",
+   "proof_2s": "Meta glasses close up, then the Amsterdam court's own ban headline",
+   "try_today": "Look for the camera lens on the frame corner and ask if it is on"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://www.rechtspraak.nl/organisatie-en-contact/organisatie/rechtbanken/rechtbank-amsterdam/nieuws/2027/12/verkoop-meta-bril-in-nederland-verboden",
+    "shows": "the court's own announcement of the sales ban"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://data.rechtspraak.nl/uitspraken/content?id=ECLI:NL:RBAMS:2026:12601",
+    "shows": "the full ruling, including the LED line"
+   },
+   {
+    "kind": "demo video",
+    "url": "https://www.meta.com/ai-glasses/",
+    "shows": "official product footage of the glasses"
+   }
+  ],
+  "pack": "Short guide to spotting camera glasses, plus the BBC report and the court's own announcement",
+  "automation": {
+   "needed": true,
+   "why": "DM a short spotting guide with the report and court page",
+   "keyword": "GLASSES",
+   "comment_reply": "Sent! Check your DMs 📩",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send it to me",
+   "delivery_message": "How to spot camera glasses 👇\n1. Look for small lenses at the front corners of the frame\n2. A blinking light can mean recording, but no light does not prove the camera is idle\n3. It is fine to ask: is that camera on?\n4. If you wear them, say so before you film people\nCourt announcement (Dutch): https://www.rechtspraak.nl/organisatie-en-contact/organisatie/rechtbanken/rechtbank-amsterdam/nieuws/2027/12/verkoop-meta-bril-in-nederland-verboden\nEnglish report below.",
+   "resource_url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o",
+   "link_label": "Read the report",
+   "link_checked": true
+  },
+  "seconds": 47,
+  "slot": "am",
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    9,
+    12
+   ]
+  }
+ },
+ {
+  "n": 2,
+  "title": "Tesla delivered a car with no steering wheel, with strings attached",
+  "angle": "A private person now has a car with no wheel or pedals, and the fine print is the real story.",
+  "type": "news",
+  "script": "That new bicycle you got as a kid, with one rule: never leave our street.\nTesla just handed a man in Texas a car with no steering wheel, and it comes with rules like that.\nIt's called the Cybercab, and on December 23 it drove itself from the factory to his house.\nIt has no pedals either, and it sells for 29,990 dollars.\nBut the price is only the start, because it needs a 299 dollar monthly subscription to work.\nIt can only drive inside areas approved for Tesla's robotaxi service.\nThe owner also can't resell it, or use it to earn money.\nAnd the funniest part is the parking.\nTo get it into the driveway, he pulled up a joystick on the screen and crawled in at walking speed.\nJust remember, US safety regulators are still investigating whether this car meets their standards.\nSo before you buy anything smart, ask what stops working when you stop paying.\nYou can own the machine and still only rent what it does.\nSo if you want the fine print in one simple list, comment CAB and I'll send it to you.",
+  "sources": [
+   {
+    "url": "https://techcrunch.com/2026/12/23/tesla-delivers-its-first-cybercab-to-a-private-customer/",
+    "outlet": "TechCrunch",
+    "tier": "B",
+    "date": "2026-12-23"
+   },
+   {
+    "url": "https://www.theverge.com/transportation/1062349/tesla-first-autonomous-cybercab-private-delivery-austin-mkbhd-bet",
+    "outlet": "The Verge",
+    "tier": "B",
+    "date": "2026-12-23"
+   }
+  ],
+  "quotes": [
+   "\"Tesla has delivered its first Cybercab to an external customer, CEO Elon Musk said on Wednesday on X.\" - https://techcrunch.com/2026/12/23/tesla-delivers-its-first-cybercab-to-a-private-customer/",
+   "\"lacks a steering wheel or pedals\" - https://techcrunch.com/2026/12/23/tesla-delivers-its-first-cybercab-to-a-private-customer/",
+   "\"$29,990, with an additional $299 monthly subscription\" - https://techcrunch.com/2026/12/23/tesla-delivers-its-first-cybercab-to-a-private-customer/",
+   "\"restricted to areas approved for Tesla's robotaxi service\" - https://techcrunch.com/2026/12/23/tesla-delivers-its-first-cybercab-to-a-private-customer/",
+   "\"requires a $299-a-month autonomy subscription to work, can't be used for commercial purposes, and can't be resold\" - https://www.theverge.com/transportation/1062349/tesla-first-autonomous-cybercab-private-delivery-austin-mkbhd-bet",
+   "\"By driving itself from the Gigafactory to its owner's home\" - https://www.theverge.com/transportation/1062349/tesla-first-autonomous-cybercab-private-delivery-austin-mkbhd-bet",
+   "\"pull out an onscreen touchscreen joystick to “drive” the car into his driveway at a walking speed of up to 2 mph\" - https://www.theverge.com/transportation/1062349/tesla-first-autonomous-cybercab-private-delivery-austin-mkbhd-bet",
+   "\"federal regulators are investigating whether the Cybercab meets vehicle safety standards\" - https://techcrunch.com/2026/12/23/tesla-delivers-its-first-cybercab-to-a-private-customer/"
+  ],
+  "visual_ideas": [
+   "1: a kid on a new bicycle stopping at the end of a street",
+   "2: the owner's delivery video, car arriving with nobody driving",
+   "3: the same video with the date card",
+   "4: inside shot showing no wheel or pedals",
+   "5: TechCrunch page, highlight the subscription line",
+   "6: map of an approved service area",
+   "7: The Verge page, highlight 'can't be resold'",
+   "9: clip of the on screen joystick parking",
+   "10: TechCrunch page, highlight 'investigating'",
+   "13: comment CAB card"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "You buy it but cannot resell it or earn with it, and it needs a monthly fee.",
+   "who": "the friend who loves cars or Elon Musk news",
+   "proof_2s": "A car with an empty cabin rolling up to a house",
+   "try_today": "Check what your own smart device loses without its subscription"
+  },
+  "footage": [
+   {
+    "kind": "demo video",
+    "url": "https://techcrunch.com/2026/12/23/tesla-delivers-its-first-cybercab-to-a-private-customer/",
+    "shows": "the owner's post of the car arriving on its own (embedded from X)"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://www.theverge.com/transportation/1062349/tesla-first-autonomous-cybercab-private-delivery-austin-mkbhd-bet",
+    "shows": "the delivery report and terms"
+   }
+  ],
+  "pack": "Simple list of the fine print, plus the TechCrunch report",
+  "automation": {
+   "needed": true,
+   "why": "DM the fine print as a list with the report",
+   "keyword": "CAB",
+   "comment_reply": "Sent! Check your DMs 📩",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send it to me",
+   "delivery_message": "The Cybercab fine print 👇\n1. Price: 29,990 dollars\n2. Plus 299 dollars a month to work\n3. Only drives in approved robotaxi areas\n4. No commercial use\n5. No resale\n6. US safety regulators are still investigating\nReport below.",
+   "resource_url": "https://techcrunch.com/2026/12/23/tesla-delivers-its-first-cybercab-to-a-private-customer/",
+   "link_label": "Read the report",
+   "link_checked": true
+  },
+  "seconds": 45,
+  "slot": "am",
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    10,
+    13
+   ]
+  }
+ },
+ {
+  "n": 3,
+  "title": "UK judges wrote a prompt that stops AI flattering you",
+  "angle": "Everyone has had a chatbot agree with them too easily, and this is a free official fix you can copy tonight.",
+  "type": "learning",
+  "script": "That friend who says you're totally right, even when you're clearly wrong.\nAI chatbots can do that too, and judges in England and Wales just shared 20 rules to stop it.\nThe reason is that AI written complaints are flooding their employment tribunals.\nOne kind of urgent request used to arrive 20 times a year, and now dozens come in every week.\nSo the tribunal president published a standing instruction that you paste in before you start chatting.\nIt tells the AI not to invent laws, quotes, facts or events.\nPlus, it must link its sources, and admit when it can't open a page.\nBut the best part is rule 16.\nDo not assume I am correct just because I am prompting you.\nInstead, it has to look from the other side and show where your case is weak.\nJust remember, the judges say no prompt guarantees a correct answer, so you still check everything.\nA helper that only agrees with you isn't helping you.\nSo if you want my copy and paste version for daily life, comment HONEST and I'll send it to you.",
+  "sources": [
+   {
+    "url": "https://www.judiciary.uk/guidance-and-resources/artificial-intelligence/",
+    "outlet": "Courts and Tribunals Judiciary (official)",
+    "tier": "A",
+    "date": "2026-12-21"
+   },
+   {
+    "url": "https://arstechnica.com/ai/2026/12/avoid-americanisms-drowning-in-ai-complaints-uk-judge-suggests-better-prompts/",
+    "outlet": "Ars Technica",
+    "tier": "B",
+    "date": "2026-12-23"
+   }
+  ],
+  "quotes": [
+   "\"Do not invent laws, cases, authorities, quotations, facts or events.\" - https://www.judiciary.uk/guidance-and-resources/artificial-intelligence/",
+   "\"Give me a link to each webpage you have relied on.\" and \"If you cannot open a webpage, say so\" - https://www.judiciary.uk/guidance-and-resources/artificial-intelligence/",
+   "\"Do not assume I am correct just because I am prompting you. Instead, consider things from the perspective of the other side to the dispute. Clearly explain the strengths and weaknesses in my position.\" - https://www.judiciary.uk/guidance-and-resources/artificial-intelligence/",
+   "\"No prompt guarantees a correct answer. Check everything the tool produces.\" - https://www.judiciary.uk/guidance-and-resources/artificial-intelligence/",
+   "\"have increased from 20 a year to “dozens each week.”\" - https://arstechnica.com/ai/2026/12/avoid-americanisms-drowning-in-ai-complaints-uk-judge-suggests-better-prompts/",
+   "\"AI-powered complaints to the Employment Tribunals in England and Wales have surged so dramatically\" - https://arstechnica.com/ai/2026/12/avoid-americanisms-drowning-in-ai-complaints-uk-judge-suggests-better-prompts/"
+  ],
+  "visual_ideas": [
+   "1: a chat bubble that just says you're totally right",
+   "2: official judiciary page, scroll the numbered rules",
+   "3: Ars Technica headline",
+   "4: highlight '20 a year' and 'dozens each week'",
+   "5: screen recording pasting the instruction into a chatbot",
+   "6: highlight rule 6",
+   "7: highlight rule 7",
+   "8 to 10: highlight rule 16, then the chatbot's reply listing weak points",
+   "11: highlight 'No prompt guarantees'",
+   "13: comment HONEST card"
+  ],
+  "share": {
+   "score": 4,
+   "secret": "Judges published a free prompt that tells AI to stop agreeing with you.",
+   "who": "the friend who asks a chatbot for advice and believes it",
+   "proof_2s": "A chatbot reply changing from 'great idea' to 'here is where you are weak'",
+   "try_today": "Paste the honest rules before your next question"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://www.judiciary.uk/guidance-and-resources/artificial-intelligence/",
+    "shows": "the official sample prompts and all 20 rules"
+   },
+   {
+    "kind": "cli run",
+    "url": "https://www.judiciary.uk/guidance-and-resources/artificial-intelligence/",
+    "shows": "our own screen recording of a chat before and after pasting the rules"
+   }
+  ],
+  "pack": "A plain copy and paste honesty prompt for daily use, plus the official page with all 20 rules",
+  "automation": {
+   "needed": true,
+   "why": "DM a short everyday version of the prompt with the official page",
+   "keyword": "HONEST",
+   "comment_reply": "Sent! Check your DMs 📩",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send it to me",
+   "delivery_message": "Paste this before you ask AI for advice 👇\nDo not assume I am correct. Do not invent facts or quotes. Link every page you used, and say if you could not open one. If information is missing, ask me. Show the strong and weak points of my view, including the other side. Do not tell me what I want to hear.\nStill check the answer yourself. The judges' full 20 rules are below.",
+   "resource_url": "https://www.judiciary.uk/guidance-and-resources/artificial-intelligence/",
+   "link_label": "See the official rules",
+   "link_checked": true
+  },
+  "seconds": 44,
+  "slot": "am",
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    11,
+    13
+   ]
+  }
+ },
+ {
+  "n": 4,
+  "title": "Meta staff wrote that AI answers could starve websites",
+  "angle": "Every time AI answers you, someone's website may lose a visit, and the filing quotes Meta's own staff on it.",
+  "type": "story",
+  "script": "That classmate who copies your notes, and then everyone goes to them instead of you.\nWebsite owners say AI does the same thing, and a new court filing quotes Meta's own staff worrying about it.\nThe filing is from Entrepreneur magazine, which is suing Meta over training its Llama AI on its work.\nOne Meta line says, we are disintermediating websites.\nIn simple words, you get the answer and never visit the site it came from.\nAnother says, we drive traffic away from publishers' links.\nAnd the craziest part is one internal test.\nOnly 0.24 percent of Meta AI's replies showed any outside source.\nEntrepreneur also says its monthly page views fell from over 9 million to 3.8 million in a year.\nJust remember, this is Entrepreneur's side of the case, and no judge has ruled on these claims yet.\nSo when an AI answer really helps you, open the source and give that writer a visit.\nIf nobody visits the people who write, one day there's less to learn from.\nSo if you want to read the staff quotes yourself, comment CLICK and I'll send you the filing.",
+  "sources": [
+   {
+    "url": "https://storage.courtlistener.com/recap/gov.uscourts.cand.459310/gov.uscourts.cand.459310.232.0.pdf",
+    "outlet": "US District Court filing, Entrepreneur v. Meta, Doc 232 (CourtListener)",
+    "tier": "A",
+    "date": "2026-12-23"
+   },
+   {
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
+    "outlet": "The Verge",
+    "tier": "B",
+    "date": "2026-12-24"
+   }
+  ],
+  "quotes": [
+   "\"Meta employees acknowledged that “we are disintermediating websites,”\" - https://storage.courtlistener.com/recap/gov.uscourts.cand.459310/gov.uscourts.cand.459310.232.0.pdf",
+   "\"meaning Meta AI answers questions so users never visit the site the answer came\" (from) - https://storage.courtlistener.com/recap/gov.uscourts.cand.459310/gov.uscourts.cand.459310.232.0.pdf",
+   "\"“[w]e drive traffic away from publishers' links”\" - https://storage.courtlistener.com/recap/gov.uscourts.cand.459310/gov.uscourts.cand.459310.232.0.pdf",
+   "\"In one internal Meta backtest, only 0.24% of Meta AI's responses shared any external citation at all.\" - https://storage.courtlistener.com/recap/gov.uscourts.cand.459310/gov.uscourts.cand.459310.232.0.pdf",
+   "\"Its global organic page views fell from more than 9 million in August 2023 to 3.8 million in August 2024\" - https://storage.courtlistener.com/recap/gov.uscourts.cand.459310/gov.uscourts.cand.459310.232.0.pdf",
+   "\"Entrepreneur alleges that Meta used 715,000 pages from its websites to train Llama 4\" - https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes"
+  ],
+  "visual_ideas": [
+   "1: hands copying from a notebook in class",
+   "2: first page of the court filing",
+   "3: The Verge headline",
+   "4: highlight 'disintermediating websites' in the filing",
+   "5: phone screen recording: ask an AI, no tap on any link",
+   "6: highlight 'drive traffic away'",
+   "8: big 0.24% on the highlighted filing line",
+   "9: highlight 9 million to 3.8 million",
+   "10: filing title 'Motion for partial summary judgment'",
+   "11: thumb tapping a source link",
+   "13: comment CLICK card"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "Meta's own staff wrote that they drive traffic away from publishers, according to the filing.",
+   "who": "the friend who writes a blog or runs a website",
+   "proof_2s": "The highlighted words 'we are disintermediating websites' on a real court page",
+   "try_today": "Open the source link after your next AI answer"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://storage.courtlistener.com/recap/gov.uscourts.cand.459310/gov.uscourts.cand.459310.232.0.pdf",
+    "shows": "the court filing with the staff quotes"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
+    "shows": "the report on the filing"
+   }
+  ],
+  "pack": "The key staff quotes with page guide, plus the court filing",
+  "automation": {
+   "needed": true,
+   "why": "DM the quotes and the filing",
+   "keyword": "CLICK",
+   "comment_reply": "Sent! Check your DMs 📩",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send it to me",
+   "delivery_message": "The lines from the filing 👇\n1. we are disintermediating websites\n2. we drive traffic away from publishers' links\n3. Value to users is in opposition to value to publishers\nThese are picked by Entrepreneur's lawyers and no judge has ruled yet. Search the filing below for these words.",
+   "resource_url": "https://storage.courtlistener.com/recap/gov.uscourts.cand.459310/gov.uscourts.cand.459310.232.0.pdf",
+   "link_label": "Open the filing",
+   "link_checked": true
+  },
+  "seconds": 45,
+  "slot": "am",
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    10,
+    13
+   ]
+  }
+ }
+]
