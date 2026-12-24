@@ -1,0 +1,324 @@
+[
+ {
+  "n": 1,
+  "title": "WhatsApp's new SIM check: do this before January 1",
+  "angle": "Almost everyone here uses WhatsApp, the alert looks scary, and the fix takes a minute",
+  "type": "story",
+  "seconds": 50,
+  "sources": [
+   {
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348812&reg=48&lang=1",
+    "outlet": "PIB, Government of India",
+    "tier": "A",
+    "date": "2026-12-12"
+   },
+   {
+    "url": "https://www.businesstoday.in/technology/news/story/is-your-whatsapp-hacked-why-users-in-india-are-suddenly-getting-a-sim-check-required-alert-575449-2026-12-24",
+    "outlet": "Business Today",
+    "tier": "B",
+    "date": "2026-12-24"
+   },
+   {
+    "url": "https://www.freepressjournal.in/tech/whatsapp-begins-to-roll-out-sim-permission-feature-in-india-ahead-of-january-1-sim-binding-deadline",
+    "outlet": "Free Press Journal",
+    "tier": "B",
+    "date": "2026-12-18"
+   },
+   {
+    "url": "https://www.deccanherald.com/india/india-set-to-enforce-sim-binding-for-messaging-apps-from-2027-to-curb-cyber-fraud-4191850",
+    "outlet": "Deccan Herald",
+    "tier": "B",
+    "date": "2026-10-23"
+   }
+  ],
+  "quotes": [
+   "effective 1st January 2027, the app providers are required to create new user accounts only with SIM binding — https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348812&reg=48&lang=1",
+   "may follow up with phased restrictions on app use and, after adequate opportunity, ultimately log out a non-compliant account — https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348812&reg=48&lang=1",
+   "Any web version of the app accessed using a laptop or desktop computer may continue to be accessed after linking it with the SIM-based device — https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348812&reg=48&lang=1",
+   "WhatsApp must regularly confirm that your WhatsApp number matches the one on your SIM card. — https://www.businesstoday.in/technology/news/story/is-your-whatsapp-hacked-why-users-in-india-are-suddenly-getting-a-sim-check-required-alert-575449-2026-12-24",
+   "this alert is not necessarily a sign that your WhatsApp has been hacked — https://www.businesstoday.in/technology/news/story/is-your-whatsapp-hacked-why-users-in-india-are-suddenly-getting-a-sim-check-required-alert-575449-2026-12-24",
+   "WhatsApp, with an estimated 500 million users in India — https://www.deccanherald.com/india/india-set-to-enforce-sim-binding-for-messaging-apps-from-2027-to-curb-cyber-fraud-4191850"
+  ],
+  "visual_ideas": [
+   "Real phone photo with WhatsApp open",
+   "SIM Check Required alert, only from a real screenshot (the reports or our own phone), never a mock",
+   "Counter to 500 million, labelled estimated",
+   "Calendar flipping to January 1, 2027",
+   "Real close up of a SIM going into a phone",
+   "WhatsApp Settings, Account, SIM permission screen if our phone has it",
+   "Old phone SIM lying in a drawer",
+   "PIB page with the log out line highlighted",
+   "WhatsApp Web on a laptop linked to a phone"
+  ],
+  "share": {
+   "score": 4,
+   "secret": "Why the sudden SIM alert appears and what happens if the check fails",
+   "who": "a parent who keeps their WhatsApp number on a SIM that is not in the phone",
+   "proof_2s": "The SIM Check Required alert on a phone",
+   "try_today": "Check the SIM is in the phone and allow the permission"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348812&reg=48&lang=1",
+    "shows": "the official government statement"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://www.freepressjournal.in/tech/whatsapp-begins-to-roll-out-sim-permission-feature-in-india-ahead-of-january-1-sim-binding-deadline",
+    "shows": "report with the SIM permission screenshots; use our own phone recording if the setting is there"
+   }
+  ],
+  "pack": "4 step checklist plus the official government statement",
+  "slot": "mid",
+  "automation": {
+   "needed": true,
+   "why": "The reel offers a checklist and the statement",
+   "keyword": "SIM",
+   "comment_reply": "Sent! Check your DMs 📩",
+   "dm_prompt": "Hey! Here's what you asked for 👇",
+   "entry_button": "Send it to me",
+   "delivery_message": "Here you go 📱\n1. Keep the SIM of your WhatsApp number in your phone.\n2. Allow the SIM permission if WhatsApp asks.\n3. Dual SIM or changed SIM? Watch for in-app messages.\n4. Laptop users: link WhatsApp Web to the phone that has the SIM.\nOfficial statement:",
+   "resource_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348812&reg=48&lang=1",
+   "link_label": "Read the statement",
+   "link_checked": true
+  },
+  "script": "You open WhatsApp to send one message, and a warning about your SIM card pops up.\nIt says SIM Check Required, and if you use WhatsApp in India, you should know why.\nThis alert does not have to mean you got hacked.\nIndia is making apps like WhatsApp, with an estimated 500 million users here, tie your account to your SIM card.\nIt starts on January 1, 2027, which is just 7 days away.\nNew accounts will need that SIM from day one.\nOld accounts will be checked automatically.\nThe first thing to do is keep that SIM inside your phone.\nThe second is to allow the permission when WhatsApp asks.\nNormally, nobody thinks twice about an old SIM lying in a drawer.\nBut if the check keeps failing, the government says the app can limit you and finally log you out.\nAnd the best part is that you can log back in once the SIM check passes.\nPlus, WhatsApp on your laptop can keep working after you link it to that phone.\nJust remember, this is rolling out in phases, so your alert may not show yet.\nSo if you want the simple checklist and the official statement, just comment SIM down below and I'll send it to you directly.",
+  "build": {
+   "mode": "faceless",
+   "style": "Micro-doc"
+  }
+ },
+ {
+  "n": 2,
+  "title": "Gemini Live now finishes tasks after you hang up",
+  "angle": "A free voice helper that keeps working while your phone is locked, explained with its limits",
+  "type": "tool",
+  "seconds": 47,
+  "sources": [
+   {
+    "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/",
+    "outlet": "Google blog",
+    "tier": "A",
+    "date": "2026-12-14"
+   },
+   {
+    "url": "https://www.business-standard.com/amp/technology/tech-news/google-adds-agentic-capabilities-to-gemini-live-with-new-models-what-s-new-126121700363_1.html",
+    "outlet": "Business Standard",
+    "tier": "B",
+    "date": "2026-12-17"
+   }
+  ],
+  "quotes": [
+   "These new capabilities are rolling out today for free on Android and iOS across over 70 languages. — https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/",
+   "Once you give Gemini a job, you can hang up, lock your phone, or jump into something else. — https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/",
+   "we’ve worked to make voice responses more than 30 percent faster — https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/",
+   "Compatibility and availability vary. Some features require setup or subscription. Supervise closely, interrupt when needed. 18+. — https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/",
+   "the new capabilities are rolling out on Android and iOS at no additional cost, with support for over 70 languages and dialects — https://www.business-standard.com/amp/technology/tech-news/google-adds-agentic-capabilities-to-gemini-live-with-new-models-what-s-new-126121700363_1.html"
+  ],
+  "visual_ideas": [
+   "Real photo of someone juggling chores with a phone",
+   "Official Google demo video",
+   "Screen recording: Gemini app, tap Live",
+   "Phone lock button pressed, then the real finished notification",
+   "Camera pointed at a real shelf, Google Sheet filling",
+   "Permission prompt before sending email",
+   "Fine print card: 18+, some features need setup or a subscription"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "You can hang up and it keeps working",
+   "who": "the friend who is always saying they have no time",
+   "proof_2s": "Google's own video of Gemini Live working",
+   "try_today": "Open the Gemini app and tap Live"
+  },
+  "footage": [
+   {
+    "kind": "demo video",
+    "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_videos/gel-4_1_C7mlqe2.mp4",
+    "shows": "official Gemini Live demo from Google's post"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/",
+    "shows": "Google's announcement; record the Live button on a real phone"
+   }
+  ],
+  "pack": "3 starter requests, the limits to know and Google's page",
+  "slot": "mid",
+  "automation": {
+   "needed": true,
+   "why": "The reel offers starter requests",
+   "keyword": "LIVE",
+   "comment_reply": "Sent! Check your DMs 📩",
+   "dm_prompt": "Hey! Here's what you asked for 👇",
+   "entry_button": "Send it to me",
+   "delivery_message": "Here you go 🎙️\nOpen the Gemini app, tap Live and try:\n1. Plan a weekend trip and keep the plan in a Google Doc.\n2. Look at this shelf and list the items in a sheet.\n3. Find a dinner spot near my next appointment and add a reminder.\nWatch it closely. 18+, and some features may need setup or a subscription.\nGoogle's page:",
+   "resource_url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/",
+   "link_label": "See how it works",
+   "link_checked": true
+  },
+  "script": "You ask your phone for one thing, then spend ten minutes doing the other five yourself.\nGoogle's free Gemini app now wants to take those off your hands, even after you hang up.\nIt's called Gemini Live, and you just talk to it.\nYou open the Gemini app and tap the Live button.\nThen you give it a job, like planning a weekend trip.\nAnd the best part is that you can lock your phone while it keeps working.\nIt works across apps like Gmail, Calendar and Drive, and sends a notification when it's done.\nPlus, you can point your camera at a messy shelf and ask for a list in Google Sheets.\nInstead of typing everything, you just say it, in over 70 languages, with replies now 30 percent faster.\nIt asks your permission before it sends an email.\nBut Google also says to watch it closely.\nThis is for people over 18, and some features may need setup or a subscription.\nSo start with a small job, not something you can't afford to get wrong.\nSo if you want 3 starter requests to try, just comment LIVE down below and I'll send them to you directly.",
+  "build": {
+   "mode": "faceless",
+   "style": "Micro-doc"
+  }
+ },
+ {
+  "n": 3,
+  "title": "Sam Altman asks the US government to police powerful AI",
+  "angle": "The ChatGPT boss asking for limits is something people will argue about",
+  "type": "news",
+  "seconds": 48,
+  "sources": [
+   {
+    "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
+    "outlet": "TechCrunch",
+    "tier": "B",
+    "date": "2026-12-23"
+   },
+   {
+    "url": "https://www.business-standard.com/technology/artificial-intelligence/sam-altman-dual-mandate-federal-ai-agency-models-humans-superintelligence-126122400149_1.html",
+    "outlet": "Business Standard",
+    "tier": "B",
+    "date": "2026-12-24"
+   },
+   {
+    "url": "https://openai.com/index/expanding-access-to-ai-with-chatgpt-ads/",
+    "outlet": "OpenAI",
+    "tier": "A",
+    "date": "2026-08-31"
+   }
+  ],
+  "quotes": [
+   "Models are now smarter than people in some important ways — https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
+   "requires the attention of the federal government — https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
+   "Eventually, we believe this agency will have to place limits on how smart AI can be relative to people — https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
+   "protecting people from serious harm that AI systems could cause and ensuring that people have broad access to the technology — https://www.business-standard.com/technology/artificial-intelligence/sam-altman-dual-mandate-federal-ai-agency-models-humans-superintelligence-126122400149_1.html",
+   "The proposed agency should also have the authority to inspect AI development at the companies it regulates. — https://www.business-standard.com/technology/artificial-intelligence/sam-altman-dual-mandate-federal-ai-agency-models-humans-superintelligence-126122400149_1.html",
+   "more than 1 billion weekly active users — https://openai.com/index/expanding-access-to-ai-with-chatgpt-ads/"
+  ],
+  "visual_ideas": [
+   "Real photo of a friend grabbing a phone before a risky message",
+   "Real photo of Sam Altman (licensed or official)",
+   "Altman's post on X, screen capture",
+   "US Capitol real photo",
+   "Counter to 1 billion",
+   "Two cards: protect from harm, keep access open",
+   "Business Standard line about inspections highlighted",
+   "Card: a proposal, not a law"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "He wants limits on how smart AI can be compared with people",
+   "who": "the friend who argues about AI taking over",
+   "proof_2s": "Altman's face with the words smarter than people from his post",
+   "try_today": "Read the proposal and decide who should write the rules"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
+    "shows": "report quoting the post"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://www.business-standard.com/technology/artificial-intelligence/sam-altman-dual-mandate-federal-ai-agency-models-humans-superintelligence-126122400149_1.html",
+    "shows": "the two goals and the inspection power"
+   }
+  ],
+  "pack": "A 4 point plain summary plus the full report",
+  "slot": "mid",
+  "automation": {
+   "needed": true,
+   "why": "The reel offers a plain summary",
+   "keyword": "RULES",
+   "comment_reply": "Sent! Check your DMs 📩",
+   "dm_prompt": "Hey! Here's what you asked for 👇",
+   "entry_button": "Send it to me",
+   "delivery_message": "Here you go 🏛️\n1. A new US agency only for the most advanced AI labs.\n2. Two goals: protect people and keep access open.\n3. Capability limits, safety cases and inspections.\n4. It is a proposal, not a law.\nFull report:",
+   "resource_url": "https://www.business-standard.com/technology/artificial-intelligence/sam-altman-dual-mandate-federal-ai-agency-models-humans-superintelligence-126122400149_1.html",
+   "link_label": "Read the report",
+   "link_checked": true
+  },
+  "script": "That friend who says, please stop me before I do something stupid.\nThe boss of ChatGPT just said something like that about the whole AI industry.\nSam Altman wants a new United States government agency to watch the most powerful AI.\nHe posted that models are now smarter than people in some important ways.\nHe runs the company behind ChatGPT, which OpenAI says has over 1 billion users every week.\nThe first job of this agency would be to protect people from serious harm.\nThe second would be to make sure people still get access to AI.\nNormally, a company asks the government to leave it alone.\nInstead, Altman wants it to set limits, and inspect how these systems are built.\nAnd the best part is the line about the future.\nHe says the agency may one day have to limit how smart AI can be compared to us.\nBut remember, this is a post, not a law, and it covers only a handful of top companies.\nSo when an AI boss asks for rules, watch who actually gets to write them.\nWant the plain summary of what he proposed?\nJust comment RULES down below and I'll send it to you directly.",
+  "build": {
+   "mode": "faceless",
+   "style": "Micro-doc"
+  }
+ },
+ {
+  "n": 4,
+  "title": "Get Google results without the AI answer box",
+  "angle": "A tiny free trick people will save, straight from Google's help page",
+  "type": "learning",
+  "seconds": 43,
+  "sources": [
+   {
+    "url": "https://support.google.com/websearch/answer/14901683?hl=en",
+    "outlet": "Google Search Help",
+    "tier": "A",
+    "date": "2026-12-24"
+   },
+   {
+    "url": "https://fortune.com/2026/12/16/what-is-the-google-ftc-1-billion-settlement-coppa-gemini-ai-mode-schools/",
+    "outlet": "Fortune",
+    "tier": "B",
+    "date": "2026-12-16"
+   }
+  ],
+  "quotes": [
+   "AI Overviews are a core Google Search feature, like knowledge panels . Features cannot be turned off. However, you can select the Web filter after you perform a search. — https://support.google.com/websearch/answer/14901683?hl=en",
+   "This filter displays only text-based links without features like AI Overviews. — https://support.google.com/websearch/answer/14901683?hl=en",
+   "Google has agreed to pay $1 billion to resolve Federal Trade Commission allegations — https://fortune.com/2026/12/16/what-is-the-google-ftc-1-billion-settlement-coppa-gemini-ai-mode-schools/",
+   "In the coming months, K-12 school administrators globally can choose a version of Search that does not have AI Overviews, AI Mode, or Lens — https://fortune.com/2026/12/16/what-is-the-google-ftc-1-billion-settlement-coppa-gemini-ai-mode-schools/"
+  ],
+  "visual_ideas": [
+   "Screen recording: a real search with a long AI Overview",
+   "Scroll showing the links pushed down",
+   "Tap More, then Web, with a ring on the tab",
+   "Same search as plain links, side by side",
+   "Google help page line: cannot be turned off",
+   "Fortune headline about the proposed settlement",
+   "Three step recap card"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "A links only view hiding in the tabs",
+   "who": "the friend who keeps complaining about AI answers",
+   "proof_2s": "The same search flipping from AI answer to plain links",
+   "try_today": "Free, works on the next search"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://www.google.com/search?q=how+to+remove+turmeric+stains",
+    "shows": "AI answer, then the Web filter giving plain links"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://support.google.com/websearch/answer/14901683?hl=en",
+    "shows": "Google's own instructions"
+   }
+  ],
+  "pack": "3 step setup for phone and laptop plus Google's help page",
+  "slot": "mid",
+  "automation": {
+   "needed": true,
+   "why": "The reel offers the steps",
+   "keyword": "LINKS",
+   "comment_reply": "Sent! Check your DMs 📩",
+   "dm_prompt": "Hey! Here's what you asked for 👇",
+   "entry_button": "Send it to me",
+   "delivery_message": "Here you go 🔗\n1. Search anything on Google.\n2. Look at the tabs under the search box.\n3. Tap Web (check under More if you don't see it).\nYou need to pick it after each search.\nGoogle's help page:",
+   "resource_url": "https://support.google.com/websearch/answer/14901683?hl=en",
+   "link_label": "Open Google's guide",
+   "link_checked": true
+  },
+  "script": "You search one simple thing, and a long answer box pushes the real websites down.\nGoogle has a way to show you just the links, and many people never tap it.\nIt's the Web filter.\nFirst, search anything on Google like you normally do.\nNext, look at the row of tabs under the search box.\nTap Web, and if you don't see it, check under More.\nInstead of an AI Overview, you get plain text links.\nAnd the best part is that it's free and takes just a tap or two.\nBut this is not an off switch.\nGoogle says AI Overviews are a core Search feature that can't be turned off.\nSo you pick the Web filter after each search.\nPlus, there is news for parents.\nIn a proposed 1 billion dollar settlement in the United States, Google says schools and parents will get search without AI for kids.\nThat part is coming in the next few months.\nSo if you want the steps saved for later, just comment LINKS down below and I'll send them to you directly.",
+  "build": {
+   "mode": "faceless",
+   "style": "Micro-doc"
+  }
+ }
+]
