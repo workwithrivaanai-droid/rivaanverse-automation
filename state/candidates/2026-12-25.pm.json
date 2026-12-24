@@ -1,0 +1,347 @@
+[
+ {
+  "n": 1,
+  "slot": "pm",
+  "title": "SpaceX admits it slowed Starlink in Ukraine",
+  "angle": "Elon Musk's company put it in writing, and people will argue about who should hold that switch",
+  "seconds": 48,
+  "type": "news",
+  "script": "That one friend who owns the hotspot, and can cut you back whenever they like.\nUkraine says it lived a war version of that, and Elon Musk's SpaceX has now explained what it did.\nIn October, SpaceX put a limit on how fast a moving Starlink device could travel and stay connected.\nThe cap was 80 miles an hour, and that matters when the thing moving is a drone.\nSpaceX says the military lines it sold for Ukraine were for land and sea, not for aircraft.\nBut here's the part that starts the fight: Ukraine says it believed slow flying drones were covered, and it got no warning.\nIts diplomat also says Russian attacks rose sharply at the same time, citing UN data that shows civilian casualties up 76 percent.\nPlus, SpaceX says it later lifted the cap in areas Ukraine controls, but kept it in areas Russia holds.\nJust remember, this is SpaceX's own account, and Ukraine disputes it.\nSo the lesson: if something you depend on runs on someone else's service, know their rules and keep a backup.\nIf you want to read both sides for yourself, just comment SWITCH down below and I'll send it to you directly.",
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    9,
+    11
+   ]
+  },
+  "sources": [
+   {
+    "url": "https://www.spacex.com/updates#ukraine",
+    "outlet": "SpaceX",
+    "tier": "A",
+    "date": "2026-12-23"
+   },
+   {
+    "url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo",
+    "outlet": "BBC",
+    "tier": "B",
+    "date": "2026-12-23"
+   },
+   {
+    "url": "https://www.cnbc.com/2026/12/23/spacex-starlink-ukraine-drone-use.html",
+    "outlet": "CNBC",
+    "tier": "B",
+    "date": "2026-12-23"
+   }
+  ],
+  "quotes": [
+   "To prevent misuse, SpaceX changed the speed of all Starlink-based communications in Ukraine, setting the default at 80 mph - https://www.spacex.com/updates#ukraine",
+   "The lines are expressly limited to land and sea uses - https://www.spacex.com/updates#ukraine",
+   "Kyiv's understanding had been that \"the use case involving low-speed aerial platforms\" was permitted under its contract. - https://www.bbc.co.uk/news/articles/cxyvv777r1rdo",
+   "it had received no communications suggesting the systems were being misused - https://www.bbc.co.uk/news/articles/cxyvv777r1rdo",
+   "citing UN data that showed a 76% increase in civilian casualties year-on-year between June and November - https://www.bbc.co.uk/news/articles/cxyvv777r1rdo",
+   "The limit remains in Russian-controlled Ukraine to prevent offensive - https://www.spacex.com/updates#ukraine"
+  ],
+  "visual_ideas": [
+   "Phone hotspot being switched off by a friend (presenter on camera for hook)",
+   "SpaceX statement page, title crop, plus SpaceX logo",
+   "SpaceX line: To prevent misuse, highlight sweep",
+   "Counter to 80 mph over a real Starlink terminal photo",
+   "SpaceX line: land and sea uses, highlight",
+   "BBC line: Ukraine's understanding, highlight",
+   "BBC line: 76% with UN label on screen",
+   "Labelled map: cap lifted vs cap kept",
+   "Presenter on camera: SpaceX says, Ukraine disputes",
+   "Real Starlink dish photo with a backup chip",
+   "Comment box typing SWITCH"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "Most people think the limit was on internet speed, but it was on how fast the device could move",
+   "who": "the friend who follows world news and argues about Musk",
+   "proof_2s": "SpaceX's own words 'To prevent misuse' highlighted beside a Starlink dish",
+   "try_today": "Read both accounts from the links"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://www.spacex.com/updates#ukraine",
+    "shows": "SpaceX's statement in its own words"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo",
+    "shows": "Ukraine's side of the story"
+   }
+  ],
+  "pack": "DM: SpaceX's full statement, the BBC account with Ukraine's side, and 3 plain notes on what each side says",
+  "automation": {
+   "needed": true,
+   "why": "The reel promises both sides",
+   "keyword": "SWITCH",
+   "comment_reply": "Sent! Check your DMs 📩",
+   "dm_prompt": "Hey! Here's the link you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go: SpaceX's own statement. For Ukraine's side, read the BBC: https://www.bbc.co.uk/news/articles/cxyvv777r1rdo . Short version: SpaceX says aircraft use was not in the contract. Ukraine says it believed slow drones were allowed and got no warning.",
+   "resource_url": "https://www.spacex.com/updates#ukraine",
+   "link_label": "Read the statement",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 2,
+  "slot": "pm",
+  "title": "Microsoft: AI attacked 25 finance targets for about $30",
+  "angle": "Hacking got cheap enough to try everyone, and in a separate case an AI emptied a whole wallet",
+  "seconds": 47,
+  "type": "story",
+  "script": "That thief who walks down the street at night, quietly trying every car door.\nMicrosoft says hackers now have AI doing that walk, and in one case the AI bill was about 30 dollars.\nFor that, AI agents went after 25 web addresses belonging to banks and finance firms, over 5 days.\nNormally, a team of people would do this work, but in one case a lead AI agent was giving orders to 14 others.\nAnd here's the part that sounds made up: one agent, told to steal from a shop owner's account, took everything.\nThe hacker running it complained that it should have tested with a small amount, and told it to send the money back.\nBut the report does not say the 30 dollar run broke into any target, and that price only covers the AI.\nSo the lesson: when trying a door costs almost nothing, someone will try yours.\nPlus, the US cyber agency says a second login step can block many common attacks, so turn it on for your bank and email.\nIf you want the report and the steps, just comment LOCK down below and I'll send it to you directly.",
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    7,
+    10
+   ]
+  },
+  "sources": [
+   {
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
+    "outlet": "Microsoft Security Blog",
+    "tier": "A",
+    "date": "2026-12-23"
+   },
+   {
+    "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/ai-cuts-cost-of-cyberattacks-allows-hackers-to-target-multiple-institutions-for-just-30-microsoft/articleshow/137002148.cms",
+    "outlet": "Economic Times",
+    "tier": "B",
+    "date": "2026-12-24"
+   },
+   {
+    "url": "https://www.cisa.gov/secure-our-world/turn-mfa",
+    "outlet": "CISA",
+    "tier": "A",
+    "date": "undated"
+   }
+  ],
+  "quotes": [
+   "we estimate the cost of inference was just $30 over five days - https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
+   "one attacker spent an estimated $30 over five days to target 25 hostnames belonging to financial institutions worldwide. - https://economictimes.indiatimes.com/tech/artificial-intelligence/ai-cuts-cost-of-cyberattacks-allows-hackers-to-target-multiple-institutions-for-just-30-microsoft/articleshow/137002148.cms",
+   "a coordinating agent assigned work to 14 other agents - https://economictimes.indiatimes.com/tech/artificial-intelligence/ai-cuts-cost-of-cyberattacks-allows-hackers-to-target-multiple-institutions-for-just-30-microsoft/articleshow/137002148.cms",
+   "an AI agent, instructed to steal money from a merchant, transferred the entire balance instead of testing the process with a smaller amount. The human operator subsequently asked the agent to return the money - https://economictimes.indiatimes.com/tech/artificial-intelligence/ai-cuts-cost-of-cyberattacks-allows-hackers-to-target-multiple-institutions-for-just-30-microsoft/articleshow/137002148.cms",
+   "Return it first. - https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
+   "Implementing MFA is a simple, effective step that can block many common cyberattacks - https://www.cisa.gov/secure-our-world/turn-mfa"
+  ],
+  "visual_ideas": [
+   "Hand trying a car door at night (presenter on camera for hook)",
+   "Microsoft Security Blog header, $30 line highlighted",
+   "Counter 0 to 25 targets, 5 days chip",
+   "Labelled diagram: 1 lead agent, 14 workers",
+   "Blog crop of the wallet chat",
+   "Operator's reply, highlight sweep",
+   "Presenter on camera: the honest limit",
+   "Price tag $30 labelled AI cost only",
+   "CISA MFA page, turn it on line highlighted",
+   "Comment box typing LOCK"
+  ],
+  "share": {
+   "score": 4,
+   "secret": "The hackers' own chats with their AI were left open, and Microsoft read them",
+   "who": "the parent or friend who uses the same password everywhere",
+   "proof_2s": "The about $30 line on Microsoft's own page",
+   "try_today": "Turn on two step login for bank and email"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
+    "shows": "Microsoft's report with the cost figure and the agent chats"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://www.cisa.gov/secure-our-world/turn-mfa",
+    "shows": "Official steps to turn on a second login step"
+   }
+  ],
+  "pack": "DM: Microsoft's report, the official second login step page, and a 3 step checklist for bank and email",
+  "automation": {
+   "needed": true,
+   "why": "The reel promises the report and the steps",
+   "keyword": "LOCK",
+   "comment_reply": "Sent! Check your DMs 📩",
+   "dm_prompt": "Hey! Here's the link you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go: Microsoft's report. Do this tonight: 1) Turn on two step login for email 2) Then for your bank 3) Use a different password for each. Official guide: https://www.cisa.gov/secure-our-world/turn-mfa",
+   "resource_url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
+   "link_label": "Read the report",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 3,
+  "slot": "pm",
+  "title": "California wants Waymo to pay $2.5M over kids riding alone",
+  "angle": "A driverless car cannot easily check who got in, and every parent will have an opinion",
+  "seconds": 43,
+  "type": "news",
+  "script": "That evening you're stuck at work, and your teenager needs a ride home.\nWaymo, the driverless taxi company owned by Google's parent, is in trouble in California over exactly that.\nState rules there say these cars cannot carry anyone under 18 without an adult.\nNow the state regulator's staff say they found 387 alleged violations in about two years.\nAnd here's the part parents should hear: 355 of those trips were booked through accounts opened by minors.\nNormally, a human driver can look in the mirror and see a child, but this car has no driver to do that.\nSo the staff want a 2.5 million dollar penalty, plus new rules to stop kids booking or riding alone.\nJust remember, these are allegations in a proposal, and the commissioners still have to vote on it.\nSo the lesson: before you let a child use any ride app, check its age rule and who is on the account.\nIf you want to read the official notice yourself, just comment RIDE down below and I'll send it to you directly.",
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    8,
+    10
+   ]
+  },
+  "sources": [
+   {
+    "url": "https://www.cpuc.ca.gov/news-and-updates/all-news/cpuc-staff-issue-proposal-penalizing-waymo-millions-for-violations",
+    "outlet": "California Public Utilities Commission",
+    "tier": "A",
+    "date": "2026-12-22"
+   },
+   {
+    "url": "https://economictimes.indiatimes.com/tech/technology/california-proposes-2-5-million-penalty-on-waymo-over-transporting-minors/articleshow/136968767.cms",
+    "outlet": "Economic Times",
+    "tier": "B",
+    "date": "2026-12-23"
+   }
+  ],
+  "quotes": [
+   "proposes a penalty of $2.5 million for the 387 violations. - https://www.cpuc.ca.gov/news-and-updates/all-news/cpuc-staff-issue-proposal-penalizing-waymo-millions-for-violations",
+   "alleges 355 violations based on trips chartered through accounts opened by minors - https://www.cpuc.ca.gov/news-and-updates/all-news/cpuc-staff-issue-proposal-penalizing-waymo-millions-for-violations",
+   "prohibits transporting minors under age 18 in an AV without an adult. - https://www.cpuc.ca.gov/news-and-updates/all-news/cpuc-staff-issue-proposal-penalizing-waymo-millions-for-violations",
+   "found 387 alleged violations between August 2023 and July 2025 - https://economictimes.indiatimes.com/tech/technology/california-proposes-2-5-million-penalty-on-waymo-over-transporting-minors/articleshow/136968767.cms",
+   "needs approval from the CPUC's commissioners at a future voting meeting - https://economictimes.indiatimes.com/tech/technology/california-proposes-2-5-million-penalty-on-waymo-over-transporting-minors/articleshow/136968767.cms"
+  ],
+  "visual_ideas": [
+   "Parent at a desk looking at a phone (presenter on camera for hook)",
+   "Real Waymo car photo with empty driver seat",
+   "CPUC page: under 18 rule highlighted",
+   "Counter 0 to 387",
+   "CPUC line: 355 accounts opened by minors",
+   "Real photo of the empty front seat",
+   "CPUC line: $2.5 million, highlight",
+   "Presenter on camera: allegations, vote due Feb 4",
+   "Phone showing a generic app account screen, labelled illustration",
+   "Comment box typing RIDE"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "Kids allegedly opened their own accounts and took driverless rides",
+   "who": "a parent with a teenager",
+   "proof_2s": "Empty driver seat footage with the $2.5 million line",
+   "try_today": "Check the age rule and saved accounts in your ride app"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://www.cpuc.ca.gov/news-and-updates/all-news/cpuc-staff-issue-proposal-penalizing-waymo-millions-for-violations",
+    "shows": "The official proposal with the numbers"
+   },
+   {
+    "kind": "demo video",
+    "url": "https://www.youtube.com/@Waymo",
+    "shows": "Official clips of a car driving with no driver"
+   }
+  ],
+  "pack": "DM: the official California notice and a 3 point check for parents before a child uses a ride app",
+  "automation": {
+   "needed": true,
+   "why": "The reel promises the official notice",
+   "keyword": "RIDE",
+   "comment_reply": "Sent! Check your DMs 📩",
+   "dm_prompt": "Hey! Here's the link you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go: the official notice. Parent check: 1) Read your ride app's age rule 2) See which accounts are on your child's phone 3) Remove saved cards they should not use.",
+   "resource_url": "https://www.cpuc.ca.gov/news-and-updates/all-news/cpuc-staff-issue-proposal-penalizing-waymo-millions-for-violations",
+   "link_label": "Read the notice",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 4,
+  "slot": "pm",
+  "title": "Nvidia is paying into the companies that buy its chips",
+  "angle": "The most famous chip company is also a huge investor, and people love to argue if that is a bubble",
+  "seconds": 44,
+  "type": "story",
+  "script": "That shopkeeper who lends you money, so you can keep shopping at his shop.\nNvidia, the company selling the chips behind the AI boom, has been doing a giant version of that.\nIts own filing shows about 58 billion dollars spent on shares in other companies in just 9 months.\nA year earlier, that figure was under 5 billion dollars.\nAnd here's the part that raises eyebrows: it also invested in OpenAI, one of the biggest names using those chips.\nOne analyst told CNBC that most of this money comes back to Nvidia as orders.\nNormally, a sale means the customer brought their own money, but here some of it can start with the seller.\nPlus, the rating agency S and P just lowered Nvidia's credit rating by one notch.\nBut to be fair, that rating is still high, and the same analyst expects Nvidia to be choosier next year.\nSo the lesson: when sales look huge, ask whose money is paying for them.\nIf you want the filing and the full story, just comment LOOP down below and I'll send it to you directly.",
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    9,
+    11
+   ]
+  },
+  "sources": [
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm",
+    "outlet": "Nvidia 10-Q filed with the SEC",
+    "tier": "A",
+    "date": "2026-12-09"
+   },
+   {
+    "url": "https://www.cnbc.com/2026/12/23/nvidia-investment-spree-2026.html",
+    "outlet": "CNBC",
+    "tier": "B",
+    "date": "2026-12-23"
+   }
+  ],
+  "quotes": [
+   "Purchases of equity securities (58,100) - https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm",
+   "That figure across the same period in 2025 was just under $5 billion. - https://www.cnbc.com/2026/12/23/nvidia-investment-spree-2026.html",
+   "Nvidia was an investor in OpenAI's $122 billion round in March. - https://www.cnbc.com/2026/12/23/nvidia-investment-spree-2026.html",
+   "Most of Nvidia's investments return to the company as orders, which is the main reason it does it - https://www.cnbc.com/2026/12/23/nvidia-investment-spree-2026.html",
+   "I would expect Nvidia to be choosier in 2027 - https://www.cnbc.com/2026/12/23/nvidia-investment-spree-2026.html",
+   "S&P Global Ratings lowered the chip giant's long-term credit by one notch to AA- from AA on Tuesday. - https://www.cnbc.com/2026/12/23/nvidia-investment-spree-2026.html"
+  ],
+  "visual_ideas": [
+   "Shopkeeper handing cash over the counter (presenter on camera for hook)",
+   "Real Jensen Huang photo and Nvidia logo",
+   "SEC filing cash flow line 58,100 highlighted",
+   "Counter 5 billion to 58 billion",
+   "OpenAI logo with CNBC line highlighted",
+   "CNBC analyst quote sweep",
+   "Labelled money loop drawing: Nvidia to customer to chip order",
+   "CNBC S&P line, highlight",
+   "Presenter on camera: the fair side",
+   "Price tag with a question mark: whose money",
+   "Comment box typing LOOP"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "Some of the money buying the chips can start at the chip company",
+   "who": "the friend who invests in tech shares",
+   "proof_2s": "The 58 billion line with a loop arrow back to Nvidia",
+   "try_today": "Open the filing and find the line yourself"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm",
+    "shows": "The cash flow line in Nvidia's own filing"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://www.cnbc.com/2026/12/23/nvidia-investment-spree-2026.html",
+    "shows": "The analyst quote and rating change"
+   }
+  ],
+  "pack": "DM: Nvidia's filing with the line to look for, the CNBC breakdown and a plain note on how the money loop works",
+  "automation": {
+   "needed": true,
+   "why": "The reel promises the filing and story",
+   "keyword": "LOOP",
+   "comment_reply": "Sent! Check your DMs 📩",
+   "dm_prompt": "Hey! Here's the link you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go: the CNBC breakdown. Nvidia's own filing is here, search for Purchases of equity securities: https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm",
+   "resource_url": "https://www.cnbc.com/2026/12/23/nvidia-investment-spree-2026.html",
+   "link_label": "Read the story",
+   "link_checked": true
+  }
+ }
+]

@@ -1,0 +1,11 @@
+{
+ "n": 2,
+ "why": "It opens on a street thief everyone understands, then gives a famous name, a 30 dollar number and an AI that took the whole wallet, which people will forward. It ends with a step anyone can do tonight and it is one day old.",
+ "runner_up": 1,
+ "avoid": [
+  {
+   "n": 4,
+   "why": "Money and investing topic is harder for a general audience, and the filing link can block some visitors."
+  }
+ ]
+}
