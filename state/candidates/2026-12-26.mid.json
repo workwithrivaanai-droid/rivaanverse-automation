@@ -1,0 +1,328 @@
+[
+ {
+  "n": 1,
+  "slot": "mid",
+  "build": {
+   "mode": "faceless",
+   "style": "Micro-doc"
+  },
+  "title": "WhatsApp is adding a lock for quantum computers",
+  "angle": "Someone can save your encrypted messages today and try to open them years later",
+  "seconds": 48,
+  "type": "news",
+  "script": "That sibling who grabs your locked diary now, hoping to find the key years later.\nHackers can do that with messages, and WhatsApp is adding a new lock against it.\nIt's called store now, decrypt later: copy the scrambled data today, and open it when computers get stronger.\nThe worry is quantum computers, which might one day break today's locks.\nSo Meta says WhatsApp has started adding quantum resistant protection to its end to end encryption.\nIt starts with one to one chats on phones and the web, on an app used by more than 3 billion people.\nAnd the best part is, you don't need to switch anything on.\nInstead of replacing the old lock, it adds a second one, so an attacker has to beat both.\nNow the catch.\nUS security agencies say this is not an immediate, widespread threat, and more of WhatsApp gets covered in 2027.\nPlus, no lock helps if someone is holding your open phone.\nSo keep your screen lock on, because the strongest encryption stops at your own hands.\nSo if you want the simple explainer and Meta's post, just comment QUANTUM down below and I'll send it to you.",
+  "sources": [
+   {
+    "url": "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/",
+    "outlet": "Engineering at Meta",
+    "tier": "A",
+    "date": "2026-12-21"
+   },
+   {
+    "url": "https://www.macrumors.com/2026/12/24/whatsapp-rolls-out-quantum-resistant-encryption/",
+    "outlet": "MacRumors",
+    "tier": "B",
+    "date": "2026-12-24"
+   },
+   {
+    "url": "https://techcrunch.com/2025/05/01/whatsapp-now-has-more-than-3-billion-users/",
+    "outlet": "TechCrunch",
+    "tier": "B",
+    "date": "2025-05-01"
+   }
+  ],
+  "quotes": [
+   "We've also begun rolling out hybrid post-quantum protection in WhatsApp's end-to-end encryption, starting with one-to-one messages on mobile and web, with more surfaces and platforms to follow in the first half of 2027. — https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/",
+   "an attacker can collect encrypted traffic today and try to decrypt it later, in an attack known as a store now, decrypt later (SNDL) attack. — https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/",
+   "do not present an immediate and widespread threat to that cryptography. (ONCD, NSA and CISA, as quoted by Meta) — https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/",
+   "A reviewed hybrid combines classical and post-quantum algorithms so protection can survive while at least one component remains secure against the attacker. — https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/",
+   "don't need to do anything to switch it on — https://www.macrumors.com/2026/12/24/whatsapp-rolls-out-quantum-resistant-encryption/",
+   "WhatsApp now has more than 3 billion people using it every month — https://techcrunch.com/2025/05/01/whatsapp-now-has-more-than-3-billion-users/"
+  ],
+  "visual_ideas": [
+   "A real locked diary or padlock, then a WhatsApp chat screen",
+   "Meta engineering post headline, highlight 'store now, decrypt later'",
+   "Real photo of a quantum computer (public lab or company photo, credited)",
+   "WhatsApp encryption notice inside a chat, zoom on the lock",
+   "Counter to 3 billion over the WhatsApp logo",
+   "Two padlocks stacking: old lock plus new lock",
+   "Agencies quote highlighted on the Meta page",
+   "Phone screen lock setting being turned on"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "Most WhatsApp users do not know messages can be stored now and attacked later",
+   "who": "the friend who sends everything on WhatsApp",
+   "proof_2s": "A WhatsApp chat with the encryption lock, a second padlock snapping onto it",
+   "try_today": "Nothing to switch on; check that your screen lock is on"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/",
+    "shows": "Meta's own post naming the WhatsApp rollout"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://www.macrumors.com/2026/12/24/whatsapp-rolls-out-quantum-resistant-encryption/",
+    "shows": "Coverage saying users do nothing to switch it on"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://web.whatsapp.com/",
+    "shows": "The user's own WhatsApp encryption notice, with a test chat only"
+   }
+  ],
+  "pack": "Short explainer: what store now decrypt later means, what is covered today, what comes in 2027, 3 settings to check, plus Meta's post",
+  "automation": {
+   "needed": true,
+   "why": "The reel promises an explainer and the primary source",
+   "keyword": "QUANTUM",
+   "comment_reply": "Sent! Check your DMs 📩",
+   "dm_prompt": "Hey! Here's the guide you asked for 👇",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:\n1. Nothing to switch on\n2. It starts with one to one chats on phone and web\n3. More is due in the first half of 2027\n4. Keep your screen lock on\nMeta's full post:",
+   "resource_url": "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/",
+   "link_label": "Read Meta's post",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 2,
+  "slot": "mid",
+  "build": {
+   "mode": "faceless",
+   "style": "Micro-doc"
+  },
+  "title": "AI hackers are trying the forgotten back door",
+  "angle": "Cloudflare's emergency response calls jumped 3,000 percent, and the weak spot is the stuff people forget",
+  "seconds": 47,
+  "type": "news",
+  "script": "That back door you forget to lock, while you check the front one twice.\nAI hackers hunt for exactly that, and Cloudflare says its emergency calls jumped 3,000 percent since December 1.\nCloudflare protects websites, and it says attackers now use AI agents to run their break ins faster.\nInstead of hammering the live website, they go looking for the test copies that teams forget online.\nThose copies can hold real code, real passwords and copies of real customer data.\nHere's what makes it scary.\nWhen a page shows an error message, the AI reads it like a hint, changes its request and tries again.\nIn one case, a single stolen key that could only read let attackers pull 28 gigabytes in about 10 hours.\nNow, remember these numbers come from Cloudflare's own team, and Cloudflare also sells protection.\nBut the lesson is free.\nIf you ever built an app or a website, delete your old test links or put a login on them.\nPlus, never reuse a password, because stolen ones are being tried in bulk.\nSo if you want the checklist and the full report, just comment BACKDOOR down below and I'll send it to you.",
+  "sources": [
+   {
+    "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+    "outlet": "Cloudflare Blog",
+    "tier": "A",
+    "date": "2026-12-22"
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
+    "outlet": "TechCrunch",
+    "tier": "B",
+    "date": "2026-12-23"
+   }
+  ],
+  "quotes": [
+   "Our REACT Incident Response Unit has seen a 3,000% increase in incident response calls since December 1. — https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+   "Attackers are targeting domains, subdomains, and IP ranges that lack edge defenses. These are almost always non-production environments — https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+   "Yet they frequently contain production code, credentials, or cloned data. — https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+   "Agents use each status update, debug message, and error as a map to effortlessly adapt their payloads. — https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+   "In one case, we observed a single read-only token exfiltrate more than 28 GB of data in roughly 10 hours. — https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/"
+  ],
+  "visual_ideas": [
+   "A real back door left open",
+   "Cloudflare post headline with 3,000% highlighted, counter up",
+   "A browser address bar with a made up test dot example dot com link",
+   "The post's error message loop diagram, zoom on each retry",
+   "Counter to 28 GB with a 10 hour clock",
+   "Cloudflare's own name circled for the caveat",
+   "Checklist card: delete old test links, add a login, unique passwords"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "AI attackers go for forgotten test sites, not the front page",
+   "who": "the friend who builds apps with AI and leaves preview links online",
+   "proof_2s": "The real attack log from the report scrolling, with 3,000% on top",
+   "try_today": "Delete one old test link and change one reused password"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+    "shows": "Real anonymized attack timeline and request logs"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
+    "shows": "News coverage of the 3,000 percent figure"
+   }
+  ],
+  "pack": "A 5 point checklist for test sites and passwords, plus Cloudflare's full report",
+  "automation": {
+   "needed": true,
+   "why": "The reel promises a checklist and the report",
+   "keyword": "BACKDOOR",
+   "comment_reply": "Sent! Check your DMs 📩",
+   "dm_prompt": "Hey! Here's the guide you asked for 👇",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:\n1. List every test or preview link you own\n2. Delete the old ones\n3. Put a login on the rest\n4. Hide detailed error messages\n5. Use a different password everywhere\nFull report:",
+   "resource_url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+   "link_label": "Read the report",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 3,
+  "slot": "mid",
+  "build": {
+   "mode": "faceless",
+   "style": "Micro-doc"
+  },
+  "title": "Selling or gifting your old phone? Do this first",
+  "angle": "Christmas new phones mean old phones get sold or handed down, often the wrong way",
+  "seconds": 45,
+  "type": "learning",
+  "script": "Giving away your old iPhone or Android after Christmas? Do these 4 things first.\nThe first is a backup, so your photos and chats move with you instead of vanishing.\nThe second is your account.\nOn iPhone, unpair your Apple Watch if you have one, then sign out of your Apple Account.\nOn Android, make sure you know the Google password on that phone before you reset it.\nAnd if you changed that password recently, Google says to wait 24 hours.\nThe third is the wipe.\nOn iPhone, open Settings, General, Transfer or Reset, then tap Erase All Content and Settings.\nIf your iPhone uses an eSIM, choose to erase that too.\nOn Android, run a factory reset.\nThe fourth is your SIM card, so take it out before the phone leaves your hands.\nPlus, here's the part most people miss.\nDon't delete photos one by one while you're still signed in to iCloud.\nApple says that removes them from iCloud as well.\nSo if you want this checklist with both official guides, just comment WIPE down below and I'll send it to you.",
+  "sources": [
+   {
+    "url": "https://support.apple.com/en-us/109511",
+    "outlet": "Apple Support",
+    "tier": "A",
+    "date": "2026-12-25"
+   },
+   {
+    "url": "https://support.google.com/android/answer/6088915",
+    "outlet": "Google Android Help",
+    "tier": "A",
+    "date": "2026-12-25"
+   }
+  ],
+  "quotes": [
+   "When you're signed in to iCloud with your Apple Account, manually deleting items permanently removes them. — https://support.apple.com/en-us/109511",
+   "If you sell a device that uses eSIM, choose the option to erase the device and the eSIM profile. — https://support.apple.com/en-us/109511",
+   "A factory reset erases all your data from your phone. — https://support.google.com/android/answer/6088915",
+   "If you recently reset your Google Account password, wait 24 hours before you perform a factory reset. — https://support.google.com/android/answer/6088915",
+   "Be sure that you know the password for the Google Account on the phone. — https://support.google.com/android/answer/6088915"
+  ],
+  "visual_ideas": [
+   "A real drawer with old phones",
+   "Screen recording of the iPhone backup screen",
+   "Apple Account sign out screen",
+   "Android accounts screen, email blurred",
+   "24 hour clock beside the Google help line",
+   "Screen recording of Erase All Content and Settings, stopping before confirm",
+   "SIM tray opening",
+   "Apple's warning line highlighted",
+   "4 item checklist ticking"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "Deleting photos by hand while signed in also removes them from iCloud",
+   "who": "the family member who just got a new phone for Christmas",
+   "proof_2s": "The Erase All Content and Settings button on a real phone",
+   "try_today": "Free, uses only the phone's own settings"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://support.apple.com/en-us/109511",
+    "shows": "Apple's official steps"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://support.google.com/android/answer/6088915",
+    "shows": "Google's official factory reset steps"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://support.apple.com/en-us/109511",
+    "shows": "The user records their own iPhone settings screens, never confirming the erase"
+   }
+  ],
+  "pack": "One page checklist for iPhone and Android plus both official guides",
+  "automation": {
+   "needed": true,
+   "why": "The reel promises the checklist and official guides",
+   "keyword": "WIPE",
+   "comment_reply": "Sent! Check your DMs 📩",
+   "dm_prompt": "Hey! Here's the guide you asked for 👇",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:\n1. Back up\n2. Unpair watch and sign out, or note your Google password\n3. Erase or factory reset\n4. Remove SIM and eSIM\nAndroid guide: https://support.google.com/android/answer/6088915\niPhone guide:",
+   "resource_url": "https://support.apple.com/en-us/109511",
+   "link_label": "Open Apple's guide",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 4,
+  "slot": "mid",
+  "build": {
+   "mode": "faceless",
+   "style": "Micro-doc"
+  },
+  "title": "Google's free password leak check",
+  "angle": "One free check shows which saved passwords are exposed, weak or reused",
+  "seconds": 44,
+  "type": "tool",
+  "script": "Google has a free check that shows if your saved passwords are already exposed online.\nIt's called Password Checkup, and it takes a few taps.\nThis matters because one stolen collection, indexed by Have I Been Pwned, held 1.3 billion unique passwords.\nYou just open passwords.google.com in your browser.\nThen tap Go to Password Checkup, then Check passwords, and sign in if it asks.\nIt sorts your problems into three kinds.\nThe first is exposed, which means that password has been published online, so change it now.\nThe second is reused, where one leak can open several of your accounts.\nThe third is weak, like a single word or an easy keyboard pattern.\nAnd the best part is, Google can also alert you when it finds a saved password online.\nPlus, it lives inside Chrome too, under Google Password Manager.\nJust know it only checks passwords saved in your Google account, not the ones in your head.\nSo fix your email password first, because it can reset almost everything else.\nSo if you want the link and a quick fix list, just comment PASSWORD down below and I'll send it to you.",
+  "sources": [
+   {
+    "url": "https://support.google.com/accounts/answer/9457609",
+    "outlet": "Google Account Help",
+    "tier": "A",
+    "date": "2026-12-25"
+   },
+   {
+    "url": "https://www.troyhunt.com/2-billion-email-addresses-were-exposed-and-we-indexed-them-all-in-have-i-been-pwned/",
+    "outlet": "Troy Hunt (founder of Have I Been Pwned)",
+    "tier": "A",
+    "date": "2025-11-05"
+   }
+  ],
+  "quotes": [
+   "You can check if passwords in your Google Account are: Exposed, Weak, Used in multiple accounts — https://support.google.com/accounts/answer/9457609",
+   "Compromised passwords and username combinations are unsafe because they've been published online. — https://support.google.com/accounts/answer/9457609",
+   "Passwords with obvious phrases, simple keyboard patterns, and single words can be easily guessed. — https://support.google.com/accounts/answer/9457609",
+   "Google can notify you when we find any of your saved passwords online. — https://support.google.com/accounts/answer/9457609",
+   "1.3 billion unique passwords, 625 million of which we'd never seen before either. — https://www.troyhunt.com/2-billion-email-addresses-were-exposed-and-we-indexed-them-all-in-have-i-been-pwned/"
+  ],
+  "visual_ideas": [
+   "Password Checkup result screen from a test account, red exposed count",
+   "Troy Hunt post with 1.3 billion highlighted",
+   "Typing passwords.google.com",
+   "Cursor clicking Check passwords",
+   "Three result cards: exposed, reused, weak",
+   "Password alerts toggle",
+   "Chrome menu to Google Password Manager",
+   "Email account at the centre with other app logos hanging from it"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "A leak check is already built into the Google account",
+   "who": "the friend who uses one password everywhere",
+   "proof_2s": "A real Checkup result showing exposed passwords (test account)",
+   "try_today": "Free, one link, works with a Google account"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://passwords.google.com/",
+    "shows": "Password Checkup running on a test account with dummy passwords"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://support.google.com/accounts/answer/9457609",
+    "shows": "Google's official steps"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://www.troyhunt.com/2-billion-email-addresses-were-exposed-and-we-indexed-them-all-in-have-i-been-pwned/",
+    "shows": "The 1.3 billion passwords figure"
+   }
+  ],
+  "pack": "The checkup link, the 3 result types and what to fix first",
+  "automation": {
+   "needed": true,
+   "why": "The reel promises the link and a fix list",
+   "keyword": "PASSWORD",
+   "comment_reply": "Sent! Check your DMs 📩",
+   "dm_prompt": "Hey! Here's the guide you asked for 👇",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:\n1. Open passwords.google.com and run Check passwords\n2. Change exposed ones first, email before anything\n3. Then fix reused and weak ones\n4. Turn on password alerts\nGoogle's guide:",
+   "resource_url": "https://support.google.com/accounts/answer/9457609",
+   "link_label": "Open Google's guide",
+   "link_checked": true
+  }
+ }
+]
