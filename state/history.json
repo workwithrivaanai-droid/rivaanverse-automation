@@ -307,5 +307,24 @@
    "words_per_s_final": 3.99
   },
   "keyword": "FILM"
+ },
+ {
+  "date": "2026-12-27",
+  "story": "Meta Muse Video 2: a happy customer video may not be a person",
+  "type": "news",
+  "slot": "am",
+  "mode": "key_moments",
+  "sources": [
+   "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+   "https://www.404media.co/meta-has-created-a-circular-dead-internet-of-ai-advertising-hell/"
+  ],
+  "duration_s": 50.6,
+  "pace": {
+   "words": 202,
+   "words_per_s_raw": 3.68,
+   "words_per_s_final": 4.05,
+   "pauses_gt_0.35s": 2
+  },
+  "keyword": "REVIEW"
  }
 ]
