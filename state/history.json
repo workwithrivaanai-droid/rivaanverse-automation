@@ -326,5 +326,26 @@
    "pauses_gt_0.35s": 2
   },
   "keyword": "REVIEW"
+ },
+ {
+  "date": "2026-12-27",
+  "story": "The Sam Altman movie Amazon let go",
+  "type": "story",
+  "slot": "pm",
+  "mode": "key_moments",
+  "sources": [
+   "https://www.neonrated.com/film/artificial",
+   "https://www.clickondetroit.com/entertainment/2026/12/22/in-artificial-garfield-and-guadagnino-find-the-human-story-behind-the-rise-of-an-ai-giant/",
+   "https://www.hollywoodreporter.com/movies/movie-news/amazon-dropped-artificial-movie-after-ceo-andy-jassy-watched-1236783662/",
+   "https://variety.com/2026/film/global/luca-guadagnino-sam-altman-movie-artificial-dropped-amazon-1236785830/"
+  ],
+  "duration_s": 53.4,
+  "pace": {
+   "words": 215,
+   "words_per_s_raw": 3.72,
+   "words_per_s_final": 4.09,
+   "pauses_gt_0.35s": 2
+  },
+  "keyword": "ALTMAN"
  }
 ]
