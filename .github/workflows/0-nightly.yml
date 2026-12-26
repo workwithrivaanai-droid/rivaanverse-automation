@@ -1,0 +1,46 @@
+# NIGHTLY (2026-12-27): at 1 AM IST the autopilot writes the scripts for today's 2 reels (7 AM news, 7 PM story), takes Claude's own
+# pick and starts "2. Build reel" for each. Nothing to tap in Telegram: it only gets updates (picks, limits, failures, previews).
+name: "0. Nightly autopilot (1 AM)"
+
+on:
+  schedule:
+    # GitHub starts scheduled runs 30-60 min late, so the first ones start before 1 AM and wait. The later ones are backups and
+    # continue after a Claude limit; a run with nothing left to do ends in seconds.
+    - cron: "20,50 18 * * *"   # 23:50, 00:20 IST
+    - cron: "30 19 * * *"      # 01:00 IST
+    - cron: "10 20-23 * * *"   # 01:40 to 04:40 IST
+    - cron: "10 0-11 * * *"    # 05:40 to 16:40 IST
+  workflow_dispatch: {}
+
+concurrency: { group: nightly, cancel-in-progress: false }
+
+jobs:
+  nightly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    permissions: { contents: write, actions: write }
+    env:
+      TZ: Asia/Kolkata
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      PRIVATE_SKILL_BUNDLE: ${{ secrets.PRIVATE_SKILL_BUNDLE }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      GH_TOKEN: ${{ github.token }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - run: echo "JOB_DEADLINE=$(( $(date +%s) + 340*60 ))" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: npm install -g @anthropic-ai/claude-code && pip install requests
+      - id: auto
+        name: Write the scripts, pick one per reel, start the builds
+        run: python3 pipeline/auto.py nightly
+      - name: Tell Telegram when the night run itself broke
+        if: failure() && steps.auto.outcome != 'failure'
+        run: |
+          curl -sS -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
+            --form-string "text=❌ The night run could not start properly. The next backup run tries again within about an hour. ${RUN_URL}"

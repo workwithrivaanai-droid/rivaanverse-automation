@@ -5,7 +5,7 @@
 # moments (<post date>.pm.json). 1-scripts.yml runs this once per slot. <post date> = tomorrow when run from noon on, else today (a manual morning run posts as soon as built).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-if [ "$(date +%-H)" -ge 12 ]; then DAY="$(date -d tomorrow +%F)"; else DAY="$(date +%F)"; fi   # the POST date
+if [ -n "${REEL_DAY:-}" ]; then DAY="$REEL_DAY"; elif [ "$(date +%-H)" -ge 12 ]; then DAY="$(date -d tomorrow +%F)"; else DAY="$(date +%F)"; fi   # the POST date
 mkdir -p "$ROOT/state/candidates" "$ROOT/logs" "$HOME/.claude/skills"
 rm -rf "$HOME/.claude/skills/rivaan-reel"; cp -r "$ROOT/skill" "$HOME/.claude/skills/rivaan-reel"
 # Private references (brand rules, creator playbook): unpacked from a secret, never committed.
@@ -58,9 +58,15 @@ $BRIEF
 ${OTHERS:+These stories are already offered for the other reels of $DAY; write DIFFERENT stories (no repeats of these topics): $OTHERS}
 ${REEL_TOPIC:+MANDATORY TOPIC (overrides the topic filter, the 48 h freshness rule and any default story picks above): the user chose this topic: [$REEL_TOPIC]. ALL 4 options must be about exactly this topic, as 4 different angles on it. First web-search the topic as written (it is often a brand-new launch or news story, e.g. a product name you may not know yet: search it together with AI/tech company names before deciding what it means). Do NOT replace it with Claude Code or any other story. If after searching you truly cannot find what it refers to, still write all 4 options on your best-supported reading of it and say so in the notes of each option.}
 ${AVOID:+The user did not like these options offered earlier for $DAY; write 4 DIFFERENT stories (no repeats of these): $AVOID}"
+if [ "${AUTO:-}" = 1 ]; then PROMPT="$PROMPT
+AUTOMATIC NIGHT RUN (2026-12-27): nobody picks on Telegram any more. The option you name in the .pick.json file is built and
+posted today without a human reading the script first, so the .pick.json file is REQUIRED. Pick only an option whose every claim
+is backed by its sources and whose resource link opens. This run happens at night, so 'today' is the post date itself."; fi
 cd "$ROOT"
-claude -p "$PROMPT" --dangerously-skip-permissions --max-turns 200 --output-format text \
-  | tee "$ROOT/logs/$DAY$SUF-scripts.md" || echo "claude exited with an error" >&2
+CODE=0
+printf '%s' "$PROMPT" | python3 "$ROOT/pipeline/claude_run.py" --label "the $LABEL scripts for $DAY" --log "$ROOT/logs/$DAY$SUF-scripts.md" --max-turns 200 || CODE=$?
+if [ "$CODE" = 75 ]; then echo "Claude limit: starting again after the reset"; exit 75; fi
+[ "$CODE" = 0 ] || echo "claude exited with an error" >&2
 python3 "$ROOT/pipeline/scrub.py" "$OUT" "$ROOT/logs/$DAY$SUF-scripts.md"
 # The slot and build mode travel with each option to the build (it schedules by "slot"); fill them in if Claude left them out.
 python3 - "$OUT" "$SLOT" <<'PY' || true
@@ -81,8 +87,9 @@ tg() { curl -sS --retry 5 --retry-delay 3 --retry-all-errors --connect-timeout 1
 [ -z "${TELEGRAM_BOT_TOKEN:-}" ] && { echo "no telegram token; options saved to $OUT"; exit 0; }
 
 # 2 or 3 well-sourced scripts are fine (2026-12-22): the prompt tells Claude to write fewer rather than pad.
-if ! python3 -c "import json,sys;d=json.load(open('$OUT'));assert 2<=len(d)<=4 and [o['n'] for o in d]==list(range(1,len(d)+1))" 2>/dev/null; then
-  tg sendMessage --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
+MIN=2; [ "${AUTO:-}" = 1 ] && MIN=1
+if ! python3 -c "import json,sys;d=json.load(open('$OUT'));assert $MIN<=len(d)<=4 and [o['n'] for o in d]==list(range(1,len(d)+1))" 2>/dev/null; then
+  [ "${AUTO:-}" = 1 ] || tg sendMessage --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
     --form-string "text=The $LABEL scripts for $DAY could not be written. Log: ${GITHUB_SERVER_URL:-}/${GITHUB_REPOSITORY:-}/actions/runs/${GITHUB_RUN_ID:-}"
   exit 1
 fi
@@ -125,6 +132,9 @@ for o in opts:
     print(json.dumps(f"{LABEL} [{o['n']}] {o['title']} ({o.get('type','?')})\nAngle: {o['angle']}\n~{o.get('seconds','?')} s\n{share}\n{auto}\nDM pack: {o.get('pack','?')}\n\n{o['script']}\n\nReal footage:\n{foot}\n\nSources:\n{src}"[:4000]))
 json.dump(opts, open(sys.argv[1], "w"), ensure_ascii=False, indent=1)  # keep link_checked for the build step
 PY
+if [ "${AUTO:-}" = 1 ]; then   # links are checked above; auto.py picks and reports
+  rm -f "$ROOT/state/candidates/.msgs"; python3 "$ROOT/pipeline/scrub.py" "${OUT%.json}.pick.json" || true; exit 0
+fi
 while IFS= read -r line; do
   tg sendMessage --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "text=$(python3 -c "import json,sys;print(json.loads(sys.argv[1]))" "$line")" \
     --form-string "disable_web_page_preview=true"

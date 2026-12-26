@@ -1,12 +1,10 @@
 # EVENING (2026-12-19): Claude researches the day's news and writes 4 script options for EACH of TOMORROW's three reels
 # (2026-12-20: 7 AM news, 12 PM faceless, 7 PM story), then sends each set to Telegram with buttons 1-4.
 # Tapping a number (telegram-relay) starts "2. Build reel" with that choice.
-name: "1. Scripts (6 PM, for tomorrow's 3 reels)"
+name: "1. Scripts by hand (/scripts in Telegram)"
 
 on:
-  schedule:
-    - cron: "30 12 * * *"  # 12:30 UTC = 18:00 IST; GitHub can start up to ~75 min late, so scripts land ~6-7:30 PM
-    - cron: "45 13 * * *"  # 19:15 IST backup in case the first run is skipped (the runner exits if the set already went out)
+  # No schedule since 2026-12-27: "0. Nightly autopilot" writes, picks and builds by itself. This one only runs on /scripts.
   workflow_dispatch:
     inputs:
       topic:

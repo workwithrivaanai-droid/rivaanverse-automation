@@ -288,6 +288,8 @@ def speech(a):
     voice = a.voice or os.environ.get("HEYGEN_VOICE_ID") or sys.exit("HEYGEN_VOICE_ID missing")
     before, resets, plan = credits(m)
     args = {"voiceId": voice, "text": text, "speed": min(1.25, max(0.75, a.speed)), "title": f"rivaanverse voice {datetime.date.today()}"}
+    if voice == AI_VOICE:   # the same delivery as the WaCRM film
+        args.update(language="en", expressivenessBoost=0.8)
     try:
         res = m.call("create_speech_without_player", args)
     except RuntimeError as e:
@@ -302,6 +304,42 @@ def speech(a):
     after, resets, plan = credits(m)
     log_credits(before, after, resets, plan, "voice track (speech)")
     print(json.dumps({"status": "completed", "out": a.out}))
+
+
+# FALLBACK VOICE (2026-12-27, the user: "when there is no HeyGen credits do the faceless AI voice, same voice we used for the
+# WaCRM film"): HeyGen's public voice "Wade - Resonant & Narrative". It still costs ~1 credit per reel, so `mode` keeps enough
+# credits back for it: the avatar stops while there is still one voice credit for every reel until the reset.
+AI_VOICE = "a3a4aa242aaf431ea8ec2c4b3bb332fa"
+PRESENTER_COST = 8     # voice 1 + avatar 5-6, plus a little margin
+REELS_A_DAY = 2
+
+
+def choose_mode(remaining, resets_at, now=None):
+    """'presenter', 'faceless' (AI voice) or 'none' (not even a voice track is affordable)."""
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    try:
+        days = max(0.0, (datetime.datetime.fromisoformat(str(resets_at).replace("Z", "+00:00")) - now).total_seconds() / 86400)
+    except ValueError:
+        days = 0.0
+    if remaining >= PRESENTER_COST + int(days * REELS_A_DAY):
+        return "presenter"
+    return "faceless" if remaining >= 1 else "none"
+
+
+def mode(a):
+    """Checks the credits before a build. Out of avatar credits: the chosen script becomes a faceless reel with the AI voice."""
+    left, resets, plan = credits(Mcp(access_token()))
+    if not isinstance(left, (int, float)):
+        sys.exit("HeyGen did not say how many credits are left")
+    c = json.load(open(a.chosen))
+    b = c.get("build") if isinstance(c.get("build"), dict) else {}
+    m = choose_mode(left, resets)
+    if m == "faceless" and b.get("mode") != "faceless":
+        b = {"mode": "faceless", "style": "Micro-doc", "voice_id": AI_VOICE, "fallback": "no HeyGen avatar credits"}
+        c["build"] = b
+        json.dump(c, open(a.chosen, "w"), ensure_ascii=False, indent=1)
+    json.dump({"mode": m, "left": left, "resets_at": resets, "faceless": b.get("mode") == "faceless"}, open(a.out, "w"))
+    print(json.dumps({"mode": m, "left": left, "resets_at": resets}))
 
 
 def _norm(w):
@@ -433,8 +471,12 @@ k.set_defaults(run=keyclips)
 fe = sub.add_parser("fetch")  # download an already paid render again
 fe.add_argument("--video-id", required=True); fe.add_argument("--out", required=True)
 fe.set_defaults(run=fetch)
+mo = sub.add_parser("mode")
+mo.add_argument("--chosen", required=True); mo.add_argument("--out", required=True)
+mo.set_defaults(run=mode)
 so = sub.add_parser("sounds")
 so.add_argument("--spec", required=True); so.add_argument("--outdir", required=True)
 so.set_defaults(run=sounds)
-a = p.parse_args()
-a.run(a)
+if __name__ == "__main__":
+    a = p.parse_args()
+    a.run(a)

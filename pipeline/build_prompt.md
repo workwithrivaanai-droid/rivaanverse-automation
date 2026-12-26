@@ -102,6 +102,12 @@ voice-over with full-screen visuals. This saves about 60% of the HeyGen credits.
 - K5 Cover face: `--face-video editor/public/today/presenter.webm`.
 - Report the HeyGen credits from out/today/credits.json and state/credits.jsonl (speech + avatar) in report.md.
 
+**OUT OF AVATAR CREDITS (2026-12-27, the user's rule; it beats "stop and report" for this one case).** The credits are checked
+before you start: when they are too low, chosen.json already says `build.mode = "faceless"` with a `voice_id`; follow FACELESS MODE.
+If `keyclips` or `render` itself is refused for credits or a plan limit, do not retry it: finish the SAME reel as FACELESS with the
+voice.wav you already have, and write one plain line to out/today/notice.txt (e.g. "HeyGen refused the avatar for credits, so this
+reel is faceless"). Never leave a reel unfinished only because the avatar is missing.
+
 **FACELESS MODE (2026-12-19). If chosen.json has `build.mode == "faceless"`: no avatar at all (0 avatar credits).**
 Do K1 (voice) with `--voice <build.voice_id>` when chosen.json sets one (else the default voice), skip K2, then K3/K4 with
 EVERY line as full-screen voice-over visuals in the "Micro-doc" look (dark documentary: real photos/pages pushed in, big
