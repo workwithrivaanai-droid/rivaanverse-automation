@@ -1,0 +1,362 @@
+[
+ {
+  "n": 1,
+  "title": "India wants WhatsApp to talk to other apps",
+  "angle": "Everyone in India is on WhatsApp, and the government just floated letting other apps message it, plus user verification.",
+  "seconds": 42,
+  "type": "news",
+  "slot": "am",
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    9,
+    12
+   ]
+  },
+  "script": "That one friend who moved to a new chat app and begged you to download it too.\nIndia now wants WhatsApp to be able to message other apps, so you may not have to.\nOn Thursday, the IT Ministry opened a public consultation on online safety.\nMinister Ashwini Vaishnaw said apps should work with each other, as far as technology allows.\nThink of UPI, where one payment app can pay another.\nPlus, the paper says messaging apps need to verify their users, to fight fake accounts.\nAnd here's the part that shows why.\nIn five years, India logged more than 6.6 million cyber crime complaints, with losses of about 55,000 crore rupees.\nBut this is only a proposal and not a law, so your WhatsApp is not changing tomorrow.\nInstead, you get a say until January 31.\nThe rules for the apps you use every day are being written now, and you can answer back.\nSo if you want to read it and send your view, just comment SAFETY and I'll send you the link.",
+  "sources": [
+   {
+    "url": "https://static.mygov.in/innovateindia/2026/12/24/mygov-999999999228200913.pdf",
+    "outlet": "MeitY consultation paper on MyGov",
+    "tier": "A",
+    "date": "2026-12-24"
+   },
+   {
+    "url": "https://innovateindia.mygov.in/online-safety/",
+    "outlet": "MyGov InnovateIndia",
+    "tier": "A",
+    "date": "2026-12-24"
+   },
+   {
+    "url": "https://www.livemint.com/technology/govt-proposes-interoperability-portability-in-messaging-apps-verification-of-online-accounts-11798214282039.html",
+    "outlet": "Mint (PTI)",
+    "tier": "B",
+    "date": "2026-12-25"
+   },
+   {
+    "url": "https://www.thehindu.com/sci-tech/technology/it-ministry-publishes-online-safety-consultation-paper-mooting-vpn-registration-whatsapp-interoperability/article71853571.ece",
+    "outlet": "The Hindu",
+    "tier": "B",
+    "date": "2026-12-24"
+   }
+  ],
+  "quotes": [
+   "\"In the last 5 years alone, the National Cyber Crime Reporting Portal received more than 66 lakh complaints with financial losses of about Rs 55,000 Cr.\" - https://static.mygov.in/innovateindia/2026/12/24/mygov-999999999228200913.pdf",
+   "\"There should be a facility by which you can send a message from WhatsApp to some other platform. If any app made in India comes along, interoperability between it and WhatsApp should be mandatory.\" - https://www.thehindu.com/sci-tech/technology/it-ministry-publishes-online-safety-consultation-paper-mooting-vpn-registration-whatsapp-interoperability/article71853571.ece",
+   "\"For online communication services, verification is necessary. Fake accounts should be removed immediately, there should be a complaint mechanism, and as far as technologically possible, they should have interoperability.\" - https://www.livemint.com/technology/govt-proposes-interoperability-portability-in-messaging-apps-verification-of-online-accounts-11798214282039.html",
+   "\"The comments for the consultation are due by January 31.\" - https://www.thehindu.com/sci-tech/technology/it-ministry-publishes-online-safety-consultation-paper-mooting-vpn-registration-whatsapp-interoperability/article71853571.ece"
+  ],
+  "visual_ideas": [
+   "1: real phone footage of someone being asked to download another chat app",
+   "2: WhatsApp and Arattai logos in real colours with a message moving across, labelled as an illustration",
+   "3: MyGov page crop, highlight Consultation Paper on Online Safety",
+   "4: Mint page crop, highlight as far as technologically possible",
+   "5: real screen recording of a UPI payment between two apps with private details hidden",
+   "6: highlight verification is necessary",
+   "8: paper page 99, highlight 66 lakh and Rs 55,000 Cr, counters",
+   "9: presenter on camera",
+   "10: highlight 31st January 2027 on the MyGov page",
+   "12: comment SAFETY card"
+  ],
+  "share": {
+   "score": 4,
+   "secret": "You could one day message WhatsApp from another app, and you can comment on the rules.",
+   "who": "the friend who keeps asking everyone to switch chat apps",
+   "proof_2s": "WhatsApp and a second chat app with one message crossing between them",
+   "try_today": "Open the MyGov page and send a view before January 31"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://innovateindia.mygov.in/online-safety/",
+    "shows": "the official consultation listing and dates"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://static.mygov.in/innovateindia/2026/12/24/mygov-999999999228200913.pdf",
+    "shows": "page 99 with the complaint and loss numbers"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://www.livemint.com/technology/govt-proposes-interoperability-portability-in-messaging-apps-verification-of-online-accounts-11798214282039.html",
+    "shows": "the interoperability and verification proposal"
+   }
+  ],
+  "pack": "A short plain summary of the proposals, the official MyGov link and how to send a view",
+  "automation": {
+   "needed": true,
+   "why": "The reel promises the official page to read and respond.",
+   "keyword": "SAFETY",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the link you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go. India's online safety proposal in short:\n1. Messaging apps should work with each other where technically possible.\n2. Apps would need to verify users and remove fake accounts.\n3. It is only a proposal, not a law yet.\nRead it and send your view before 31 January 2027:",
+   "resource_url": "https://innovateindia.mygov.in/online-safety/",
+   "link_label": "Open the MyGov page",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 2,
+  "title": "That happy customer video may not be a person",
+  "angle": "Everyone has trusted a selfie style review, and a viral test shows Meta's new AI can fake one from typed text.",
+  "seconds": 48,
+  "type": "news",
+  "slot": "am",
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    8,
+    13
+   ]
+  },
+  "script": "That video of a happy customer swearing some hair oil finally fixed everything.\nMeta's new AI, called Muse Video 2, can make that whole video from a typed request.\nA marketer posted two hair oil ads where the woman, the room and even the bottle were not real.\nEach ad came from a single text prompt, with no reference photo at all.\nThen someone stitched four versions of these ads together, and that post crossed 10 million views.\nHere's the part that got me.\nDifferent women were saying the same line about humidity declaring war on their hair.\nBut these were never ads for a real product, just a demo that other pages reposted as a warning.\nStill, the demo shows how cheap a fake happy customer has become.\nMeta says its AI videos carry an invisible watermark that helps label them on its apps, but your eyes can't see it.\nSo instead of trusting one glowing face, search the product name with the word complaint, and read what real buyers say.\nA smiling face on your screen is not proof anymore.\nSo if you want my four checks for fake review videos, just comment REVIEW and I'll send them to you.",
+  "sources": [
+   {
+    "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+    "outlet": "Meta Newsroom",
+    "tier": "A",
+    "date": "2026-12-16"
+   },
+   {
+    "url": "https://www.404media.co/meta-has-created-a-circular-dead-internet-of-ai-advertising-hell/",
+    "outlet": "404 Media",
+    "tier": "B",
+    "date": "2026-12-24"
+   }
+  ],
+  "quotes": [
+   "\"Muse Video 2 can generate individual clips up to 30 seconds long, with audio synchronized to what's happening on screen.\" - https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+   "\"Images and videos generated in Muse or Meta AI carry Content Seal, our invisible watermarking technology that helps label them as AI-generated when they're shared on our apps.\" - https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+   "\"Neither of them is real. Not the women, not the rooms, not the ceiling fans, not the bottle. Each ad came from a single text prompt in Meta's Muse Video 2, with no character sheet and no reference photo.\" - https://www.404media.co/meta-has-created-a-circular-dead-internet-of-ai-advertising-hell/",
+   "\"Walker's post then features four different versions of the AI-generated ads. It has more than 10 million views.\" - https://www.404media.co/meta-has-created-a-circular-dead-internet-of-ai-advertising-hell/",
+   "\"they weren't actually ads at all. They were not actually intended to deceive anyone\" - https://www.404media.co/meta-has-created-a-circular-dead-internet-of-ai-advertising-hell/"
+  ],
+  "visual_ideas": [
+   "1: a selfie style review clip, clearly labelled AI generated (404 Media embed, short, credited)",
+   "2: Meta official demo video from the announcement page with Meta logo",
+   "3: 404 Media page crop, highlight Neither of them is real",
+   "4: highlight single text prompt",
+   "5: highlight more than 10 million views, counter",
+   "7: the versions side by side with AI generated label, highlight humidity has declared war",
+   "8: presenter on camera",
+   "10: Meta page crop, highlight invisible watermarking",
+   "11: real screen recording of searching a product name plus complaint, neutral product",
+   "13: comment REVIEW card"
+  ],
+  "share": {
+   "score": 4,
+   "secret": "The smiling reviewer, the room and the bottle can all be invented.",
+   "who": "the parent who buys things after watching short videos",
+   "proof_2s": "a happy review clip with an AI generated label appearing on it",
+   "try_today": "Search the product name with complaint before buying"
+  },
+  "footage": [
+   {
+    "kind": "demo video",
+    "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+    "shows": "Meta's own Muse Video 2 sample clips"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://www.404media.co/meta-has-created-a-circular-dead-internet-of-ai-advertising-hell/",
+    "shows": "the hair oil test ads and the numbers"
+   }
+  ],
+  "pack": "Four checks for fake review videos plus Meta's announcement and the report",
+  "automation": {
+   "needed": true,
+   "why": "The reel promises four checks.",
+   "keyword": "REVIEW",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here are the checks you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here are your 4 checks for fake review videos:\n1. Search the product name plus the word complaint.\n2. Read reviews with real buyer photos, including the bad ones.\n3. Look for the same lines said by different faces.\n4. Open the account. A new page with only ads is a warning sign.\nThese help, but none of them is proof on its own. Full story here:",
+   "resource_url": "https://www.404media.co/meta-has-created-a-circular-dead-internet-of-ai-advertising-hell/",
+   "link_label": "Read the report",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 3,
+  "title": "Tom Cruise's German voice vs Netflix",
+  "angle": "Voices people grew up with are fighting over AI, and the new deal has a catch anyone with a voice should know.",
+  "seconds": 46,
+  "type": "story",
+  "slot": "am",
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    8,
+    12
+   ]
+  },
+  "script": "That movie voice from your childhood that you would know with your eyes closed.\nIn Germany, even the man who voices Tom Cruise is fighting Netflix over AI.\nHundreds of dubbing actors stopped working for Netflix this year, after it brought in new AI contracts.\nThey feared their own voice would one day replace them.\nNow a big actors' union has a deal that starts in January.\nNetflix has to ask for separate, clear consent before using an AI copy of an actor's voice, and pay for it.\nSounds like a win, but here's the part that split them.\nThe deal gives no option to say no to AI being trained on your recordings.\nAbout 1,500 people who dub films took on Netflix at first, and not all of them accept this deal.\nPlus, the German voice of Jason Momoa is taking Netflix to court, saying his voice was already used for AI training.\nSo before you record your voice for anyone, ask two things: can they copy it, and can they train on it?\nSo if you want a simple voice consent checklist, just comment CONSENT and I'll send it to you directly.",
+  "sources": [
+   {
+    "url": "https://www.bffs.de/pressemitteilung-bffs-und-netflix-einigen-sich-in-neuer-vereinbarung-auf-verbesserte-folgeverguetungen-fuer-schauspielerinnen-im-deutschen-synchronbereich/",
+    "outlet": "BFFS actors' union press release",
+    "tier": "A",
+    "date": "2026-11-16"
+   },
+   {
+    "url": "https://www.bffs.de/information-zu-bffs-netflix-vertraegen-zu-regeln-fuer-den-einsatz-von-ki/",
+    "outlet": "BFFS information page",
+    "tier": "A",
+    "date": "2026-12-26"
+   },
+   {
+    "url": "https://www.bbc.co.uk/news/articles/c3rrr5gdreveo",
+    "outlet": "BBC News",
+    "tier": "B",
+    "date": "2026-12-26"
+   }
+  ],
+  "quotes": [
+   "\"At the beginning of this year, hundreds of German dubbing actors stopped working for Netflix.\" - https://www.bbc.co.uk/news/articles/c3rrr5gdreveo",
+   "\"Netflix needs to seek \"separate and explicit consent\" from voice actors, with a \"significant increase\" in future royalties if an AI clone of their voice is generated.\" - https://www.bbc.co.uk/news/articles/c3rrr5gdreveo",
+   "\"The deal did not include an option to object to AI being trained on recordings of their voices.\" - https://www.bbc.co.uk/news/articles/c3rrr5gdreveo",
+   "\"Some 1,500 German voice actors initially took on Netflix, and Patrick Winczewski believes half still oppose the deal.\" - https://www.bbc.co.uk/news/articles/c3rrr5gdreveo",
+   "\"Matti Klemm, who is the German voice of actor Jason Momoa, is taking the streaming platform to court for not seeking his consent\" - https://www.bbc.co.uk/news/articles/c3rrr5gdreveo",
+   "\"digitale Nachbildungen und synthetische Stimmen unter Verwendung der Sprachaufnahmen nur mit gesonderter und ausdrücklicher Zustimmung genutzt werden dürfen\" - https://www.bffs.de/pressemitteilung-bffs-und-netflix-einigen-sich-in-neuer-vereinbarung-auf-verbesserte-folgeverguetungen-fuer-schauspielerinnen-im-deutschen-synchronbereich/"
+  ],
+  "visual_ideas": [
+   "1: real footage of a family watching a dubbed film, no film audio",
+   "2: BBC photo area and headline crop with Netflix logo, highlight Tom Cruise",
+   "3: highlight stopped working for Netflix",
+   "5: BFFS press release crop, highlight 1. Januar 2027",
+   "6: highlight separate and explicit consent",
+   "8: presenter on camera over the BBC line no option to object",
+   "9: highlight 1,500, counter",
+   "10: highlight Jason Momoa line",
+   "12: comment CONSENT card"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "The AI deal protects against copies but not against training.",
+   "who": "the friend who does voice notes, singing or voice over work",
+   "proof_2s": "Netflix logo with a sound wave splitting into two copies, labelled as illustration",
+   "try_today": "Ask both questions before recording for any app or client"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://www.bbc.co.uk/news/articles/c3rrr5gdreveo",
+    "shows": "the report and the actors' photos"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://www.bffs.de/pressemitteilung-bffs-und-netflix-einigen-sich-in-neuer-vereinbarung-auf-verbesserte-folgeverguetungen-fuer-schauspielerinnen-im-deutschen-synchronbereich/",
+    "shows": "the union's own announcement"
+   }
+  ],
+  "pack": "A voice consent checklist plus the union statement and the BBC report",
+  "automation": {
+   "needed": true,
+   "why": "The reel promises a checklist.",
+   "keyword": "CONSENT",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the checklist you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Your voice consent checklist:\n1. Can they make an AI copy of my voice? Ask for a separate yes or no.\n2. Can they train AI on my recordings? Ask if you can refuse.\n3. Will I be paid if a copy is used?\n4. How long do they keep the recordings?\nThis is not legal advice. The story behind it:",
+   "resource_url": "https://www.bbc.co.uk/news/articles/c3rrr5gdreveo",
+   "link_label": "Read the BBC story",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 4,
+  "title": "Why your phone has so many more fixes now",
+  "angle": "Everyone postpones updates, and AI is now turning up far more holes in iPhones and Androids.",
+  "seconds": 42,
+  "type": "news",
+  "slot": "am",
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    9,
+    13
+   ]
+  },
+  "script": "That phone update you keep pushing to tonight, and then to tomorrow.\nApple and Google are now fixing far more security holes in your phone, and AI is a big reason.\nAI tools are helping people find software flaws much faster.\nWIRED counted 798 flaws that Apple fixed on iPhone software this year, up from 356 last year.\nThat is more than 2 times as many.\nOn Android, the count went from 555 to 755.\nAnd here's the part that matters.\nExperts warn that if good researchers can find holes this fast, attackers can too.\nBut this may not mean more updates, and Android security patches still come monthly.\nInstead, expect bigger updates, plus an emergency one when something serious is being attacked.\nSo leave automatic updates on, and if a fix says hackers are already using the flaw, install it by hand that day.\nThe boring update button is one of the easiest locks you have.\nSo if you want my five minute phone safety checklist, just comment PATCH and I'll send it to you.",
+  "sources": [
+   {
+    "url": "https://support.apple.com/en-us/100100",
+    "outlet": "Apple security releases",
+    "tier": "A",
+    "date": "2026-12-21"
+   },
+   {
+    "url": "https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now/",
+    "outlet": "WIRED",
+    "tier": "B",
+    "date": "2026-12-26"
+   },
+   {
+    "url": "https://www.usnews.com/news/top-news/articles/2026-06-29/apple-says-it-is-releasing-updates-early-in-response-to-ai-cybersecurity-concerns",
+    "outlet": "Reuters via US News",
+    "tier": "B",
+    "date": "2026-06-29"
+   }
+  ],
+  "quotes": [
+   "\"In total, Apple addressed 798 iOS vulnerabilities in 2026, compared to 356 in 2025.\" - https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now/",
+   "\"Google's Android Security Bulletins also show a substantial increase in the number of bugs being squashed, at 755 in 2026 compared with 555 in 2025.\" - https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now/",
+   "\"As the capabilities of AI become more widely accessible, the time available to get a fix onto your phone before somebody works out how to exploit a vulnerability is likely to diminish\" - https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now/",
+   "\"Phone updates are going to be bigger, with more to fix, but they won't necessarily take place more often\" - https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now/",
+   "\"Android security patch cycles still follow a monthly schedule.\" - https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now/",
+   "\"A bigger risk to your iPhone or Android, Card says, is posed by scammers\" - https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now/"
+  ],
+  "visual_ideas": [
+   "1: real screen recording of the update prompt and the remind me later tap",
+   "2: Apple and Google logos with WIRED headline crop",
+   "4: highlight 798 and 356, counters",
+   "6: highlight 755 and 555",
+   "8: highlight the Rapid7 quote",
+   "9: presenter on camera",
+   "11: real screen recording of Settings, General, Software Update and automatic updates",
+   "13: comment PATCH card"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "AI is finding phone holes faster, which is why the fixes are piling up.",
+   "who": "the relative whose phone is months behind",
+   "proof_2s": "the update prompt with a counter jumping from 356 to 798",
+   "try_today": "Turn on automatic updates tonight"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now/",
+    "shows": "the numbers"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://support.apple.com/en-us/100100",
+    "shows": "Apple's own list of security releases"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://support.apple.com/en-us/118575",
+    "shows": "Apple's update steps"
+   }
+  ],
+  "pack": "A five minute phone safety checklist plus Apple's update guide",
+  "automation": {
+   "needed": true,
+   "why": "The reel promises a checklist.",
+   "keyword": "PATCH",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the checklist you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Your 5 minute phone safety checklist:\n1. Turn on automatic updates.\n2. iPhone: Settings, General, Software Update. Android: check Software update in Settings.\n3. Delete apps you do not use.\n4. Check app permissions.\n5. Turn on two step login and back up your photos.\niPhone update guide:",
+   "resource_url": "https://support.apple.com/en-us/118575",
+   "link_label": "Open Apple's guide",
+   "link_checked": true
+  }
+ }
+]
