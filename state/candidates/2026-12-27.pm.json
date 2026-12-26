@@ -1,0 +1,376 @@
+[
+ {
+  "n": 1,
+  "slot": "pm",
+  "title": "The Sam Altman movie Amazon let go",
+  "angle": "A film about ChatGPT's boss, a 50 billion dollar deal and a studio that walked away: people will take sides.",
+  "seconds": 51,
+  "type": "story",
+  "script": "That friend who suddenly stops telling a story, because someone in it just became their business partner.\nA new movie about Sam Altman, the boss of ChatGPT's maker, has that kind of story, and it opened in a few American cinemas on Christmas Day.\nIt's called Artificial, Andrew Garfield plays Altman, and it follows the rush to build ChatGPT.\nThe real Altman was pushed out of OpenAI in 2023 and taken back within five days.\nAmazon was going to release this film.\nBut Amazon also signed a 50 billion dollar deal with OpenAI, and months later it dropped the movie.\nHere's the part people argue about: the Wall Street Journal reported that Amazon's CEO watched a cut before it was let go.\nAmazon's own statement only said the film would be better served by a different studio.\nInstead of staying on a shelf, it went to a smaller company called Neon, and it expands on January 8.\nJust remember, nobody has proved the OpenAI money caused this, and it's a satirical movie, not a court record.\nSo the lesson: when a company has money riding on someone, ask what it may not want to show you.\nIf you want the full timeline and sources, just comment ALTMAN down below and I'll send it to you directly.",
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    10,
+    12
+   ]
+  },
+  "sources": [
+   {
+    "url": "https://www.neonrated.com/film/artificial",
+    "outlet": "NEON (distributor)",
+    "tier": "A",
+    "date": "2026-12-25"
+   },
+   {
+    "url": "https://www.clickondetroit.com/entertainment/2026/12/22/in-artificial-garfield-and-guadagnino-find-the-human-story-behind-the-rise-of-an-ai-giant/",
+    "outlet": "AP via ClickOnDetroit",
+    "tier": "B",
+    "date": "2026-12-22"
+   },
+   {
+    "url": "https://www.hollywoodreporter.com/movies/movie-news/amazon-dropped-artificial-movie-after-ceo-andy-jassy-watched-1236783662/",
+    "outlet": "The Hollywood Reporter",
+    "tier": "B",
+    "date": "2026-12-24"
+   },
+   {
+    "url": "https://variety.com/2026/film/global/luca-guadagnino-sam-altman-movie-artificial-dropped-amazon-1236785830/",
+    "outlet": "Variety",
+    "tier": "B",
+    "date": "2026-06-19"
+   }
+  ],
+  "quotes": [
+   "after Amazon signed a $50 billion pact with OpenAI, the company decided it could no longer release the film. Ultimately, it sold the rights to Neon. - https://www.clickondetroit.com/entertainment/2026/12/22/in-artificial-garfield-and-guadagnino-find-the-human-story-behind-the-rise-of-an-ai-giant/",
+   "\"Artificial,\" which Neon releases in theaters Friday and expands Jan. 8 - https://www.clickondetroit.com/entertainment/2026/12/22/in-artificial-garfield-and-guadagnino-find-the-human-story-behind-the-rise-of-an-ai-giant/",
+   "in 2023, he was ousted and then rehired by the company over five days. - https://www.clickondetroit.com/entertainment/2026/12/22/in-artificial-garfield-and-guadagnino-find-the-human-story-behind-the-rise-of-an-ai-giant/",
+   "The Wall Street Journal reported that after Jassy saw a cut, he spoke to Prime Video chief Mike Hopkins about finding another option for the film - https://www.hollywoodreporter.com/movies/movie-news/amazon-dropped-artificial-movie-after-ceo-andy-jassy-watched-1236783662/",
+   "We believe that 'Artificial' will be better served if it were released by a different studio - https://variety.com/2026/film/global/luca-guadagnino-sam-altman-movie-artificial-dropped-amazon-1236785830/"
+  ],
+  "visual_ideas": [
+   "Presenter on camera: the hook",
+   "Official Artificial trailer or poster from Neon, title large",
+   "Film still of Garfield as Altman, short clip from the official trailer with no film audio",
+   "Headline crop: ousted and rehired over five days",
+   "Amazon logo",
+   "50 billion dollar counter over the AP line, highlight sweep",
+   "Hollywood Reporter page: the WSJ report line",
+   "Variety page: Amazon's statement highlighted",
+   "Neon logo with Jan 8",
+   "Presenter on camera: not proven",
+   "Amazon and OpenAI logos side by side",
+   "Comment box typing ALTMAN"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "Amazon let go of a Sam Altman film after signing a huge OpenAI deal",
+   "who": "the movie friend who uses ChatGPT",
+   "proof_2s": "The film's poster with Altman's name and a 50 billion dollar line",
+   "try_today": "Watch the official trailer and read Amazon's statement"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://www.neonrated.com/film/artificial",
+    "shows": "Official film page and trailer"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://www.clickondetroit.com/entertainment/2026/12/22/in-artificial-garfield-and-guadagnino-find-the-human-story-behind-the-rise-of-an-ai-giant/",
+    "shows": "The 50 billion dollar line"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://www.hollywoodreporter.com/movies/movie-news/amazon-dropped-artificial-movie-after-ceo-andy-jassy-watched-1236783662/",
+    "shows": "The report about the CEO watching a cut"
+   }
+  ],
+  "pack": "DM: the timeline in 4 lines (deal, drop, Neon, release) plus the AP, Hollywood Reporter and film page links",
+  "automation": {
+   "needed": true,
+   "why": "The reel promises the timeline and sources",
+   "keyword": "ALTMAN",
+   "comment_reply": "Sent! Check your DMs 📩",
+   "dm_prompt": "Hey! Here's the link you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go. Timeline: Amazon signed its OpenAI deal in February, dropped the film in June, Neon took it, and it opened in limited US cinemas on December 25. Amazon's reason: another studio would serve it better. Sources: https://www.hollywoodreporter.com/movies/movie-news/amazon-dropped-artificial-movie-after-ceo-andy-jassy-watched-1236783662/ and https://www.neonrated.com/film/artificial",
+   "resource_url": "https://www.clickondetroit.com/entertainment/2026/12/22/in-artificial-garfield-and-guadagnino-find-the-human-story-behind-the-rise-of-an-ai-giant/",
+   "link_label": "Read the AP story",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 2,
+  "slot": "pm",
+  "title": "DJI drones under new names",
+  "angle": "The same product with a new sticker is a trick everyone knows, and the US says it happened with drones.",
+  "seconds": 52,
+  "type": "news",
+  "script": "That shop that peels off one label, sticks on a new one and sells you the same thing again.\nThe US says something like that was going on with DJI, the Chinese company famous for drones.\nIts communications regulator just banned new imports and sales from nine brands it links to DJI.\nHere's what makes it wild: it says one brand, Anzu, licenses the design of DJI's Mavic 3 drones for its own models.\nFor another brand, Xtra, it cites claims that some cameras look virtually identical to DJI's.\nIt also says DJI code turned up in the Xtra app, and the same person appears on filings from both companies.\nPlus, the ban starts 60 days after the notice is officially published.\nIf you already own one, you can keep using it.\nThese are small brands, with Anzu used by just 1.3 percent of drone operators in one survey the regulator quotes.\nJust remember, this is a US security ruling, and it is not proof that any drone spied on anyone.\nSo the lesson: a new brand name doesn't mean a new maker, so check who really builds a gadget before you trust it.\nIf you want the official notice and a simple explainer, just comment DRONE down below and I'll send it to you directly.",
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    10,
+    12
+   ]
+  },
+  "sources": [
+   {
+    "url": "https://docs.fcc.gov/public/attachments/DA-26-1374A1.pdf",
+    "outlet": "US Federal Communications Commission",
+    "tier": "A",
+    "date": "2026-12-22"
+   },
+   {
+    "url": "https://www.engadget.com/2356219/fcc-bans-imports-and-sales-of-rebranded-dji-drones-and-cameras/",
+    "outlet": "Engadget",
+    "tier": "B",
+    "date": "2026-12-24"
+   }
+  ],
+  "quotes": [
+   "we apply such prohibitions to \"white-labeled\" (rebranded) DJI communications and video surveillance equipment - https://docs.fcc.gov/public/attachments/DA-26-1374A1.pdf",
+   "These prohibitions will take effect 60 days after the publication of this Public Notice in the Federal Register. - https://docs.fcc.gov/public/attachments/DA-26-1374A1.pdf",
+   "this prohibition would not affect continued use or operation of already-purchased covered equipment. - https://docs.fcc.gov/public/attachments/DA-26-1374A1.pdf",
+   "These sources also describe Xtra camera models as \"virtually identical\" to specific DJI models and indicate that DJI code was used in the Xtra app - https://docs.fcc.gov/public/attachments/DA-26-1374A1.pdf",
+   "Anzu Robotics was used by 1.3% of operators surveyed in an industry analysis published by SkyWatch. - https://docs.fcc.gov/public/attachments/DA-26-1374A1.pdf",
+   "Anzu, for instance, \"licenses the industrial design and specifications of the DJI Mavic 3 Enterprise and Mavic 3 Thermal series to produce its own Raptor and Raptor T drone models,\" the FCC said. - https://www.engadget.com/2356219/fcc-bans-imports-and-sales-of-rebranded-dji-drones-and-cameras/"
+  ],
+  "visual_ideas": [
+   "Presenter on camera: the hook, peeling a sticker",
+   "DJI logo and official drone photo",
+   "FCC notice first page, highlight: white-labeled (rebranded) DJI",
+   "Anzu Raptor and DJI Mavic 3 product photos side by side",
+   "Xtra camera beside a DJI camera, real product photos",
+   "FCC page: same individual line highlighted",
+   "Counter to 60 days",
+   "FCC line: already-purchased equipment highlighted",
+   "1.3 percent figure from the notice",
+   "Presenter on camera: not proof of spying",
+   "Magnifier over a product label",
+   "Comment box typing DRONE"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "Some drone and camera brands are, the US says, DJI under another name",
+   "who": "the friend who shoots travel videos with a drone",
+   "proof_2s": "Two near identical drones with different logos",
+   "try_today": "Search who makes your camera or drone before buying a new brand"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://docs.fcc.gov/public/attachments/DA-26-1374A1.pdf",
+    "shows": "The official notice and the rebranded wording"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://www.engadget.com/2356219/fcc-bans-imports-and-sales-of-rebranded-dji-drones-and-cameras/",
+    "shows": "News summary with the brand list"
+   }
+  ],
+  "pack": "DM: the official notice, the list of the nine brands and a 3 line check before buying a gadget",
+  "automation": {
+   "needed": true,
+   "why": "The reel promises the notice and an explainer",
+   "keyword": "DRONE",
+   "comment_reply": "Sent! Check your DMs 📩",
+   "dm_prompt": "Hey! Here's the link you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go. The nine brands: Anzu, Cogito, Fikaxo, Lyno, Skyhigh Tech, Spatial Hover, SZ Knowact, WaveGo and Xtra. Already own one? You can keep using it. Before buying, search the real maker. Official notice: https://docs.fcc.gov/public/attachments/DA-26-1374A1.pdf",
+   "resource_url": "https://www.engadget.com/2356219/fcc-bans-imports-and-sales-of-rebranded-dji-drones-and-cameras/",
+   "link_label": "Read the explainer",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 3,
+  "slot": "pm",
+  "title": "The Nvidia chips case reaches court",
+  "angle": "Billions of dollars in AI chips, a ban meant to stop them, and a court date the day after this posts.",
+  "seconds": 52,
+  "type": "news",
+  "script": "That shop that keeps ordering far more stock than its tiny counter could ever sell.\nA much bigger version of that question is now hanging over Nvidia, whose chips run much of today's AI.\nSingapore says it will charge a cloud company called Megaspeed on Monday, December 28.\nThe company is accused of helping smuggle Nvidia chips to China, where US rules restrict the most advanced ones.\nHere's the part most people miss: the two Singapore charges are about handling criminal money, not about shipping chips.\nReuters reported that internal Megaspeed records showed 13.3 billion dollars in deals involving advanced Nvidia hardware.\nPlus, US prosecutors accuse a businessman of helping divert servers to China in a scheme worth over 2.5 billion dollars.\nMegaspeed has not been charged in that US case, and it has denied breaking US export rules.\nIn Singapore, the maximum fine for each offence is 1 million local dollars or twice the criminal money, whichever is higher.\nJust remember, a charge is not a conviction, and none of this has been proved in court.\nSo the lesson: a ban on paper is only as strong as the people checking where the box goes next.\nIf you want the simple timeline of this case, just comment SMUGGLE down below and I'll send it to you directly.",
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    10,
+    12
+   ]
+  },
+  "sources": [
+   {
+    "url": "https://finance.yahoo.com/technology/articles/cloud-firm-megaspeed-accused-smuggling-165758428.html",
+    "outlet": "Reuters via Yahoo Finance",
+    "tier": "B",
+    "date": "2026-12-24"
+   },
+   {
+    "url": "https://www.cbsnews.com/news/megaspeed-criminal-charges-singapore-chip-smuggling-probe/",
+    "outlet": "CBS News",
+    "tier": "B",
+    "date": "2026-12-24"
+   }
+  ],
+  "quotes": [
+   "Singapore will charge cloud-computing firm Megaspeed on Monday with offenses linked to the handling of criminal proceeds, court records showed - https://finance.yahoo.com/technology/articles/cloud-firm-megaspeed-accused-smuggling-165758428.html",
+   "a company accused of helping smuggle advanced Nvidia chips to China. - https://finance.yahoo.com/technology/articles/cloud-firm-megaspeed-accused-smuggling-165758428.html",
+   "Reuters reported this month that internal Megaspeed records detailed $13.3 billion in transactions involving advanced Nvidia hardware - https://finance.yahoo.com/technology/articles/cloud-firm-megaspeed-accused-smuggling-165758428.html",
+   "helped divert equipment to China in a $2.5-billion-plus smuggling scheme. - https://finance.yahoo.com/technology/articles/cloud-firm-megaspeed-accused-smuggling-165758428.html",
+   "Megaspeed, which has not been charged in the US case, denied authorizing Shao to act on its behalf and has previously denied violating US export controls. - https://finance.yahoo.com/technology/articles/cloud-firm-megaspeed-accused-smuggling-165758428.html",
+   "companies convicted of either offense face a maximum fine of S$1 million ($770,000 USD) or twice the value of the criminal proceeds, whichever is higher. - https://finance.yahoo.com/technology/articles/cloud-firm-megaspeed-accused-smuggling-165758428.html"
+  ],
+  "visual_ideas": [
+   "Presenter on camera: the hook",
+   "Nvidia logo and official photo of an AI server",
+   "Reuters page: will charge Megaspeed, highlighted; calendar Dec 28",
+   "Map Singapore to China, labelled as illustration",
+   "Highlight: handling of criminal proceeds",
+   "13.3 billion counter",
+   "2.5 billion counter over the indictment line",
+   "Highlight: has denied",
+   "Fine line highlighted",
+   "Presenter on camera: not a conviction",
+   "Shipping box with a question mark",
+   "Comment box typing SMUGGLE"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "A company tied to billions in Nvidia hardware is about to be charged",
+   "who": "the friend who follows Nvidia and the chip fight",
+   "proof_2s": "Nvidia chip photo with a 13.3 billion dollar figure",
+   "try_today": "Read the Reuters report and check the news after December 28"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://finance.yahoo.com/technology/articles/cloud-firm-megaspeed-accused-smuggling-165758428.html",
+    "shows": "Charges, amounts and the denial"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://www.cbsnews.com/news/megaspeed-criminal-charges-singapore-chip-smuggling-probe/",
+    "shows": "Second report of the charges"
+   }
+  ],
+  "pack": "DM: a 4 step timeline of the case plus both reports",
+  "automation": {
+   "needed": true,
+   "why": "The reel promises a timeline of the case",
+   "keyword": "SMUGGLE",
+   "comment_reply": "Sent! Check your DMs 📩",
+   "dm_prompt": "Hey! Here's the link you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go. Timeline: US probe since 2024, Singapore probe since February 2025, US blacklist in November 2026, Singapore charges due December 28. Charges are not proof of guilt. Second report: https://www.cbsnews.com/news/megaspeed-criminal-charges-singapore-chip-smuggling-probe/",
+   "resource_url": "https://finance.yahoo.com/technology/articles/cloud-firm-megaspeed-accused-smuggling-165758428.html",
+   "link_label": "Read the report",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 4,
+  "slot": "pm",
+  "title": "The Christmas project that became the web",
+  "angle": "The thing you are scrolling on started as one man's project by Christmas 1990, and was later given away free.",
+  "seconds": 53,
+  "type": "evergreen",
+  "script": "That one project you kept working on over the holidays, while everyone else was eating cake.\nA British scientist named Tim Berners-Lee had one, and by Christmas 1990 it had become the start of the World Wide Web.\nHe was at CERN, the big physics lab near Geneva, where scientists needed an easier way to share information.\nBy then he had written the first web browser and server, on a NeXT computer he kept in his office.\nIt carried a label in red ink: this machine is a server, do not power it down.\nAnd the best part is what happened on 30 April 1993.\nInstead of charging for the web software, CERN put it in the public domain, so anyone could use it, copy it and change it.\nBy late 1993 there were over 500 web servers, and the web was already 1 percent of internet traffic.\nPlus, that little 1 percent grew into the links and pages you scroll through every day.\nJust remember, the web is not the whole internet, since email and file transfer were already running without it.\nSo the lesson: what you build quietly can travel furthest when you let other people build on it.\nIf you want the original story and photos, just comment ORIGIN down below and I'll send it to you directly.",
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    10,
+    12
+   ]
+  },
+  "sources": [
+   {
+    "url": "https://web30.web.cern.ch/web-history.html",
+    "outlet": "CERN",
+    "tier": "A",
+    "date": "2026-12-26",
+    "date_note": "undated reference page, date opened"
+   },
+   {
+    "url": "https://home.cern/science/computing/the-birth-of-the-web/short-history-web/",
+    "outlet": "CERN",
+    "tier": "A",
+    "date": "2026-12-26"
+   },
+   {
+    "url": "https://home.cern/science/computing/the-birth-of-the-web/licensing-web/",
+    "outlet": "CERN",
+    "tier": "A",
+    "date": "2026-12-26"
+   },
+   {
+    "url": "https://www.w3.org/People/Berners-Lee/",
+    "outlet": "W3C",
+    "tier": "A",
+    "date": "2026-12-26",
+    "date_note": "undated reference page, date opened"
+   }
+  ],
+  "quotes": [
+   "By Christmas 1990, Sir Berners-Lee had defined the Web's basic concepts, the html, http and URL, and he had written the first browser/editor and server software. - https://web30.web.cern.ch/web-history.html",
+   "the computer had a hand-written label in red ink: \"This machine is a server. DO NOT POWER IT DOWN!!\" - https://home.cern/science/computing/the-birth-of-the-web/short-history-web/",
+   "CERN relinquishes all intellectual property rights to this code, both source and binary and permission is given to anyone to use, duplicate, modify and distribute it. - https://home.cern/science/computing/the-birth-of-the-web/licensing-web/",
+   "By late 1993 there were over 500 known web servers, and the WWW accounted for 1% of internet traffic - https://home.cern/science/computing/the-birth-of-the-web/short-history-web/",
+   "He wrote the first web client and server in 1990. - https://www.w3.org/People/Berners-Lee/"
+  ],
+  "visual_ideas": [
+   "Presenter on camera: the hook",
+   "CERN photo of Tim Berners-Lee with the date Christmas 1990",
+   "CERN campus photo near Geneva",
+   "CERN photo of the NeXT computer",
+   "Close crop of the red label",
+   "Calendar flips to 30 April 1993",
+   "CERN public domain statement, highlight sweep",
+   "500 servers counter and 1 percent",
+   "Screen recording of the first website at info.cern.ch",
+   "Presenter on camera: web is not the internet",
+   "Links branching outward",
+   "Comment box typing ORIGIN"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "The web was given away free, and the first server had a do not switch off label",
+   "who": "the friend building a side project",
+   "proof_2s": "The first web server computer with its red label",
+   "try_today": "Open the first website at info.cern.ch"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "http://info.cern.ch/",
+    "shows": "The first website, still online"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://home.cern/science/computing/the-birth-of-the-web/short-history-web/",
+    "shows": "NeXT computer, label and browser screenshot"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://home.cern/science/computing/the-birth-of-the-web/licensing-web/",
+    "shows": "The public domain statement"
+   }
+  ],
+  "pack": "DM: CERN's short history with photos, the public domain statement and the link to the first website",
+  "automation": {
+   "needed": true,
+   "why": "The reel promises the original story and photos",
+   "keyword": "ORIGIN",
+   "comment_reply": "Sent! Check your DMs 📩",
+   "dm_prompt": "Hey! Here's the link you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go. 1) CERN's short history (link below) 2) The statement that freed the web: https://home.cern/science/computing/the-birth-of-the-web/licensing-web/ 3) The first website: http://info.cern.ch/",
+   "resource_url": "https://home.cern/science/computing/the-birth-of-the-web/short-history-web/",
+   "link_label": "Read CERN's history",
+   "link_checked": true
+  }
+ }
+]
