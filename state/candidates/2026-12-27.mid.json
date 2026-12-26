@@ -1,0 +1,331 @@
+[
+ {
+  "n": 1,
+  "slot": "mid",
+  "build": {
+   "mode": "faceless",
+   "style": "Micro-doc"
+  },
+  "title": "Your headphones can be a free translator",
+  "angle": "A free thing almost anyone can try tonight, and save for the next trip or family visit",
+  "seconds": 46,
+  "type": "tool",
+  "script": "Google can turn the headphones you already own into a free live translator.\nIt's called Live translate, inside the Google Translate app, and it's perfect for that relative you just nod at.\nHere's how it works.\nFirst, update the app and connect your headphones.\nNext, tap Live translate at the bottom.\nThen pick the two languages, and choose Listening.\nNow the other person talks, and you hear it in your own language in your ear.\nGoogle says it covers more than 70 languages, on both Android and iPhone.\nAnd the best part is, you don't need special earbuds.\nPlus, Google's newest update aims to start translating in under 2 seconds, instead of more than 3.\nThere's also a Conversation mode, where you take turns and it speaks out loud.\nNow remember, those speed numbers are Google's own, and any translation can get a word wrong.\nSo double check anything about money, medicine or directions.\nBut for dinner table stories, you can finally stop nodding.\nSo if you want the step by step guide, just comment TRANSLATE down below and I'll send it to you.",
+  "sources": [
+   {
+    "url": "https://support.google.com/translate/answer/6142474",
+    "outlet": "Google Translate Help",
+    "tier": "A",
+    "date": "2026-12-26"
+   },
+   {
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+    "outlet": "Google blog",
+    "tier": "A",
+    "date": "2026-12-02"
+   },
+   {
+    "url": "https://blog.google/products-and-platforms/products/translate/live-translate-with-headphones/",
+    "outlet": "Google blog",
+    "tier": "A",
+    "date": "2026-03-26"
+   }
+  ],
+  "quotes": [
+   "Listening: Connect headphones or hold your phone to your ear to hear real-time translations. — https://support.google.com/translate/answer/6142474",
+   "Make sure that your device is on the latest app version. — https://support.google.com/translate/answer/6142474",
+   "listeners can pair any headphones to hear live speech translated across more than 70 languages. — https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+   "By reducing wait times from over three seconds to under two seconds, it allows listeners to easily stay in step with the speaker. — https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+  ],
+  "visual_ideas": [
+   "Real photo or clip of a family dinner table",
+   "Google Translate app icon with headphones",
+   "Screen recording: update the app, connect headphones",
+   "Tap Live translate at the bottom, zoom on the button",
+   "Language picker, then Listening mode",
+   "Waveform and translated text appearing",
+   "Counter to 70 languages",
+   "Google post highlight on 'any headphones'",
+   "Conversation mode screen",
+   "Money, medicine, directions as three icons"
+  ],
+  "share": {
+   "score": 4,
+   "secret": "Many people think this needs special earbuds",
+   "who": "the friend about to travel, or the one whose in-laws speak another language",
+   "proof_2s": "A phone translating live speech with ordinary wired earphones plugged in",
+   "try_today": "Free app, tap Live translate"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+    "shows": "Google's post and any official demo of live translation"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://support.google.com/translate/answer/6142474",
+    "shows": "Official steps; record the real app on a phone if available"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://blog.google/products-and-platforms/products/translate/live-translate-with-headphones/",
+    "shows": "Google's headphone translation announcement and its demo media"
+   }
+  ],
+  "pack": "Setup card: 5 steps, the 3 modes, what to double check, plus Google's help page",
+  "automation": {
+   "needed": true,
+   "why": "Saveable how-to with a setup card",
+   "keyword": "TRANSLATE",
+   "comment_reply": "Sent! Check your DMs 📩",
+   "dm_prompt": "Hey! Here's the guide you asked for 👇",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:\n1. Update Google Translate and connect headphones\n2. Tap Live translate at the bottom\n3. Pick your two languages\n4. Listening for your ear, Conversation to take turns, Text only for silence\n5. Double check money, medicine and directions\nGoogle's official steps:",
+   "resource_url": "https://support.google.com/translate/answer/6142474",
+   "link_label": "Open the steps",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 2,
+  "slot": "mid",
+  "build": {
+   "mode": "faceless",
+   "style": "Micro-doc"
+  },
+  "title": "A suspected AI hack and your next parcel scam",
+  "angle": "A leak story with a habit everyone can use, since scam messages that know your name feel real",
+  "seconds": 53,
+  "type": "news",
+  "script": "That parcel message asking for a small fee, which somehow already knows your name.\nLeaked data makes messages like that believable, and a suspected AI hack may have just exposed 860,000 people's details.\nIt happened in South Korea, on the customs website travellers use to declare what they're carrying.\nThe exposed data may include names, birth dates, part of passport numbers and what people declared.\nThe customs service says it spotted strange access on Tuesday and blocked it.\nBut here's the part most people miss.\nThe last six digits of the passport numbers were hidden, but a scammer may not need them.\nYour name plus a real trip can make a fake message sound official.\nNow, be careful with the AI part, because the agency has not explained why it thinks AI was used.\nAnd it's still checking how big the breach really is.\nInstead of trusting a message that knows your details, do three things.\nThe first is, don't tap its link.\nOpen the official website or app yourself.\nNever share a code or install an app because a message told you to.\nKnowing your name does not prove who's asking.\nSo if you want the scam checklist and the report, just comment PARCEL down below and I'll send it to you.",
+  "sources": [
+   {
+    "url": "https://www.yahoo.com/news/world/articles/south-korea-customs-agency-says-060259808.html",
+    "outlet": "Reuters via Yahoo News",
+    "tier": "B",
+    "date": "2026-12-25"
+   },
+   {
+    "url": "https://www.koreaherald.com/article/10980360",
+    "outlet": "The Korea Herald",
+    "tier": "B",
+    "date": "2026-12-25"
+   }
+  ],
+  "quotes": [
+   "suspected AI-powered hack had breached its online declaration system for travellers — https://www.yahoo.com/news/world/articles/south-korea-customs-agency-says-060259808.html",
+   "exposing the personal data of an estimated 860,000 people. — https://www.yahoo.com/news/world/articles/south-korea-customs-agency-says-060259808.html",
+   "detected abnormal access on Tuesday and immediately took emergency security measures to block it. — https://www.yahoo.com/news/world/articles/south-korea-customs-agency-says-060259808.html",
+   "It is still investigating the exact scale of the breach and how it occurred. — https://www.yahoo.com/news/world/articles/south-korea-customs-agency-says-060259808.html",
+   "may have exposed the personal information of around 860,000 users. — https://www.koreaherald.com/article/10980360",
+   "The final six digits of the nine-digit passport numbers were masked, the agency said. — https://www.koreaherald.com/article/10980360"
+  ],
+  "visual_ideas": [
+   "A parcel fee text mock, clearly labelled example, no real brand",
+   "Reuters headline, highlight 860,000",
+   "Real photo of Incheon airport arrivals or Korea customs (credited)",
+   "Data fields list appearing one by one",
+   "Korea Herald line on masked digits",
+   "Highlight 'still investigating'",
+   "Three step checklist",
+   "Thumb stopping above a link"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "A leak of travel details can make a fake customs message far more convincing",
+   "who": "the parent who taps every delivery link",
+   "proof_2s": "A fake parcel text with the viewer's name, stamped as an example",
+   "try_today": "Do not tap; open the official app yourself"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://www.yahoo.com/news/world/articles/south-korea-customs-agency-says-060259808.html",
+    "shows": "Reuters report with the 860,000 figure"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://www.koreaherald.com/article/10980360",
+    "shows": "Details of exposed data"
+   }
+  ],
+  "pack": "Scam message checklist (4 checks) plus the Reuters report",
+  "automation": {
+   "needed": true,
+   "why": "The reel promises a checklist and the report",
+   "keyword": "PARCEL",
+   "comment_reply": "Sent! Check your DMs 📩",
+   "dm_prompt": "Hey! Here's the guide you asked for 👇",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:\n1. Do not tap links in surprise parcel or customs messages\n2. Open the official site or app yourself\n3. Never share a code or password\n4. Never install an app because a message asked\n5. A message knowing your name proves nothing\nThe report:",
+   "resource_url": "https://www.yahoo.com/news/world/articles/south-korea-customs-agency-says-060259808.html",
+   "link_label": "Read the report",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 3,
+  "slot": "mid",
+  "build": {
+   "mode": "faceless",
+   "style": "Micro-doc"
+  },
+  "title": "King Charles on what AI cannot copy",
+  "angle": "A king, Christmas Day and AI: easy to argue about and forward to family",
+  "seconds": 49,
+  "type": "story",
+  "script": "That moment your neighbour shows up with food, before you even ask for help.\nWith ChatGPT now past 1 billion weekly users, Britain's King Charles used his Christmas speech to say machines can't copy that.\nHe praised people who help others, and said their shared quality cannot be written in computer code.\nHe called it selfless humanity, the desire to reach out and help.\nBut here's the part most people miss.\nHe did not say technology is bad.\nHe said its potential is almost limitless, for tremendous good and also for great harm.\nHis worry is that the glow of technology could eclipse the human light inside us.\nNow, a speech is not a law, and it changes nothing on your phone.\nPlus, you don't have to agree with a king to test his idea.\nLet AI write your reminder, if that saves you time.\nBut instead of sending an AI message to a friend who is struggling, call them.\nThe machine can find the words, but you're the one who can show up.\nSo if you want his key lines and the full report, just comment HUMAN down below and I'll send it to you.",
+  "sources": [
+   {
+    "url": "https://www.abc.net.au/news/2026-12-26/king-charles-delivers-christmas-message/107536784",
+    "outlet": "ABC News Australia",
+    "tier": "B",
+    "date": "2026-12-26"
+   },
+   {
+    "url": "https://www.pbs.org/newshour/world/king-charles-iiis-christmas-speech-calls-for-compassion-in-age-of-rapid-tech-advances",
+    "outlet": "PBS NewsHour (AP)",
+    "tier": "B",
+    "date": "2026-12-25"
+   },
+   {
+    "url": "https://openai.com/index/expanding-access-to-ai-with-chatgpt-ads/",
+    "outlet": "OpenAI",
+    "tier": "A",
+    "date": "2026-08-31"
+   }
+  ],
+  "quotes": [
+   "The one quality they all share is something that cannot be written in computer code or embedded in a microchip, — https://www.abc.net.au/news/2026-12-26/king-charles-delivers-christmas-message/107536784",
+   "It is their selfless humanity, the desire to reach out to help others in need. — https://www.abc.net.au/news/2026-12-26/king-charles-delivers-christmas-message/107536784",
+   "This is what sets man apart from machine. — https://www.abc.net.au/news/2026-12-26/king-charles-delivers-christmas-message/107536784",
+   "almost limitless, both for tremendous good and also for great harm — https://www.abc.net.au/news/2026-12-26/king-charles-delivers-christmas-message/107536784",
+   "As the white heat of technology burns ever brighter, we must therefore never allow it to eclipse the brightest flame of all — https://www.abc.net.au/news/2026-12-26/king-charles-delivers-christmas-message/107536784",
+   "more than 1 billion weekly active users — https://openai.com/index/expanding-access-to-ai-with-chatgpt-ads/"
+  ],
+  "visual_ideas": [
+   "A neighbour handing over a food container, real stock clip",
+   "Official or news photo of King Charles (credited)",
+   "Quote card with 'computer code' highlighted",
+   "ChatGPT logo with counter to 1 billion",
+   "'good' and 'harm' on two sides",
+   "A candle next to a glowing phone",
+   "A phone call screen to a friend"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "The speech praised people more than it attacked technology",
+   "who": "the friend who sends AI written birthday wishes",
+   "proof_2s": "King Charles photo with the line 'cannot be written in computer code'",
+   "try_today": "Call one person instead of sending a generated message"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://www.abc.net.au/news/2026-12-26/king-charles-delivers-christmas-message/107536784",
+    "shows": "Report with the speech quotes and imagery"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://www.pbs.org/newshour/world/king-charles-iiis-christmas-speech-calls-for-compassion-in-age-of-rapid-tech-advances",
+    "shows": "AP report of the broadcast"
+   }
+  ],
+  "pack": "His 4 key lines, a 3 point 'keep it human' note, and the full report",
+  "automation": {
+   "needed": true,
+   "why": "The reel promises the key lines and the report",
+   "keyword": "HUMAN",
+   "comment_reply": "Sent! Check your DMs 📩",
+   "dm_prompt": "Hey! Here's the guide you asked for 👇",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:\n1. Humanity cannot be written in computer code\n2. Technology can do great good and great harm\n3. Do not let it eclipse the light in us\n4. Try this: call one person today\nThe full report:",
+   "resource_url": "https://www.abc.net.au/news/2026-12-26/king-charles-delivers-christmas-message/107536784",
+   "link_label": "Read the report",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 4,
+  "slot": "mid",
+  "build": {
+   "mode": "faceless",
+   "style": "Micro-doc"
+  },
+  "title": "Is your study chatbot doing your thinking?",
+  "angle": "Students and parents will save it: a real study, its limits, and a simple way to use AI",
+  "seconds": 52,
+  "type": "learning",
+  "script": "That friend who lets you copy the homework, right before the exam shows up.\nA study of 780 teenagers suggests you should check whether your AI is becoming that friend.\nResearchers tracked real phone use, then tested memory, vocabulary and more.\nTeens who used study help chatbot apps scored about 9 points lower on an overall thinking score.\nBut here's the part most people miss.\nOnly about 5 percent used those apps, which is roughly 40 teens.\nAnd the study cannot tell if the apps caused it, or if students who were already struggling went looking for help.\nSo don't delete anything, just change the order you use it in.\nThe first is, try the question yourself, even if your answer is wrong.\nSecond, ask the AI for one hint, not the solution.\nThen close the chat and explain the answer out loud in your own words.\nAnd the best part is, this takes about 2 minutes and works with any chatbot.\nIf you can't explain it, you haven't learned it yet.\nThat last part is our advice, the study did not test it.\nSo if you want the 3 study prompts and the research, just comment STUDY down below and I'll send them to you.",
+  "sources": [
+   {
+    "url": "https://api.crossref.org/works/10.1186/s12916-026-05464-w",
+    "outlet": "BMC Medicine abstract (publisher record via Crossref)",
+    "tier": "A",
+    "date": "2026-12-15"
+   },
+   {
+    "url": "https://www.digitaltrends.com/computing/educational-ai-chatbots-for-learning-were-supposed-to-make-teens-smarter-turns-out-its-the-opposite/",
+    "outlet": "Digital Trends",
+    "tier": "B",
+    "date": "2026-12-19"
+   }
+  ],
+  "quotes": [
+   "The analytic sample included 780 participants with complete covariate and outcome data. — https://api.crossref.org/works/10.1186/s12916-026-05464-w",
+   "Use of educational AI chatbot apps was associated with lower composite (B = -8.83 — https://api.crossref.org/works/10.1186/s12916-026-05464-w",
+   "educational in 5.1% — https://api.crossref.org/works/10.1186/s12916-026-05464-w",
+   "No statistically significant associations were observed between general-purpose or companion AI chatbot use and cognitive performance. — https://api.crossref.org/works/10.1186/s12916-026-05464-w",
+   "Longitudinal research with detailed measures of AI use is needed to clarify the direction and mechanisms underlying these associations. — https://api.crossref.org/works/10.1186/s12916-026-05464-w",
+   "Only 40 teenagers in the study specifically used educational AI apps — https://www.digitaltrends.com/computing/educational-ai-chatbots-for-learning-were-supposed-to-make-teens-smarter-turns-out-its-the-opposite/"
+  ],
+  "visual_ideas": [
+   "Real clip of homework being copied",
+   "BMC Medicine paper title, highlight 780",
+   "Bar showing about 9 points lower",
+   "40 dots lit out of 780",
+   "Highlight 'direction' in the conclusion",
+   "Screen recording: typing an attempt into a chatbot",
+   "Prompt 'Give me one hint only'",
+   "Closed laptop, student explaining aloud"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "The result was for study help apps, and the fine print matters",
+   "who": "the cousin who does homework with AI",
+   "proof_2s": "A chatbot giving a full answer while a student copies it",
+   "try_today": "Try first, ask for one hint, explain it back"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://link.springer.com/article/10.1186/s12916-026-05464-w",
+    "shows": "The journal paper (site can rate limit; open in a real browser)"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://www.digitaltrends.com/computing/educational-ai-chatbots-for-learning-were-supposed-to-make-teens-smarter-turns-out-its-the-opposite/",
+    "shows": "Coverage with the sample size limits"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://gemini.google.com/",
+    "shows": "The hint only prompt working in a free chatbot"
+   }
+  ],
+  "pack": "3 study prompts (hint only, quiz me, check my explanation) plus the research",
+  "automation": {
+   "needed": true,
+   "why": "The reel promises prompts and the research",
+   "keyword": "STUDY",
+   "comment_reply": "Sent! Check your DMs 📩",
+   "dm_prompt": "Hey! Here's the guide you asked for 👇",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:\n1. I tried this myself first. Give me one hint only, not the answer\n2. Ask me 3 questions to check I understand this\n3. Here is my explanation. Tell me only what is wrong or missing\nNote: the study did not test these prompts\nThe research write up:",
+   "resource_url": "https://www.digitaltrends.com/computing/educational-ai-chatbots-for-learning-were-supposed-to-make-teens-smarter-turns-out-its-the-opposite/",
+   "link_label": "Read the study story",
+   "link_checked": true
+  }
+ }
+]
