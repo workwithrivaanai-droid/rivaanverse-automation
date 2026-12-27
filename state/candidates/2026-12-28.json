@@ -1,0 +1,334 @@
+[
+ {
+  "n": 1,
+  "slot": "am",
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    8,
+    14
+   ]
+  },
+  "title": "Tom Cruise's German voice vs Netflix AI",
+  "angle": "The voice you grew up with could become an AI copy, and saying no may cost the job.",
+  "seconds": 51,
+  "type": "story",
+  "script": "That movie hero whose voice in your own language you know by heart.\nIn Germany, the voice of Tom Cruise is still saying no to Netflix over AI.\nThis year Netflix brought in new AI contracts, and hundreds of German dubbing actors stopped working for it.\nThe BBC says about 1,500 people, all German voice actors, took it on at first.\nNow a new deal with an actors union starts in January.\nHere's the better part.\nNetflix needs separate, clear consent before making an AI clone of a voice, with royalties later.\nBut here's what makes it tricky: the deal gives actors no option to refuse AI training on their recordings.\nThe German voice of Cameron Diaz put it simply: if you don't sign the contract, then goodbye.\nNetflix says its use of AI follows the law.\nAnd the German voice of Jason Momoa is taking it to court, after a data request showed his voice was already training its AI.\nSo when any app or contract asks for your voice, check for two things: cloning and training.\nSaying no to one may not mean no to the other.\nSo if you want the short guide and sources, just comment DUB down below and I'll send them to you.",
+  "sources": [
+   {
+    "url": "https://www.bbc.co.uk/news/articles/c3rrr5gdreveo",
+    "outlet": "BBC",
+    "tier": "B",
+    "date": "2026-12-26"
+   },
+   {
+    "url": "https://freiheitsrechte.org/themen/freiheit-im-digitalen-zeitalter/recht-an-der-eigenen-stimme",
+    "outlet": "Gesellschaft fuer Freiheitsrechte (backs the lawsuit; undated page, opened today)",
+    "tier": "A",
+    "date": "2026-12-28"
+   }
+  ],
+  "quotes": [
+   "At the beginning of this year, hundreds of German dubbing actors stopped working for Netflix. — https://www.bbc.co.uk/news/articles/c3rrr5gdreveo",
+   "Some 1,500 German voice actors initially took on Netflix — https://www.bbc.co.uk/news/articles/c3rrr5gdreveo",
+   "The deal did not include an option to object to AI being trained on recordings of their voices. — https://www.bbc.co.uk/news/articles/c3rrr5gdreveo",
+   "Netflix needs to seek \"separate and explicit consent\" from voice actors, with future royalties if an AI clone of their voice is generated. — https://www.bbc.co.uk/news/articles/c3rrr5gdreveo",
+   "\"When you are not signing the contract, then goodbye,\" says Katrin Fröhlich — https://www.bbc.co.uk/news/articles/c3rrr5gdreveo",
+   "Netflix says its use of AI is in accordance with the law in the relevant territory. — https://www.bbc.co.uk/news/articles/c3rrr5gdreveo",
+   "his voice was already being used to train its AI — https://www.bbc.co.uk/news/articles/c3rrr5gdreveo",
+   "Netflix hat Stimmdaten des Synchronsprechers Matti Klemm für KI-Training genutzt – ohne seine Einwilligung. — https://freiheitsrechte.org/themen/freiheit-im-digitalen-zeitalter/recht-an-der-eigenen-stimme"
+  ],
+  "visual_ideas": [
+   "Presenter hook over a dubbing studio photo from the BBC article",
+   "BBC headline crop, Netflix logo",
+   "BBC photo of the dubbing actors",
+   "Counter 0 to 1,500",
+   "Glass card: AI clone needs consent",
+   "Presenter flip: no opt-out from training",
+   "Quote card: then goodbye",
+   "GFF case page screenshot",
+   "Two checkboxes: cloning, training"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "The new deal asks consent for clones but not a way out of training",
+   "who": "the friend who loves dubbed movies",
+   "proof_2s": "Presenter with the dubbed-voice hook and Netflix logo",
+   "try_today": "Check any voice app or contract for cloning and training terms"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://www.bbc.co.uk/news/articles/c3rrr5gdreveo",
+    "shows": "the report and photos of the actors"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://freiheitsrechte.org/themen/freiheit-im-digitalen-zeitalter/recht-an-der-eigenen-stimme",
+    "shows": "the court case page for Matti Klemm"
+   }
+  ],
+  "pack": "Short guide on what to check plus the BBC report and the case page",
+  "automation": {
+   "needed": true,
+   "why": "Story with sources and a short checklist",
+   "keyword": "DUB",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send it to me",
+   "delivery_message": "Here you go: 1) Look for two separate things in any voice contract or app: making a clone, and training AI. 2) Ask if you can refuse training. 3) Ask how you get paid. Case page (German): https://freiheitsrechte.org/themen/freiheit-im-digitalen-zeitalter/recht-an-der-eigenen-stimme and the full report below.",
+   "resource_url": "https://www.bbc.co.uk/news/articles/c3rrr5gdreveo",
+   "link_label": "Read the report",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 2,
+  "slot": "am",
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    8,
+    14
+   ]
+  },
+  "title": "Your YouTube links can show who you are",
+  "angle": "A setting that is on by default can put your name next to a video you share.",
+  "seconds": 51,
+  "type": "news",
+  "script": "That video you sent to a group without thinking twice.\nOn YouTube, that one share can now tell people who you are.\nWhen you share from the mobile app, people who open your link in the app can see your channel and ask to message you.\nAnd Engadget reports YouTube uses your name on that channel by default.\nGoogle's own help page confirms that eligible people can reply to you, unless you change it.\nYou can even use it for group chats of up to 30 people.\nIt is only live in some countries, like the US, UK, Singapore and UAE, for people 18 and over.\nBut here's the scary part: drop that link in an anonymous forum, and strangers could connect it to you.\nAnd the best part is that the fix takes a few seconds.\nIn the YouTube app, tap your profile picture, then settings, then Privacy.\nNow turn off channel visibility for shared links.\nPlus, peek at the share screen: if your channel name is on top, it is still on.\nSo before you share anything, check what your name is riding along with.\nSo if you want the steps and the official page, just comment SHARE down below and I'll send them to you.",
+  "sources": [
+   {
+    "url": "https://www.engadget.com/2353644/youtube-messaging-feature-doxxing-risk-change-channel-visibility-setting/",
+    "outlet": "Engadget",
+    "tier": "B",
+    "date": "2026-12-27"
+   },
+   {
+    "url": "https://support.google.com/youtube/answer/16650958?hl=en&co=GENIE.Platform%3DAndroid",
+    "outlet": "YouTube Help (Google)",
+    "tier": "A",
+    "date": "2026-12-28"
+   }
+  ],
+  "quotes": [
+   "Recipients who open a YouTube link shared from the app will now see the sender's YouTube channel listed on-screen with the option to message them directly on YouTube. — https://www.engadget.com/2353644/youtube-messaging-feature-doxxing-risk-change-channel-visibility-setting/",
+   "YouTube defaults to using your name on your channel. — https://www.engadget.com/2353644/youtube-messaging-feature-doxxing-risk-change-channel-visibility-setting/",
+   "By default, eligible users who open the links you share can reply to you directly on YouTube. You can change this anytime by adjusting your privacy settings. — https://support.google.com/youtube/answer/16650958?hl=en&co=GENIE.Platform%3DAndroid",
+   "Turn off channel visibility for shared links. — https://support.google.com/youtube/answer/16650958?hl=en&co=GENIE.Platform%3DAndroid",
+   "On the share panel, you will see your channel name shown at the top when your channel visibility is turned on. — https://support.google.com/youtube/answer/16650958?hl=en&co=GENIE.Platform%3DAndroid",
+   "You must be 18 years of age or older and signed in to a YouTube channel — https://support.google.com/youtube/answer/16650958?hl=en&co=GENIE.Platform%3DAndroid"
+  ],
+  "visual_ideas": [
+   "Presenter hook, then a share sheet on a phone",
+   "YouTube logo and help page crop",
+   "Link opening with channel name shown",
+   "Country pills: US, UK, Singapore, UAE",
+   "Presenter flip over an anonymous forum mock",
+   "Tap path: profile, settings, Privacy",
+   "Toggle switching off",
+   "Share panel with name at top"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "A hidden default most people have not seen",
+   "who": "the friend who shares videos in big groups",
+   "proof_2s": "Share sheet with a name on it",
+   "try_today": "Turn off one toggle, where the feature is live"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://support.google.com/youtube/answer/16650958?hl=en&co=GENIE.Platform%3DAndroid",
+    "shows": "Google's own steps and default"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://www.engadget.com/2353644/youtube-messaging-feature-doxxing-risk-change-channel-visibility-setting/",
+    "shows": "report on what the recipient sees"
+   }
+  ],
+  "pack": "Toggle steps, the official page and a who-is-affected note",
+  "automation": {
+   "needed": true,
+   "why": "Viewers need the exact steps",
+   "keyword": "SHARE",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send it to me",
+   "delivery_message": "Here you go: YouTube app, profile picture, settings, Privacy, turn off Channel visibility for shared links. It is only live in some countries and for ages 18+. Official page below.",
+   "resource_url": "https://support.google.com/youtube/answer/16650958?hl=en&co=GENIE.Platform%3DAndroid",
+   "link_label": "Open YouTube Help",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 3,
+  "slot": "am",
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    11,
+    13
+   ]
+  },
+  "title": "Gemini Skills: explain it once, for free",
+  "angle": "Stop retyping the same prompt; save it once and reuse it.",
+  "seconds": 46,
+  "type": "tool",
+  "script": "Stop typing the same long instructions into Google's Gemini again and again, because this fix costs $0.\nIt's called Skills, and it saves your instructions so you can reuse them in any chat.\nYou just open the Skills page and tap Create.\nThen give it a name, say what it does, and write how you want the work done.\nFor example, make one that checks your emails for a polite tone.\nNext time, you just type a slash and the skill name.\nAnd the best part is that Gemini can also pick the right skill on its own.\nPlus, you can stack more than one skill in the same chat.\nYou can even keep up to 100 of them active.\nIf you used Gems before, Google is moving you over to Skills.\nHere's the honest catch: right now it is for people over 18 on personal accounts, and some Gem tools don't work yet.\nSo instead of repeating yourself every day, you explain it once.\nSo if you want the setup steps and three starter skills, just comment SKILL down below and I'll send them to you.",
+  "sources": [
+   {
+    "url": "https://support.google.com/gemini/answer/17094296?hl=en",
+    "outlet": "Gemini Apps Help (Google)",
+    "tier": "A",
+    "date": "2026-12-28"
+   },
+   {
+    "url": "https://support.google.com/gemini/answer/18560919?hl=en",
+    "outlet": "Gemini Apps Help (Google)",
+    "tier": "A",
+    "date": "2026-12-28"
+   },
+   {
+    "url": "https://www.wired.com/story/google-gemini-ai-gems-are-becoming-skills-and-theyre-free-for-everyone-to-use/",
+    "outlet": "Wired",
+    "tier": "B",
+    "date": "2026-12-26"
+   }
+  ],
+  "quotes": [
+   "You can use skills to create and save custom instructions that can be used across your chats and tasks in Gemini Apps. — https://support.google.com/gemini/answer/17094296?hl=en",
+   "Gemini automatically recognizes when a skill is relevant to your current prompt and applies it for you. — https://support.google.com/gemini/answer/18560919?hl=en",
+   "Use a skill by typing / (soon to be @) followed by the skill's name — https://support.google.com/gemini/answer/18560919?hl=en",
+   "You can create as many skills as you want, but only 100 can be active at a time. — https://support.google.com/gemini/answer/18560919?hl=en",
+   "Skills are now available in Gemini chat to individuals over 18 signed in to a personal Google Account. — https://support.google.com/gemini/answer/18560919?hl=en",
+   "Skills will be available to every Gemini user—whether you're paying for a subscription or not. — https://www.wired.com/story/google-gemini-ai-gems-are-becoming-skills-and-theyre-free-for-everyone-to-use/"
+  ],
+  "visual_ideas": [
+   "Screen recording of the Skills page",
+   "Create manually form being filled",
+   "Slash menu picking the skill",
+   "Two skills stacked in one chat",
+   "Counter to 100",
+   "Gems to Skills transition page"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "Gems turned into something usable in any chat",
+   "who": "the friend who pastes the same prompt daily",
+   "proof_2s": "Slash typed and a saved skill running",
+   "try_today": "Free on a personal account, 18+"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://gemini.google.com",
+    "shows": "creating and calling a skill (needs sign-in)"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://support.google.com/gemini/answer/17094296?hl=en",
+    "shows": "official steps"
+   }
+  ],
+  "pack": "Setup steps plus three starter skills",
+  "automation": {
+   "needed": true,
+   "why": "Setup pack",
+   "keyword": "SKILL",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send it to me",
+   "delivery_message": "Here you go: open Gemini, Skills, Create manually. Starters: 1) Polite email checker: make my email polite and short. 2) Study buddy: quiz me before giving answers. 3) Meeting prep: list goals, questions and risks. Official steps below.",
+   "resource_url": "https://support.google.com/gemini/answer/17094296?hl=en",
+   "link_label": "Open the steps",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 4,
+  "slot": "am",
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    11,
+    14
+   ]
+  },
+  "title": "Check this ChatGPT setting today",
+  "angle": "Training is on by default on personal plans and takes a minute to switch off.",
+  "seconds": 37,
+  "type": "learning",
+  "script": "Your ChatGPT chats may be training OpenAI's models right now.\nChatGPT has over 1.2 billion people using it every week.\nOpenAI says that on Free, Plus and Pro, this sharing is switched on by default.\nHere's how to check in under a minute.\nYou just open Settings and tap Data controls.\nThen turn off Improve the model for everyone.\nYour old chats stay right where they are.\nAnd the best part is you don't have to delete anything.\nPlus, for something private, start a Temporary chat instead.\nIt stays out of your history and is not used to improve the models.\nBut it isn't invisible: OpenAI may still keep a copy for up to 30 days for safety.\nNormally you'd just type and hit send.\nNow you know what happens after that.\nSo if you want the full privacy checklist, just comment PRIVATE down below and I'll send it to you.",
+  "sources": [
+   {
+    "url": "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt",
+    "outlet": "OpenAI Help Center",
+    "tier": "A",
+    "date": "2026-12-28"
+   },
+   {
+    "url": "https://help.openai.com/en/articles/8914046-temporary-chat-in-chatgpt",
+    "outlet": "OpenAI Help Center",
+    "tier": "A",
+    "date": "2026-12-28"
+   },
+   {
+    "url": "https://www.engadget.com/2354318/important-chatgpt-security-settings-should-be-using/",
+    "outlet": "Engadget",
+    "tier": "B",
+    "date": "2026-12-27"
+   }
+  ],
+  "quotes": [
+   "used by more than 1.2 billion people every week, according to OpenAI — https://www.engadget.com/2354318/important-chatgpt-security-settings-should-be-using/",
+   "On personal workspaces with ChatGPT Free, Plus, or Pro, data sharing is enabled by default. You can turn off Improve the model for everyone and keep your chat history. — https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt",
+   "A temporary chat stays out of your chat history and is not used to improve OpenAI models while it remains temporary. — https://help.openai.com/en/articles/8914046-temporary-chat-in-chatgpt",
+   "OpenAI may keep a copy of a temporary chat for up to 30 days for safety purposes. — https://help.openai.com/en/articles/8914046-temporary-chat-in-chatgpt"
+  ],
+  "visual_ideas": [
+   "Settings, Data controls screen recording",
+   "Toggle switching off",
+   "Chat history unchanged",
+   "Temporary chat button",
+   "30 days counter"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "Sharing is on unless you switch it off",
+   "who": "the friend who tells ChatGPT everything",
+   "proof_2s": "The toggle on screen",
+   "try_today": "One toggle, free"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://chatgpt.com",
+    "shows": "the toggle and temporary chat (needs sign-in)"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt",
+    "shows": "official wording"
+   }
+  ],
+  "pack": "Privacy checklist",
+  "automation": {
+   "needed": true,
+   "why": "Checklist",
+   "keyword": "PRIVATE",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's what you asked for",
+   "entry_button": "Send it to me",
+   "delivery_message": "Here you go: 1) Settings, Data controls, turn off Improve the model for everyone. 2) Use Temporary chat for private things. 3) Review Memory under Personalization. 4) A temporary chat can still be kept up to 30 days. Official page below.",
+   "resource_url": "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt",
+   "link_label": "Open OpenAI Help",
+   "link_checked": true
+  }
+ }
+]
