@@ -347,5 +347,24 @@
    "pauses_gt_0.35s": 2
   },
   "keyword": "ALTMAN"
+ },
+ {
+  "date": "2026-12-28",
+  "story": "Tom Cruise's German voice vs Netflix AI",
+  "type": "story",
+  "slot": "am",
+  "mode": "key_moments",
+  "sources": [
+   "https://www.bbc.co.uk/news/articles/c3rrr5gdreveo",
+   "https://freiheitsrechte.org/themen/freiheit-im-digitalen-zeitalter/recht-an-der-eigenen-stimme"
+  ],
+  "duration_s": 52.0,
+  "pace": {
+   "words": 209,
+   "words_per_s_raw": 3.7,
+   "words_per_s_final": 4.06,
+   "pauses_gt_0.35s": 4
+  },
+  "keyword": "DUB"
  }
 ]
