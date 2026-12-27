@@ -1,0 +1,252 @@
+[
+ {
+  "n": 1,
+  "slot": "pm",
+  "title": "PlayStation's new AI line in the fine print",
+  "angle": "Millions of players clicked past it, and there is no AI switch in the listed choices.",
+  "seconds": 45,
+  "type": "story",
+  "script": "That long agreement you clicked yes on without reading, just so you could start playing.\nAround 127 million people use PlayStation every month, and Sony's privacy policy says your personal information can help train AI.\nOn Christmas Eve, Sony emailed players a reminder about an update that had already started on September 29.\nThe policy says they may use it for new technologies, including developing and training artificial intelligence and machine learning models.\nHere's the part people argue about: it lists choices for ads, marketing emails, device data and voice transcripts.\nBut in that list of choices, there is no switch just for AI training.\nAnd it says that if you keep using their services after a change takes effect, you accept it.\nJust remember, this does not prove Sony is already training on your data, and the line does not say which data it means.\nSo instead of panicking, check your privacy settings, share less where you can, and use the privacy contact in the policy to ask questions.\nIf you want the exact policy lines, just comment PLAYER down below and I'll send it to you directly.",
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    8,
+    10
+   ]
+  },
+  "sources": [
+   {
+    "url": "https://www.playstation.com/en-in/legal/privacy-policy/",
+    "outlet": "PlayStation Privacy Policy (Sony)",
+    "tier": "A",
+    "date": "2026-09-29"
+   },
+   {
+    "url": "https://sonyinteractive.com/en/our-company/",
+    "outlet": "Sony Interactive Entertainment",
+    "tier": "A",
+    "date": "2026-09-30"
+   },
+   {
+    "url": "https://www.makeuseof.com/playstations-new-privacy-policy-lets-sony-train-ai-on-your-data-with-no-way-to-opt-out/",
+    "outlet": "MakeUseOf",
+    "tier": "B",
+    "date": "2026-12-26"
+   }
+  ],
+  "quotes": [
+   "we may use PI to develop and optimise user interfaces, game performance, or new technologies, including developing and training artificial intelligence and machine learning models. - https://www.playstation.com/en-in/legal/privacy-policy/",
+   "By continuing to access or use our Services after those changes become effective, you acknowledge and accept that PI will be handled in accordance with the revised Privacy Policy. - https://www.playstation.com/en-in/legal/privacy-policy/",
+   "In an email sent on Christmas Eve, Sony reminded everyone that its updated PlayStation Privacy Policy, which went live on 29th September 2026 - https://www.makeuseof.com/playstations-new-privacy-policy-lets-sony-train-ai-on-your-data-with-no-way-to-opt-out/",
+   "PlayStation currently has 127 million Monthly Active Users as of September 30, 2026 - https://sonyinteractive.com/en/our-company/"
+  ],
+  "visual_ideas": [
+   "Presenter: the hook",
+   "PlayStation logo and a PS5 photo with 127 million counter, sourced",
+   "Christmas Eve email date card next to the MakeUseOf headline",
+   "Screen recording of the policy, AI training line highlighted",
+   "Scroll of Your Choices and Rights section",
+   "Highlight each listed choice, no AI row",
+   "Highlight the continuing to use line",
+   "Presenter: not proven yet",
+   "PS5 privacy settings screenshot from official support",
+   "Presenter: comment PLAYER"
+  ],
+  "share": {
+   "score": 4,
+   "secret": "PlayStation's policy lets your info help train AI",
+   "who": "the friend you game with",
+   "proof_2s": "Sony's own policy with the AI training line highlighted",
+   "try_today": "Check PlayStation privacy settings"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://www.playstation.com/en-in/legal/privacy-policy/",
+    "shows": "The AI training line and the list of choices"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://sonyinteractive.com/en/our-company/",
+    "shows": "127 million monthly active users"
+   }
+  ],
+  "pack": "Exact policy lines, the list of choices you do have, and where the privacy contact sits in the policy",
+  "automation": {
+   "needed": true,
+   "why": "Viewers will want to read the line themselves",
+   "keyword": "PLAYER",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the link you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://www.playstation.com/en-in/legal/privacy-policy/",
+   "link_label": "Read the policy",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 2,
+  "slot": "pm",
+  "title": "India's IT dream is changing",
+  "angle": "Every family knows the get an IT job advice, and freshers will argue about this.",
+  "seconds": 45,
+  "type": "story",
+  "script": "That relative who told you to just get an IT job and your life is set.\nIndia's tech industry is worth about 315 billion dollars, and AI is now shaking up the way it made money for decades.\nFor years, more business usually meant hiring more people.\nLast quarter, after removing currency swings, TCS grew just 2.8 percent from a year before, and Infosys only 1.5 percent.\nInfosys also cut its growth outlook for this financial year to between 1 and 2 percent.\nHere's the part freshers should hear: one HR chief says the entry door will not close, but it will be narrower and the bar higher.\nHe says routine coding, testing and support roles are the most exposed.\nJust remember, AI is not the only reason growth is slow, and one staffing firm still expects about 4 lakh more tech workers this financial year.\nSo instead of only learning to write code, learn to check what AI produces, plus data, cloud and cybersecurity.\nIf you want the numbers and the skills list, just comment CAREER down below and I'll send it to you directly.",
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    8,
+    10
+   ]
+  },
+  "sources": [
+   {
+    "url": "https://www.tribuneindia.com/news/business/indias-usd-315-bn-it-industry-faces-ai-led-disruption-in-2027-as-growth-slows-visa-curbs-raise-costs/",
+    "outlet": "The Tribune (PTI)",
+    "tier": "B",
+    "date": "2026-12-27"
+   },
+   {
+    "url": "https://www.deccanherald.com/business/ai-calls-the-shots-as-it-firms-move-away-from-bulk-hiring-4264488",
+    "outlet": "Deccan Herald",
+    "tier": "B",
+    "date": "2026-12-23"
+   }
+  ],
+  "quotes": [
+   "Infosys cut its FY27 outlook to 1–2 per cent from 1.5-3 per cent - https://www.tribuneindia.com/news/business/indias-usd-315-bn-it-industry-faces-ai-led-disruption-in-2027-as-growth-slows-visa-curbs-raise-costs/",
+   "revenue grew year-on-year by 2.8 per cent at Tata Consultancy Services (TCS), 2.6 per cent at HCLTech, 1.5 per cent at Infosys - https://www.tribuneindia.com/news/business/indias-usd-315-bn-it-industry-faces-ai-led-disruption-in-2027-as-growth-slows-visa-curbs-raise-costs/",
+   "The entry door will not close, but it will be narrower and the bar higher - https://www.tribuneindia.com/news/business/indias-usd-315-bn-it-industry-faces-ai-led-disruption-in-2027-as-growth-slows-visa-curbs-raise-costs/",
+   "strong fundamentals, hands-on ability with AI tools, data, cloud and cybersecurity skills, and the judgement to check what AI produces - https://www.tribuneindia.com/news/business/indias-usd-315-bn-it-industry-faces-ai-led-disruption-in-2027-as-growth-slows-visa-curbs-raise-costs/",
+   "total headcount in the Indian IT sector is projected to rise from 77.6 lakh at the close of FY2026 to about 81.6 lakh by the end of FY2027 - https://www.deccanherald.com/business/ai-calls-the-shots-as-it-firms-move-away-from-bulk-hiring-4264488"
+  ],
+  "visual_ideas": [
+   "Presenter: the hook",
+   "315 billion dollar card over an Indian tech campus photo",
+   "Simple bar: more projects, more people",
+   "TCS 2.8 and Infosys 1.5 percent cards",
+   "Highlight the Infosys outlook line",
+   "Presenter or quote card: narrower door",
+   "Highlight routine coding, testing, support",
+   "Deccan Herald headcount line 77.6 to 81.6 lakh",
+   "Skills checklist card",
+   "Comment box typing CAREER"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "The entry door to IT is getting narrower",
+   "who": "the cousin doing engineering",
+   "proof_2s": "315 billion dollar industry and AI disruption headline",
+   "try_today": "Check one AI written piece of code line by line"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://www.tribuneindia.com/news/business/indias-usd-315-bn-it-industry-faces-ai-led-disruption-in-2027-as-growth-slows-visa-curbs-raise-costs/",
+    "shows": "Growth numbers and HR quote"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://www.deccanherald.com/business/ai-calls-the-shots-as-it-firms-move-away-from-bulk-hiring-4264488",
+    "shows": "Headcount projection"
+   }
+  ],
+  "pack": "The key numbers, the skills list and both source links",
+  "automation": {
+   "needed": true,
+   "why": "Freshers will want the numbers and skills",
+   "keyword": "CAREER",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the link you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://www.tribuneindia.com/news/business/indias-usd-315-bn-it-industry-faces-ai-led-disruption-in-2027-as-growth-slows-visa-curbs-raise-costs/",
+   "link_label": "Read the report",
+   "link_checked": true
+  }
+ },
+ {
+  "n": 3,
+  "slot": "pm",
+  "title": "Fake sources are getting into real research",
+  "angle": "If researchers get fooled by made up sources, students can too.",
+  "seconds": 42,
+  "type": "learning",
+  "script": "That classmate who quotes a book with total confidence, and the book does not exist.\nAI chatbots like ChatGPT can do this too, and a Cornell study found fake sources turning up in real research papers.\nThe team checked 111 million citations, which are the sources listed at the end of a study.\nFor 2025 alone, they estimate 128,193 made up citations across four big research collections.\nBefore chatbots spread, unmatched sources stayed low, and then they shot up after late 2022.\nHere's the part that's unfair: the made up ones often give extra credit to already famous, mostly male scholars.\nAnd they showed up more often in papers by newer researchers.\nJust remember, this is an estimate from checking titles against databases, and the newest AI models are reportedly getting better.\nSo instead of trusting a source because it looks real, search its exact title and open it before you use it.\nIf you want the study and a quick checking guide, just comment SOURCE down below and I'll send it to you directly.",
+  "build": {
+   "mode": "key_moments",
+   "on_camera_lines": [
+    1,
+    8,
+    10
+   ]
+  },
+  "sources": [
+   {
+    "url": "https://news.cornell.edu/stories/2026/12/ai-sometimes-gives-credit-where-its-not-due-research-citations",
+    "outlet": "Cornell Chronicle",
+    "tier": "A",
+    "date": "2026-12-23"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41586-026-11457-9",
+    "outlet": "Nature (research paper)",
+    "tier": "A",
+    "date": "2026-12-23"
+   }
+  ],
+  "quotes": [
+   "estimate of 128,193 hallucinated citations in 2025 alone - https://news.cornell.edu/stories/2026/12/ai-sometimes-gives-credit-where-its-not-due-research-citations",
+   "The researchers audited a total of 111 million citations in four research repositories - https://news.cornell.edu/stories/2026/12/ai-sometimes-gives-credit-where-its-not-due-research-citations",
+   "Hallucinated citations appeared more frequently in papers written by early-career researchers. - https://news.cornell.edu/stories/2026/12/ai-sometimes-gives-credit-where-its-not-due-research-citations",
+   "the newest models are actually improving, in terms of retrieving real citations - https://news.cornell.edu/stories/2026/12/ai-sometimes-gives-credit-where-its-not-due-research-citations"
+  ],
+  "visual_ideas": [
+   "Presenter: the hook",
+   "Cornell Chronicle headline",
+   "111 million counter",
+   "128,193 counter with the word estimate",
+   "Simple line rising after late 2022, labelled as illustration",
+   "Highlight the famous male scholars sentence",
+   "Highlight early career line",
+   "Presenter: it is an estimate",
+   "Screen recording: search a title in Google Scholar",
+   "Comment box typing SOURCE"
+  ],
+  "share": {
+   "score": 3,
+   "secret": "Real research papers contain sources that do not exist",
+   "who": "the friend writing an assignment",
+   "proof_2s": "128,193 fake citations estimate",
+   "try_today": "Search one AI given source title before using it"
+  },
+  "footage": [
+   {
+    "kind": "web app recording",
+    "url": "https://news.cornell.edu/stories/2026/12/ai-sometimes-gives-credit-where-its-not-due-research-citations",
+    "shows": "The study findings"
+   },
+   {
+    "kind": "web app recording",
+    "url": "https://scholar.google.com/",
+    "shows": "Checking whether a source exists"
+   }
+  ],
+  "pack": "The study story plus a 3 step source check",
+  "automation": {
+   "needed": true,
+   "why": "Students will want the check",
+   "keyword": "SOURCE",
+   "comment_reply": "Sent! Check your DMs",
+   "dm_prompt": "Hey! Here's the link you asked for",
+   "entry_button": "Send me the link",
+   "delivery_message": "Here you go:",
+   "resource_url": "https://news.cornell.edu/stories/2026/12/ai-sometimes-gives-credit-where-its-not-due-research-citations",
+   "link_label": "Read the study story",
+   "link_checked": true
+  }
+ }
+]
