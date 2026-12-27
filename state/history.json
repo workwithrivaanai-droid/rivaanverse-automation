@@ -366,5 +366,25 @@
    "pauses_gt_0.35s": 4
   },
   "keyword": "DUB"
+ },
+ {
+  "date": "2026-12-28",
+  "story": "PlayStation's privacy policy lets your info help train AI",
+  "type": "story",
+  "slot": "pm",
+  "mode": "key_moments",
+  "sources": [
+   "https://www.playstation.com/en-in/legal/privacy-policy/",
+   "https://sonyinteractive.com/en/our-company/",
+   "https://www.makeuseof.com/playstations-new-privacy-policy-lets-sony-train-ai-on-your-data-with-no-way-to-opt-out/"
+  ],
+  "duration_s": 50.5,
+  "pace": {
+   "words": 189,
+   "words_per_s_raw": 3.45,
+   "words_per_s_final": 3.8,
+   "pauses_gt_0.35s": 1
+  },
+  "keyword": "PLAYER"
  }
 ]
